@@ -19,9 +19,9 @@ int allocateBasicEnemy()
             enemies[i].kind=0;
             enemies[i].maxHealth=60;
             enemies[i].health=60;
-            enemies[i].unknown28=1;
+            enemies[i].dropCount=1;
             enemies[i].serial=enemySerial;
-            enemies[i].unknown40=0;
+            enemies[i].noContact=0;
             enemySerial++;
             if (enemySerial==1000) enemySerial=0;
             return i;
@@ -39,52 +39,52 @@ int allocateSpecialEnemy(int kind)
             enemies[i].active=1;
             enemies[i].kind=kind+10;
             enemies[i].count=0;
-            bossState.specialFlag=1;
-            bossState.specialIndex=i;
-            bossState.specialData=bossPortraitGraphs[kind][0];
-            bossState.specialEnabled=1;
-            bossState.specialDisplayValue=255;
-            bossState.specialCounter=0;
-            bossState.specialStatus=0;
-            bossState.specialKind=kind;
+            bossState.active=1;
+            bossState.enemyIndex=i;
+            bossState.portraitGraph=bossPortraitGraphs[kind][0];
+            bossState.showMarker=1;
+            bossState.alpha=255;
+            bossState.phase=0;
+            bossState.damageMode=0;
+            bossState.kind=kind;
             enemies[i].serial=1000;
-            enemies[i].unknown40=1;
-            enemies[i].unknown44=0;
-            enemies[i].unknown48=0;
-            enemies[i].unknown52=0;
+            enemies[i].noContact=1;
+            enemies[i].bossMotion=0;
+            enemies[i].bossFrameTime=0;
+            enemies[i].bossFrame=0;
             switch (sceneMode)
             {
             case 0:
-                if (subMode==1) bossState.specialLevel=0;
-                else bossState.specialLevel=1;
+                if (subMode==1) bossState.spellsLeft=0;
+                else bossState.spellsLeft=1;
                 break;
             case 1:
-                if (subMode==1) bossState.specialLevel=0;
-                else bossState.specialLevel=2;
+                if (subMode==1) bossState.spellsLeft=0;
+                else bossState.spellsLeft=2;
                 break;
             case 2:
-                if (subMode==1) bossState.specialLevel=0;
-                else bossState.specialLevel=2;
+                if (subMode==1) bossState.spellsLeft=0;
+                else bossState.spellsLeft=2;
                 break;
             case 3:
-                if (subMode==1) bossState.specialLevel=0;
-                else bossState.specialLevel=3;
+                if (subMode==1) bossState.spellsLeft=0;
+                else bossState.spellsLeft=3;
                 break;
             case 4:
-                if (subMode==1) bossState.specialLevel=0;
-                else bossState.specialLevel=3;
+                if (subMode==1) bossState.spellsLeft=0;
+                else bossState.spellsLeft=3;
                 break;
             case 5:
-                if (subMode==1) bossState.specialLevel=0;
-                else bossState.specialLevel=4;
+                if (subMode==1) bossState.spellsLeft=0;
+                else bossState.spellsLeft=4;
                 break;
             case 6:
-                if (subMode==1) bossState.specialLevel=2;
-                else if (sceneProgress==0) bossState.specialLevel=9;
-                else bossState.specialLevel=0;
+                if (subMode==1) bossState.spellsLeft=2;
+                else if (sceneProgress==0) bossState.spellsLeft=9;
+                else bossState.spellsLeft=0;
                 break;
             case 7:
-                bossState.specialLevel=0;
+                bossState.spellsLeft=0;
                 break;
             }
             return i;
@@ -117,18 +117,18 @@ void beginBossIntro()
 
 void finishBossPhase(int outcome)
 {
-    if (bossState.specialCounter == 2)
+    if (bossState.phase == 2)
         startSceneMovies(0);
     sceneProgress++;
     sceneFrame = 0;
-    enemies[bossState.specialIndex].update = 0;
-    enemies[bossState.specialIndex].unknown40 = 1;
-    enemies[bossState.specialIndex].unknown44 = 0;
-    if (bossState.specialCounter == 2)
-        bossState.specialLevel--;
+    enemies[bossState.enemyIndex].update = 0;
+    enemies[bossState.enemyIndex].noContact = 1;
+    enemies[bossState.enemyIndex].bossMotion = 0;
+    if (bossState.phase == 2)
+        bossState.spellsLeft--;
     switch (outcome) {
     case 0:
-        if (bossState.specialCounter == 2) {
+        if (bossState.phase == 2) {
             if (difficulty == 5)
                 saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
             else
@@ -147,8 +147,8 @@ void finishBossPhase(int outcome)
             saveSpellRecords();
         }
         if (bossState.phaseMiss == 0)
-            createEnemyDrops(bossState.specialIndex);
-        createEffect(2,GetColor(255,255,255),enemies[bossState.specialIndex].x,enemies[bossState.specialIndex].y);
+            createEnemyDrops(bossState.enemyIndex);
+        createEffect(2,GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
         if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
             clearAllProjectiles(0);
             for (int i=0;i<3000;i++)
@@ -162,12 +162,12 @@ void finishBossPhase(int outcome)
         }
         break;
     case 1:
-        if (bossState.specialCounter == 2) {
+        if (bossState.phase == 2) {
             if (difficulty == 5)
                 saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
             else
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
-            if (enemies[bossState.specialIndex].maxHealth != 0) {
+            if (enemies[bossState.enemyIndex].maxHealth != 0) {
                 bossState.phaseResultTimer = 160;
                 bossState.phaseResult = 0;
             } else {
@@ -183,7 +183,7 @@ void finishBossPhase(int outcome)
                         saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][1]++;
                 }
                 if (bossState.phaseMiss == 0)
-                    createEnemyDrops(bossState.specialIndex);
+                    createEnemyDrops(bossState.enemyIndex);
             }
             saveSpellRecords();
         }
@@ -200,37 +200,37 @@ void finishBossPhase(int outcome)
         }
         break;
     }
-    bossState.specialCounter = 0;
+    bossState.phase = 0;
     bossState.effectMode = 0;
     for (int k=0;k<80;k++)
         if (enemies[k].active == 1)
             if (enemies[k].kind <= 9 || enemies[k].kind >= 100) {
                 enemies[k].health = 0;
-                enemies[k].unknown28 = 0;
+                enemies[k].dropCount = 0;
                 checkEnemyDeath(k);
             }
 }
 
 void beginBossPhase(int spell,int duration,int hp,int record)
 {
-    int i = bossState.specialIndex;
+    int i = bossState.enemyIndex;
     enemies[i].maxHealth = hp;
     enemies[i].health = hp;
     enemies[i].count = 0;
-    enemies[i].unknown40 = 0;
+    enemies[i].noContact = 0;
     bossState.phaseMiss = 0;
     bossState.phaseBomb = 0;
-    bossState.specialEnabled = 1;
+    bossState.showMarker = 1;
     bossState.phaseSeconds = duration - 1;
     bossState.phaseFrame = 0;
     bossState.phaseDuration = duration;
     bossState.damageDelay = 2;
-    bossState.specialStatus = 0;
+    bossState.damageMode = 0;
     if (spell == 0) {
-        bossState.specialCounter = 1;
+        bossState.phase = 1;
     } else {
         pauseSceneMovies();
-        bossState.specialCounter = 2;
+        bossState.phase = 2;
         bossState.phaseTitleActive = 1;
         bossState.titleSlide = 512.0;
         bossState.titleOpacity = 255.0;
@@ -243,7 +243,7 @@ void beginBossPhase(int spell,int duration,int hp,int record)
         bossState.effectDecay = 0.84 / (duration * 60.0);
         bossState.spellRecordIndex = difficulty >= 4 ? record : record + difficulty;
         bossState.bonus = difficulty == 5 ? 8000000 : (sceneMode + difficulty + 1) * 2000000;
-        if (enemies[bossState.specialIndex].maxHealth != 0)
+        if (enemies[bossState.enemyIndex].maxHealth != 0)
             bossState.bonusDecay = (int)ceil(bossState.bonus / (bossState.phaseDuration - 5.0) * 0.075 / 60.0) * 10;
         else
             bossState.bonusDecay = 0;
@@ -262,7 +262,7 @@ void beginBossPhase(int spell,int duration,int hp,int record)
 
 void removeBoss(int mode)
 {
-    int i=bossState.specialIndex;
+    int i=bossState.enemyIndex;
     int j;
     switch (mode) {
     case 0:
@@ -274,7 +274,7 @@ void removeBoss(int mode)
         }
         // Original fallthrough.
     case 1:
-        bossState.specialFlag = 0;
+        bossState.active = 0;
         enemies[i].active = 0;
         bossState.introMode = 0;
         startScreenShake(10,8);
@@ -290,7 +290,7 @@ void removeBoss(int mode)
         }
         break;
     case 2:
-        bossState.specialFlag = 0;
+        bossState.active = 0;
         enemies[i].active = 0;
         bossState.introMode = 0;
         break;
@@ -363,14 +363,14 @@ void updateEnemies()
             enemyUpdateHandlers[enemies[i].update](i);
             enemies[i].count++;
             if(enemies[i].kind>=10 && enemies[i].kind<=99) continue;
-            if(enemies[i].x==enemies[i].unknown120) {
-                    enemies[i].unknown16=0;
-                    enemies[i].unknown32=(int)floor(enemies[i].count*0.1)%2;
+            if(enemies[i].x==enemies[i].lastMoveX) {
+                    enemies[i].direction=0;
+                    enemies[i].spriteFrame=(int)floor(enemies[i].count*0.1)%2;
                 } else {
-                    enemies[i].unknown16=enemies[i].x<enemies[i].unknown120?1:2;
-                    enemies[i].unknown32=(int)floor(enemies[i].count*0.1)%2+2;
+                    enemies[i].direction=enemies[i].x<enemies[i].lastMoveX?1:2;
+                    enemies[i].spriteFrame=(int)floor(enemies[i].count*0.1)%2+2;
                 }
-            enemies[i].unknown120=enemies[i].x;
+            enemies[i].lastMoveX=enemies[i].x;
         }
     }
 }

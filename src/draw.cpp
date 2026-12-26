@@ -75,7 +75,7 @@ void drawEnemies()
         {
             if(enemies[i].kind>=100)
             {
-                drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].unknown32],TRUE,enemies[i].unknown16==1);
+                drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
                 unsigned int color;
                 switch(enemies[i].kind-100)
                 {
@@ -93,285 +93,285 @@ void drawEnemies()
             else if(enemies[i].kind>=10)
             {
                 int kind=enemies[i].kind-10;
-                SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.specialDisplayValue);
+                SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.alpha);
                 switch(kind)
                 {
                 case 0:
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
                     break;
                 case 1:
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==8)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==8)
                         {
-                            enemies[i].unknown52++;
-                            if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                            enemies[i].unknown48=0;
+                            enemies[i].bossFrame++;
+                            if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==8)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==8)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==8)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==8)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
                     break;
                 case 2:
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     break;
                 case 3:
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==10)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==10)
                         {
-                            enemies[i].unknown52++;
-                            if(enemies[i].unknown52==4)
+                            enemies[i].bossFrame++;
+                            if(enemies[i].bossFrame==4)
                             {
-                                enemies[i].unknown44=0;
-                                enemies[i].unknown52=0;
+                                enemies[i].bossMotion=0;
+                                enemies[i].bossFrame=0;
                             }
-                            enemies[i].unknown48=0;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
@@ -382,87 +382,87 @@ void drawEnemies()
                     if(sceneMode==3 && subMode==3 && sceneProgress==6) scale=scratchValues[0];
                     else scale=1.0;
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==10)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==10)
                         {
-                            enemies[i].unknown52++;
-                            if(enemies[i].unknown52==4)
+                            enemies[i].bossFrame++;
+                            if(enemies[i].bossFrame==4)
                             {
-                                enemies[i].unknown44=0;
-                                enemies[i].unknown52=0;
+                                enemies[i].bossMotion=0;
+                                enemies[i].bossFrame=0;
                             }
-                            enemies[i].unknown48=0;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
@@ -470,325 +470,325 @@ void drawEnemies()
                 }
                 case 5:
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        if(enemies[i].unknown52<=2)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        if(enemies[i].bossFrame<=2)
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==8)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==8)
                             {
-                                enemies[i].unknown52++;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame++;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==16)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==16)
                             {
-                                enemies[i].unknown44=0;
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossMotion=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
-                    else if(enemies[i].unknown44==4)
+                    else if(enemies[i].bossMotion==4)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        if(enemies[i].unknown52<=2)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        if(enemies[i].bossFrame<=2)
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame++;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==40)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==40)
                             {
-                                enemies[i].unknown44=5;
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossMotion=5;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
-                    else if(enemies[i].unknown44==5)
+                    else if(enemies[i].bossMotion==5)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,TRUE);
-                        if(enemies[i].unknown52<=2)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,TRUE);
+                        if(enemies[i].bossFrame<=2)
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame++;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==40)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==40)
                             {
-                                enemies[i].unknown44=4;
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossMotion=4;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==8)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==8)
                         {
-                            enemies[i].unknown52++;
-                            if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                            enemies[i].unknown48=0;
+                            enemies[i].bossFrame++;
+                            if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     break;
                 case 6:
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        if(enemies[i].unknown52<=1)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        if(enemies[i].bossFrame<=1)
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame++;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
-                        else if(enemies[i].unknown52==2)
+                        else if(enemies[i].bossFrame==2)
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==3)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==3)
                             {
-                                enemies[i].unknown52=3;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=3;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==3)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==3)
                             {
-                                enemies[i].unknown52=2;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=2;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
                     break;
                 case 7:
 
-                    if(enemies[i].unknown44==3)
+                    if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==10)
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==10)
                         {
-                            enemies[i].unknown52++;
-                            if(enemies[i].unknown52==4)
+                            enemies[i].bossFrame++;
+                            if(enemies[i].bossFrame==4)
                             {
-                                enemies[i].unknown44=0;
-                                enemies[i].unknown52=0;
+                                enemies[i].bossMotion=0;
+                                enemies[i].bossFrame=0;
                             }
-                            enemies[i].unknown48=0;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
 
-                    else if(enemies[i].x>enemies[i].unknown112+0.1)
+                    else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=1;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
-                    else if(enemies[i].x<enemies[i].unknown112-0.1)
+                    else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].unknown44==0)
+                        if(enemies[i].bossMotion==0)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].unknown52],TRUE,FALSE);
-                        enemies[i].unknown48++;
-                        if(enemies[i].unknown48==5)
+                        enemies[i].bossMotion=2;
+                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        enemies[i].bossFrameTime++;
+                        if(enemies[i].bossFrameTime==5)
                         {
-                            if(enemies[i].unknown52<=2) enemies[i].unknown52++;
-                            enemies[i].unknown48=0;
+                            if(enemies[i].bossFrame<=2) enemies[i].bossFrame++;
+                            enemies[i].bossFrameTime=0;
                         }
                     }
                     else
                     {
 
-                        if(enemies[i].unknown44==1 || enemies[i].unknown44==2)
+                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
                         {
-                            enemies[i].unknown48=0;
-                            enemies[i].unknown52=0;
+                            enemies[i].bossFrameTime=0;
+                            enemies[i].bossFrame=0;
                         }
-                        enemies[i].unknown44=0;
+                        enemies[i].bossMotion=0;
 
-                        if(enemies[i].unknown52==-1)
+                        if(enemies[i].bossFrame==-1)
                         {
                             drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52=0;
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrame=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].unknown52],TRUE,FALSE);
-                            enemies[i].unknown48++;
-                            if(enemies[i].unknown48==10)
+                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            enemies[i].bossFrameTime++;
+                            if(enemies[i].bossFrameTime==10)
                             {
-                                enemies[i].unknown52++;
-                                if(enemies[i].unknown52==4) enemies[i].unknown52=0;
-                                else if(enemies[i].unknown52==3)
+                                enemies[i].bossFrame++;
+                                if(enemies[i].bossFrame==4) enemies[i].bossFrame=0;
+                                else if(enemies[i].bossFrame==3)
                                 {
-                                    if(nextSequenceValue(5)!=0) enemies[i].unknown52=-1;
+                                    if(nextSequenceValue(5)!=0) enemies[i].bossFrame=-1;
                                 }
-                                enemies[i].unknown48=0;
+                                enemies[i].bossFrameTime=0;
                             }
                         }
                     }
                     break;
                 }
-                enemies[i].unknown112=enemies[i].x;
+                enemies[i].lastDrawX=enemies[i].x;
                 SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             }
             else
             {
-                drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind][enemies[i].unknown32],TRUE,enemies[i].unknown16==1);
+                drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
                 unsigned int color;
                 switch(enemies[i].kind)
                 {
@@ -996,9 +996,9 @@ void drawLiveBullet(int i)
         break;
     case 17:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].unknown112,bullets[i].angle,bulletGraphs[17][0],TRUE,FALSE);
+        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][0],TRUE,FALSE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].unknown112,bullets[i].angle,bulletGraphs[17][1],TRUE,FALSE);
+        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][1],TRUE,FALSE);
         break;
     case 18:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
@@ -1022,7 +1022,7 @@ void drawLiveBullet(int i)
         SetDrawBright(254,254,254);
         break;
     case 21:
-        if(bullets[i].unknown60==0)
+        if(bullets[i].noCollision==0)
         {
             SetDrawBright(254,254,254);
             drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
@@ -1045,7 +1045,7 @@ void drawLiveBullet(int i)
         }
         break;
     case 23:
-        if(bullets[i].unknown60==0)
+        if(bullets[i].noCollision==0)
         {
             SetDrawBright(254,254,254);
             drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
@@ -1063,7 +1063,7 @@ void drawLiveBullet(int i)
         }
         break;
     case 24:
-        if(bullets[i].unknown60==0)
+        if(bullets[i].noCollision==0)
         {
             SetDrawBright(254,254,254);
             drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
@@ -1245,9 +1245,9 @@ void drawAppearingBullet(int i)
         break;
     case 17:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].unknown112,bullets[i].angle,bulletGraphs[17][0],TRUE,FALSE);
+        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][0],TRUE,FALSE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].unknown112,bullets[i].angle,bulletGraphs[17][1],TRUE,FALSE);
+        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][1],TRUE,FALSE);
         break;
     case 18:
         scale=bullets[i].lifecycleCount*0.05;
@@ -1487,20 +1487,20 @@ void drawBossHud()
             }
         }
     }
-    if(bossState.specialCounter==0)return;
-    if(bossState.specialCounter==2)
+    if(bossState.phase==0)return;
+    if(bossState.phase==2)
     {
         if(bossState.phaseTitleActive!=0)
         {
             SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)bossState.titleOpacity);
-            if(bossState.specialKind==4)
-                drawFieldRotaGraph(bossState.titleSlide-70.0,224.0,1.0,0.0,bossState.specialData,TRUE,FALSE);
-            else if(bossState.specialKind==5)
-                drawFieldRotaGraph(bossState.titleSlide-100.0,224.0,1.0,0.0,bossState.specialData,TRUE,FALSE);
-            else if(bossState.specialKind==7)
-                drawFieldRotaGraph(bossState.titleSlide-35.0,174.0,1.0,0.0,bossState.specialData,TRUE,FALSE);
+            if(bossState.kind==4)
+                drawFieldRotaGraph(bossState.titleSlide-70.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
+            else if(bossState.kind==5)
+                drawFieldRotaGraph(bossState.titleSlide-100.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
+            else if(bossState.kind==7)
+                drawFieldRotaGraph(bossState.titleSlide-35.0,174.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
             else
-                drawFieldRotaGraph(bossState.titleSlide,224.0,1.0,0.0,bossState.specialData,TRUE,FALSE);
+                drawFieldRotaGraph(bossState.titleSlide,224.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
         }
         if(player.y<96.0) SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(player.y*255.0/96.0));
         else SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
@@ -1531,20 +1531,20 @@ void drawBossHud()
         if(player.y<96.0) SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(player.y*255.0/96.0));
         else SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
     }
-    if(enemies[bossState.specialIndex].maxHealth==0)
+    if(enemies[bossState.enemyIndex].maxHealth==0)
     {
         DrawBox(40,23,42,25,GetColor(255,240,240),TRUE);
         DrawBox(40,25,42,26,GetColor(0,0,0),TRUE);
     }
     else
     {
-        int right=(int)((double)enemies[bossState.specialIndex].health/enemies[bossState.specialIndex].maxHealth*320.0)+40;
+        int right=(int)((double)enemies[bossState.enemyIndex].health/enemies[bossState.enemyIndex].maxHealth*320.0)+40;
         DrawBox(40,23,right,25,GetColor(255,240,240),TRUE);
         DrawBox(40,25,right,26,GetColor(0,0,0),TRUE);
     }
     DrawStringToHandle(41,27,bossState.bossDisplayName,GetColor(0,0,0),historyFont,0,FALSE);
     DrawStringToHandle(40,26,bossState.bossDisplayName,GetColor(255,255,32),historyFont,0,FALSE);
-    for(int i=1;i<=bossState.specialLevel;i++)
+    for(int i=1;i<=bossState.spellsLeft;i++)
     {
         if(i<=5) DrawRotaGraph(i*10+32,41,0.7,0.0,overlayGraphs[9],TRUE,FALSE);
         else DrawRotaGraph((i-5)*10+32,49,0.7,0.0,overlayGraphs[9],TRUE,FALSE);
@@ -1717,7 +1717,7 @@ void drawEffectsLate()
             break;
         case 12:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
-            DrawCircle((int)enemies[bossState.specialIndex].x + 32, (int)enemies[bossState.specialIndex].y + 16,
+            DrawCircle((int)enemies[bossState.enemyIndex].x + 32, (int)enemies[bossState.enemyIndex].y + 16,
                        256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
             break;
         case 13:
@@ -1792,9 +1792,9 @@ void updateBossPhaseTimer()
 {
     if (bossState.phaseResultTimer != 0)
         bossState.phaseResultTimer--;
-    if (bossState.specialCounter == 0)
+    if (bossState.phase == 0)
         return;
-    if (bossState.specialCounter == 2) {
+    if (bossState.phase == 2) {
         if (bossState.phaseTitleActive != 0) {
             if (184.0 <= bossState.titleSlide && bossState.titleSlide <= 216.0) {
                 bossState.titleSlide -= 0.6;
@@ -1831,8 +1831,8 @@ void drawFieldFrame()
     DrawGraph(32,464,frameGraphs[2],FALSE);
     DrawGraph(416,0,frameGraphs[3],FALSE);
     drawHud();
-    if(bossState.specialFlag!=0 && bossState.specialEnabled!=0 && 0.0<enemies[bossState.specialIndex].x && enemies[bossState.specialIndex].x<384.0)
-        DrawRotaGraph((int)enemies[bossState.specialIndex].x+32,472,1.0,0.0,overlayGraphs[6],TRUE,FALSE);
+    if(bossState.active!=0 && bossState.showMarker!=0 && 0.0<enemies[bossState.enemyIndex].x && enemies[bossState.enemyIndex].x<384.0)
+        DrawRotaGraph((int)enemies[bossState.enemyIndex].x+32,472,1.0,0.0,overlayGraphs[6],TRUE,FALSE);
 }
 
 void drawScene()

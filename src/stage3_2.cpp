@@ -2,7 +2,7 @@
 
 void stageThreeMiddleEncounter()
 {
-    int enemy=bossState.specialIndex;
+    int enemy=bossState.enemyIndex;
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
@@ -23,7 +23,7 @@ void stageThreeMiddleEncounter()
             enemies[enemy].value[1]=80.0;
             enemies[enemy].value[2]=100.0;
             enemies[enemy].value[3]=100.0;
-            bossState.specialDisplayValue=0;
+            bossState.alpha=0;
         }
         else if(sceneFrame==190) beginBossIntro();
         else if(sceneFrame==230) {
@@ -33,7 +33,7 @@ void stageThreeMiddleEncounter()
         if(sceneFrame>=2) {
             enemies[enemy].value[2]-=0.4;
             enemies[enemy].value[3]-=0.4;
-            bossState.specialDisplayValue++;
+            bossState.alpha++;
         }
         break;
     case 1:
@@ -42,9 +42,9 @@ void stageThreeMiddleEncounter()
         }
         else if(sceneFrame==21) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].unknown44=3;
-            enemies[enemy].unknown48=0;
-            enemies[enemy].unknown52=0;
+            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossFrameTime=0;
+            enemies[enemy].bossFrame=0;
         }
         else if(sceneFrame==61) {
             beginBossPhase(0,40,12000,-10);
@@ -56,7 +56,7 @@ void stageThreeMiddleEncounter()
             enemies[enemy].counter[2]=selectDifficulty(3,2,2,2,0,0);
             scratchCounters[3]=0;
         }
-        if(bossState.specialDisplayValue<=254) bossState.specialDisplayValue++;
+        if(bossState.alpha<=254) bossState.alpha++;
         break;
     case 2:
         if(sceneFrame==1) {
@@ -65,7 +65,7 @@ void stageThreeMiddleEncounter()
             enemies[enemy].value[1]=0.0;
             enemies[enemy].value[2]=100.0;
             enemies[enemy].value[3]=100.0;
-            bossState.specialDisplayValue=255;
+            bossState.alpha=255;
         }
         else if(sceneFrame==160) removeBoss(2);
         else if(sceneFrame==220) {
@@ -77,7 +77,7 @@ void stageThreeMiddleEncounter()
             enemies[enemy].value[1]+=6.5;
             enemies[enemy].value[2]-=0.4;
             enemies[enemy].value[3]-=0.4;
-            bossState.specialDisplayValue--;
+            bossState.alpha--;
         }
         break;
     }
@@ -93,7 +93,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].kind=5;
                 enemies[enemy].maxHealth=8000;
                 enemies[enemy].health=8000;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=69;
                 enemies[enemy].x=i*185+192;
                 enemies[enemy].y=-30.0;
@@ -110,7 +110,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=160;
                 enemies[enemy].health=160;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=70;
                 enemies[enemy].x=-30.0;
                 enemies[enemy].y=0.0;
@@ -129,7 +129,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=160;
                 enemies[enemy].health=160;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=70;
                 enemies[enemy].x=414.0;
                 enemies[enemy].y=30.0;
@@ -152,7 +152,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].kind=0;
                 enemies[enemy].maxHealth=200;
                 enemies[enemy].health=200;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=71;
                 enemies[enemy].x=scratchValues[1];
                 enemies[enemy].y=-20.0;
@@ -172,7 +172,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].kind=i==-1?3:4;
                 enemies[enemy].maxHealth=6000;
                 enemies[enemy].health=6000;
-                enemies[enemy].unknown28=3;
+                enemies[enemy].dropCount=3;
                 enemies[enemy].update=72;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-30.0;

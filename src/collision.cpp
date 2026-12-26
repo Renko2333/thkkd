@@ -60,12 +60,12 @@ void checkEnemyDeath(int index)
                 enemies[scratchCounters[2]].update = 0;
                 enemies[scratchCounters[3]].update = 0;
                 enemies[scratchCounters[4]].update = 0;
-                enemies[scratchCounters[2]].unknown40 = 1;
-                enemies[scratchCounters[3]].unknown40 = 1;
-                enemies[scratchCounters[4]].unknown40 = 1;
-                enemies[scratchCounters[2]].unknown44 = 0;
-                enemies[scratchCounters[3]].unknown44 = 0;
-                enemies[scratchCounters[4]].unknown44 = 0;
+                enemies[scratchCounters[2]].noContact = 1;
+                enemies[scratchCounters[3]].noContact = 1;
+                enemies[scratchCounters[4]].noContact = 1;
+                enemies[scratchCounters[2]].bossMotion = 0;
+                enemies[scratchCounters[3]].bossMotion = 0;
+                enemies[scratchCounters[4]].bossMotion = 0;
                 finishBossPhase(0);
             } else {
                 int n = allocateProjectile(18,1,0,0,0,0,255,0,41);
@@ -118,7 +118,7 @@ void checkEnemyDeath(int index)
             startScreenShake(10,8);
             createEffect(1,GetColor(0,0,0),enemies[index].x,enemies[index].y);
             enemies[index].active = 0;
-        } else if (bossState.specialCounter != 0 && enemies[index].maxHealth != 0) {
+        } else if (bossState.phase != 0 && enemies[index].maxHealth != 0) {
             finishBossPhase(0);
         }
     } else {
@@ -131,7 +131,7 @@ void checkEnemyDeath(int index)
         case 4: createEffect(0,GetColor(255,128,0),enemies[index].x,enemies[index].y);break;
         case 5: createEffect(0,GetColor(255,0,255),enemies[index].x,enemies[index].y);break;
         }
-        if (sceneMode == 5 && subMode == 3 && sceneProgress == 11 && enemies[index].unknown28 != 0) {
+        if (sceneMode == 5 && subMode == 3 && sceneProgress == 11 && enemies[index].dropCount != 0) {
             switch (enemies[index].kind) {
             case 0: createProjectileSpread(4,0,255,0,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.02,scratchValues[0],0,0,0,1,41);break;
             case 1: createProjectileSpread(4,0,0,0,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.07,scratchValues[0],0,0,0,1,41);break;
@@ -248,7 +248,7 @@ void createEnemyDrops(int index)
         }
     }
     if (enemies[index].kind == 5) {
-        if (enemies[index].unknown28 >= 1) {
+        if (enemies[index].dropCount >= 1) {
             for (int i=0;i<=2;i++) {
                 slot = findItemSlot();
                 if (slot != -1) {
@@ -285,7 +285,7 @@ void createEnemyDrops(int index)
         case 4: type = 7; break;
         default: return;
         }
-        for (int i=0;i<enemies[index].unknown28;i++) {
+        for (int i=0;i<enemies[index].dropCount;i++) {
             slot = findItemSlot();
             if (slot != -1) {
                 items[slot].active = 1;
@@ -302,7 +302,7 @@ void createEnemyDrops(int index)
                 else if (items[slot].x > 384.0)
                     items[slot].x = 384.0;
                 items[slot].y = enemies[index].y;
-                if (enemies[index].unknown28 == 1) {
+                if (enemies[index].dropCount == 1) {
                     angle = 0.0;
                     speed = 0.0;
                 } else {
@@ -365,8 +365,8 @@ void damageEnemy(int index,int damage)
 {
     soundRequests[22] = 1;
     if (enemies[index].kind >= 10 && enemies[index].kind <= 99 &&
-        (bossState.phaseDuration - bossState.phaseSeconds <= bossState.damageDelay || bossState.specialStatus >= 1)) {
-        if (bossState.specialStatus != 2)
+        (bossState.phaseDuration - bossState.phaseSeconds <= bossState.damageDelay || bossState.damageMode >= 1)) {
+        if (bossState.damageMode != 2)
             player.score += 10;
     } else {
         enemies[index].health -= damage;
@@ -382,9 +382,9 @@ void processPlayerHits()
 
     for (int i = 0; i < 3000; i++)
     {
-        if (bullets[i].active == 1 && bullets[i].unknown60 == 0 &&
+        if (bullets[i].active == 1 && bullets[i].noCollision == 0 &&
             circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
-                           bulletRadius[bullets[i].kind][0], player.optionRate))
+                           bulletRadius[bullets[i].kind][0], player.hitRadius))
         {
             if (bullets[i].kind == 34)
             {
@@ -409,20 +409,20 @@ void processPlayerHits()
             }
             else
             {
-                if (bullets[i].unknown20-- == 0)
+                if (bullets[i].grazeTimer-- == 0)
                 {
-                    bullets[i].unknown20 = 60;
+                    bullets[i].grazeTimer = 60;
                     player.graze++;
                     player.score += 10;
                     soundRequests[14] = 1;
-                    if (player.graze % player.optionPeriod == 0)
+                    if (player.graze % player.grazeInterval == 0)
                         player.fieldMeterPosition++;
                 }
             }
             if (true)
             {
                 if (circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
-                                   bulletRadius[bullets[i].kind][1], player.optionRate))
+                                   bulletRadius[bullets[i].kind][1], player.hitRadius))
                 {
                     clearProjectile(i, 0);
                     if (player.state == 0 && player.invulnerabilityTimer == 0)
@@ -442,10 +442,10 @@ void processPlayerHits()
 
     for (int j = 0; j < 80; j++)
     {
-        if (enemies[j].active == 1 && enemies[j].unknown40 == 0)
+        if (enemies[j].active == 1 && enemies[j].noContact == 0)
         {
             if (circlesOverlap(enemies[j].x, enemies[j].y, player.x, player.y,
-                               enemyCollisionExtent(enemies[j].kind) - 8, player.optionRate))
+                               enemyCollisionExtent(enemies[j].kind) - 8, player.hitRadius))
             {
                 player.state = 1;
                 player.stateFrame = 0;
@@ -460,7 +460,7 @@ void processPlayerHits()
          (sceneMode == 5 && subMode == 3 && sceneProgress == 11) ||
          (sceneMode == 6 && subMode == 3 && (sceneProgress == 9 || sceneProgress == 14)) ||
          (sceneMode == 7 && subMode == 5 && sceneProgress == 1 && playerCharacter != 2)) &&
-        bossState.specialCounter == 2 && markBubblesContainingPlayer() == 0)
+        bossState.phase == 2 && markBubblesContainingPlayer() == 0)
     {
         player.state = 1;
         player.stateFrame = 0;
@@ -786,7 +786,7 @@ void checkPlayerAttackHits()
             number=(int)floor(player.power*0.01);
             for(i=0;i<number;i++) {
                 int attackDamage;
-                if(bossState.specialCounter!=0)
+                if(bossState.phase!=0)
                     attackDamage=(int)ceil(options[i].historyX[1]/(countEnemiesInsidePlayfield()*0.2+1.0)+0.1);
                 else
                     attackDamage=(int)ceil(options[i].historyX[0]/(countEnemiesInsidePlayfield()*0.1+1.0)+1.0);
@@ -977,7 +977,7 @@ void collectItems()
         soundRequests[15] = 1;
     }
     if (player.fieldMeterLength >= 384) {
-        player.fieldMeterLength -= 384 - player.initialResource;
+        player.fieldMeterLength -= 384 - player.initialMeterLength;
         if (player.bombs <= 7) {
             player.bombs++;
             soundRequests[17] = 1;

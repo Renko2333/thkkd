@@ -2,7 +2,7 @@
 
 void stageOneFinalEncounter()
 {
-    int enemy=bossState.specialIndex;
+    int enemy=bossState.enemyIndex;
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {

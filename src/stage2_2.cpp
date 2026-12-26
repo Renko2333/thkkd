@@ -2,7 +2,7 @@
 
 void stageTwoMiddleEncounter()
 {
-    int boss=bossState.specialIndex;
+    int boss=bossState.enemyIndex;
     switch(sceneProgress)
     {
     case 0:
@@ -87,7 +87,7 @@ void stageTwoLaterWaves()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=53;
                 enemies[enemy].x=cos(sceneFrame*1.2)*170.0+192.0;
                 enemies[enemy].y=-20.0;
@@ -107,7 +107,7 @@ void stageTwoLaterWaves()
                 enemies[enemy].kind=scratchCounters[2];
                 enemies[enemy].maxHealth=120;
                 enemies[enemy].health=120;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=54;
                 enemies[enemy].x=(sin(nextSequenceValue(6283.0)*0.001)*100.0+192.0)+cos(nextSequenceValue(6283.0)*0.001)*60.0;
                 enemies[enemy].y=-20.0;
@@ -129,7 +129,7 @@ void stageTwoLaterWaves()
                 enemies[enemy].kind=i%4==0?4:3;
                 enemies[enemy].maxHealth=500;
                 enemies[enemy].health=500;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].value[0]=-256.0;
                 enemies[enemy].value[1]=128.0;
                 enemies[enemy].value[2]=i*6.2831853071796/count;
@@ -153,7 +153,7 @@ void stageTwoLaterWaves()
                 enemies[enemy].kind=i%3==0?0:1;
                 enemies[enemy].maxHealth=130;
                 enemies[enemy].health=130;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].value[0]=-256.0;
                 enemies[enemy].value[1]=128.0;
                 enemies[enemy].value[2]=i*6.2831853071796/count;

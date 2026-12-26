@@ -10,7 +10,7 @@ void stageFiveOpening()
             enemies[enemy].kind=1;
             enemies[enemy].maxHealth=sceneMultiplier*9000;
             enemies[enemy].health=enemies[enemy].maxHealth;
-            enemies[enemy].unknown28=16;
+            enemies[enemy].dropCount=16;
             enemies[enemy].update=99;
             enemies[enemy].x=112.0;
             enemies[enemy].y=-20.0;
@@ -40,7 +40,7 @@ void stageFiveOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=70;
                 enemies[enemy].health=70;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=100;
                 enemies[enemy].x=scratchCounters[4]*215+192;
                 enemies[enemy].y=scratchValues[0];
@@ -61,7 +61,7 @@ void stageFiveOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=1;
                 enemies[enemy].health=1;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=101;
                 enemies[enemy].x=nextSequenceValue(38400.0)/100.0;
                 enemies[enemy].y=-20.0;
@@ -79,7 +79,7 @@ void stageFiveOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=1;
                 enemies[enemy].health=1;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=101;
                 enemies[enemy].x=nextSequenceValue(38400.0)/100.0;
                 enemies[enemy].y=-20.0;
@@ -98,7 +98,7 @@ void stageFiveOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=30;
                 enemies[enemy].health=30;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=102;
                 enemies[enemy].x=nextSequenceValue(2000.0)/100.0+404.0;
                 enemies[enemy].y=nextSequenceValue(18000.0)/100.0+15.0;
@@ -115,7 +115,7 @@ void stageFiveOpening()
                 enemies[enemy].kind=0;
                 enemies[enemy].maxHealth=30;
                 enemies[enemy].health=30;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=103;
                 enemies[enemy].x=-20.0-nextSequenceValue(2000.0)/100.0;
                 enemies[enemy].y=nextSequenceValue(18000.0)/100.0+15.0;

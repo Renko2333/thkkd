@@ -1290,7 +1290,7 @@ void drawSpecialSceneVisuals()
                     enemies[enemyIndex].value[1]=100.0;
                     enemies[enemyIndex].value[2]=160.0;
                     enemies[enemyIndex].value[3]=40.0;
-                    bossState.specialDisplayValue=0;
+                    bossState.alpha=0;
                 }
                 break;
             case 3:
@@ -1438,7 +1438,7 @@ void drawSpecialSceneVisuals()
                     enemies[enemyIndex].value[1]=100.0;
                     enemies[enemyIndex].value[2]=160.0;
                     enemies[enemyIndex].value[3]=40.0;
-                    bossState.specialDisplayValue=0;
+                    bossState.alpha=0;
                 }
                 break;
             case 4:
@@ -1581,7 +1581,7 @@ void drawSpecialSceneVisuals()
                     enemies[enemyIndex].value[1]=100.0;
                     enemies[enemyIndex].value[2]=160.0;
                     enemies[enemyIndex].value[3]=40.0;
-                    bossState.specialDisplayValue=0;
+                    bossState.alpha=0;
                 }
                 break;
             case 5:
@@ -3775,7 +3775,7 @@ void drawSpecialSceneVisuals()
                             bullets[bulletIndex].value[1]=224.0;
                             bullets[bulletIndex].update=189;
                             bullets[bulletIndex].clearProtection=1;
-                            bullets[bulletIndex].unknown60=1;
+                            bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
                         bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
@@ -3789,7 +3789,7 @@ void drawSpecialSceneVisuals()
                             bullets[bulletIndex].value[1]=224.0;
                             bullets[bulletIndex].update=189;
                             bullets[bulletIndex].clearProtection=1;
-                            bullets[bulletIndex].unknown60=1;
+                            bullets[bulletIndex].noCollision=1;
                             scratchCounters[1]=bulletIndex;
                         }
                     }
@@ -4160,7 +4160,7 @@ void drawSpecialSceneVisuals()
                             bullets[bulletIndex].value[1]=224.0;
                             bullets[bulletIndex].update=189;
                             bullets[bulletIndex].clearProtection=1;
-                            bullets[bulletIndex].unknown60=1;
+                            bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
                         bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
@@ -4174,7 +4174,7 @@ void drawSpecialSceneVisuals()
                             bullets[bulletIndex].value[1]=224.0;
                             bullets[bulletIndex].update=189;
                             bullets[bulletIndex].clearProtection=1;
-                            bullets[bulletIndex].unknown60=1;
+                            bullets[bulletIndex].noCollision=1;
                             scratchCounters[1]=bulletIndex;
                         }
                     }
@@ -4546,7 +4546,7 @@ void drawSpecialSceneVisuals()
                             bullets[bulletIndex].value[1]=224.0;
                             bullets[bulletIndex].update=189;
                             bullets[bulletIndex].clearProtection=1;
-                            bullets[bulletIndex].unknown60=1;
+                            bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
                         bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
@@ -4560,7 +4560,7 @@ void drawSpecialSceneVisuals()
                             bullets[bulletIndex].value[1]=224.0;
                             bullets[bulletIndex].update=189;
                             bullets[bulletIndex].clearProtection=1;
-                            bullets[bulletIndex].unknown60=1;
+                            bullets[bulletIndex].noCollision=1;
                             scratchCounters[1]=bulletIndex;
                         }
                     }

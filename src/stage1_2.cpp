@@ -2,7 +2,7 @@
 
 void stageOneMiddleEncounter()
 {
-    int enemy=bossState.specialIndex;
+    int enemy=bossState.enemyIndex;
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
@@ -143,7 +143,7 @@ void stageOneLaterWaves()
                 enemies[enemy].maxHealth=60;
                 enemies[enemy].health=60;
                 enemies[enemy].update=30;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=404.0;
                 enemies[enemy].y=(sceneFrame%7)*28+10;
                 enemies[enemy].value[0]=-4.0;
@@ -155,7 +155,7 @@ void stageOneLaterWaves()
                 enemies[enemy].maxHealth=60;
                 enemies[enemy].health=60;
                 enemies[enemy].update=31;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=-20.0;
                 enemies[enemy].y=(sceneFrame%7)*28+10;
                 enemies[enemy].value[0]=4.0;
@@ -171,7 +171,7 @@ void stageOneLaterWaves()
                 enemies[enemy].maxHealth=90;
                 enemies[enemy].health=90;
                 enemies[enemy].update=32;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=sceneFrame%40==0?90:40;
                 enemies[enemy].y=-20.0;
                 enemies[enemy].value[0]=8.0;
@@ -183,7 +183,7 @@ void stageOneLaterWaves()
                 enemies[enemy].maxHealth=90;
                 enemies[enemy].health=90;
                 enemies[enemy].update=32;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=sceneFrame%40==0?294:344;
                 enemies[enemy].y=-20.0;
                 enemies[enemy].value[0]=8.0;
@@ -198,7 +198,7 @@ void stageOneLaterWaves()
             enemies[enemy].maxHealth=170000;
             enemies[enemy].health=170000;
             enemies[enemy].update=33;
-            enemies[enemy].unknown28=3;
+            enemies[enemy].dropCount=3;
             enemies[enemy].x=192.0;
             enemies[enemy].y=-20.0;
             enemies[enemy].value[0]=10.0;
@@ -211,7 +211,7 @@ void stageOneLaterWaves()
             enemies[enemy].maxHealth=250000;
             enemies[enemy].health=250000;
             enemies[enemy].update=34;
-            enemies[enemy].unknown28=2;
+            enemies[enemy].dropCount=2;
             enemies[enemy].x=192.0;
             enemies[enemy].y=-20.0;
             enemies[enemy].counter[0]=0;
@@ -226,7 +226,7 @@ void stageOneLaterWaves()
             enemies[enemy].maxHealth=250000;
             enemies[enemy].health=250000;
             enemies[enemy].update=35;
-            enemies[enemy].unknown28=1;
+            enemies[enemy].dropCount=1;
             enemies[enemy].x=192.0;
             enemies[enemy].y=-20.0;
             enemies[enemy].counter[0]=selectDifficulty(50,30,25,20,0,0);

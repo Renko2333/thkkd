@@ -15,11 +15,11 @@ void stageOneOpening()
             enemies[enemy].kind=sceneFrame%2==0?2:0;
             enemies[enemy].maxHealth=40;
             enemies[enemy].health=40;
-            enemies[enemy].unknown28=1;
+            enemies[enemy].dropCount=1;
             enemies[enemy].update=24;
             enemies[enemy].x=(sceneFrame-180)*38.4+19.2;
             enemies[enemy].y=-10.0;
-            enemies[enemy].unknown80=3.0;
+            enemies[enemy].moveY=3.0;
             enemies[enemy].counter[0]=0;
             enemies[enemy].counter[1]=scratchCounters[0];
         }
@@ -31,11 +31,11 @@ void stageOneOpening()
             enemies[enemy].kind=sceneFrame%2==0?1:0;
             enemies[enemy].maxHealth=40;
             enemies[enemy].health=40;
-            enemies[enemy].unknown28=1;
+            enemies[enemy].dropCount=1;
             enemies[enemy].update=24;
             enemies[enemy].x=(329-sceneFrame)*38.4+19.2;
             enemies[enemy].y=-10.0;
-            enemies[enemy].unknown80=3.0;
+            enemies[enemy].moveY=3.0;
             enemies[enemy].counter[0]=1;
             enemies[enemy].counter[1]=scratchCounters[0];
         }
@@ -49,7 +49,7 @@ void stageOneOpening()
                 enemies[enemy].kind=0;
                 enemies[enemy].maxHealth=40;
                 enemies[enemy].health=40;
-                enemies[enemy].unknown28=3;
+                enemies[enemy].dropCount=3;
                 enemies[enemy].update=25;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-20.0;
@@ -65,7 +65,7 @@ void stageOneOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=40;
                 enemies[enemy].health=40;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=26;
                 enemies[enemy].value[0]=120-i*60;
                 enemies[enemy].value[1]=i*2.5+(-1.25);
@@ -83,7 +83,7 @@ void stageOneOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=40;
                 enemies[enemy].health=40;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=27;
                 enemies[enemy].value[0]=i*240-30;
                 enemies[enemy].value[1]=1.0-i*2.0;
@@ -100,7 +100,7 @@ void stageOneOpening()
             enemies[enemy].kind=5;
             enemies[enemy].maxHealth=150000;
             enemies[enemy].health=150000;
-            enemies[enemy].unknown28=1;
+            enemies[enemy].dropCount=1;
             enemies[enemy].update=28;
             enemies[enemy].value[0]=3.0;
             enemies[enemy].counter[0]=0;

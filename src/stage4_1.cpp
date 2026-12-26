@@ -15,7 +15,7 @@ void stageFourOpening()
             enemies[n].kind=5;
             enemies[n].maxHealth=5100;
             enemies[n].health=5100;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=79;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];
@@ -31,7 +31,7 @@ void stageFourOpening()
             enemies[n].kind=5;
             enemies[n].maxHealth=5100;
             enemies[n].health=5100;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=79;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];
@@ -47,7 +47,7 @@ void stageFourOpening()
             enemies[n].kind=5;
             enemies[n].maxHealth=5100;
             enemies[n].health=5100;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=79;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];
@@ -74,7 +74,7 @@ void stageFourOpening()
             enemies[n].kind=3;
             enemies[n].maxHealth=1600;
             enemies[n].health=1600;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=80;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];
@@ -87,7 +87,7 @@ void stageFourOpening()
             enemies[n].kind=3;
             enemies[n].maxHealth=1600;
             enemies[n].health=1600;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=80;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];
@@ -103,7 +103,7 @@ void stageFourOpening()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=100;
                 enemies[n].health=100;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=81;
                 enemies[n].x=backgroundValues[5]+30.0;
                 enemies[n].y=backgroundValues[6];
@@ -114,7 +114,7 @@ void stageFourOpening()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=100;
                 enemies[n].health=100;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=81;
                 enemies[n].x=backgroundValues[5]-30.0;
                 enemies[n].y=backgroundValues[6];
@@ -129,7 +129,7 @@ void stageFourOpening()
                 enemies[n].kind=4;
                 enemies[n].maxHealth=360+difficulty*50;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=82;
                 enemies[n].x=backgroundValues[5];
                 enemies[n].y=backgroundValues[6];
@@ -146,7 +146,7 @@ void stageFourOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=100;
                 enemies[n].health=100;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=81;
                 enemies[n].x=backgroundValues[5]+30.0;
                 enemies[n].y=backgroundValues[6];
@@ -157,7 +157,7 @@ void stageFourOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=100;
                 enemies[n].health=100;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=81;
                 enemies[n].x=backgroundValues[5]-30.0;
                 enemies[n].y=backgroundValues[6];
@@ -175,7 +175,7 @@ void stageFourOpening()
                     enemies[n].kind=1;
                     enemies[n].maxHealth=360+difficulty*50;
                     enemies[n].health=enemies[n].maxHealth;
-                    enemies[n].unknown28=1;
+                    enemies[n].dropCount=1;
                     enemies[n].update=83;
                     enemies[n].x=backgroundValues[5];
                     enemies[n].y=backgroundValues[6];
@@ -194,7 +194,7 @@ void stageFourOpening()
             enemies[n].kind=5;
             enemies[n].maxHealth=4000;
             enemies[n].health=4000;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=84;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];

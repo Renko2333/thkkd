@@ -147,14 +147,14 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].active = 1 + (animated != 0);
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
-                bullets[i].unknown20 = 0;
+                bullets[i].grazeTimer = 0;
                 bullets[i].kind = kind;
                 bullets[i].blendMode = blendMode;
                 bullets[i].blendParam = blendParam;
                 bullets[i].clearProtection = 0;
-                bullets[i].unknown60 = 0;
-                bullets[i].unknown112 = 1.0;
-                bullets[i].unknown56 = i;
+                bullets[i].noCollision = 0;
+                bullets[i].scale = 1.0;
+                bullets[i].slot = i;
                 nextBulletSlot[pool] = i + 1;
                 if (nextBulletSlot[pool] == end)
                     nextBulletSlot[0] = end - 1000;
@@ -170,14 +170,14 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].active = 1 + (animated != 0);
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
-                bullets[i].unknown20 = 0;
+                bullets[i].grazeTimer = 0;
                 bullets[i].kind = kind;
                 bullets[i].blendMode = blendMode;
                 bullets[i].blendParam = blendParam;
                 bullets[i].clearProtection = 0;
-                bullets[i].unknown60 = 0;
-                bullets[i].unknown112 = 1.0;
-                bullets[i].unknown56 = i;
+                bullets[i].noCollision = 0;
+                bullets[i].scale = 1.0;
+                bullets[i].slot = i;
                 nextBulletSlot[pool] = i + 1;
                 if (nextBulletSlot[pool] == end)
                     nextBulletSlot[0] = end - 1000;
@@ -196,14 +196,14 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].active = 1 + (animated != 0);
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
-                bullets[i].unknown20 = 0;
+                bullets[i].grazeTimer = 0;
                 bullets[i].kind = kind;
                 bullets[i].blendMode = blendMode;
                 bullets[i].blendParam = blendParam;
                 bullets[i].clearProtection = 0;
-                bullets[i].unknown60 = 0;
-                bullets[i].unknown112 = 1.0;
-                bullets[i].unknown56 = i;
+                bullets[i].noCollision = 0;
+                bullets[i].scale = 1.0;
+                bullets[i].slot = i;
                 nextBulletSlot[0] = i + 1;
                 if (nextBulletSlot[0] == 3000)
                     nextBulletSlot[0] = 0;
@@ -219,14 +219,14 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].active = 1 + (animated != 0);
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
-                bullets[i].unknown20 = 0;
+                bullets[i].grazeTimer = 0;
                 bullets[i].kind = kind;
                 bullets[i].blendMode = blendMode;
                 bullets[i].blendParam = blendParam;
                 bullets[i].clearProtection = 0;
-                bullets[i].unknown60 = 0;
-                bullets[i].unknown112 = 1.0;
-                bullets[i].unknown56 = i;
+                bullets[i].noCollision = 0;
+                bullets[i].scale = 1.0;
+                bullets[i].slot = i;
                 nextBulletSlot[0] = i + 1;
                 if (nextBulletSlot[0] == 3000)
                     nextBulletSlot[0] = 0;

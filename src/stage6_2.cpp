@@ -2,7 +2,7 @@
 
 void stageSixMiddleEncounter()
 {
-    int boss=bossState.specialIndex;
+    int boss=bossState.enemyIndex;
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
@@ -33,9 +33,9 @@ void stageSixMiddleEncounter()
         }
         else if(sceneFrame==160) {
             createEffect(10,GetColor(0,0,255),192.0,90.0);
-            enemies[boss].unknown44=3;
-            enemies[boss].unknown48=0;
-            enemies[boss].unknown52=0;
+            enemies[boss].bossMotion=3;
+            enemies[boss].bossFrameTime=0;
+            enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==200) {
             enemies[boss].y=90.0;
@@ -51,7 +51,7 @@ void stageSixMiddleEncounter()
                 bullets[n].value[0]=bullets[n].counter[0]?3.1415926535898:0.0;
                 bullets[n].value[1]=0.1;
             }
-            enemies[boss].unknown44=0;
+            enemies[boss].bossMotion=0;
         }
         if(sceneFrame>=200) {
             scratchValues[0]-=0.06;
@@ -76,9 +76,9 @@ void stageSixMiddleEncounter()
         }
         else if(sceneFrame==260) {
             createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
-            enemies[boss].unknown44=3;
-            enemies[boss].unknown48=0;
-            enemies[boss].unknown52=0;
+            enemies[boss].bossMotion=3;
+            enemies[boss].bossFrameTime=0;
+            enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==300) {
             for(int i=0;i<3000;i++) {
@@ -97,7 +97,7 @@ void stageSixMiddleEncounter()
                 bullets[n].clearProtection=1;
                 bullets[n].value[0]=0.0;
             }
-            enemies[boss].unknown44=0;
+            enemies[boss].bossMotion=0;
         }
         if(sceneFrame>=300 && sceneFrame%300==299) {
             enemies[boss].value[0]=player.x;
@@ -116,9 +116,9 @@ void stageSixMiddleEncounter()
             enemies[boss].value[3]=40.0;
             strcpy(bossState.phaseDisplayName,"_”éu‰–“f‚­•sŽv‹c‚ÈÎ‰Pv");
             beginBossPhase(1,60,21000,124);
-            enemies[boss].unknown44=3;
-            enemies[boss].unknown48=0;
-            enemies[boss].unknown52=0;
+            enemies[boss].bossMotion=3;
+            enemies[boss].bossFrameTime=0;
+            enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==260) {
             scratchValues[0]=3.1415926535898/2;
@@ -127,7 +127,7 @@ void stageSixMiddleEncounter()
             scratchCounters[1]=255;
             scratchCounters[2]=0;
             scratchCounters[3]=5;
-            enemies[boss].unknown44=0;
+            enemies[boss].bossMotion=0;
         }
         if(sceneFrame>=260) {
             if(scratchCounters[0]==0) {

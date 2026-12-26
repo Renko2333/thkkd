@@ -192,9 +192,9 @@ void moveBounceAndSignal(int index)
             scratchCounters[0] = bullets[index].x < 192.0 ? 0 : 1;
             if (difficulty == 3)
             {
-                enemies[bossState.specialIndex].count = 0;
-                enemies[bossState.specialIndex].value[0] = scratchCounters[0] * 200 + 92;
-                enemies[bossState.specialIndex].value[1] = 70.0;
+                enemies[bossState.enemyIndex].count = 0;
+                enemies[bossState.enemyIndex].value[0] = scratchCounters[0] * 200 + 92;
+                enemies[bossState.enemyIndex].value[1] = 70.0;
             }
         }
     }
@@ -410,8 +410,8 @@ void movePairedOscillation(int index)
 void moveHorizontalFromEnemy(int index)
 {
     double y, x;
-    x = enemies[bossState.specialIndex].x - bullets[index].x;
-    y = enemies[bossState.specialIndex].y - bullets[index].y;
+    x = enemies[bossState.enemyIndex].x - bullets[index].x;
+    y = enemies[bossState.enemyIndex].y - bullets[index].y;
     double angle = atan2(y, x);
     double distance = sqrt(x * x + y * y);
     bullets[index].x = bullets[index].x + scratchValues[1];
@@ -426,8 +426,8 @@ void moveHorizontalFromEnemy(int index)
 void moveVerticalFromEnemy(int index)
 {
     double y, x;
-    x = enemies[bossState.specialIndex].x - bullets[index].x;
-    y = enemies[bossState.specialIndex].y - bullets[index].y;
+    x = enemies[bossState.enemyIndex].x - bullets[index].x;
+    y = enemies[bossState.enemyIndex].y - bullets[index].y;
     double angle = atan2(y, x);
     double distance = sqrt(x * x + y * y);
     bullets[index].y = bullets[index].y + scratchValues[1];
@@ -1140,7 +1140,7 @@ void moveVerticalBand(int index)
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].y > 464.0 || bullets[index].y < -16.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = (scratchCounters[3] != bullets[index].counter[0]);
+    bullets[index].noCollision = (scratchCounters[3] != bullets[index].counter[0]);
 }
 
 void stayStillThird(int index)
@@ -1155,7 +1155,7 @@ void moveExpandingOrbitalBand(int index)
     bullets[index].value[2] = bullets[index].value[2]+bullets[index].value[3];
     if (bullets[index].value[2] > 330.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = (scratchCounters[3] != bullets[index].counter[0]);
+    bullets[index].noCollision = (scratchCounters[3] != bullets[index].counter[0]);
 }
 
 void moveOscillatingEmitter(int index)
@@ -1233,7 +1233,7 @@ void moveOscillatingEmitter(int index)
                 bullets[child].x = bullets[index].x + cos(bullets[index].value[0])*bullets[index].value[1];
                 bullets[child].y = bullets[index].y + sin(bullets[index].value[0])*bullets[index].value[1]*0.2;
                 bullets[child].update = 56;
-                bullets[child].unknown60 = 1;
+                bullets[child].noCollision = 1;
                 bullets[child].counter[0] = bullets[index].counter[0];
                 bullets[child].counter[1] = bullets[index].counter[1];
                 bullets[child].value[0] = bullets[index].x;
@@ -1248,7 +1248,7 @@ void moveOscillatingEmitter(int index)
                 bullets[child].x = 192.0 + cos(bullets[index].value[0])*bullets[index].value[1];
                 bullets[child].y = bullets[index].y + sin(bullets[index].value[0])*bullets[index].value[1]*0.3;
                 bullets[child].update = 56;
-                bullets[child].unknown60 = 1;
+                bullets[child].noCollision = 1;
                 bullets[child].counter[0] = bullets[index].counter[0];
                 bullets[child].counter[1] = bullets[index].counter[1];
                 bullets[child].value[0] = 192.0;
@@ -1266,7 +1266,7 @@ void moveDelayedTriggered(int index)
     {
         if (bullets[index].count == 180)
         {
-            bullets[index].unknown60 = 0;
+            bullets[index].noCollision = 0;
             double direction;
             switch (bullets[index].counter[0])
             {
@@ -1311,7 +1311,7 @@ void moveReflectingTrailEmitter(int index)
             bullets[child].x = bullets[index].x;
             bullets[child].y = bullets[index].y;
             bullets[child].update = 58;
-            bullets[child].unknown60 = 0;
+            bullets[child].noCollision = 0;
             double dx = bullets[child].x - 192.0;
             double dy = bullets[child].y - 224.0;
             bullets[child].value[0] = atan2(dy,dx);
@@ -1420,13 +1420,13 @@ void moveNearPlayerBand(int index)
     double dy = bullets[index].y-player.y;
     if (sqrt(dx*dx+dy*dy) <= 96.0)
     {
-        bullets[index].unknown60 = 0;
+        bullets[index].noCollision = 0;
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
     }
     else
     {
-        bullets[index].unknown60 = 1;
+        bullets[index].noCollision = 1;
         bullets[index].x = bullets[index].x+bullets[index].moveX*4.0;
         bullets[index].y = bullets[index].y+bullets[index].moveY*4.0;
     }
@@ -1466,13 +1466,13 @@ void moveNearPlayerWideBand(int index)
     double dy = bullets[index].y-player.y;
     if (sqrt(dx*dx+dy*dy) <= 96.0)
     {
-        bullets[index].unknown60 = 0;
+        bullets[index].noCollision = 0;
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
     }
     else
     {
-        bullets[index].unknown60 = 1;
+        bullets[index].noCollision = 1;
         bullets[index].x = bullets[index].x+bullets[index].moveX*4.0;
         bullets[index].y = bullets[index].y+bullets[index].moveY*4.0;
     }
@@ -1699,8 +1699,8 @@ void moveContractAndEmit(int index)
 void moveAttachedOrbit(int index)
 {
     bullets[index].angle = scratchValues[0];
-    bullets[index].x = enemies[bossState.specialIndex].x+cos(scratchValues[0]+bullets[index].value[1])*bullets[index].value[0];
-    bullets[index].y = enemies[bossState.specialIndex].y+sin(scratchValues[0]+bullets[index].value[1])*bullets[index].value[0];
+    bullets[index].x = enemies[bossState.enemyIndex].x+cos(scratchValues[0]+bullets[index].value[1])*bullets[index].value[0];
+    bullets[index].y = enemies[bossState.enemyIndex].y+sin(scratchValues[0]+bullets[index].value[1])*bullets[index].value[0];
 }
 
 void moveFixedDirection(int index)
@@ -1908,8 +1908,8 @@ void updateBubbleAttached(int index)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
     else if (bubbles[index].counter[0] == 1)
     {
-        bubbles[index].x = enemies[bossState.specialIndex].x;
-        bubbles[index].y = enemies[bossState.specialIndex].y+208.0;
+        bubbles[index].x = enemies[bossState.enemyIndex].x;
+        bubbles[index].y = enemies[bossState.enemyIndex].y+208.0;
     }
     else if (bubbles[index].counter[0] == -1)
     {
@@ -1967,9 +1967,9 @@ void updateBubbleBurst(int index)
         if (bubbles[index].radius >= 47.0)
         {
             bubbles[index].counter[0] = 1;
-            enemies[bossState.specialIndex].unknown44 = 3;
-            enemies[bossState.specialIndex].unknown48 = 0;
-            enemies[bossState.specialIndex].unknown52 = 0;
+            enemies[bossState.enemyIndex].bossMotion = 3;
+            enemies[bossState.enemyIndex].bossFrameTime = 0;
+            enemies[bossState.enemyIndex].bossFrame = 0;
         }
     }
     else if (bubbles[index].counter[0] == 1)
@@ -2094,7 +2094,7 @@ void moveVerticalAndMark(int index)
     bullets[index].y = bullets[index].y+bullets[index].value[0];
     if (bullets[index].y > 456.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[3] != bullets[index].counter[0];
+    bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
 void moveOffsetColumn(int index)
@@ -2104,7 +2104,7 @@ void moveOffsetColumn(int index)
     bullets[index].y = bullets[index].value[1]+bullets[index].counter[1]*scratchValues[0];
     if (bullets[index].value[1] > 506.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[3] != bullets[index].counter[0];
+    bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
 void moveExpandingOrbit(int index)
@@ -2726,7 +2726,7 @@ void moveOrbitAndSpawnEnemy(int index)
                 enemies[slot].kind = bullets[index].counter[0];
                 enemies[slot].maxHealth = sceneMultiplier*100;
                 enemies[slot].health = enemies[slot].maxHealth;
-                enemies[slot].unknown28 = 1;
+                enemies[slot].dropCount = 1;
                 enemies[slot].update = 135;
                 enemies[slot].x = bullets[index].x;
                 enemies[slot].y = bullets[index].y;
@@ -3016,7 +3016,7 @@ void approachEdgeAndEmitArcs(int index)
         approachValue(&bullets[index].x,-20.0,20.0);
         approachValue(&bullets[index].y,224.0,20.0);
         if (bullets[index].count == 160)
-            createEffect(12,DxLib::GetColor(255,255,255),enemies[bossState.specialIndex].x,enemies[bossState.specialIndex].y);
+            createEffect(12,DxLib::GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
         else if (bullets[index].count == 200)
         {
             bullets[index].x = -20.0;
@@ -3025,8 +3025,8 @@ void approachEdgeAndEmitArcs(int index)
     }
     else
     {
-        enemies[bossState.specialIndex].x = enemies[bossState.specialIndex].x-0.0578;
-        enemies[bossState.specialIndex].y = enemies[bossState.specialIndex].y+0.0228;
+        enemies[bossState.enemyIndex].x = enemies[bossState.enemyIndex].x-0.0578;
+        enemies[bossState.enemyIndex].y = enemies[bossState.enemyIndex].y+0.0228;
         bullets[index].angle = bullets[index].angle+scratchValues[0];
         if (bullets[index].count%6 == 0)
         {
@@ -3086,7 +3086,7 @@ void moveRotatedEllipseEmit(int index)
         bullets[index].x = cos(bullets[index].value[0])*scratchValues[0]*cos(scratchValues[2])-sin(bullets[index].value[0])*scratchValues[1]*sin(scratchValues[2])+scratchValues[3];
         bullets[index].y = cos(bullets[index].value[0])*scratchValues[0]*sin(scratchValues[2])+sin(bullets[index].value[0])*scratchValues[1]*cos(scratchValues[2])+scratchValues[4];
         bullets[index].value[0] = bullets[index].value[0]+bullets[index].value[1];
-        double direction = atan2(bullets[index].y-enemies[bossState.specialIndex].y,bullets[index].x-enemies[bossState.specialIndex].x);
+        double direction = atan2(bullets[index].y-enemies[bossState.enemyIndex].y,bullets[index].x-enemies[bossState.enemyIndex].x);
         if (bullets[index].count%4 == 0)
         {
             createProjectileSpread(11,0,0,0,255,0,255,bullets[index].x,bullets[index].y,1,0.0,2.4,direction,1,0,1,41);
@@ -3343,7 +3343,7 @@ void moveWrapRightAndMark(int index)
         bullets[index].x -= 400.0;
     if (bullets[index].y > 464.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[3] != bullets[index].counter[0];
+    bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
 void moveWrapLeftAndMark(int index)
@@ -3354,7 +3354,7 @@ void moveWrapLeftAndMark(int index)
         bullets[index].x += 400.0;
     if (bullets[index].y > 464.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[3] != bullets[index].counter[0];
+    bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
 void positionGridMarker(int index)
@@ -3378,8 +3378,8 @@ void positionPairedGridMarker(int index)
 void moveSpecialEnemyRotatingOrbit(int index)
 {
     bullets[index].angle = scratchValues[0]+bullets[index].value[2];
-    bullets[index].x = enemies[bossState.specialIndex].x+cos(scratchValues[0]+bullets[index].value[2]+bullets[index].value[1])*bullets[index].value[0];
-    bullets[index].y = enemies[bossState.specialIndex].y+sin(scratchValues[0]+bullets[index].value[2]+bullets[index].value[1])*bullets[index].value[0];
+    bullets[index].x = enemies[bossState.enemyIndex].x+cos(scratchValues[0]+bullets[index].value[2]+bullets[index].value[1])*bullets[index].value[0];
+    bullets[index].y = enemies[bossState.enemyIndex].y+sin(scratchValues[0]+bullets[index].value[2]+bullets[index].value[1])*bullets[index].value[0];
 }
 
 void moveSharedDirectionTimed(int index)
@@ -3412,8 +3412,8 @@ void updateBubbleOrbitRamp(int index)
 
 void moveSpecialEnemyExpandingOrbit(int index)
 {
-    bullets[index].x = enemies[bossState.specialIndex].x+cos(bullets[index].value[0])*bullets[index].value[1];
-    bullets[index].y = enemies[bossState.specialIndex].y+sin(bullets[index].value[0])*bullets[index].value[1];
+    bullets[index].x = enemies[bossState.enemyIndex].x+cos(bullets[index].value[0])*bullets[index].value[1];
+    bullets[index].y = enemies[bossState.enemyIndex].y+sin(bullets[index].value[0])*bullets[index].value[1];
     bullets[index].value[0] += 0.0038;
     bullets[index].value[1] += 1.4;
     if (bullets[index].value[1] > 420.0)
@@ -3434,7 +3434,7 @@ void moveThenAimFromEnemy(int index)
     {
         if (bullets[index].count == 180)
         {
-            bullets[index].angle = atan2(player.y-enemies[bossState.specialIndex].y,player.x-enemies[bossState.specialIndex].x);
+            bullets[index].angle = atan2(player.y-enemies[bossState.enemyIndex].y,player.x-enemies[bossState.enemyIndex].x);
             bullets[index].moveX = cos(bullets[index].angle)*2.5;
             bullets[index].moveY = sin(bullets[index].angle)*2.5;
             bullets[index].kind = 11;
@@ -3469,7 +3469,7 @@ void moveThenAimTowardEnemy(int index)
     {
         if (bullets[index].count == 180)
         {
-            bullets[index].angle = atan2(enemies[bossState.specialIndex].y-player.y,enemies[bossState.specialIndex].x-player.x);
+            bullets[index].angle = atan2(enemies[bossState.enemyIndex].y-player.y,enemies[bossState.enemyIndex].x-player.x);
             bullets[index].moveX = cos(bullets[index].angle)*2.0;
             bullets[index].moveY = sin(bullets[index].angle)*2.0;
             bullets[index].kind = 11;
@@ -3556,8 +3556,8 @@ void moveDampedThenDirectionalCull(int index)
 
 void moveSpecialEnemyReverseOrbit(int index)
 {
-    bullets[index].x = enemies[bossState.specialIndex].x+cos(bullets[index].value[0])*bullets[index].value[1];
-    bullets[index].y = enemies[bossState.specialIndex].y+sin(bullets[index].value[0])*bullets[index].value[1];
+    bullets[index].x = enemies[bossState.enemyIndex].x+cos(bullets[index].value[0])*bullets[index].value[1];
+    bullets[index].y = enemies[bossState.enemyIndex].y+sin(bullets[index].value[0])*bullets[index].value[1];
     bullets[index].value[0] -= 0.006;
     bullets[index].value[1] += 0.75;
     if (bullets[index].value[1] > 300.0)
@@ -3622,7 +3622,7 @@ void moveAndRestoreCapturedVertical(int index)
         if (bullets[index].count == 10)
         {
             bullets[index].counter[0] = 0;
-            bullets[index].unknown60 = 0;
+            bullets[index].noCollision = 0;
             bullets[index].clearProtection = 0;
             bullets[index].blendMode = 0;
             bullets[index].blendParam = 255;
@@ -3651,7 +3651,7 @@ void captureAndRelocateProjectiles(int index)
                         bullets[i].counter[2] = bullets[index].count;
                         bullets[i].value[0] = bullets[i].x-bullets[index].x;
                         bullets[i].value[1] = bullets[i].y-bullets[index].y;
-                        bullets[i].unknown60 = 1;
+                        bullets[i].noCollision = 1;
                         bullets[i].clearProtection = 1;
                         bullets[i].count = 0;
                         bullets[i].blendMode = 1;
@@ -3735,7 +3735,7 @@ void moveAndRestoreCapturedDirectional(int index)
         if (bullets[index].count == 10)
         {
             bullets[index].counter[0] = 0;
-            bullets[index].unknown60 = 0;
+            bullets[index].noCollision = 0;
             bullets[index].clearProtection = 0;
             bullets[index].blendMode = 0;
             bullets[index].blendParam = 255;
@@ -3928,14 +3928,14 @@ void updateGridPattern(int index)
             bullets[slot].active = 1;
             bullets[slot].count = 0;
             bullets[slot].lifecycleCount = 0;
-            bullets[slot].unknown20 = 0;
+            bullets[slot].grazeTimer = 0;
             bullets[slot].kind = 21;
             bullets[slot].blendMode = 0;
             bullets[slot].blendParam = 255;
             bullets[slot].clearProtection = 1;
-            bullets[slot].unknown60 = 1;
-            bullets[slot].unknown112 = 1.0;
-            bullets[slot].unknown56 = slot;
+            bullets[slot].noCollision = 1;
+            bullets[slot].scale = 1.0;
+            bullets[slot].slot = slot;
             setBulletColor(slot,bullets[index].red,bullets[index].green,bullets[index].blue);
             soundRequests[41] = 1;
             bullets[slot].counter[0] = bullets[index].counter[2];
@@ -3962,13 +3962,13 @@ void updateGridPattern(int index)
             bullets[slot].active = 1;
             bullets[slot].count = bullets[index].count-290;
             bullets[slot].lifecycleCount = 0;
-            bullets[slot].unknown20 = 0;
+            bullets[slot].grazeTimer = 0;
             bullets[slot].kind = 9;
             bullets[slot].blendMode = 2;
             bullets[slot].blendParam = 255;
             bullets[slot].clearProtection = 1;
-            bullets[slot].unknown112 = 1.0;
-            bullets[slot].unknown56 = slot;
+            bullets[slot].scale = 1.0;
+            bullets[slot].slot = slot;
             setBulletColor(slot,bullets[index].red,bullets[index].green,bullets[index].blue);
             soundRequests[41] = 1;
             bullets[slot].counter[1] = slot-bullets[index].counter[1]+bullets[index].counter[3];
@@ -3979,8 +3979,8 @@ void updateGridPattern(int index)
             bullets[slot].update = 173;
             if (bullets[index].count == bullets[index].counter[5]+190)
                 bullets[index].counter[0] = 0;
-            bullets[bullets[slot].counter[1]].unknown60 = 0;
-            bullets[bullets[slot].counter[2]].unknown60 = 0;
+            bullets[bullets[slot].counter[1]].noCollision = 0;
+            bullets[bullets[slot].counter[2]].noCollision = 0;
         }
     }
     else if (bullets[index].counter[0] == 3)
@@ -4039,14 +4039,14 @@ void updateGridPattern(int index)
             bullets[slot].active = 1;
             bullets[slot].count = 0;
             bullets[slot].lifecycleCount = 0;
-            bullets[slot].unknown20 = 0;
+            bullets[slot].grazeTimer = 0;
             bullets[slot].kind = 21;
             bullets[slot].blendMode = 0;
             bullets[slot].blendParam = 255;
             bullets[slot].clearProtection = 1;
-            bullets[slot].unknown60 = 1;
-            bullets[slot].unknown112 = 1.0;
-            bullets[slot].unknown56 = slot;
+            bullets[slot].noCollision = 1;
+            bullets[slot].scale = 1.0;
+            bullets[slot].slot = slot;
             setBulletColor(slot,bullets[index].red,bullets[index].green,bullets[index].blue);
             soundRequests[41] = 1;
             bullets[slot].counter[0] = bullets[index].counter[2];
@@ -4086,13 +4086,13 @@ void updateGridPattern(int index)
             bullets[slot].active = 1;
             bullets[slot].count = bullets[index].count-140;
             bullets[slot].lifecycleCount = 0;
-            bullets[slot].unknown20 = 0;
+            bullets[slot].grazeTimer = 0;
             bullets[slot].kind = 9;
             bullets[slot].blendMode = 2;
             bullets[slot].blendParam = 255;
             bullets[slot].clearProtection = 1;
-            bullets[slot].unknown112 = 1.0;
-            bullets[slot].unknown56 = slot;
+            bullets[slot].scale = 1.0;
+            bullets[slot].slot = slot;
             setBulletColor(slot,bullets[index].red,bullets[index].green,bullets[index].blue);
             soundRequests[41] = 1;
             bullets[slot].counter[0] = bullets[index].counter[7]++%8 <= 3 ? 1 : -1;
@@ -4104,7 +4104,7 @@ void updateGridPattern(int index)
             bullets[slot].update = 175;
             if (bullets[index].count == bullets[index].counter[5]+40)
                 bullets[index].counter[0] = 0;
-            bullets[bullets[slot].counter[1]].unknown60 = 0;
+            bullets[bullets[slot].counter[1]].noCollision = 0;
         }
     }
     else if (bullets[index].counter[0] == 5)
@@ -4121,14 +4121,14 @@ void updateGridPattern(int index)
             bullets[slot].active = 1;
             bullets[slot].count = 0;
             bullets[slot].lifecycleCount = 0;
-            bullets[slot].unknown20 = 0;
+            bullets[slot].grazeTimer = 0;
             bullets[slot].kind = 0;
             bullets[slot].blendMode = 0;
             bullets[slot].blendParam = 255;
             bullets[slot].clearProtection = 1;
-            bullets[slot].unknown60 = 0;
-            bullets[slot].unknown112 = 1.0;
-            bullets[slot].unknown56 = slot;
+            bullets[slot].noCollision = 0;
+            bullets[slot].scale = 1.0;
+            bullets[slot].slot = slot;
             setBulletColor(slot,bullets[index].red,bullets[index].green,bullets[index].blue);
             soundRequests[41] = 1;
             bullets[slot].value[0] = bullets[index].value[0];
@@ -4296,7 +4296,7 @@ void moveOrbitAndEmitSegment(int index)
 {
     bullets[index].x = cos(bullets[index].value[0])*bullets[index].value[1]+scratchValues[0];
     bullets[index].y = sin(bullets[index].value[0])*bullets[index].value[1]+scratchValues[1];
-    if (enemies[bossState.specialIndex].health > 18000)
+    if (enemies[bossState.enemyIndex].health > 18000)
     {
         bullets[index].value[0] += 0.009;
         if ((scratchCounters[2]+bullets[index].counter[2])%120 <= 39 && scratchCounters[2]%2 == 0)
@@ -4313,7 +4313,7 @@ void moveOrbitAndEmitSegment(int index)
             }
         }
     }
-    else if (enemies[bossState.specialIndex].health > 9000)
+    else if (enemies[bossState.enemyIndex].health > 9000)
     {
         bullets[index].value[0] += 0.012;
         if ((scratchCounters[2]+bullets[index].counter[2])%45 <= 9 && scratchCounters[2]%2 == 0)
@@ -4783,7 +4783,7 @@ void moveLeftAndMarkSide(int index)
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     if (bullets[index].x < -8.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[0] != 0;
+    bullets[index].noCollision = scratchCounters[0] != 0;
 }
 
 void moveDownAndMarkSide(int index)
@@ -4791,7 +4791,7 @@ void moveDownAndMarkSide(int index)
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     if (bullets[index].y > 456.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[0] != 1;
+    bullets[index].noCollision = scratchCounters[0] != 1;
 }
 
 void moveRightAndMarkSide(int index)
@@ -4799,7 +4799,7 @@ void moveRightAndMarkSide(int index)
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     if (bullets[index].x > 392.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[0] != 2;
+    bullets[index].noCollision = scratchCounters[0] != 2;
 }
 
 void moveUpAndMarkSide(int index)
@@ -4807,7 +4807,7 @@ void moveUpAndMarkSide(int index)
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     if (bullets[index].y < -8.0)
         bullets[index].active = 0;
-    bullets[index].unknown60 = scratchCounters[0] != 3;
+    bullets[index].noCollision = scratchCounters[0] != 3;
 }
 
 void moveInwardOrbitThenRelease(int index)
@@ -4962,7 +4962,7 @@ void moveThroughEnemiesAndStop(int index)
             if (circlesOverlap(bullets[index].x,bullets[index].y,enemies[i].x,enemies[i].y,32.0,16.0))
             {
                 enemies[i].health = 0;
-                enemies[i].unknown28 = 0;
+                enemies[i].dropCount = 0;
                 checkEnemyDeath(i);
             }
         }

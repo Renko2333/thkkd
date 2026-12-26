@@ -75,7 +75,7 @@ void turnAdjacentBoardCells(int x, int y)
 
 void updateSpecialStageScript()
 {
-    int boss = bossState.specialIndex;
+    int boss = bossState.enemyIndex;
     switch (sceneProgress)
     {
     case 0:
@@ -129,9 +129,9 @@ void updateSpecialStageScript()
                 beginBossPhase(0,40,sceneMultiplier*17000,-10);
                 createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 120)
             {
@@ -258,13 +258,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -320,9 +320,9 @@ void updateSpecialStageScript()
                         scratchValues[1] = scratchValues[0];
                         enemies[boss].value[0] = cos(scratchValues[0])*150.0+192.0;
                         enemies[boss].value[1] = sin(scratchValues[0])*150.0+224.0;
-                        enemies[boss].unknown44 = 3;
-                        enemies[boss].unknown48 = 0;
-                        enemies[boss].unknown52 = 0;
+                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossFrameTime = 0;
+                        enemies[boss].bossFrame = 0;
                     }
                     else if (scratchCounters[0] >= 290 || scratchCounters[0] <= 50)
                     {
@@ -395,9 +395,9 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 240)
                 {
                     createEffect(10,GetColor(0,127,255),192.0,150.0);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 280)
                 {
@@ -542,9 +542,9 @@ void updateSpecialStageScript()
                     scratchValues[3] = 224.0;
                     scratchValues[0] = scratchValues[2];
                     scratchValues[1] = scratchValues[3];
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 if (sceneFrame >= 290)
                 {
@@ -599,9 +599,9 @@ void updateSpecialStageScript()
                 createEffect(12,GetColor(0,255,255),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchCounters[1] = nextSequenceValue(3);
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 80)
             {
@@ -706,13 +706,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -845,9 +845,9 @@ void updateSpecialStageScript()
                     else if (scratchCounters[0] == 50)
                     {
                         createEffect(12,GetColor(255,0,255),enemies[boss].x,enemies[boss].y);
-                        enemies[boss].unknown44 = 3;
-                        enemies[boss].unknown48 = 0;
-                        enemies[boss].unknown52 = 0;
+                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossFrameTime = 0;
+                        enemies[boss].bossFrame = 0;
                     }
                     else if (scratchCounters[0] == 90)
                     {
@@ -896,9 +896,9 @@ void updateSpecialStageScript()
                 {
                     createEffect(13,GetColor(0,0,255),player.x,player.y);
                     scratchValues[0] = -3.1415926535898*2.0/3.0;
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 if (sceneFrame >= 290)
                 {
@@ -950,9 +950,9 @@ void updateSpecialStageScript()
                     scratchValues[2] = nextSequenceValue(360.0)*0.1;
                     scratchValues[3] = 0.0;
                     scratchValues[4] = nextSequenceValue(80.0)*0.1+(-2.0);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 if (sceneFrame >= 290)
                 {
@@ -1026,9 +1026,9 @@ void updateSpecialStageScript()
                 beginBossPhase(0,40,sceneMultiplier*15000,-10);
                 createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 80)
             {
@@ -1126,13 +1126,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -1153,9 +1153,9 @@ void updateSpecialStageScript()
                 {
                     createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                     scratchValues[0] = 0.02;
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 250)
                 {
@@ -1190,9 +1190,9 @@ void updateSpecialStageScript()
                     createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                     scratchCounters[1] = nextSequenceValue(1)*2-1;
                     scratchValues[2] = -3.1415926535898/4.0;
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame >= 250)
                 {
@@ -1245,9 +1245,9 @@ void updateSpecialStageScript()
                 {
                     createEffect(12,GetColor(255,255,0),enemies[boss].x,enemies[boss].y);
                     scratchCounters[3] *= -1;
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (scratchCounters[2] >= 250 && scratchCounters[2] <= 400)
                 {
@@ -1274,9 +1274,9 @@ void updateSpecialStageScript()
                 else if (scratchCounters[2] == 460)
                 {
                     createEffect(12,GetColor(0,255,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (scratchCounters[2] >= 500 && scratchCounters[2] <= 548)
                 {
@@ -1347,9 +1347,9 @@ void updateSpecialStageScript()
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchValues[0] = nextSequenceValue(6283.0)*0.001;
                 createEffect(10,GetColor(255,255,0),scratchCounters[0]==1 ? 20 : 364,20.0);
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 80)
             {
@@ -1483,7 +1483,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 60.0;
                 enemies[boss].value[2] = 30.0;
                 enemies[boss].value[3] = 30.0;
-                bossState.specialStatus = 2;
+                bossState.damageMode = 2;
             }
             else if (sceneFrame == 60)
             {
@@ -1499,9 +1499,9 @@ void updateSpecialStageScript()
                 bubbles[0].update = 146;
                 bubbles[0].rangeMarker = 0;
                 bubbles[0].counter[0] = 0;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (bubbles[0].targetRadius+1.0 > bubbles[0].radius && markBubblesContainingPlayer() != 0)
             {
@@ -1520,7 +1520,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 30.0;
                 enemies[boss].value[3] = 30.0;
-                bossState.specialStatus = 2;
+                bossState.damageMode = 2;
             }
             else if (sceneFrame == 60)
             {
@@ -1536,9 +1536,9 @@ void updateSpecialStageScript()
                 bubbles[0].update = 149;
                 bubbles[0].rangeMarker = 0;
                 bubbles[0].counter[0] = 0;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (bubbles[0].targetRadius+1.0 > bubbles[0].radius && markBubblesContainingPlayer() != 0)
             {
@@ -1557,7 +1557,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 60.0;
                 enemies[boss].value[2] = 30.0;
                 enemies[boss].value[3] = 30.0;
-                bossState.specialStatus = 2;
+                bossState.damageMode = 2;
             }
             else if (sceneFrame == 60)
             {
@@ -1574,9 +1574,9 @@ void updateSpecialStageScript()
                 bubbles[0].update = 151;
                 bubbles[0].rangeMarker = 0;
                 bubbles[0].counter[0] = 0;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (bubbles[0].targetRadius+1.0 > bubbles[0].radius && markBubblesContainingPlayer() != 0)
             {
@@ -1591,13 +1591,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -1605,14 +1605,14 @@ void updateSpecialStageScript()
                 {
                     strcpy(bossState.phaseDisplayName,"宇宙「バルクブレーン」");
                     beginBossPhase(1,76,sceneMultiplier*25000,134);
-                    enemies[boss].unknown40 = 1;
+                    enemies[boss].noContact = 1;
                 }
                 else if (sceneFrame == 60)
                 {
                     createEffect(12,GetColor(200,0,200),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 100)
                 {
@@ -1718,14 +1718,14 @@ void updateSpecialStageScript()
                 {
                     strcpy(bossState.phaseDisplayName,"生命「鶏と卵の因果」");
                     beginBossPhase(1,76,sceneMultiplier*19000,135);
-                    enemies[boss].unknown40 = 1;
+                    enemies[boss].noContact = 1;
                 }
                 else if (sceneFrame == 60)
                 {
                     createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 100)
                 {
@@ -1813,14 +1813,14 @@ void updateSpecialStageScript()
                 {
                     strcpy(bossState.phaseDisplayName,"命題「冷たい方程式」");
                     beginBossPhase(1,90,sceneMultiplier*17000,136);
-                    enemies[boss].unknown40 = 1;
+                    enemies[boss].noContact = 1;
                 }
                 else if (sceneFrame == 60)
                 {
                     createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 100)
                 {
@@ -1877,9 +1877,9 @@ void updateSpecialStageScript()
                 beginBossPhase(0,40,sceneMultiplier*17000,-10);
                 createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 80)
             {
@@ -1977,13 +1977,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -1998,9 +1998,9 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 80)
                 {
                     createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 110)
                 {
@@ -2030,9 +2030,9 @@ void updateSpecialStageScript()
                     {
                         createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                         enemies[boss].value[0] = 192.0;
-                        enemies[boss].unknown44 = 3;
-                        enemies[boss].unknown48 = 0;
-                        enemies[boss].unknown52 = 0;
+                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossFrameTime = 0;
+                        enemies[boss].bossFrame = 0;
                     }
                     else if (sceneFrame >= 1200 && sceneFrame%6 == 0)
                     {
@@ -2185,14 +2185,14 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].active = 1;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
-                            bullets[bulletIndex].unknown20 = 0;
+                            bullets[bulletIndex].grazeTimer = 0;
                             bullets[bulletIndex].kind = 28;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
-                            bullets[bulletIndex].unknown60 = 1;
-                            bullets[bulletIndex].unknown112 = 1.0;
-                            bullets[bulletIndex].unknown56 = bulletIndex;
+                            bullets[bulletIndex].noCollision = 1;
+                            bullets[bulletIndex].scale = 1.0;
+                            bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,254,254,254);
                             bullets[bulletIndex].counter[9] = 0;
                             bullets[bulletIndex].counter[0] = i;
@@ -2204,14 +2204,14 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].active = 1;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
-                            bullets[bulletIndex].unknown20 = 0;
+                            bullets[bulletIndex].grazeTimer = 0;
                             bullets[bulletIndex].kind = 27;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
-                            bullets[bulletIndex].unknown60 = 0;
-                            bullets[bulletIndex].unknown112 = 1.0;
-                            bullets[bulletIndex].unknown56 = bulletIndex;
+                            bullets[bulletIndex].noCollision = 0;
+                            bullets[bulletIndex].scale = 1.0;
+                            bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,0,0,0);
                             bullets[bulletIndex].counter[9] = 0;
                             bullets[bulletIndex].counter[0] = i;
@@ -2246,9 +2246,9 @@ void updateSpecialStageScript()
                         {
                             createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                             enemies[boss].value[0] = 192.0;
-                            enemies[boss].unknown44 = 3;
-                            enemies[boss].unknown48 = 0;
-                            enemies[boss].unknown52 = 0;
+                            enemies[boss].bossMotion = 3;
+                            enemies[boss].bossFrameTime = 0;
+                            enemies[boss].bossFrame = 0;
                         }
                         else if (sceneFrame >= 1000 && sceneFrame%60 == 0)
                         {
@@ -2352,9 +2352,9 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 180)
                 {
                     createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 220)
                 {
@@ -2693,9 +2693,9 @@ void updateSpecialStageScript()
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchValues[0] = nextSequenceValue(6283.0)*0.001;
                 createEffect(10,GetColor(255,0,255),scratchCounters[0]*90+192,20.0);
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 80)
             {
@@ -2760,7 +2760,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 76.0;
                 enemies[boss].value[2] = 30.0;
                 enemies[boss].value[3] = 30.0;
-                bossState.specialStatus = 2;
+                bossState.damageMode = 2;
             }
             else if (sceneFrame == 60)
             {
@@ -2780,9 +2780,9 @@ void updateSpecialStageScript()
                 bubbles[1].update = 158;
                 bubbles[1].rangeMarker = 0;
                 bubbles[1].counter[0] = 0;
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (bubbles[1].targetRadius+1.0 > bubbles[1].radius && markBubblesContainingPlayer() != 0)
             {
@@ -2800,7 +2800,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 224.0;
                 enemies[boss].value[2] = 30.0;
                 enemies[boss].value[3] = 30.0;
-                bossState.specialStatus = 2;
+                bossState.damageMode = 2;
             }
             else if (sceneFrame >= 60 && sceneFrame <= 210 && sceneFrame%10 == 0)
             {
@@ -2821,9 +2821,9 @@ void updateSpecialStageScript()
                 bubbles[i].counter[1] = 0;
                 if (sceneFrame == 60)
                 {
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
             }
             if (sceneFrame >= 210)
@@ -2849,7 +2849,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 224.0;
                 enemies[boss].value[2] = 30.0;
                 enemies[boss].value[3] = 30.0;
-                bossState.specialStatus = 2;
+                bossState.damageMode = 2;
             }
             else if (sceneFrame >= 60 && sceneFrame <= 198 && sceneFrame%6 == 0)
             {
@@ -2908,9 +2908,9 @@ void updateSpecialStageScript()
                 bubbles[i].counter[0] = 0;
                 if (sceneFrame == 60)
                 {
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
             }
             if (sceneFrame >= 198)
@@ -2932,13 +2932,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -2989,16 +2989,16 @@ void updateSpecialStageScript()
                         bubbles[i].counter[0] = 0;
                     }
                     soundRequests[18] = 1;
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 240)
                 {
                     createEffect(12,GetColor(240,0,200),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 280)
                 {
@@ -3013,9 +3013,9 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 540)
                 {
                     createEffect(12,GetColor(200,0,240),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 if (sceneFrame >= 580 && sceneFrame%20 == 0)
                 {
@@ -3051,16 +3051,16 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 120)
                 {
                     createEffect(12,GetColor(255,255,255),192.0,224.0);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 500)
                 {
                     createEffect(12,GetColor(0,0,255),192.0,224.0);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 if (sceneFrame >= 160 && sceneFrame%20 == 0)
                 {
@@ -3145,9 +3145,9 @@ void updateSpecialStageScript()
                     if (frame == 0)
                     {
                         createEffect(12,GetColor(255,255,255),192.0,224.0);
-                        enemies[boss].unknown44 = 3;
-                        enemies[boss].unknown48 = 0;
-                        enemies[boss].unknown52 = 0;
+                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossFrameTime = 0;
+                        enemies[boss].bossFrame = 0;
                     }
                     else if (frame == 40)
                     {
@@ -3239,9 +3239,9 @@ void updateSpecialStageScript()
                     else if (frame == 900)
                     {
                         createEffect(12,GetColor(255,255,255),192.0,224.0);
-                        enemies[boss].unknown44 = 3;
-                        enemies[boss].unknown48 = 0;
-                        enemies[boss].unknown52 = 0;
+                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossFrameTime = 0;
+                        enemies[boss].bossFrame = 0;
                     }
                     else if (frame == 940)
                     {
@@ -3346,9 +3346,9 @@ void updateSpecialStageScript()
                 beginBossPhase(0,60,sceneMultiplier*18000,-10);
                 createEffect(10,GetColor(64,64,64),50.0,90.0);
                 createEffect(10,GetColor(64,64,64),334.0,90.0);
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             if (sceneFrame >= 80)
             {
@@ -3468,13 +3468,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (playerCharacter == 0)
             {
@@ -3497,12 +3497,12 @@ void updateSpecialStageScript()
                         bullets[slot].x = 192.0;
                         bullets[slot].y = 150.0;
                         bullets[slot].update = 168;
-                        bullets[slot].unknown60 = 1;
+                        bullets[slot].noCollision = 1;
                         bullets[slot].clearProtection = 1;
                     }
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 210)
                 {
@@ -3551,7 +3551,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3566,7 +3566,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3581,7 +3581,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3596,7 +3596,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3611,7 +3611,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3626,7 +3626,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3692,7 +3692,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3832,7 +3832,7 @@ void updateSpecialStageScript()
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
                             bullets[slot].update = 168;
-                            bullets[slot].unknown60 = 1;
+                            bullets[slot].noCollision = 1;
                             bullets[slot].clearProtection = 1;
                         }
                     }
@@ -3878,9 +3878,9 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 200)
                 {
                     createEffect(10,GetColor(0,255,255),192.0,150.0);
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 240)
                 {
@@ -3912,9 +3912,9 @@ void updateSpecialStageScript()
                         scratchValues[0] = 192.0;
                         scratchValues[1] = 224.0;
                         createEffect(10,GetColor(0,255,255),scratchValues[0],scratchValues[1]);
-                        enemies[boss].unknown44 = 3;
-                        enemies[boss].unknown48 = 0;
-                        enemies[boss].unknown52 = 0;
+                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossFrameTime = 0;
+                        enemies[boss].bossFrame = 0;
                     }
                     else if (sceneFrame == 390)
                     {
@@ -3922,14 +3922,14 @@ void updateSpecialStageScript()
                         bullets[slot].active = 2;
                         bullets[slot].count = 0;
                         bullets[slot].lifecycleCount = 0;
-                        bullets[slot].unknown20 = 0;
+                        bullets[slot].grazeTimer = 0;
                         bullets[slot].kind = 30;
                         bullets[slot].blendMode = 2;
                         bullets[slot].blendParam = 255;
                         bullets[slot].clearProtection = 1;
-                        bullets[slot].unknown60 = 0;
-                        bullets[slot].unknown112 = 1.0;
-                        bullets[slot].unknown56 = slot;
+                        bullets[slot].noCollision = 0;
+                        bullets[slot].scale = 1.0;
+                        bullets[slot].slot = slot;
                         setBulletColor(slot,0,127,127);
                         soundRequests[41] = 1;
                         for (int i=0; i<=5; i++)
@@ -3972,14 +3972,14 @@ void updateSpecialStageScript()
                             bullets[slot].active = 1;
                             bullets[slot].count = 0;
                             bullets[slot].lifecycleCount = 0;
-                            bullets[slot].unknown20 = 0;
+                            bullets[slot].grazeTimer = 0;
                             bullets[slot].kind = 2;
                             bullets[slot].blendMode = 2;
                             bullets[slot].blendParam = 255;
                             bullets[slot].clearProtection = 1;
-                            bullets[slot].unknown60 = 0;
-                            bullets[slot].unknown112 = 1.0;
-                            bullets[slot].unknown56 = slot;
+                            bullets[slot].noCollision = 0;
+                            bullets[slot].scale = 1.0;
+                            bullets[slot].slot = slot;
                             setBulletColor(slot,32,200,0);
                             soundRequests[41] = 1;
                             bullets[slot].counter[0] = -1;
@@ -4017,14 +4017,14 @@ void updateSpecialStageScript()
                                 bullets[slot].active = 2;
                                 bullets[slot].count = 0;
                                 bullets[slot].lifecycleCount = 0;
-                                bullets[slot].unknown20 = 0;
+                                bullets[slot].grazeTimer = 0;
                                 bullets[slot].kind = 3;
                                 bullets[slot].blendMode = 0;
                                 bullets[slot].blendParam = 255;
                                 bullets[slot].clearProtection = 1;
-                                bullets[slot].unknown60 = 0;
-                                bullets[slot].unknown112 = 1.0;
-                                bullets[slot].unknown56 = slot;
+                                bullets[slot].noCollision = 0;
+                                bullets[slot].scale = 1.0;
+                                bullets[slot].slot = slot;
                                 setBulletColor(slot,255,0,0);
                                 soundRequests[41] = 1;
                                 bullets[slot].counter[0] = -1;
@@ -4048,14 +4048,14 @@ void updateSpecialStageScript()
                             bullets[slot].active = 2;
                             bullets[slot].count = 0;
                             bullets[slot].lifecycleCount = 0;
-                            bullets[slot].unknown20 = 0;
+                            bullets[slot].grazeTimer = 0;
                             bullets[slot].kind = 3;
                             bullets[slot].blendMode = 0;
                             bullets[slot].blendParam = 255;
                             bullets[slot].clearProtection = 1;
-                            bullets[slot].unknown60 = 0;
-                            bullets[slot].unknown112 = 1.0;
-                            bullets[slot].unknown56 = slot;
+                            bullets[slot].noCollision = 0;
+                            bullets[slot].scale = 1.0;
+                            bullets[slot].slot = slot;
                             setBulletColor(slot,0,0,255);
                             soundRequests[41] = 1;
                             bullets[slot].counter[0] = -1;
@@ -4108,14 +4108,14 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].active = 2;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
-                            bullets[bulletIndex].unknown20 = 0;
+                            bullets[bulletIndex].grazeTimer = 0;
                             bullets[bulletIndex].kind = 1;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
-                            bullets[bulletIndex].unknown60 = 0;
-                            bullets[bulletIndex].unknown112 = 1.0;
-                            bullets[bulletIndex].unknown56 = bulletIndex;
+                            bullets[bulletIndex].noCollision = 0;
+                            bullets[bulletIndex].scale = 1.0;
+                            bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,127,0,127);
                             soundRequests[41] = 1;
                             bullets[bulletIndex].counter[0] = -1;
@@ -4136,14 +4136,14 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].active = 2;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
-                            bullets[bulletIndex].unknown20 = 0;
+                            bullets[bulletIndex].grazeTimer = 0;
                             bullets[bulletIndex].kind = 1;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
-                            bullets[bulletIndex].unknown60 = 0;
-                            bullets[bulletIndex].unknown112 = 1.0;
-                            bullets[bulletIndex].unknown56 = bulletIndex;
+                            bullets[bulletIndex].noCollision = 0;
+                            bullets[bulletIndex].scale = 1.0;
+                            bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,127,0,127);
                             soundRequests[41] = 1;
                             bullets[bulletIndex].counter[0] = -1;
@@ -4164,14 +4164,14 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].active = 2;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
-                            bullets[bulletIndex].unknown20 = 0;
+                            bullets[bulletIndex].grazeTimer = 0;
                             bullets[bulletIndex].kind = 1;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
-                            bullets[bulletIndex].unknown60 = 0;
-                            bullets[bulletIndex].unknown112 = 1.0;
-                            bullets[bulletIndex].unknown56 = bulletIndex;
+                            bullets[bulletIndex].noCollision = 0;
+                            bullets[bulletIndex].scale = 1.0;
+                            bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,127,0,127);
                             soundRequests[41] = 1;
                             bullets[bulletIndex].counter[0] = -1;
@@ -4229,9 +4229,9 @@ void updateSpecialStageScript()
                         else
                             scratchCounters[2] = 1;
                     }
-                    enemies[boss].unknown44 = 3;
-                    enemies[boss].unknown48 = 0;
-                    enemies[boss].unknown52 = 0;
+                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossFrameTime = 0;
+                    enemies[boss].bossFrame = 0;
                     approachValue(&scratchValues[0],192.0,scratchValues[4]);
                     approachValue(&scratchValues[1],-250.0,scratchValues[4]);
                     approachValue(&scratchValues[4],160.0,50.0);
@@ -4255,14 +4255,14 @@ void updateSpecialStageScript()
                         bullets[i].active = 1;
                         bullets[i].count = 0;
                         bullets[i].lifecycleCount = 0;
-                        bullets[i].unknown20 = 0;
+                        bullets[i].grazeTimer = 0;
                         bullets[i].kind = 0;
                         bullets[i].blendMode = 1;
                         bullets[i].blendParam = 0;
                         bullets[i].clearProtection = 1;
-                        bullets[i].unknown60 = 1;
-                        bullets[i].unknown112 = 1.0;
-                        bullets[i].unknown56 = i;
+                        bullets[i].noCollision = 1;
+                        bullets[i].scale = 1.0;
+                        bullets[i].slot = i;
                         switch (i)
                         {
                         case 2000: setBulletColor(i,255,0,0); break;
@@ -4683,13 +4683,13 @@ void updateSpecialStageScript()
         {
             if (player.bombTimer != 0)
             {
-                bossState.specialStatus = 1;
-                bossState.specialEnabled = 0;
+                bossState.damageMode = 1;
+                bossState.showMarker = 0;
             }
             else
             {
-                bossState.specialStatus = 0;
-                bossState.specialEnabled = 1;
+                bossState.damageMode = 0;
+                bossState.showMarker = 1;
             }
             if (sceneFrame == 1)
             {
@@ -4757,7 +4757,7 @@ void updateSpecialStageScript()
                                 bullets[slot].moveX = cos(angle)*0.3;
                                 bullets[slot].moveY = sin(angle)*0.3;
                                 bullets[slot].angle = nextSequenceValue(6283.0)*0.001;
-                                bullets[slot].unknown60 = 1;
+                                bullets[slot].noCollision = 1;
                                 bullets[slot].clearProtection = 1;
                             }
                         }
@@ -4826,7 +4826,7 @@ void updateSpecialStageScript()
                                 bullets[orb].moveY = -sin(bullets[projectileIndex].angle)*0.2;
                                 bullets[orb].angle = nextSequenceValue(6283.0)*0.001;
                                 bullets[orb].count = sceneFrame%340-28;
-                                bullets[orb].unknown60 = 1;
+                                bullets[orb].noCollision = 1;
                                 bullets[orb].clearProtection = 1;
                             }
                         }
@@ -4964,7 +4964,7 @@ void updateSpecialStageScript()
                                     bullets[bulletIndex].moveX = 0.0;
                                     bullets[bulletIndex].moveY = -0.6;
                                     bullets[bulletIndex].angle = nextSequenceValue(6283.0)*0.001;
-                                    bullets[bulletIndex].unknown60 = 1;
+                                    bullets[bulletIndex].noCollision = 1;
                                     bullets[bulletIndex].clearProtection = 1;
                                 }
                             }
@@ -5020,7 +5020,7 @@ void updateSpecialStageScript()
                     bullets[bulletIndex].x = bullets[bulletIndex].moveX*4.0+192.0;
                     bullets[bulletIndex].y = bullets[bulletIndex].moveY*4.0+224.0;
                     bullets[bulletIndex].angle = nextSequenceValue(6283.0)*0.001;
-                    bullets[bulletIndex].unknown60 = 1;
+                    bullets[bulletIndex].noCollision = 1;
                     bullets[bulletIndex].clearProtection = 1;
                 }
             }
@@ -5060,18 +5060,18 @@ void updateSpecialStageScript()
                 scratchValues[2] = scratchValues[3]-(scratchValues[0]-scratchValues[3])*scratchCounters[0]/scratchCounters[2];
                 scratchValues[4] = 0.0;
                 createEffect(10,GetColor(32,32,32),192.0,224.0);
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             else if (sceneFrame == 80)
                 createProjectileSpread(2,3,0,0,0,0,255,192.0,224.0,16,3.1415926535898/8.0,1.1,0.0,0,0,1,41);
             else if (sceneFrame == 170)
             {
                 createEffect(10,GetColor(255,255,255),192.0,224.0);
-                enemies[boss].unknown44 = 3;
-                enemies[boss].unknown48 = 0;
-                enemies[boss].unknown52 = 0;
+                enemies[boss].bossMotion = 3;
+                enemies[boss].bossFrameTime = 0;
+                enemies[boss].bossFrame = 0;
             }
             else if (sceneFrame == 210)
             {
@@ -5301,13 +5301,13 @@ void updateSpecialStageScript()
     case 20:
         if (player.bombTimer != 0)
         {
-            bossState.specialStatus = 1;
-            bossState.specialEnabled = 0;
+            bossState.damageMode = 1;
+            bossState.showMarker = 0;
         }
         else
         {
-            bossState.specialStatus = 0;
-            bossState.specialEnabled = 1;
+            bossState.damageMode = 0;
+            bossState.showMarker = 1;
         }
         if (sceneFrame == 100)
         {
@@ -5841,13 +5841,13 @@ void updateSpecialStageScript()
     case 22:
         if (player.bombTimer != 0)
         {
-            bossState.specialStatus = 1;
-            bossState.specialEnabled = 0;
+            bossState.damageMode = 1;
+            bossState.showMarker = 0;
         }
         else
         {
-            bossState.specialStatus = 0;
-            bossState.specialEnabled = 1;
+            bossState.damageMode = 0;
+            bossState.showMarker = 1;
         }
         if (sceneFrame == 1)
         {
@@ -5898,7 +5898,7 @@ void updateSpecialStageScript()
         }
         else if (sceneFrame == 32)
         {
-            bossState.specialFlag = 0;
+            bossState.active = 0;
             bossState.introMode = 0;
             startScreenShake(10,8);
             for (int i=0; i<80; i++)

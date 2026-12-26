@@ -3,7 +3,7 @@
 void stageZeroMiddleEncounter()
 {
     int bulletIndex;
-    int boss=bossState.specialIndex;
+    int boss=bossState.enemyIndex;
     switch(sceneProgress)
     {
     case 0:
@@ -22,9 +22,9 @@ void stageZeroMiddleEncounter()
             sceneProgress=1;
             sceneFrame=0;
             createEffect(12,GetColor(0,255,0),192.0,80.0);
-            enemies[boss].unknown44=3;
-            enemies[boss].unknown48=0;
-            enemies[boss].unknown52=0;
+            enemies[boss].bossMotion=3;
+            enemies[boss].bossFrameTime=0;
+            enemies[boss].bossFrame=0;
         }
         break;
     case 1:
@@ -43,7 +43,7 @@ void stageZeroMiddleEncounter()
             scratchValues[2]=360.0/(scratchCounters[4]+1.0);
             scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0,0.0,0.0);
         }
-        else if(sceneFrame==40)enemies[boss].unknown44=0;
+        else if(sceneFrame==40)enemies[boss].bossMotion=0;
         break;
     case 2:
         if(difficulty<=1)
@@ -57,9 +57,9 @@ void stageZeroMiddleEncounter()
             else if(sceneFrame==40)
             {
                 createEffect(12,GetColor(0,255,0),192.0,80.0);
-                enemies[boss].unknown44=3;
-                enemies[boss].unknown48=0;
-                enemies[boss].unknown52=0;
+                enemies[boss].bossMotion=3;
+                enemies[boss].bossFrameTime=0;
+                enemies[boss].bossFrame=0;
             }
             else if(sceneFrame==80)
             {
@@ -70,7 +70,7 @@ void stageZeroMiddleEncounter()
                 scratchValues[0]=192.0;
                 scratchValues[1]=80.0;
                 scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0,0.0,0.0);
-                enemies[boss].unknown44=0;
+                enemies[boss].bossMotion=0;
             }
         }
         else if(sceneFrame<=32)
@@ -98,14 +98,14 @@ void stageZeroMiddleEncounter()
             else if(sceneFrame==20)
             {
                 createEffect(12,GetColor(0,255,0),192.0,70.0);
-                enemies[boss].unknown44=3;
-                enemies[boss].unknown48=0;
-                enemies[boss].unknown52=0;
+                enemies[boss].bossMotion=3;
+                enemies[boss].bossFrameTime=0;
+                enemies[boss].bossFrame=0;
             }
         }
         else
         {
-            if(sceneFrame==60)enemies[boss].unknown44=0;
+            if(sceneFrame==60)enemies[boss].bossMotion=0;
             int frame=sceneFrame%180;
             if(frame>=60 && frame<=86)
             {
@@ -212,10 +212,10 @@ void stageZeroLaterWaves()
                 enemies[enemy].maxHealth=40;
                 enemies[enemy].health=40;
                 enemies[enemy].update=18;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].x=-20.0;
                 enemies[enemy].y=70.0;
-                enemies[enemy].unknown72=4.0;
+                enemies[enemy].moveX=4.0;
                 enemies[enemy].count=-frame/2;
                 if(difficulty==0)enemies[enemy].counter[0]=frame<=20?1:0;
                 else if(difficulty==1)enemies[enemy].counter[0]=frame<=30?1:0;
@@ -231,10 +231,10 @@ void stageZeroLaterWaves()
                 enemies[enemy].maxHealth=40;
                 enemies[enemy].health=40;
                 enemies[enemy].update=18;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=404.0;
                 enemies[enemy].y=110.0;
-                enemies[enemy].unknown72=-4.0;
+                enemies[enemy].moveX=-4.0;
                 enemies[enemy].count=-(frame-40)/2;
                 if(difficulty==0)enemies[enemy].counter[0]=frame<=60?1:0;
                 else if(difficulty==1)enemies[enemy].counter[0]=frame<=70?1:0;
@@ -250,10 +250,10 @@ void stageZeroLaterWaves()
                 enemies[enemy].maxHealth=40;
                 enemies[enemy].health=40;
                 enemies[enemy].update=19;
-                enemies[enemy].unknown28=5;
+                enemies[enemy].dropCount=5;
                 enemies[enemy].x=-20.0;
                 enemies[enemy].y=30.0;
-                enemies[enemy].unknown72=4.0;
+                enemies[enemy].moveX=4.0;
                 enemies[enemy].count=0;
                 enemies[enemy].counter[1]=0;
             }
@@ -275,10 +275,10 @@ void stageZeroLaterWaves()
                 enemies[enemy].maxHealth=enemies[enemy].kind<=2?40:80;
                 enemies[enemy].health=enemies[enemy].maxHealth;
                 enemies[enemy].update=20;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=scratchCounters[8]==0?404:-20;
                 enemies[enemy].y=sceneFrame%28*9+30;
-                enemies[enemy].unknown72=scratchCounters[8]==0?-3:3;
+                enemies[enemy].moveX=scratchCounters[8]==0?-3:3;
                 enemies[enemy].count=0;
                 scratchCounters[9]++;
                 if(scratchCounters[9]==5)scratchCounters[9]=0;
@@ -297,7 +297,7 @@ void stageZeroLaterWaves()
                 enemies[enemy].maxHealth=4000;
                 enemies[enemy].health=4000;
                 enemies[enemy].update=21;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-30.0;
                 enemies[enemy].count=0;

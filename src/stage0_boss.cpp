@@ -4,7 +4,7 @@ void stageZeroFinalEncounter()
 {
     int i,index,patternFrame,bulletMode;
     double bulletSpeed;
-    int bossSlot=bossState.specialIndex;
+    int bossSlot=bossState.enemyIndex;
     switch(sceneProgress)
     {
     case 0:
@@ -19,9 +19,9 @@ void stageZeroFinalEncounter()
             else if(sceneFrame==12)
             {
                 createEffect(12,GetColor(0,255,0),enemies[bossSlot].x,enemies[bossSlot].y);
-                enemies[bossSlot].unknown44=3;
-                enemies[bossSlot].unknown48=0;
-                enemies[bossSlot].unknown52=0;
+                enemies[bossSlot].bossMotion=3;
+                enemies[bossSlot].bossFrameTime=0;
+                enemies[bossSlot].bossFrame=0;
             }
             else if(sceneFrame==33)
             {
@@ -30,7 +30,7 @@ void stageZeroFinalEncounter()
                 beginBossPhase(0,30,sceneMultiplier*11000,-10);
                 enemies[bossSlot].update=14;
                 enemies[bossSlot].count=40;
-                enemies[bossSlot].unknown44=0;
+                enemies[bossSlot].bossMotion=0;
             }
             break;
         }
@@ -245,9 +245,9 @@ void stageZeroFinalEncounter()
             else if(sceneFrame==60)
             {
                 createEffect(12,GetColor(0,255,0),192.0,140.0);
-                enemies[bossSlot].unknown44=3;
-                enemies[bossSlot].unknown48=0;
-                enemies[bossSlot].unknown52=0;
+                enemies[bossSlot].bossMotion=3;
+                enemies[bossSlot].bossFrameTime=0;
+                enemies[bossSlot].bossFrame=0;
             }
             else if(sceneFrame==100)
             {
@@ -259,7 +259,7 @@ void stageZeroFinalEncounter()
                 enemies[bossSlot].update=14;
                 enemies[bossSlot].value[0]=enemies[bossSlot].x;
                 enemies[bossSlot].value[1]=enemies[bossSlot].y;
-                enemies[bossSlot].unknown44=0;
+                enemies[bossSlot].bossMotion=0;
             }
             break;
         }

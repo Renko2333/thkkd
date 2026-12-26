@@ -9,7 +9,7 @@ void stageSixLaterWaves()
             enemies[n].kind=5;
             enemies[n].maxHealth=sceneMultiplier*3000;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=8;
+            enemies[n].dropCount=8;
             enemies[n].update=125;
             enemies[n].x=-30.0;
             enemies[n].y=100.0;
@@ -25,7 +25,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*10;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=126;
                 enemies[n].x=cos(scratchValues[0])*30.0+434.0;
                 enemies[n].y=432.0;
@@ -39,7 +39,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=4;
                 enemies[n].maxHealth=sceneMultiplier*2300;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=127;
                 enemies[n].x=-30.0;
                 enemies[n].y=20.0;
@@ -52,7 +52,7 @@ void stageSixLaterWaves()
             enemies[n].kind=5;
             enemies[n].maxHealth=sceneMultiplier*4000;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=128;
             enemies[n].x=414.0;
             enemies[n].y=10.0;
@@ -86,7 +86,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*80;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=129;
                 enemies[n].x=nextSequenceValue(100.0)*0.1+(-30.0);
                 enemies[n].y=nextSequenceValue(300.0)*0.1+(-20.0);
@@ -101,7 +101,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=sceneMultiplier*80;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=130;
                 enemies[n].x=414.0-nextSequenceValue(100.0)*0.1;
                 enemies[n].y=nextSequenceValue(300.0)*0.1+70.0;
@@ -116,7 +116,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=sceneFrame%16!=0;
                 enemies[n].maxHealth=sceneMultiplier*100;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=131;
                 enemies[n].x=nextSequenceValue(500.0)*0.1+192.0-25.0;
                 enemies[n].y=-20.0;
@@ -132,7 +132,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=sceneMultiplier*100;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=132;
                 enemies[n].x=192.0;
                 enemies[n].y=-20.0;
@@ -146,7 +146,7 @@ void stageSixLaterWaves()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=sceneMultiplier*100;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=132;
                 enemies[n].x=192.0;
                 enemies[n].y=-20.0;
@@ -161,7 +161,7 @@ void stageSixLaterWaves()
             enemies[n].kind=5;
             enemies[n].maxHealth=sceneMultiplier*5000;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=133;
             enemies[n].x=192.0;
             enemies[n].y=-30.0;
@@ -178,7 +178,7 @@ void stageSixLaterWaves()
             enemies[n].kind=5;
             enemies[n].maxHealth=sceneMultiplier*10000;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=134;
             enemies[n].x=192.0;
             enemies[n].y=-30.0;

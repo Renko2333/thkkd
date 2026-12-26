@@ -57,7 +57,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -71,7 +71,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -151,7 +151,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -165,7 +165,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -231,7 +231,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -245,7 +245,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -313,7 +313,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
@@ -326,7 +326,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.specialCounter==2)
+                if(bossState.phase==2)
                 {
                     if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;

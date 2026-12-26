@@ -7,7 +7,7 @@ void stageFourMiddleEncounter()
     backgroundValues[4]=sin(backgroundValues[2])*60.0;
     backgroundValues[5]=cos(backgroundValues[0])*backgroundValues[4]+192.0;
     backgroundValues[6]=sin(backgroundValues[0])*backgroundValues[4]+224.0;
-    int boss=bossState.specialIndex;
+    int boss=bossState.enemyIndex;
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
@@ -16,19 +16,19 @@ void stageFourMiddleEncounter()
             enemies[boss].x=backgroundValues[5];
             enemies[boss].y=backgroundValues[6];
             enemies[boss].counter[0]=0;
-            bossState.specialDisplayValue=0;
+            bossState.alpha=0;
         }
         else if(sceneFrame==200) initializeDialogue(9);
-        if(bossState.specialDisplayValue<=254) bossState.specialDisplayValue++;
+        if(bossState.alpha<=254) bossState.alpha++;
         break;
     case 1:
         if(sceneFrame==1) beginBossIntro();
         else if(sceneFrame==41) {
             createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
-            bossState.specialDisplayValue=255;
-            enemies[boss].unknown44=3;
-            enemies[boss].unknown48=0;
-            enemies[boss].unknown52=0;
+            bossState.alpha=255;
+            enemies[boss].bossMotion=3;
+            enemies[boss].bossFrameTime=0;
+            enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==81) {
             beginBossPhase(0,30,sceneMultiplier*12000,-10);
@@ -74,7 +74,7 @@ void stageFourMiddleEncounter()
         if(sceneFrame>=2) {
             enemies[boss].value[2]-=0.4;
             enemies[boss].value[3]-=0.4;
-            bossState.specialDisplayValue-=2;
+            bossState.alpha-=2;
         }
         break;
     }
@@ -106,7 +106,7 @@ void stageFourLaterWaves()
                     enemies[n].kind=1;
                     enemies[n].maxHealth=100+difficulty*20;
                     enemies[n].health=enemies[n].maxHealth;
-                    enemies[n].unknown28=1;
+                    enemies[n].dropCount=1;
                     enemies[n].update=87;
                     angle=i*(3.1415926535898*2/3)+scratchValues[0];
                     enemies[n].x=cos(angle)*32.0+backgroundValues[5];
@@ -127,7 +127,7 @@ void stageFourLaterWaves()
                     enemies[n].kind=2;
                     enemies[n].maxHealth=100+difficulty*20;
                     enemies[n].health=enemies[n].maxHealth;
-                    enemies[n].unknown28=1;
+                    enemies[n].dropCount=1;
                     enemies[n].update=88;
                     angle=i*(3.1415926535898*2/3)+scratchValues[0];
                     enemies[n].x=cos(angle)*32.0+backgroundValues[5];
@@ -146,7 +146,7 @@ void stageFourLaterWaves()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=80+difficulty*20;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=89;
                 enemies[n].value[0]=scratchValues[2];
                 enemies[n].value[1]=420.0;

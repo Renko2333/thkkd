@@ -13,7 +13,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=i%3;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=60;
                 enemies[enemy].x=-30.0;
                 enemies[enemy].y=80.0;
@@ -34,7 +34,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=i%3;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=60;
                 enemies[enemy].x=414.0;
                 enemies[enemy].y=150.0;
@@ -54,7 +54,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=5;
                 enemies[enemy].maxHealth=10000;
                 enemies[enemy].health=10000;
-                enemies[enemy].unknown28=1;
+                enemies[enemy].dropCount=1;
                 enemies[enemy].update=61;
                 enemies[enemy].value[0]=192.0;
                 enemies[enemy].value[1]=-160.0;
@@ -74,7 +74,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=0;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=62;
                 enemies[enemy].value[0]=-30.0;
                 enemies[enemy].value[1]=sceneFrame*0.3;
@@ -97,7 +97,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=130;
                 enemies[enemy].health=130;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=63;
                 enemies[enemy].x=40.0;
                 enemies[enemy].y=-30.0;
@@ -107,7 +107,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=130;
                 enemies[enemy].health=130;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=63;
                 enemies[enemy].x=222.0;
                 enemies[enemy].y=-30.0;
@@ -125,7 +125,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=130;
                 enemies[enemy].health=130;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=63;
                 enemies[enemy].x=344.0;
                 enemies[enemy].y=-30.0;
@@ -135,7 +135,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=130;
                 enemies[enemy].health=130;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=63;
                 enemies[enemy].x=162.0;
                 enemies[enemy].y=-30.0;
@@ -149,7 +149,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=2;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=64;
                 enemies[enemy].x=-30.0;
                 enemies[enemy].y=30.0;
@@ -163,7 +163,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=2;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=64;
                 enemies[enemy].x=414.0;
                 enemies[enemy].y=30.0;
@@ -187,7 +187,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=0;
                 enemies[enemy].maxHealth=99999999;
                 enemies[enemy].health=99999999;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=65;
                 enemies[enemy].x=nextSequenceValue(100.0)+30.0;
                 enemies[enemy].y=-30.0;
@@ -204,7 +204,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=1;
                 enemies[enemy].maxHealth=99999999;
                 enemies[enemy].health=99999999;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=65;
                 enemies[enemy].x=354.0-nextSequenceValue(100.0);
                 enemies[enemy].y=-30.0;
@@ -221,7 +221,7 @@ void stageThreeOpening()
                 enemies[enemy].kind=2;
                 enemies[enemy].maxHealth=99999999;
                 enemies[enemy].health=99999999;
-                enemies[enemy].unknown28=2;
+                enemies[enemy].dropCount=2;
                 enemies[enemy].update=65;
                 enemies[enemy].x=nextSequenceValue(100.0)+142.0;
                 enemies[enemy].y=-30.0;
@@ -239,7 +239,7 @@ void stageThreeOpening()
             enemies[enemy].kind=5;
             enemies[enemy].maxHealth=9000;
             enemies[enemy].health=9000;
-            enemies[enemy].unknown28=1;
+            enemies[enemy].dropCount=1;
             enemies[enemy].update=66;
             enemies[enemy].x=192.0;
             enemies[enemy].y=-30.0;
@@ -258,7 +258,7 @@ void stageThreeOpening()
             enemies[enemy].kind=5;
             enemies[enemy].maxHealth=9000;
             enemies[enemy].health=9000;
-            enemies[enemy].unknown28=1;
+            enemies[enemy].dropCount=1;
             enemies[enemy].update=67;
             enemies[enemy].x=-30.0;
             enemies[enemy].y=50.0;

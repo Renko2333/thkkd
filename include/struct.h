@@ -62,17 +62,19 @@ struct CharacterPortrait {
 struct ShotChoice { double position,targetPosition,alpha,targetAlpha; };
 
 struct Player {
-    int state,stateFrame,power,unknown12,score,lives,bombs,fieldMeterPosition,fieldMeterLength,continueCount,invulnerabilityTimer,bombTimer;
-    double bombNameX,bombNameY;
+    int state, stateFrame, power, unknown12;
+    int score, lives, bombs;
+    int fieldMeterPosition, fieldMeterLength;
+    int continueCount, invulnerabilityTimer, bombTimer;
+    double bombNameX, bombNameY;
     char bombName[72];
     int animationIndex;
-    unsigned char unrecovered140[4];
-    double x,y;
-    int shotFrame,animationFrame;
-    int graze,unknown172;
-    double fastSpeed,fastDiagonalSpeed,slowSpeed,slowDiagonalSpeed;
-    double itemDistance,optionRate;
-    int optionPeriod,initialResource,clearBonusFrame,clearBonus;
+    double x, y;
+    int shotFrame, animationFrame;
+    int graze;
+    double fastSpeed, fastDiagonalSpeed, slowSpeed, slowDiagonalSpeed;
+    double itemDistance, hitRadius;
+    int grazeInterval, initialMeterLength, clearBonusFrame, clearBonus;
 };
 
 struct Option {
@@ -106,23 +108,23 @@ struct Enemy
     int kind;
     int update;
     int count;
-    int unknown16;
+    int direction;
     int health;
     int maxHealth;
-    int unknown28;
-    int unknown32;
+    int dropCount;
+    int spriteFrame;
     int serial;
-    int unknown40;
-    int unknown44;
-    int unknown48;
-    int unknown52;
+    int noContact;
+    int bossMotion;
+    int bossFrameTime;
+    int bossFrame;
     double x;
     double y;
-    double unknown72;
-    double unknown80;
+    double moveX;
+    double moveY;
     unsigned char unrecovered88to111[24];
-    double unknown112;
-    double unknown120;
+    double lastDrawX;
+    double lastMoveX;
     int counter[10];
     double value[10];
 };
@@ -134,7 +136,7 @@ struct Bullet
     int update;
     int count;
     int lifecycleCount;
-    int unknown20;
+    int grazeTimer;
     int red;
     int green;
     int blue;
@@ -142,15 +144,15 @@ struct Bullet
     int blendMode;
     int blendParam;
     int clearProtection;
-    int unknown56;
-    int unknown60;
+    int slot;
+    int noCollision;
     double x;
     double y;
     double moveX;
     double moveY;
     double angle;
     double speed;
-    double unknown112;
+    double scale;
     int counter[10];
     double value[10];
 };
@@ -198,7 +200,7 @@ struct Effect {
 
 struct BombEffect
 {
-    int active, stripeColumn, stripeRow, unknown12;
+    int active, stripeColumn, stripeRow;
     double x,y, scaleOrAngle, radiusOrScale, unknown48, brightnessGreen, alpha, angle, commonScale;
     double centerX,centerY;
     unsigned char unresolved104to111[8];
@@ -214,17 +216,17 @@ struct ScreenShakeState {
 };
 
 struct BossPhaseState {
-    int specialIndex;
-    int specialData;
-    int specialFlag;
+    int enemyIndex;
+    int portraitGraph;
+    int active;
     unsigned char unrecovered12[4];
-    int specialKind;
+    int kind;
     unsigned char unrecovered20[4];
-    int specialEnabled;
-    int specialDisplayValue;
-    int specialStatus;
+    int showMarker;
+    int alpha;
+    int damageMode;
     unsigned char unrecovered36[52];
-    int specialCounter;
+    int phase;
     int phaseMiss;
     int phaseBomb;
     int phaseSeconds;
@@ -241,7 +243,6 @@ struct BossPhaseState {
     int introMode;
     int effectMode;
     int introVariant;
-    unsigned char unrecovered260[4];
     double introPercent;
     double introOffset;
     double introAngle;
@@ -255,7 +256,7 @@ struct BossPhaseState {
     int phaseResultTimer;
     int bonus;
     int bonusDecay;
-    int specialLevel;
+    int spellsLeft;
     int spellRecordIndex;
     unsigned char unrecovered360[80];
 };

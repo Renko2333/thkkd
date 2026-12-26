@@ -68,10 +68,10 @@ void resetStage(int keepStage)
     player.y = 384.0;
     setMovementScale(1.0);
     player.itemDistance = selectCharacter(48, 96, 48);
-    player.optionRate = selectCharacter(0.1, 0.2, 0.2);
-    player.optionPeriod = selectDifficulty(6, 8, 10, 12, 10, 12);
-    player.initialResource = selectDifficulty(32, 0, -32, -64, -32, -64) + 128;
-    player.fieldMeterLength = player.initialResource;
+    player.hitRadius = selectCharacter(0.1, 0.2, 0.2);
+    player.grazeInterval = selectDifficulty(6, 8, 10, 12, 10, 12);
+    player.initialMeterLength = selectDifficulty(32, 0, -32, -64, -32, -64) + 128;
+    player.fieldMeterLength = player.initialMeterLength;
     if (practiceMode != 0) {
         player.lives = 8;
         player.bombs = 8;

@@ -105,7 +105,7 @@ void updatePlayerLife()
                 if(player.bombs<=1) player.bombs=2;
                 player.x=192.0;
                 player.y=480.0;
-                if(sceneMode==5 && subMode==3 && sceneProgress==11 && bossState.specialCounter==2)
+                if(sceneMode==5 && subMode==3 && sceneProgress==11 && bossState.phase==2)
                     bubbles[0].targetRadius=50.0;
             }
         }

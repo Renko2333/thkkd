@@ -2,7 +2,7 @@
 
 void stageFiveMiddleEncounter()
 {
-    int enemy=bossState.specialIndex;
+    int enemy=bossState.enemyIndex;
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
@@ -17,7 +17,7 @@ void stageFiveMiddleEncounter()
                 enemies[enemy].y=-20.0;
                 enemies[enemy].value[0]=192.0;
                 enemies[enemy].value[1]=150.0;
-                bossState.specialDisplayValue=0;
+                bossState.alpha=0;
                 beginBossIntro();
             }
         }
@@ -38,9 +38,9 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==100) {
                 createEffect(12,GetColor(255,0,128),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].unknown44=3;
-                enemies[enemy].unknown48=0;
-                enemies[enemy].unknown52=0;
+                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossFrameTime=0;
+                enemies[enemy].bossFrame=0;
             }
             else if(sceneFrame==140) {
                 enemies[enemy].update=106;
@@ -65,9 +65,9 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==120) {
                 createEffect(12,GetColor(0,0,255),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].unknown44=3;
-                enemies[enemy].unknown48=0;
-                enemies[enemy].unknown52=0;
+                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossFrameTime=0;
+                enemies[enemy].bossFrame=0;
             }
             else if(sceneFrame==140) {
                 enemies[enemy].count=0;
@@ -93,9 +93,9 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==100) {
                 createEffect(12,GetColor(255,0,255),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].unknown44=3;
-                enemies[enemy].unknown48=0;
-                enemies[enemy].unknown52=0;
+                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossFrameTime=0;
+                enemies[enemy].bossFrame=0;
             }
             else if(sceneFrame==140) {
                 int bullet=allocateProjectile(18,2,255,255,255,0,255,1,41);
@@ -167,10 +167,10 @@ void stageFiveMiddleEncounter()
             bubbles[0].rangeMarker=0;
             bubbles[0].counter[0]=0;
             bubbles[0].value[0]=30.0;
-            enemies[enemy].unknown44=3;
-            enemies[enemy].unknown48=0;
-            enemies[enemy].unknown52=0;
-            bossState.specialStatus=2;
+            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossFrameTime=0;
+            enemies[enemy].bossFrame=0;
+            bossState.damageMode=2;
         }
         if(bubbles[0].targetRadius+1.0>bubbles[0].radius && markBubblesContainingPlayer()!=0) {
             sceneProgress++;
@@ -194,15 +194,15 @@ void stageFiveMiddleEncounter()
             enemies[enemy].value[2]=1.9;
             enemies[enemy].value[3]=selectDifficulty(1.4,1.4,-1.4,-1.4,0.0,0.0);
             enemies[enemy].value[4]=selectDifficulty(64,64,64,64,0,0);
-            enemies[enemy].unknown40=1;
+            enemies[enemy].noContact=1;
             scratchCounters[0]=selectDifficulty(0,0,0,5,0,0);
             scratchCounters[1]=selectDifficulty(22,16,16,15,0,0);
             scratchValues[0]=selectCharacter(1.0,0.5,0.5);
             scratchValues[1]=selectCharacter(0.5,0.5,1.0);
             scratchValues[2]=selectCharacter(0.5,1.0,0.5);
-            enemies[enemy].unknown44=4;
-            enemies[enemy].unknown48=0;
-            enemies[enemy].unknown52=0;
+            enemies[enemy].bossMotion=4;
+            enemies[enemy].bossFrameTime=0;
+            enemies[enemy].bossFrame=0;
         }
         enemies[enemy].value[0]+=enemies[enemy].value[2];
         enemies[enemy].value[1]+=enemies[enemy].value[3];

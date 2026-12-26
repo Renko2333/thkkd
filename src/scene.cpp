@@ -3,12 +3,12 @@
 void updateBossEffects()
 {
     if (bossState.effectMode == 2) {
-        approachValue(&bossState.effectX,enemies[bossState.specialIndex].x,20.0);
-        approachValue(&bossState.effectY,enemies[bossState.specialIndex].y,20.0);
+        approachValue(&bossState.effectX,enemies[bossState.enemyIndex].x,20.0);
+        approachValue(&bossState.effectY,enemies[bossState.enemyIndex].y,20.0);
         bossState.effectScale -= bossState.effectDecay;
     } else if (bossState.effectMode == 1) {
-        approachValue(&bossState.effectX,enemies[bossState.specialIndex].x,20.0);
-        approachValue(&bossState.effectY,enemies[bossState.specialIndex].y,20.0);
+        approachValue(&bossState.effectX,enemies[bossState.enemyIndex].x,20.0);
+        approachValue(&bossState.effectY,enemies[bossState.enemyIndex].y,20.0);
         approachValue(&bossState.effectScale,1.01,24.0);
         if (bossState.effectScale >= 1.0) {
             bossState.effectMode = 2;
@@ -247,7 +247,7 @@ void updateScenery()
         }
         break;
     case 3:
-        if(bossState.specialCounter==2) {
+        if(bossState.phase==2) {
             backgroundValues[1]+=0.0065;
             backgroundValues[2]=sin(backgroundValues[1])*192.0;
         } else if(subMode==0 && sceneFrame>=450 && sceneFrame<=949) {
@@ -260,7 +260,7 @@ void updateScenery()
         setFieldViewport(backgroundValues[5],backgroundValues[6]);
         break;
     case 5:
-        if(bossState.specialCounter==2) {
+        if(bossState.phase==2) {
             if(sceneProgress==1) {
                 backgroundValues[5]+=0.0065;
                 backgroundValues[6]=sin(backgroundValues[5])*192.0;
@@ -274,7 +274,7 @@ void updateScenery()
         }
         break;
     case 6:
-        if(bossState.specialCounter==2) {
+        if(bossState.phase==2) {
             backgroundValues[4]-=0.002;
             backgroundValues[2]=cos(backgroundValues[4])*500.0+192.0-1075.0;
             backgroundValues[3]=sin(backgroundValues[4])*500.0+224.0-1075.0;
@@ -625,7 +625,7 @@ void drawBackgroundOverlay()
     }
     if(bossState.introMode==2) {
         if(bossState.introVariant==0)
-            drawFieldRotaGraph(enemies[bossState.specialIndex].x,enemies[bossState.specialIndex].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+            drawFieldRotaGraph(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
         else {
             for(int i=2;i<=4;i++) {
                 if(enemies[scratchCounters[i]].active==1)
@@ -634,7 +634,7 @@ void drawBackgroundOverlay()
         }
     } else if(bossState.introMode==1) {
         if(bossState.introVariant==0)
-            drawFieldRotaGraph(enemies[bossState.specialIndex].x,enemies[bossState.specialIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+            drawFieldRotaGraph(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
         else {
             drawFieldRotaGraph(enemies[scratchCounters[2]].x,enemies[scratchCounters[2]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
             drawFieldRotaGraph(enemies[scratchCounters[3]].x,enemies[scratchCounters[3]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
@@ -643,7 +643,7 @@ void drawBackgroundOverlay()
     } else if(bossState.introMode==4) {
         drawFieldRotaGraph(scratchValues[0],scratchValues[1],1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
     } else if(bossState.introMode==3) {
-        drawFieldRotaGraph(enemies[bossState.specialIndex].x,enemies[bossState.specialIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+        drawFieldRotaGraph(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
     }
     SetDrawBlendMode(0,255);
 }
@@ -680,7 +680,7 @@ void drawScenery()
     if(saveData.showBackground!=0)
     {
         SetDrawArea((int)shakeState.screenOffsetX+32,(int)shakeState.screenOffsetY+16,(int)shakeState.screenOffsetX+416,(int)shakeState.screenOffsetY+464);
-        if(bossState.specialCounter==2 || sceneMode==7)
+        if(bossState.phase==2 || sceneMode==7)
         {
             switch(sceneMode)
             {

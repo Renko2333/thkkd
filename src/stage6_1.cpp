@@ -10,12 +10,12 @@ void stageSixOpening()
             enemies[n].kind=4;
             enemies[n].maxHealth=8500;
             enemies[n].health=8500;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=118;
             enemies[n].x=192.0;
             enemies[n].y=-20.0;
-            enemies[n].unknown72=192.0;
-            enemies[n].unknown80=100.0;
+            enemies[n].moveX=192.0;
+            enemies[n].moveY=100.0;
             scratchCounters[2]=n;
         }
         int rightIndex=allocateBasicEnemy();
@@ -23,12 +23,12 @@ void stageSixOpening()
             enemies[rightIndex].kind=3;
             enemies[rightIndex].maxHealth=8500;
             enemies[rightIndex].health=8500;
-            enemies[rightIndex].unknown28=1;
+            enemies[rightIndex].dropCount=1;
             enemies[rightIndex].update=118;
             enemies[rightIndex].x=404.0;
             enemies[rightIndex].y=60.0;
-            enemies[rightIndex].unknown72=252.0;
-            enemies[rightIndex].unknown80=140.0;
+            enemies[rightIndex].moveX=252.0;
+            enemies[rightIndex].moveY=140.0;
             scratchCounters[3]=rightIndex;
         }
         int leftIndex=allocateBasicEnemy();
@@ -36,12 +36,12 @@ void stageSixOpening()
             enemies[leftIndex].kind=3;
             enemies[leftIndex].maxHealth=8500;
             enemies[leftIndex].health=8500;
-            enemies[leftIndex].unknown28=1;
+            enemies[leftIndex].dropCount=1;
             enemies[leftIndex].update=118;
             enemies[leftIndex].x=-20.0;
             enemies[leftIndex].y=60.0;
-            enemies[leftIndex].unknown72=132.0;
-            enemies[leftIndex].unknown80=140.0;
+            enemies[leftIndex].moveX=132.0;
+            enemies[leftIndex].moveY=140.0;
             scratchCounters[4]=leftIndex;
         }
     }
@@ -91,7 +91,7 @@ void stageSixOpening()
                 enemies[n].kind=3;
                 enemies[n].maxHealth=sceneMultiplier*300;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=119;
                 enemies[n].x=cos(scratchValues[0])*80.0+272.0;
                 enemies[n].y=-20.0;
@@ -105,7 +105,7 @@ void stageSixOpening()
                 enemies[n].kind=4;
                 enemies[n].maxHealth=sceneMultiplier*300;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=119;
                 enemies[n].x=cos(scratchValues[0])*80.0+112.0;
                 enemies[n].y=-20.0;
@@ -149,7 +149,7 @@ void stageSixOpening()
             enemies[n].kind=0;
             enemies[n].maxHealth=sceneMultiplier*2400;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=8;
+            enemies[n].dropCount=8;
             enemies[n].update=120;
             enemies[n].x=414.0;
             enemies[n].y=10.0;
@@ -167,7 +167,7 @@ void stageSixOpening()
             enemies[n].kind=1;
             enemies[n].maxHealth=sceneMultiplier*2400;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=8;
+            enemies[n].dropCount=8;
             enemies[n].update=121;
             enemies[n].x=-30.0;
             enemies[n].y=10.0;
@@ -187,7 +187,7 @@ void stageSixOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*400;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=4;
+                enemies[n].dropCount=4;
                 enemies[n].update=120;
                 enemies[n].x=414.0;
                 enemies[n].y=10.0;
@@ -203,7 +203,7 @@ void stageSixOpening()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=sceneMultiplier*400;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=4;
+                enemies[n].dropCount=4;
                 enemies[n].update=121;
                 enemies[n].x=-30.0;
                 enemies[n].y=10.0;
@@ -225,7 +225,7 @@ void stageSixOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=3.1415926535898;
                 enemies[n].value[1]=-0.015;
@@ -243,7 +243,7 @@ void stageSixOpening()
                 enemies[n].kind=2;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=3.1415926535898;
                 enemies[n].value[1]=-0.015;
@@ -264,7 +264,7 @@ void stageSixOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=3.1415926535898*3/2;
                 enemies[n].value[1]=-0.015;
@@ -282,7 +282,7 @@ void stageSixOpening()
                 enemies[n].kind=2;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=3.1415926535898*3/2;
                 enemies[n].value[1]=-0.015;
@@ -303,7 +303,7 @@ void stageSixOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=0.0;
                 enemies[n].value[1]=-0.015;
@@ -321,7 +321,7 @@ void stageSixOpening()
                 enemies[n].kind=2;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=0.0;
                 enemies[n].value[1]=-0.015;
@@ -342,7 +342,7 @@ void stageSixOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=3.1415926535898/2;
                 enemies[n].value[1]=-0.015;
@@ -360,7 +360,7 @@ void stageSixOpening()
                 enemies[n].kind=2;
                 enemies[n].maxHealth=sceneMultiplier*150;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=2;
+                enemies[n].dropCount=2;
                 enemies[n].update=122;
                 enemies[n].value[0]=3.1415926535898/2;
                 enemies[n].value[1]=-0.015;
@@ -380,7 +380,7 @@ void stageSixOpening()
             enemies[n].kind=5;
             enemies[n].maxHealth=sceneMultiplier*5000;
             enemies[n].health=enemies[n].maxHealth;
-            enemies[n].unknown28=1;
+            enemies[n].dropCount=1;
             enemies[n].update=123;
             enemies[n].x=224.0;
             enemies[n].y=-40.0;
@@ -395,7 +395,7 @@ void stageSixOpening()
                 enemies[n].kind=0;
                 enemies[n].maxHealth=sceneMultiplier*100;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=124;
                 enemies[n].x=404.0;
                 enemies[n].y=0.0;
@@ -409,7 +409,7 @@ void stageSixOpening()
                 enemies[n].kind=1;
                 enemies[n].maxHealth=sceneMultiplier*100;
                 enemies[n].health=enemies[n].maxHealth;
-                enemies[n].unknown28=1;
+                enemies[n].dropCount=1;
                 enemies[n].update=124;
                 enemies[n].x=-20.0;
                 enemies[n].y=0.0;
