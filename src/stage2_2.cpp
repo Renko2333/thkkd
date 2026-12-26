@@ -63,7 +63,7 @@ void stageTwoMiddleEncounter()
         }
         break;
     case 4:
-        if(sceneFrame==32)removeBoss(1);
+        if(sceneFrame==32)removeBoss(BOSS_DEFEAT);
         else if(sceneFrame==64)
         {
             subMode++;

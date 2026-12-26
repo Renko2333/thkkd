@@ -24,7 +24,7 @@ void stageThreeFinalEncounter()
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[enemy].x,enemies[enemy].y);
         else if(sceneFrame==61) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
         }
@@ -47,7 +47,7 @@ void stageThreeFinalEncounter()
         }
         else if(sceneFrame==21) {
             enemies[enemy].update=77;
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
             int index;
@@ -148,7 +148,7 @@ void stageThreeFinalEncounter()
         }
         else if(sceneFrame==61) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
         }
@@ -168,7 +168,7 @@ void stageThreeFinalEncounter()
         }
         else if(sceneFrame==161) {
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
         }
@@ -183,7 +183,7 @@ void stageThreeFinalEncounter()
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[enemy].x,enemies[enemy].y);
         else if(sceneFrame==81) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
             enemies[enemy].update=ENEMY_HOLD;
@@ -299,7 +299,7 @@ void stageThreeFinalEncounter()
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[enemy].x,enemies[enemy].y);
         else if(sceneFrame==61) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
         }
@@ -336,7 +336,7 @@ void stageThreeFinalEncounter()
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[enemy].x,enemies[enemy].y);
         else if(sceneFrame==81) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
             enemies[enemy].update=78;
@@ -416,7 +416,7 @@ void stageThreeFinalEncounter()
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=50.0;
                 createEffect(12,GetColor(scratchCounters[0],scratchCounters[1],scratchCounters[2]),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossMotion=BOSS_ATTACK;
                 enemies[enemy].bossFrameTime=0;
                 enemies[enemy].bossFrame=0;
             }
@@ -520,7 +520,7 @@ void stageThreeFinalEncounter()
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=170.0;
                 createEffect(12,GetColor(scratchCounters[0],scratchCounters[1],scratchCounters[2]),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossMotion=BOSS_ATTACK;
                 enemies[enemy].bossFrameTime=0;
                 enemies[enemy].bossFrame=0;
             }
@@ -697,7 +697,7 @@ void stageThreeFinalEncounter()
                 enemies[enemy].value[1]=100.0;
             }
             else if(sceneFrame==60) {
-                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossMotion=BOSS_ATTACK;
                 enemies[enemy].bossFrameTime=0;
                 enemies[enemy].bossFrame=0;
             }
@@ -783,7 +783,7 @@ void stageThreeFinalEncounter()
         }
         break;
     case 9:
-        if(sceneFrame==32) removeBoss(0);
+        if(sceneFrame==32) removeBoss(BOSS_DEFEAT_COLLECT);
         else if(sceneFrame==196) initializeDialogue(8);
         break;
     case 10:

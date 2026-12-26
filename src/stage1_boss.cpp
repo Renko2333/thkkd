@@ -108,7 +108,7 @@ void stageOneFinalEncounter()
                 enemies[enemy].counter[0]=0;
                 enemies[enemy].counter[1]=selectDifficulty(40,90,20,20);
                 enemies[enemy].value[0]=-PI/2;
-                // Original writes across this 10-double region into following physical record.
+                // Bubble Ring's target runs past the end of value[].
                 enemies[enemy].value[10]=242.0;
                 enemies[enemy].value[11]=140.0;
             }
@@ -150,7 +150,7 @@ void stageOneFinalEncounter()
         }
         break;
     case 6:
-        if(sceneFrame==32) removeBoss(0);
+        if(sceneFrame==32) removeBoss(BOSS_DEFEAT_COLLECT);
         else if(sceneFrame==196) initializeDialogue(3);
         break;
     case 7:

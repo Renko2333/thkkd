@@ -22,7 +22,7 @@ void stageZeroMiddleEncounter()
             sceneProgress=1;
             sceneFrame=0;
             createEffect(12,GetColor(0,255,0),192.0,80.0);
-            enemies[boss].bossMotion=3;
+            enemies[boss].bossMotion=BOSS_ATTACK;
             enemies[boss].bossFrameTime=0;
             enemies[boss].bossFrame=0;
         }
@@ -43,7 +43,7 @@ void stageZeroMiddleEncounter()
             scratchValues[2]=360.0/(scratchCounters[4]+1.0);
             scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0);
         }
-        else if(sceneFrame==40)enemies[boss].bossMotion=0;
+        else if(sceneFrame==40)enemies[boss].bossMotion=BOSS_IDLE;
         break;
     case 2:
         if(difficulty<=1)
@@ -57,7 +57,7 @@ void stageZeroMiddleEncounter()
             else if(sceneFrame==40)
             {
                 createEffect(12,GetColor(0,255,0),192.0,80.0);
-                enemies[boss].bossMotion=3;
+                enemies[boss].bossMotion=BOSS_ATTACK;
                 enemies[boss].bossFrameTime=0;
                 enemies[boss].bossFrame=0;
             }
@@ -70,7 +70,7 @@ void stageZeroMiddleEncounter()
                 scratchValues[0]=192.0;
                 scratchValues[1]=80.0;
                 scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0);
-                enemies[boss].bossMotion=0;
+                enemies[boss].bossMotion=BOSS_IDLE;
             }
         }
         else if(sceneFrame<=32)
@@ -98,14 +98,14 @@ void stageZeroMiddleEncounter()
             else if(sceneFrame==20)
             {
                 createEffect(12,GetColor(0,255,0),192.0,70.0);
-                enemies[boss].bossMotion=3;
+                enemies[boss].bossMotion=BOSS_ATTACK;
                 enemies[boss].bossFrameTime=0;
                 enemies[boss].bossFrame=0;
             }
         }
         else
         {
-            if(sceneFrame==60)enemies[boss].bossMotion=0;
+            if(sceneFrame==60)enemies[boss].bossMotion=BOSS_IDLE;
             int frame=sceneFrame%180;
             if(frame>=60 && frame<=86)
             {
@@ -186,7 +186,7 @@ void stageZeroMiddleEncounter()
             enemies[boss].count=0;
             enemies[boss].update=17;
         }
-        else if(sceneFrame==114)removeBoss(2);
+        else if(sceneFrame==114)removeBoss(BOSS_RETREAT);
         else if(sceneFrame==128)
         {
             subMode++;

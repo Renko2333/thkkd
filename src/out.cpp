@@ -67,9 +67,9 @@ void checkEnemyDeath(int index)
                 enemies[scratchCounters[2]].noContact = 1;
                 enemies[scratchCounters[3]].noContact = 1;
                 enemies[scratchCounters[4]].noContact = 1;
-                enemies[scratchCounters[2]].bossMotion = 0;
-                enemies[scratchCounters[3]].bossMotion = 0;
-                enemies[scratchCounters[4]].bossMotion = 0;
+                enemies[scratchCounters[2]].bossMotion = BOSS_IDLE;
+                enemies[scratchCounters[3]].bossMotion = BOSS_IDLE;
+                enemies[scratchCounters[4]].bossMotion = BOSS_IDLE;
                 finishBossPhase(BOSS_HP_DEPLETED);
             } else {
                 int n = allocateProjectile(18,1,0,0,0,0,255,0);

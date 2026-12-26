@@ -35,7 +35,7 @@ void stageZeroOpening()
             }
             enemies[enemy].update=1;
             enemies[enemy].dropCount=1;
-            enemies[enemy].direction=2;
+            enemies[enemy].direction=ENEMY_RIGHT;
             enemies[enemy].x=-20.0-(sceneFrame+30)*0.75;
             enemies[enemy].y=-10.0-(sceneFrame+30)*0.5;
             enemies[enemy].moveX=0.0;
@@ -70,7 +70,7 @@ void stageZeroOpening()
             }
             enemies[enemy].update=1;
             enemies[enemy].dropCount=1;
-            enemies[enemy].direction=1;
+            enemies[enemy].direction=ENEMY_LEFT;
             enemies[enemy].x=(sceneFrame+30)*0.75+404.0;
             enemies[enemy].y=-10.0-(sceneFrame+30)*0.5;
             enemies[enemy].moveX=0.0;

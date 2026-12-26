@@ -68,7 +68,7 @@ void updateSpecialChallenge()
             if(sceneFrame==0) {
             strcpy(bossState.phaseDisplayName,"u‰B_‰Æ‚Ì’KQ“ü‚èv");
             beginBossPhase(1,60,6000,153);
-            enemies[boss].bossMotion=0;
+            enemies[boss].bossMotion=BOSS_IDLE;
             enemies[boss].update=139;
             enemies[boss].count=260;
             scratchCounters[0]=0;
@@ -497,7 +497,7 @@ void updateSpecialChallenge()
                     bubbles[0].update=80;
                     bubbles[0].rangeMarker=0;
                     bubbles[0].counter[0]=BUBBLE_START;
-                    enemies[boss].bossMotion=3;
+                    enemies[boss].bossMotion=BOSS_ATTACK;
                     enemies[boss].bossFrameTime=0;
                     enemies[boss].bossFrame=0;
                 }
@@ -532,7 +532,7 @@ void updateSpecialChallenge()
                     bubbles[0].update=208;
                     bubbles[0].rangeMarker=0;
                     bubbles[0].counter[0]=BUBBLE_START;
-                    enemies[boss].bossMotion=3;
+                    enemies[boss].bossMotion=BOSS_ATTACK;
                     enemies[boss].bossFrameTime=0;
                     enemies[boss].bossFrame=0;
                 }
@@ -1546,7 +1546,7 @@ void updateSpecialChallenge()
                         bullets[n].value[0]=bullets[n].counter[0]?PI:0.0;
                         bullets[n].value[1]=0.0;
                     }
-                    enemies[boss].bossMotion=0;
+                    enemies[boss].bossMotion=BOSS_IDLE;
                 }
                 else if(sceneFrame==110) enemies[boss].value[1]=648.0;
                 else if(sceneFrame==200) {
@@ -1579,7 +1579,7 @@ void updateSpecialChallenge()
                         bullets[n].value[3]=0.4;
                         bullets[n].counter[0]=90;
                     }
-                    enemies[boss].bossMotion=0;
+                    enemies[boss].bossMotion=BOSS_IDLE;
                 }
                 else if(sceneFrame==1710) enemies[boss].value[1]=-200.0;
                 else if(sceneFrame==2900) {
@@ -1599,7 +1599,7 @@ void updateSpecialChallenge()
                         bullets[n].update=218;
                         bullets[n].clearProtection=1;
                     }
-                    enemies[boss].bossMotion=0;
+                    enemies[boss].bossMotion=BOSS_IDLE;
                 }
                 if(sceneFrame>=100) {
                     scratchValues[1]*=0.998;
@@ -1965,14 +1965,14 @@ void updateSpecialChallenge()
             if(bossState.phaseResult==SPELL_FAILED) sceneProgress=3;
             bossState.alpha=255;
             bossState.damageMode=0;
-            if(enemies[boss].kind-10==7 && playerCharacter==1) {
+            if(enemies[boss].kind-10==BOSS_OTOHIME && playerCharacter==1) {
                 enemies[scratchCounters[0]].update=ENEMY_HOLD;
                 enemies[scratchCounters[0]].noContact=1;
-                enemies[scratchCounters[0]].bossMotion=0;
+                enemies[scratchCounters[0]].bossMotion=BOSS_IDLE;
             }
         }
         else if(sceneFrame==32) {
-            if(enemies[boss].kind-10==7) {
+            if(enemies[boss].kind-10==BOSS_OTOHIME) {
                 if(playerCharacter==0) createEffect(1,GetColor(0,0,0),192.0,80.0);
                 else if(playerCharacter==1 && enemies[scratchCounters[0]].active==1) {
                     enemies[scratchCounters[0]].health=0;
@@ -1981,7 +1981,7 @@ void updateSpecialChallenge()
                     createEffect(1,GetColor(0,0,0),enemies[scratchCounters[0]].x,enemies[scratchCounters[0]].y);
                 }
             }
-            removeBoss(0);
+            removeBoss(BOSS_DEFEAT_COLLECT);
         }
         else if(sceneFrame==256) ending.fade=1;
         else if(sceneFrame==511) {
@@ -2019,7 +2019,7 @@ void updateSpecialChallenge()
             enemies[boss].value[2]=nextSequenceValue(100.0)*0.1+30.0;
             enemies[boss].value[3]=nextSequenceValue(100.0)*0.1+30.0;
         }
-        else if(sceneFrame==140) removeBoss(2);
+        else if(sceneFrame==140) removeBoss(BOSS_RETREAT);
         else if(sceneFrame==170) {
             pauseState = PAUSE_OMNIVERSE_CLEAR;
             menuValues[MENU_STATE]=0;

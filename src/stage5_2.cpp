@@ -38,7 +38,7 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==100) {
                 createEffect(12,GetColor(255,0,128),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossMotion=BOSS_ATTACK;
                 enemies[enemy].bossFrameTime=0;
                 enemies[enemy].bossFrame=0;
             }
@@ -65,7 +65,7 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==120) {
                 createEffect(12,GetColor(0,0,255),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossMotion=BOSS_ATTACK;
                 enemies[enemy].bossFrameTime=0;
                 enemies[enemy].bossFrame=0;
             }
@@ -93,7 +93,7 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==100) {
                 createEffect(12,GetColor(255,0,255),enemies[enemy].x,enemies[enemy].y);
-                enemies[enemy].bossMotion=3;
+                enemies[enemy].bossMotion=BOSS_ATTACK;
                 enemies[enemy].bossFrameTime=0;
                 enemies[enemy].bossFrame=0;
             }
@@ -116,7 +116,7 @@ void stageFiveMiddleEncounter()
         }
         break;
     case 2:
-        if(sceneFrame==32) removeBoss(1);
+        if(sceneFrame==32) removeBoss(BOSS_DEFEAT);
         else if(sceneFrame==128) {
             sceneProgress=3;
             sceneFrame=0;
@@ -167,7 +167,7 @@ void stageFiveMiddleEncounter()
             bubbles[0].rangeMarker=0;
             bubbles[0].counter[0]=BUBBLE_START;
             bubbles[0].value[0]=30.0;
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
             bossState.damageMode=2;
@@ -200,7 +200,7 @@ void stageFiveMiddleEncounter()
             scratchValues[0]=selectCharacter(1.0,0.5,0.5);
             scratchValues[1]=selectCharacter(0.5,0.5,1.0);
             scratchValues[2]=selectCharacter(0.5,1.0,0.5);
-            enemies[enemy].bossMotion=4;
+            enemies[enemy].bossMotion=BOSS_ATTACK_LOOP;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
         }
@@ -251,7 +251,7 @@ void stageFiveMiddleEncounter()
         }
         break;
     case 6:
-        if(sceneFrame==32) removeBoss(1);
+        if(sceneFrame==32) removeBoss(BOSS_DEFEAT);
         else if(sceneFrame==64) {
             subMode+=2;
             sceneProgress=0;

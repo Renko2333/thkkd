@@ -122,7 +122,7 @@ void stageOneMiddleEncounter()
             enemies[enemy].count=0;
             enemies[enemy].update=17;
         }
-        else if(sceneFrame==114) removeBoss(2);
+        else if(sceneFrame==114) removeBoss(BOSS_RETREAT);
         else if(sceneFrame==128) {
             subMode++;
             sceneProgress=0;

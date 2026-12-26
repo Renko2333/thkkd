@@ -26,7 +26,7 @@ void stageFourMiddleEncounter()
         else if(sceneFrame==41) {
             createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
             bossState.alpha=255;
-            enemies[boss].bossMotion=3;
+            enemies[boss].bossMotion=BOSS_ATTACK;
             enemies[boss].bossFrameTime=0;
             enemies[boss].bossFrame=0;
         }
@@ -65,7 +65,7 @@ void stageFourMiddleEncounter()
         approachValue(&enemies[boss].x,backgroundValues[5],30.0);
         approachValue(&enemies[boss].y,backgroundValues[6],30.0);
         if(sceneFrame==1) bossState.introMode=3;
-        else if(sceneFrame==160) removeBoss(2);
+        else if(sceneFrame==160) removeBoss(BOSS_RETREAT);
         else if(sceneFrame==220) {
             subMode++;
             sceneProgress=0;

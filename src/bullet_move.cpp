@@ -1968,7 +1968,7 @@ void updateBubbleBurst(int index)
         if (bubbles[index].radius >= 47.0)
         {
             bubbles[index].counter[0] = BUBBLE_NORMAL;
-            enemies[bossState.enemyIndex].bossMotion = 3;
+            enemies[bossState.enemyIndex].bossMotion = BOSS_ATTACK;
             enemies[bossState.enemyIndex].bossFrameTime = 0;
             enemies[bossState.enemyIndex].bossFrame = 0;
         }

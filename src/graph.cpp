@@ -75,7 +75,7 @@ void drawEnemies()
         {
             if(enemies[i].kind>=100)
             {
-                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
+                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].spriteFrame],TRUE,enemies[i].direction==ENEMY_LEFT);
                 unsigned int color;
                 switch(enemies[i].kind-100)
                 {
@@ -96,9 +96,9 @@ void drawEnemies()
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.alpha);
                 switch(kind)
                 {
-                case 0:
+                case BOSS_KONOHA:
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
@@ -111,12 +111,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -127,12 +127,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -144,12 +144,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -178,9 +178,9 @@ void drawEnemies()
                         }
                     }
                     break;
-                case 1:
+                case BOSS_NARUKO:
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
@@ -194,12 +194,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -210,12 +210,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -227,12 +227,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -261,7 +261,7 @@ void drawEnemies()
                         }
                     }
                     break;
-                case 2:
+                case BOSS_MIYO:
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -289,9 +289,9 @@ void drawEnemies()
                             }
                         }
                     break;
-                case 3:
+                case BOSS_TUBAME:
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
@@ -300,7 +300,7 @@ void drawEnemies()
                             enemies[i].bossFrame++;
                             if(enemies[i].bossFrame==4)
                             {
-                                enemies[i].bossMotion=0;
+                                enemies[i].bossMotion=BOSS_IDLE;
                                 enemies[i].bossFrame=0;
                             }
                             enemies[i].bossFrameTime=0;
@@ -309,12 +309,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -325,12 +325,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -342,12 +342,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -376,13 +376,13 @@ void drawEnemies()
                         }
                     }
                     break;
-                case 4:
+                case BOSS_KASUMI:
                 {
                     double scale;
                     if(sceneMode==3 && subMode==3 && sceneProgress==6) scale=scratchValues[0];
                     else scale=1.0;
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
@@ -391,7 +391,7 @@ void drawEnemies()
                             enemies[i].bossFrame++;
                             if(enemies[i].bossFrame==4)
                             {
-                                enemies[i].bossMotion=0;
+                                enemies[i].bossMotion=BOSS_IDLE;
                                 enemies[i].bossFrame=0;
                             }
                             enemies[i].bossFrameTime=0;
@@ -400,12 +400,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -416,12 +416,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -433,12 +433,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -468,9 +468,9 @@ void drawEnemies()
                     }
                     break;
                 }
-                case 5:
+                case BOSS_MEGUMI:
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         if(enemies[i].bossFrame<=2)
@@ -487,13 +487,13 @@ void drawEnemies()
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==16)
                             {
-                                enemies[i].bossMotion=0;
+                                enemies[i].bossMotion=BOSS_IDLE;
                                 enemies[i].bossFrame=0;
                                 enemies[i].bossFrameTime=0;
                             }
                         }
                     }
-                    else if(enemies[i].bossMotion==4)
+                    else if(enemies[i].bossMotion==BOSS_ATTACK_LOOP)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         if(enemies[i].bossFrame<=2)
@@ -510,13 +510,13 @@ void drawEnemies()
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==40)
                             {
-                                enemies[i].bossMotion=5;
+                                enemies[i].bossMotion=BOSS_ATTACK_LOOP_FLIPPED;
                                 enemies[i].bossFrame=0;
                                 enemies[i].bossFrameTime=0;
                             }
                         }
                     }
-                    else if(enemies[i].bossMotion==5)
+                    else if(enemies[i].bossMotion==BOSS_ATTACK_LOOP_FLIPPED)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,TRUE);
                         if(enemies[i].bossFrame<=2)
@@ -533,7 +533,7 @@ void drawEnemies()
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==40)
                             {
-                                enemies[i].bossMotion=4;
+                                enemies[i].bossMotion=BOSS_ATTACK_LOOP;
                                 enemies[i].bossFrame=0;
                                 enemies[i].bossFrameTime=0;
                             }
@@ -542,12 +542,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -558,12 +558,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -575,12 +575,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
@@ -592,9 +592,9 @@ void drawEnemies()
                         }
                     }
                     break;
-                case 6:
+                case BOSS_MIKOTO:
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         if(enemies[i].bossFrame<=1)
@@ -628,12 +628,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -644,12 +644,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -661,12 +661,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -695,9 +695,9 @@ void drawEnemies()
                         }
                     }
                     break;
-                case 7:
+                case BOSS_OTOHIME:
 
-                    if(enemies[i].bossMotion==3)
+                    if(enemies[i].bossMotion==BOSS_ATTACK)
                     {
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
@@ -706,7 +706,7 @@ void drawEnemies()
                             enemies[i].bossFrame++;
                             if(enemies[i].bossFrame==4)
                             {
-                                enemies[i].bossMotion=0;
+                                enemies[i].bossMotion=BOSS_IDLE;
                                 enemies[i].bossFrame=0;
                             }
                             enemies[i].bossFrameTime=0;
@@ -715,12 +715,12 @@ void drawEnemies()
 
                     else if(enemies[i].x>enemies[i].lastDrawX+0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=1;
+                        enemies[i].bossMotion=BOSS_MOVE_RIGHT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -731,12 +731,12 @@ void drawEnemies()
                     }
                     else if(enemies[i].x<enemies[i].lastDrawX-0.1)
                     {
-                        if(enemies[i].bossMotion==0)
+                        if(enemies[i].bossMotion==BOSS_IDLE)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=2;
+                        enemies[i].bossMotion=BOSS_MOVE_LEFT;
                         DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
@@ -748,12 +748,12 @@ void drawEnemies()
                     else
                     {
 
-                        if(enemies[i].bossMotion==1 || enemies[i].bossMotion==2)
+                        if(enemies[i].bossMotion==BOSS_MOVE_RIGHT || enemies[i].bossMotion==BOSS_MOVE_LEFT)
                         {
                             enemies[i].bossFrameTime=0;
                             enemies[i].bossFrame=0;
                         }
-                        enemies[i].bossMotion=0;
+                        enemies[i].bossMotion=BOSS_IDLE;
 
                         if(enemies[i].bossFrame==-1)
                         {
@@ -788,7 +788,7 @@ void drawEnemies()
             }
             else
             {
-                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
+                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind][enemies[i].spriteFrame],TRUE,enemies[i].direction==ENEMY_LEFT);
                 unsigned int color;
                 switch(enemies[i].kind)
                 {

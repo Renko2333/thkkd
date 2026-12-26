@@ -83,7 +83,7 @@ int countEnemiesInsidePlayfield();
 void beginBossIntro();
 void finishBossPhase(BossPhaseEnd outcome);
 void beginBossPhase(int spell, int duration, int hp, int record = -10);
-void removeBoss(int mode);
+void removeBoss(BossExit mode);
 void updateEnemies();
 
 // graph.cpp

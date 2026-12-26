@@ -49,7 +49,7 @@ int allocateSpecialEnemy(BossId kind)
             bossState.kind=kind;
             enemies[i].serial=1000;
             enemies[i].noContact=1;
-            enemies[i].bossMotion=0;
+            enemies[i].bossMotion=BOSS_IDLE;
             enemies[i].bossFrameTime=0;
             enemies[i].bossFrame=0;
             switch (sceneMode)
@@ -123,7 +123,7 @@ void finishBossPhase(BossPhaseEnd outcome)
     sceneFrame = 0;
     enemies[bossState.enemyIndex].update = ENEMY_HOLD;
     enemies[bossState.enemyIndex].noContact = 1;
-    enemies[bossState.enemyIndex].bossMotion = 0;
+    enemies[bossState.enemyIndex].bossMotion = BOSS_IDLE;
     if (bossState.phase == BOSS_PHASE_SPELL)
         bossState.spellsLeft--;
     switch (outcome) {
@@ -249,47 +249,47 @@ void beginBossPhase(int spell,int duration,int hp,int record)
             bossState.bonusDecay = 0;
     }
     switch (enemies[i].kind - 10) {
-    case 0: strcpy(bossState.bossDisplayName,"Susanomori Konoha");break;
-    case 1: strcpy(bossState.bossDisplayName,"Uzushima Naruko");break;
-    case 2: strcpy(bossState.bossDisplayName,"Amazu Miyo");break;
-    case 3: strcpy(bossState.bossDisplayName,"Minazuki Tubame");break;
-    case 4: strcpy(bossState.bossDisplayName,"Sindou Kasumi");break;
-    case 5: strcpy(bossState.bossDisplayName,"Yaobi Megumi");break;
-    case 6: strcpy(bossState.bossDisplayName,"Yaobi Mikoto");break;
-    case 7: strcpy(bossState.bossDisplayName,"Kanpukugu xxxx");break;
+    case BOSS_KONOHA: strcpy(bossState.bossDisplayName,"Susanomori Konoha");break;
+    case BOSS_NARUKO: strcpy(bossState.bossDisplayName,"Uzushima Naruko");break;
+    case BOSS_MIYO: strcpy(bossState.bossDisplayName,"Amazu Miyo");break;
+    case BOSS_TUBAME: strcpy(bossState.bossDisplayName,"Minazuki Tubame");break;
+    case BOSS_KASUMI: strcpy(bossState.bossDisplayName,"Sindou Kasumi");break;
+    case BOSS_MEGUMI: strcpy(bossState.bossDisplayName,"Yaobi Megumi");break;
+    case BOSS_MIKOTO: strcpy(bossState.bossDisplayName,"Yaobi Mikoto");break;
+    case BOSS_OTOHIME: strcpy(bossState.bossDisplayName,"Kanpukugu xxxx");break;
     }
 }
 
-void removeBoss(int mode)
+void removeBoss(BossExit mode)
 {
     int i=bossState.enemyIndex;
     int j;
     switch (mode) {
-    case 0:
+    case BOSS_DEFEAT_COLLECT:
         for(j=0;j<ITEM_MAX;j++) {
             if (items[j].active == 0)
                 continue;
             if (items[j].moveState == ITEM_FALLING)
                 items[j].moveState = ITEM_AUTO_COLLECT;
         }
-        // Original fallthrough.
-    case 1:
+        // Fall through to the defeat effect.
+    case BOSS_DEFEAT:
         bossState.active = 0;
         enemies[i].active = 0;
         bossState.introMode = 0;
         startScreenShake(10,8);
         switch (enemies[i].kind - 10) {
-        case 0: createEffect(1,GetColor(0,221,0),enemies[i].x,enemies[i].y);break;
-        case 1: createEffect(1,GetColor(255,128,0),enemies[i].x,enemies[i].y);break;
-        case 2: createEffect(1,GetColor(0,255,255),enemies[i].x,enemies[i].y);break;
-        case 3: createEffect(1,GetColor(128,128,128),enemies[i].x,enemies[i].y);break;
-        case 4: createEffect(1,GetColor(221,0,255),enemies[i].x,enemies[i].y);break;
-        case 5: createEffect(1,GetColor(255,0,0),enemies[i].x,enemies[i].y);break;
-        case 6: createEffect(1,GetColor(0,0,255),enemies[i].x,enemies[i].y);break;
-        case 7: createEffect(1,GetColor(0,0,0),enemies[i].x,enemies[i].y);break;
+        case BOSS_KONOHA: createEffect(1,GetColor(0,221,0),enemies[i].x,enemies[i].y);break;
+        case BOSS_NARUKO: createEffect(1,GetColor(255,128,0),enemies[i].x,enemies[i].y);break;
+        case BOSS_MIYO: createEffect(1,GetColor(0,255,255),enemies[i].x,enemies[i].y);break;
+        case BOSS_TUBAME: createEffect(1,GetColor(128,128,128),enemies[i].x,enemies[i].y);break;
+        case BOSS_KASUMI: createEffect(1,GetColor(221,0,255),enemies[i].x,enemies[i].y);break;
+        case BOSS_MEGUMI: createEffect(1,GetColor(255,0,0),enemies[i].x,enemies[i].y);break;
+        case BOSS_MIKOTO: createEffect(1,GetColor(0,0,255),enemies[i].x,enemies[i].y);break;
+        case BOSS_OTOHIME: createEffect(1,GetColor(0,0,0),enemies[i].x,enemies[i].y);break;
         }
         break;
-    case 2:
+    case BOSS_RETREAT:
         bossState.active = 0;
         enemies[i].active = 0;
         bossState.introMode = 0;
@@ -364,10 +364,10 @@ void updateEnemies()
             enemies[i].count++;
             if(enemies[i].kind>=10 && enemies[i].kind<=99) continue;
             if(enemies[i].x==enemies[i].lastMoveX) {
-                    enemies[i].direction=0;
+                    enemies[i].direction=ENEMY_FRONT;
                     enemies[i].spriteFrame=(int)floor(enemies[i].count*0.1)%2;
                 } else {
-                    enemies[i].direction=enemies[i].x<enemies[i].lastMoveX?1:2;
+                    enemies[i].direction=enemies[i].x<enemies[i].lastMoveX?ENEMY_LEFT:ENEMY_RIGHT;
                     enemies[i].spriteFrame=(int)floor(enemies[i].count*0.1)%2+2;
                 }
             enemies[i].lastMoveX=enemies[i].x;

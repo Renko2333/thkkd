@@ -19,7 +19,7 @@ void stageZeroFinalEncounter()
             else if(sceneFrame==12)
             {
                 createEffect(12,GetColor(0,255,0),enemies[bossSlot].x,enemies[bossSlot].y);
-                enemies[bossSlot].bossMotion=3;
+                enemies[bossSlot].bossMotion=BOSS_ATTACK;
                 enemies[bossSlot].bossFrameTime=0;
                 enemies[bossSlot].bossFrame=0;
             }
@@ -30,7 +30,7 @@ void stageZeroFinalEncounter()
                 beginBossPhase(0,30,sceneMultiplier*11000);
                 enemies[bossSlot].update=14;
                 enemies[bossSlot].count=40;
-                enemies[bossSlot].bossMotion=0;
+                enemies[bossSlot].bossMotion=BOSS_IDLE;
             }
             break;
         }
@@ -245,7 +245,7 @@ void stageZeroFinalEncounter()
             else if(sceneFrame==60)
             {
                 createEffect(12,GetColor(0,255,0),192.0,140.0);
-                enemies[bossSlot].bossMotion=3;
+                enemies[bossSlot].bossMotion=BOSS_ATTACK;
                 enemies[bossSlot].bossFrameTime=0;
                 enemies[bossSlot].bossFrame=0;
             }
@@ -259,7 +259,7 @@ void stageZeroFinalEncounter()
                 enemies[bossSlot].update=14;
                 enemies[bossSlot].value[0]=enemies[bossSlot].x;
                 enemies[bossSlot].value[1]=enemies[bossSlot].y;
-                enemies[bossSlot].bossMotion=0;
+                enemies[bossSlot].bossMotion=BOSS_IDLE;
             }
             break;
         }
@@ -509,7 +509,7 @@ void stageZeroFinalEncounter()
         }
         break;
     case 5:
-        if(sceneFrame==32)removeBoss(0);
+        if(sceneFrame==32)removeBoss(BOSS_DEFEAT_COLLECT);
         else if(sceneFrame==196)initializeDialogue(1);
         break;
     case 6:

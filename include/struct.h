@@ -185,20 +185,35 @@ struct MainShot {
     double y;
 };
 
+enum EnemyDirection {
+    ENEMY_FRONT,
+    ENEMY_LEFT,
+    ENEMY_RIGHT
+};
+
+enum BossMotion {
+    BOSS_IDLE,
+    BOSS_MOVE_RIGHT,
+    BOSS_MOVE_LEFT,
+    BOSS_ATTACK,
+    BOSS_ATTACK_LOOP,
+    BOSS_ATTACK_LOOP_FLIPPED
+};
+
 struct Enemy
 {
     int active;
     int kind;
     int update;
     int count;
-    int direction;
+    EnemyDirection direction;
     int health;
     int maxHealth;
     int dropCount;
     int spriteFrame;
     int serial;
     int noContact;
-    int bossMotion;
+    BossMotion bossMotion;
     int bossFrameTime;
     int bossFrame;
     double x;
@@ -377,6 +392,12 @@ enum BossPhase {
 enum BossPhaseEnd {
     BOSS_HP_DEPLETED,
     BOSS_TIME_UP
+};
+
+enum BossExit {
+    BOSS_DEFEAT_COLLECT,
+    BOSS_DEFEAT,
+    BOSS_RETREAT
 };
 
 enum SpellResult {

@@ -42,7 +42,7 @@ void stageThreeMiddleEncounter()
         }
         else if(sceneFrame==21) {
             createEffect(12,GetColor(scratchCounters[20],scratchCounters[21],scratchCounters[22]),enemies[enemy].x,enemies[enemy].y);
-            enemies[enemy].bossMotion=3;
+            enemies[enemy].bossMotion=BOSS_ATTACK;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
         }
@@ -67,7 +67,7 @@ void stageThreeMiddleEncounter()
             enemies[enemy].value[3]=100.0;
             bossState.alpha=255;
         }
-        else if(sceneFrame==160) removeBoss(2);
+        else if(sceneFrame==160) removeBoss(BOSS_RETREAT);
         else if(sceneFrame==220) {
             subMode++;
             sceneProgress=0;

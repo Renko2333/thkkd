@@ -92,7 +92,7 @@ void stageTwoFinalEncounter()
         else if(sceneFrame==20)
         {
             createEffect(10,GetColor(128,128,128),400.0,150.0);
-            enemies[boss].bossMotion=3;
+            enemies[boss].bossMotion=BOSS_ATTACK;
             enemies[boss].bossFrameTime=0;
             enemies[boss].bossFrame=0;
         }
@@ -122,7 +122,7 @@ void stageTwoFinalEncounter()
             createEffect(10,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),0.0,448.0);
             createEffect(10,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),448.0,0.0);
             createEffect(10,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),448.0,448.0);
-            enemies[boss].bossMotion=3;
+            enemies[boss].bossMotion=BOSS_ATTACK;
             enemies[boss].bossFrameTime=0;
             enemies[boss].bossFrame=0;
         }
@@ -281,7 +281,7 @@ void stageTwoFinalEncounter()
             scratchValues[1]=selectDifficulty(160,150,140,130);
             createEffect(10,GetColor(255,255,255),192.0-scratchValues[1],0.0);
             createEffect(10,GetColor(255,255,255),192.0+scratchValues[1],0.0);
-            enemies[boss].bossMotion=3;
+            enemies[boss].bossMotion=BOSS_ATTACK;
             enemies[boss].bossFrameTime=0;
             enemies[boss].bossFrame=0;
         }
@@ -360,7 +360,7 @@ void stageTwoFinalEncounter()
         }
         break;
     case 8:
-        if(sceneFrame==32)removeBoss(0);
+        if(sceneFrame==32)removeBoss(BOSS_DEFEAT_COLLECT);
         else if(sceneFrame==196)initializeDialogue(6);
         break;
     case 9:

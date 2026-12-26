@@ -143,7 +143,7 @@ void updateSpecialStageScript()
                 beginBossPhase(0,40,sceneMultiplier*17000);
                 createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -334,7 +334,7 @@ void updateSpecialStageScript()
                         scratchValues[1] = scratchValues[0];
                         enemies[boss].value[0] = cos(scratchValues[0])*150.0+192.0;
                         enemies[boss].value[1] = sin(scratchValues[0])*150.0+224.0;
-                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossMotion = BOSS_ATTACK;
                         enemies[boss].bossFrameTime = 0;
                         enemies[boss].bossFrame = 0;
                     }
@@ -409,7 +409,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 240)
                 {
                     createEffect(10,GetColor(0,127,255),192.0,150.0);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -556,7 +556,7 @@ void updateSpecialStageScript()
                     scratchValues[3] = 224.0;
                     scratchValues[0] = scratchValues[2];
                     scratchValues[1] = scratchValues[3];
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -613,7 +613,7 @@ void updateSpecialStageScript()
                 createEffect(12,GetColor(0,255,255),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchCounters[1] = nextSequenceValue(3);
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -859,7 +859,7 @@ void updateSpecialStageScript()
                     else if (scratchCounters[0] == 50)
                     {
                         createEffect(12,GetColor(255,0,255),enemies[boss].x,enemies[boss].y);
-                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossMotion = BOSS_ATTACK;
                         enemies[boss].bossFrameTime = 0;
                         enemies[boss].bossFrame = 0;
                     }
@@ -910,7 +910,7 @@ void updateSpecialStageScript()
                 {
                     createEffect(13,GetColor(0,0,255),player.x,player.y);
                     scratchValues[0] = -PI2/3.0;
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -964,7 +964,7 @@ void updateSpecialStageScript()
                     scratchValues[2] = nextSequenceValue(360.0)*0.1;
                     scratchValues[3] = 0.0;
                     scratchValues[4] = nextSequenceValue(80.0)*0.1+(-2.0);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1040,7 +1040,7 @@ void updateSpecialStageScript()
                 beginBossPhase(0,40,sceneMultiplier*15000);
                 createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -1167,7 +1167,7 @@ void updateSpecialStageScript()
                 {
                     createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                     scratchValues[0] = 0.02;
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1204,7 +1204,7 @@ void updateSpecialStageScript()
                     createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                     scratchCounters[1] = nextSequenceValue(1)*2-1;
                     scratchValues[2] = -PI/4.0;
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1259,7 +1259,7 @@ void updateSpecialStageScript()
                 {
                     createEffect(12,GetColor(255,255,0),enemies[boss].x,enemies[boss].y);
                     scratchCounters[3] *= -1;
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1288,7 +1288,7 @@ void updateSpecialStageScript()
                 else if (scratchCounters[2] == 460)
                 {
                     createEffect(12,GetColor(0,255,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1361,7 +1361,7 @@ void updateSpecialStageScript()
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchValues[0] = nextSequenceValue(6283.0)*0.001;
                 createEffect(10,GetColor(255,255,0),scratchCounters[0]==1 ? 20 : 364,20.0);
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -1513,7 +1513,7 @@ void updateSpecialStageScript()
                 bubbles[0].update = 146;
                 bubbles[0].rangeMarker = 0;
                 bubbles[0].counter[0] = BUBBLE_START;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -1550,7 +1550,7 @@ void updateSpecialStageScript()
                 bubbles[0].update = 149;
                 bubbles[0].rangeMarker = 0;
                 bubbles[0].counter[0] = BUBBLE_START;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -1588,7 +1588,7 @@ void updateSpecialStageScript()
                 bubbles[0].update = 151;
                 bubbles[0].rangeMarker = 0;
                 bubbles[0].counter[0] = BUBBLE_START;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -1624,7 +1624,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 60)
                 {
                     createEffect(12,GetColor(200,0,200),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1737,7 +1737,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 60)
                 {
                     createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1832,7 +1832,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 60)
                 {
                     createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -1891,7 +1891,7 @@ void updateSpecialStageScript()
                 beginBossPhase(0,40,sceneMultiplier*17000);
                 createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -2012,7 +2012,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 80)
                 {
                     createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -2044,7 +2044,7 @@ void updateSpecialStageScript()
                     {
                         createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                         enemies[boss].value[0] = 192.0;
-                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossMotion = BOSS_ATTACK;
                         enemies[boss].bossFrameTime = 0;
                         enemies[boss].bossFrame = 0;
                     }
@@ -2260,7 +2260,7 @@ void updateSpecialStageScript()
                         {
                             createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                             enemies[boss].value[0] = 192.0;
-                            enemies[boss].bossMotion = 3;
+                            enemies[boss].bossMotion = BOSS_ATTACK;
                             enemies[boss].bossFrameTime = 0;
                             enemies[boss].bossFrame = 0;
                         }
@@ -2366,7 +2366,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 180)
                 {
                     createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -2707,7 +2707,7 @@ void updateSpecialStageScript()
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchValues[0] = nextSequenceValue(6283.0)*0.001;
                 createEffect(10,GetColor(255,0,255),scratchCounters[0]*90+192,20.0);
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -2794,7 +2794,7 @@ void updateSpecialStageScript()
                 bubbles[1].update = 158;
                 bubbles[1].rangeMarker = 0;
                 bubbles[1].counter[0] = BUBBLE_START;
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -2835,7 +2835,7 @@ void updateSpecialStageScript()
                 bubbles[i].counter[1] = 0;
                 if (sceneFrame == 60)
                 {
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -2922,7 +2922,7 @@ void updateSpecialStageScript()
                 bubbles[i].counter[0] = BUBBLE_START;
                 if (sceneFrame == 60)
                 {
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -3003,14 +3003,14 @@ void updateSpecialStageScript()
                         bubbles[i].counter[0] = BUBBLE_START;
                     }
                     soundRequests[18] = 1;
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 240)
                 {
                     createEffect(12,GetColor(240,0,200),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -3027,7 +3027,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 540)
                 {
                     createEffect(12,GetColor(200,0,240),enemies[boss].x,enemies[boss].y);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -3065,14 +3065,14 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 120)
                 {
                     createEffect(12,GetColor(255,255,255),192.0,224.0);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
                 else if (sceneFrame == 500)
                 {
                     createEffect(12,GetColor(0,0,255),192.0,224.0);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -3159,7 +3159,7 @@ void updateSpecialStageScript()
                     if (frame == 0)
                     {
                         createEffect(12,GetColor(255,255,255),192.0,224.0);
-                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossMotion = BOSS_ATTACK;
                         enemies[boss].bossFrameTime = 0;
                         enemies[boss].bossFrame = 0;
                     }
@@ -3253,7 +3253,7 @@ void updateSpecialStageScript()
                     else if (frame == 900)
                     {
                         createEffect(12,GetColor(255,255,255),192.0,224.0);
-                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossMotion = BOSS_ATTACK;
                         enemies[boss].bossFrameTime = 0;
                         enemies[boss].bossFrame = 0;
                     }
@@ -3360,7 +3360,7 @@ void updateSpecialStageScript()
                 beginBossPhase(0,60,sceneMultiplier*18000);
                 createEffect(10,GetColor(64,64,64),50.0,90.0);
                 createEffect(10,GetColor(64,64,64),334.0,90.0);
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -3514,7 +3514,7 @@ void updateSpecialStageScript()
                         bullets[slot].noCollision = 1;
                         bullets[slot].clearProtection = 1;
                     }
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -3892,7 +3892,7 @@ void updateSpecialStageScript()
                 else if (sceneFrame == 200)
                 {
                     createEffect(10,GetColor(0,255,255),192.0,150.0);
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                 }
@@ -3926,7 +3926,7 @@ void updateSpecialStageScript()
                         scratchValues[0] = 192.0;
                         scratchValues[1] = 224.0;
                         createEffect(10,GetColor(0,255,255),scratchValues[0],scratchValues[1]);
-                        enemies[boss].bossMotion = 3;
+                        enemies[boss].bossMotion = BOSS_ATTACK;
                         enemies[boss].bossFrameTime = 0;
                         enemies[boss].bossFrame = 0;
                     }
@@ -4243,7 +4243,7 @@ void updateSpecialStageScript()
                         else
                             scratchCounters[2] = 1;
                     }
-                    enemies[boss].bossMotion = 3;
+                    enemies[boss].bossMotion = BOSS_ATTACK;
                     enemies[boss].bossFrameTime = 0;
                     enemies[boss].bossFrame = 0;
                     approachValue(&scratchValues[0],192.0,scratchValues[4]);
@@ -5074,7 +5074,7 @@ void updateSpecialStageScript()
                 scratchValues[2] = scratchValues[3]-(scratchValues[0]-scratchValues[3])*scratchCounters[0]/scratchCounters[2];
                 scratchValues[4] = 0.0;
                 createEffect(10,GetColor(32,32,32),192.0,224.0);
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -5083,7 +5083,7 @@ void updateSpecialStageScript()
             else if (sceneFrame == 170)
             {
                 createEffect(10,GetColor(255,255,255),192.0,224.0);
-                enemies[boss].bossMotion = 3;
+                enemies[boss].bossMotion = BOSS_ATTACK;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
             }
@@ -5820,7 +5820,7 @@ void updateSpecialStageScript()
         break;
     case 21:
         if (sceneFrame == 32)
-            removeBoss(0);
+            removeBoss(BOSS_DEFEAT_COLLECT);
         else if (sceneFrame == 128)
             initializeDialogue(14);
         if (CheckStatePadOrKey(configpad.left) > 0)

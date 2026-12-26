@@ -430,7 +430,7 @@ void enemyBehavior22(int index)
 void enemyBehavior23(int index)
 {
     if(enemies[index].count>=scratchCounters[1]+40) {
-        if(enemies[index].count==scratchCounters[1]+40) enemies[index].bossMotion=0;
+        if(enemies[index].count==scratchCounters[1]+40) enemies[index].bossMotion=BOSS_IDLE;
         int frame=enemies[index].count%140;
         if(frame==0 || frame==12 || frame==24 || (difficulty>=2 && (frame==36 || frame==48))) {
             if(frame==0) enemies[index].value[2]=atan2(player.y-enemies[index].y,player.x-enemies[index].x);
@@ -438,7 +438,7 @@ void enemyBehavior23(int index)
         }
     } else if(enemies[index].count==scratchCounters[1]) {
         createEffect(12,GetColor(0,0,255),enemies[index].x,enemies[index].y);
-        enemies[index].bossMotion=3;
+        enemies[index].bossMotion=BOSS_ATTACK;
         enemies[index].bossFrameTime=0;
         enemies[index].bossFrame=0;
     } else {
@@ -754,7 +754,7 @@ void enemyBehavior37(int index)
         approachValue(&enemies[index].y,enemies[index].value[1],20.0);
         if(enemies[index].count==40) {
             enemies[index].counter[0]=1; enemies[index].count=0; scratchValues[0]=0.0;
-            enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
+            enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
         }
     } else if(enemies[index].counter[0]==1) {
         int change=0;
@@ -773,7 +773,7 @@ void enemyBehavior37(int index)
                     }
                     scratchValues[0]+=1.04;
                 }
-                if(enemies[index].count==50) enemies[index].bossMotion=0;
+                if(enemies[index].count==50) enemies[index].bossMotion=BOSS_IDLE;
             }
             if(enemies[index].count==160) { change=1; scratchValues[1]+=1.21; }
             break;
@@ -791,7 +791,7 @@ void enemyBehavior37(int index)
                     }
                     scratchValues[0]+=0.8;
                 }
-                if(enemies[index].count==65) enemies[index].bossMotion=0;
+                if(enemies[index].count==65) enemies[index].bossMotion=BOSS_IDLE;
             }
             if(enemies[index].count==100) { change=1; scratchValues[1]+=1.21; }
             break;
@@ -809,7 +809,7 @@ void enemyBehavior37(int index)
                     }
                     scratchValues[0]+=2.45; scratchValues[1]+=0.122; scratchValues[2]-=0.15; scratchValues[3]+=0.04;
                 }
-                if(enemies[index].count==60) enemies[index].bossMotion=0;
+                if(enemies[index].count==60) enemies[index].bossMotion=BOSS_IDLE;
             }
             if(enemies[index].count==110) change=1;
             break;
@@ -827,7 +827,7 @@ void enemyBehavior37(int index)
                     }
                     scratchValues[0]+=2.45; scratchValues[1]+=0.122; scratchValues[2]-=0.15; scratchValues[3]+=0.04;
                 }
-                if(enemies[index].count==70) enemies[index].bossMotion=0;
+                if(enemies[index].count==70) enemies[index].bossMotion=BOSS_IDLE;
             }
             if(enemies[index].count==110) change=1;
             break;
@@ -899,14 +899,13 @@ void enemyBehavior39(int index)
 {
     int slot;
     if(enemies[index].counter[0]==0) {
-        // Original uses stride248 plus offsets248/256: next-record area through value index.
-        // Preserve observed unchecked index, no expansion of proven record.
+        // The target overlaps the next enemy's active, kind, update and count.
         approachValue(&enemies[index].x,enemies[index].value[10],20.0);
         approachValue(&enemies[index].y,enemies[index].value[11],20.0);
         if(enemies[index].count==20) createEffect(12,GetColor(0,255,255),enemies[index].x,enemies[index].y);
         else if(enemies[index].count==59) {
             enemies[index].counter[0]=1; enemies[index].count=-1;
-            enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
+            enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
         }
     } else if(enemies[index].counter[0]==1) {
         if(difficulty==0) {
@@ -925,7 +924,7 @@ void enemyBehavior39(int index)
                 bullets[slot].counter[1]=1;
             }
             enemies[index].value[0]+=PI/16;
-            if(enemies[index].count==31) { enemies[index].counter[0]=2; enemies[index].count=-1; enemies[index].bossMotion=0; }
+            if(enemies[index].count==31) { enemies[index].counter[0]=2; enemies[index].count=-1; enemies[index].bossMotion=BOSS_IDLE; }
         } else {
             slot=allocateProjectile(9,0,0,255,96,2,255,1);
             if(slot!=-1) {
@@ -954,7 +953,7 @@ void enemyBehavior39(int index)
                 bullets[slot].counter[1]=1;
             }
             enemies[index].value[0]+=PI/21;
-            if(enemies[index].count==41) { enemies[index].counter[0]=2; enemies[index].count=-1; enemies[index].bossMotion=0; }
+            if(enemies[index].count==41) { enemies[index].counter[0]=2; enemies[index].count=-1; enemies[index].bossMotion=BOSS_IDLE; }
         }
     } else if(enemies[index].counter[0]==2 && enemies[index].count==enemies[index].counter[1]) {
         enemies[index].counter[0]=0; enemies[index].count=-1;
@@ -973,8 +972,8 @@ void enemyBehavior40(int index)
         if(enemies[index].count==20) createEffect(12,GetColor(255,128,0),enemies[index].x,enemies[index].y);
         else if(enemies[index].count>=60 && enemies[index].count<=174) {
             if(enemies[index].count==60) {
-                enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
-            } else if(enemies[index].count==174) enemies[index].bossMotion=0;
+                enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
+            } else if(enemies[index].count==174) enemies[index].bossMotion=BOSS_IDLE;
             if(enemies[index].count%6==0) {
                 int slot;
                 for(int i=0;i<=4;i++) {
@@ -1063,7 +1062,7 @@ void enemyBehavior42(int index)
             createProjectileSpread(1,0,0,255,255,0,255,enemies[index].x,enemies[index].y,6,PI/3,1.5,nextSequenceValue(314.0)*0.01,1,34,1);
         else
             createProjectileSpread(1,0,0,255,255,0,255,enemies[index].x,enemies[index].y,8,PI/4,1.5,nextSequenceValue(314.0)*0.01,1,34,1);
-        enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
+        enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
     }
     if(difficulty>=2 && enemies[index].count>=680) {
         if(enemies[index].count==680) createEffect(12,GetColor(255,0,0),enemies[index].x,enemies[index].y);
@@ -1473,7 +1472,7 @@ void enemyBehavior56(int enemyIndex)
 {
     if(enemies[enemyIndex].count<=39) { enemies[enemyIndex].x+=enemies[enemyIndex].value[0]; enemies[enemyIndex].y+=enemies[enemyIndex].value[1]; }
     if(enemies[enemyIndex].count==26) {
-        enemies[enemyIndex].bossMotion=3; enemies[enemyIndex].bossFrameTime=0; enemies[enemyIndex].bossFrame=0;
+        enemies[enemyIndex].bossMotion=BOSS_ATTACK; enemies[enemyIndex].bossFrameTime=0; enemies[enemyIndex].bossFrame=0;
     }
     if(enemies[enemyIndex].count==56) {
         double angle=atan2(player.y-enemies[enemyIndex].y,player.x-enemies[enemyIndex].x);
@@ -1526,7 +1525,7 @@ void enemyBehavior57(int enemyIndex)
 void enemyBehavior58(int enemyIndex)
 {
     if(enemies[enemyIndex].count==10) {
-        enemies[enemyIndex].bossMotion=3; enemies[enemyIndex].bossFrameTime=0; enemies[enemyIndex].bossFrame=0;
+        enemies[enemyIndex].bossMotion=BOSS_ATTACK; enemies[enemyIndex].bossFrameTime=0; enemies[enemyIndex].bossFrame=0;
     }
     if(enemies[enemyIndex].count<=39) { enemies[enemyIndex].x+=enemies[enemyIndex].value[0]; enemies[enemyIndex].y+=enemies[enemyIndex].value[1]; }
     if(enemies[enemyIndex].count==40) {
@@ -1670,7 +1669,7 @@ void enemyBehavior59(int index)
             }
         }
         else if(scratchCounters[0]==1 && enemies[index].count>=30 && enemies[index].count<=49 && enemies[index].count%2==0) {
-            if(enemies[index].count==30) { enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0; }
+            if(enemies[index].count==30) { enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0; }
             int slot=allocateProjectile(2,1,255,255,200,2,255,0);
             if(slot!=-1) {
                 bullets[slot].update=46; bullets[slot].value[0]=0.0;
@@ -1697,7 +1696,7 @@ void enemyBehavior59(int index)
             }
         }
         else if(difficulty==3 && scratchCounters[0]==1 && enemies[index].count>=70 && enemies[index].count<=89 && enemies[index].count%2==0) {
-            if(enemies[index].count==70) { enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0; }
+            if(enemies[index].count==70) { enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0; }
             int slot=allocateProjectile(2,1,255,255,200,2,255,0);
             if(slot!=-1) {
                 bullets[slot].update=47; bullets[slot].value[0]=0.0;
@@ -2422,7 +2421,7 @@ void enemyBehavior86(int index)
     approachValue(&enemies[index].x,enemies[index].value[0],20.0); approachValue(&enemies[index].y,enemies[index].value[1],20.0);
     if(enemies[index].count==40) {
         createEffect(13,GetColor(255,255,255),player.x,player.y);
-        enemies[index].bossMotion=3; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
+        enemies[index].bossMotion=BOSS_ATTACK; enemies[index].bossFrameTime=0; enemies[index].bossFrame=0;
     } else if(enemies[index].count==80) {
         double rotationAngle=nextSequenceValue(6283.0)*0.001;
         int r,g,b;
@@ -3611,12 +3610,12 @@ void enemyBehavior109(int i)
     if(enemies[i].count==40) {
         if(enemies[i].counter[0]==1) createEffect(12,GetColor(0,0,255),enemies[i].x,enemies[i].y);
         else createEffect(12,GetColor(255,0,0),enemies[i].x,enemies[i].y);
-        enemies[i].bossMotion=3;
+        enemies[i].bossMotion=BOSS_ATTACK;
         enemies[i].bossFrameTime=0;
         enemies[i].bossFrame=0;
     }
     else if(enemies[i].count==80) {
-        enemies[i].bossMotion=0;
+        enemies[i].bossMotion=BOSS_IDLE;
         int bullet;
         if(enemies[i].counter[0]==1) {
             bullet=allocateProjectile(18,0,0,0,255,2,255,0);
@@ -3661,13 +3660,13 @@ void enemyBehavior110(int i)
     approachValue(&enemies[i].y,enemies[i].value[1],20.0);
     if(enemies[i].count==20) {
         createEffect(12,GetColor(0,0,255),enemies[i].x,enemies[i].y);
-        enemies[i].bossMotion=3;
+        enemies[i].bossMotion=BOSS_ATTACK;
         enemies[i].bossFrameTime=0;
         enemies[i].bossFrame=0;
     }
     else if(enemies[i].count==40) createEffect(12,GetColor(255,0,0),enemies[i].x,enemies[i].y);
     else if(enemies[i].count==80) {
-        enemies[i].bossMotion=0;
+        enemies[i].bossMotion=BOSS_IDLE;
         int bullet=allocateProjectile(18,0,0,0,255,2,255,0);
         if(bullet!=-1) {
             bullets[bullet].counter[0]=1;
@@ -4042,9 +4041,9 @@ void enemyBehavior137(int n){int j;
 void enemyBehavior138(int n){enemies[n].y+=enemies[n].value[0];if(enemies[n].count%80==10)createProjectileSpread(2,0,255,0,255,2,255,enemies[n].x,enemies[n].y,1,0,2.6,0,0,0,1);if(enemies[n].y>488)enemies[n].active=0;}
 
 void enemyBehavior139(int n){
- if(enemies[n].count%300==260){createEffect(12,GetColor(0,255,0),enemies[n].x,enemies[n].y);enemies[n].bossMotion=3;enemies[n].bossFrameTime=0;enemies[n].bossFrame=0;scratchCounters[0]+=6;}
+ if(enemies[n].count%300==260){createEffect(12,GetColor(0,255,0),enemies[n].x,enemies[n].y);enemies[n].bossMotion=BOSS_ATTACK;enemies[n].bossFrameTime=0;enemies[n].bossFrame=0;scratchCounters[0]+=6;}
  if(enemies[n].count%300==0){
-enemies[n].bossMotion=0;
+enemies[n].bossMotion=BOSS_IDLE;
 int j=allocateProjectile(2,0,0,255,0,2,255,1);if(j!=-1){bullets[j].x=enemies[n].x;bullets[j].y=enemies[n].y-40;bullets[j].value[0]=172-nextSequenceValue(100.0)*.1;bullets[j].value[1]=nextSequenceValue(100.0)*.1+10;bullets[j].value[2]=2;bullets[j].value[3]=atan2(448-bullets[j].value[1],192-bullets[j].value[0]);bullets[j].counter[0]=nextSequenceValue(3);bullets[j].counter[1]=nextSequenceValue(4);bullets[j].update=194;bullets[j].clearProtection=1;}
 j=allocateProjectile(2,0,0,255,0,2,255,1);if(j!=-1){bullets[j].x=enemies[n].x;bullets[j].y=enemies[n].y-40;bullets[j].value[0]=nextSequenceValue(100.0)*.1+212;bullets[j].value[1]=nextSequenceValue(100.0)*.1+10;bullets[j].value[2]=2;bullets[j].value[3]=atan2(448-bullets[j].value[1],192-bullets[j].value[0]);bullets[j].counter[0]=nextSequenceValue(3);bullets[j].counter[1]=nextSequenceValue(4);bullets[j].update=194;bullets[j].clearProtection=1;}
 }
