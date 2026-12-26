@@ -3,7 +3,7 @@
 #include <DxLib.h>
 #include "define.h"
 
-struct Point {
+struct pt_t {
     double x, y;
 };
 

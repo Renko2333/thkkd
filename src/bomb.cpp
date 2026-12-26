@@ -255,7 +255,7 @@ void processBombHits()
     switch(playerCharacter*10+playerShot) {
         int x, y;
         double theta, rad;
-        Point center, corners[4];
+        pt_t center, corners[4];
         int columnDamage[7], rowDamage[7];
     case 0:
         for(i=0;i<=3;i++) {

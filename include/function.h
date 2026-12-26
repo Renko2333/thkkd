@@ -51,13 +51,7 @@ void checkPlayerAttackHits();
 void collectItems();
 
 // point.cpp
-int circleIntersectsQuad(Point *corners, Point incomingCenter, double radius);
-double directedAngle(Point originPoint, Point firstPoint, Point secondPoint);
-void subtractPoints(Point *result, Point *a, Point *b);
-double dotProduct(Point *a, Point *b);
-double crossProduct(Point *a, Point *b);
-double pointSegmentDistance(double x, double y, double x1, double y1, double x2, double y2);
-double pointWithinRadius(Point a, Point b, double radius);
+int circleIntersectsQuad(pt_t corners[4], pt_t incomingCenter, double radius);
 
 // ini.cpp
 void resetStage(int keepStage);
