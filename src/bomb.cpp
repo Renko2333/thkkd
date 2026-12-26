@@ -13,40 +13,40 @@ void activateBomb()
         player.invulnerabilityTimer=player.bombTimer+20;
         bombEffects[0].x=player.x;
         bombEffects[0].y=player.y;
-        bombEffects[0].scaleOrAngle=0.0;
-        bombEffects[0].radiusOrScale=0.1;
-        bombEffects[0].unknown48=0.0;
-        bombEffects[0].brightnessGreen=14.0;
-        bombEffects[0].alpha=255.0;
-        bombEffects[0].angle=sin(bombEffects[0].unknown48)*bombEffects[0].brightnessGreen;
+        bombEffects[0].value[0]=0.0;
+        bombEffects[0].value[1]=0.1;
+        bombEffects[0].value[2]=0.0;
+        bombEffects[0].value[3]=14.0;
+        bombEffects[0].value[4]=255.0;
+        bombEffects[0].value[5]=sin(bombEffects[0].value[2])*bombEffects[0].value[3];
         break;
     case 1:
         player.invulnerabilityTimer=player.bombTimer+20;
-        bombEffects[0].centerX=player.x;
-        bombEffects[0].centerY=player.y;
-        bombEffects[0].scaleOrAngle=3.1415926535898/4.0;
-        bombEffects[0].radiusOrScale=128.0;
-        bombEffects[0].unknown48=10.0;
-        bombEffects[0].brightnessGreen=0.0;
-        bombEffects[0].alpha=10.0;
-        bombEffects[0].angle=0.18;
-        bombEffects[0].commonScale=1.0;
+        bombEffects[0].value[7]=player.x;
+        bombEffects[0].value[8]=player.y;
+        bombEffects[0].value[0]=3.1415926535898/4.0;
+        bombEffects[0].value[1]=128.0;
+        bombEffects[0].value[2]=10.0;
+        bombEffects[0].value[3]=0.0;
+        bombEffects[0].value[4]=10.0;
+        bombEffects[0].value[5]=0.18;
+        bombEffects[0].value[6]=1.0;
         break;
     case 2:
         player.invulnerabilityTimer=player.bombTimer+20;
         bombEffects[0].x=player.x;
         bombEffects[0].y=player.y;
-        bombEffects[0].scaleOrAngle=0.0;
-        bombEffects[0].radiusOrScale=0.0;
+        bombEffects[0].value[0]=0.0;
+        bombEffects[0].value[1]=0.0;
         break;
     case 10:
         player.invulnerabilityTimer=player.bombTimer+20;
-        bombEffects[0].scaleOrAngle=0.0;
-        bombEffects[1].scaleOrAngle=2.0;
-        bombEffects[0].unknown48=0.0;
-        bombEffects[0].brightnessGreen=0.0;
-        bombEffects[0].alpha=0.0;
-        bombEffects[0].angle=0.0;
+        bombEffects[0].value[0]=0.0;
+        bombEffects[1].value[0]=2.0;
+        bombEffects[0].value[2]=0.0;
+        bombEffects[0].value[3]=0.0;
+        bombEffects[0].value[4]=0.0;
+        bombEffects[0].value[5]=0.0;
         break;
     case 11:
         player.invulnerabilityTimer=player.bombTimer+60;
@@ -70,8 +70,8 @@ void activateBomb()
         player.invulnerabilityTimer=player.bombTimer+20;
         bombEffects[0].x=player.x;
         bombEffects[0].y=player.y;
-        bombEffects[0].scaleOrAngle=0.0;
-        bombEffects[0].radiusOrScale=0.0;
+        bombEffects[0].value[0]=0.0;
+        bombEffects[0].value[1]=0.0;
         bombEffects[0].stripeColumn=32;
         break;
     }
@@ -104,68 +104,68 @@ void updateBomb()
         double y,x;
     case 0:
         if(player.bombTimer<=40) {
-            bombEffects[0].brightnessGreen*=0.707;
-            bombEffects[0].alpha-=6.2;
+            bombEffects[0].value[3]*=0.707;
+            bombEffects[0].value[4]-=6.2;
         } else {
-            bombEffects[0].scaleOrAngle+=bombEffects[0].radiusOrScale;
-            bombEffects[0].radiusOrScale*=0.96;
-            bombEffects[0].unknown48+=0.043;
+            bombEffects[0].value[0]+=bombEffects[0].value[1];
+            bombEffects[0].value[1]*=0.96;
+            bombEffects[0].value[2]+=0.043;
         }
-        bombEffects[0].angle=sin(bombEffects[0].unknown48)*bombEffects[0].brightnessGreen;
+        bombEffects[0].value[5]=sin(bombEffects[0].value[2])*bombEffects[0].value[3];
         break;
     case 1: {
         double angle,rad,theta;
         if(player.bombTimer<=bombDuration[1]-10) {
-            bombEffects[0].angle+=0.0001;
-            if(player.bombTimer<=19) bombEffects[0].commonScale-=0.05;
+            bombEffects[0].value[5]+=0.0001;
+            if(player.bombTimer<=19) bombEffects[0].value[6]-=0.05;
         }
         for(j=0;j<80;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
-                angle=atan2(enemies[j].y-bombEffects[0].centerY,enemies[j].x-bombEffects[0].centerX);
-                bombEffects[0].centerX+=cos(angle)*bombEffects[0].alpha;
-                bombEffects[0].centerY+=sin(angle)*bombEffects[0].alpha;
+                angle=atan2(enemies[j].y-bombEffects[0].value[8],enemies[j].x-bombEffects[0].value[7]);
+                bombEffects[0].value[7]+=cos(angle)*bombEffects[0].value[4];
+                bombEffects[0].value[8]+=sin(angle)*bombEffects[0].value[4];
                 break;
             }
         }
         for(i=0;i<=7;i++) {
-            theta=i*3.1415926535898/4.0+bombEffects[0].scaleOrAngle;
-            rad=sin(bombEffects[0].brightnessGreen)*bombEffects[0].radiusOrScale;
-            bombEffects[i].x=cos(theta)*rad+bombEffects[0].centerX;
-            bombEffects[i].y=sin(theta)*rad+bombEffects[0].centerY;
+            theta=i*3.1415926535898/4.0+bombEffects[0].value[0];
+            rad=sin(bombEffects[0].value[3])*bombEffects[0].value[1];
+            bombEffects[i].x=cos(theta)*rad+bombEffects[0].value[7];
+            bombEffects[i].y=sin(theta)*rad+bombEffects[0].value[8];
         }
-        bombEffects[0].scaleOrAngle+=bombEffects[0].angle;
-        bombEffects[0].brightnessGreen+=0.05;
+        bombEffects[0].value[0]+=bombEffects[0].value[5];
+        bombEffects[0].value[3]+=0.05;
         break;
     }
     case 2:
         bombEffects[0].y-=2.0;
-        bombEffects[0].scaleOrAngle-=0.07;
+        bombEffects[0].value[0]-=0.07;
         if(player.bombTimer>=bombDuration[2]-20)
-            bombEffects[0].radiusOrScale+=0.05;
+            bombEffects[0].value[1]+=0.05;
         else if(player.bombTimer<=19)
-            bombEffects[0].radiusOrScale-=0.05;
+            bombEffects[0].value[1]-=0.05;
         break;
     case 10:
         if(player.bombTimer>=bombDuration[3]-19)
-            bombEffects[0].unknown48+=12.75;
+            bombEffects[0].value[2]+=12.75;
         else if(player.bombTimer<=19)
-            bombEffects[0].unknown48-=12.75;
-        x=cos(bombEffects[0].brightnessGreen)*128.0;
-        y=sin(bombEffects[0].brightnessGreen)*128.0;
+            bombEffects[0].value[2]-=12.75;
+        x=cos(bombEffects[0].value[3])*128.0;
+        y=sin(bombEffects[0].value[3])*128.0;
         bombEffects[0].x=player.x+x;
         bombEffects[0].y=player.y+y;
         bombEffects[1].x=player.x-x;
         bombEffects[1].y=player.y-y;
-        bombEffects[0].brightnessGreen-=0.1;
-        bombEffects[0].scaleOrAngle+=0.00714;
-        bombEffects[1].scaleOrAngle-=0.00714;
+        bombEffects[0].value[3]-=0.1;
+        bombEffects[0].value[0]+=0.00714;
+        bombEffects[1].value[0]-=0.00714;
         break;
     case 11:
         for(i=0;i<30;i++) {
             if(bombEffects[i].active==1) {
                 bombEffects[i].y-=32.0;
-                bombEffects[i].scaleOrAngle+=bombEffects[i].radiusOrScale;
-                bombEffects[i].radiusOrScale*=0.6;
+                bombEffects[i].value[0]+=bombEffects[i].value[1];
+                bombEffects[i].value[1]*=0.6;
                 if(bombEffects[i].y< -256.0) bombEffects[i].active=0;
             }
         }
@@ -175,8 +175,8 @@ void updateBomb()
                     bombEffects[i].active=1;
                     bombEffects[i].x=player.x;
                     bombEffects[i].y=player.y;
-                    bombEffects[i].scaleOrAngle=0.6;
-                    bombEffects[i].radiusOrScale=0.4;
+                    bombEffects[i].value[0]=0.6;
+                    bombEffects[i].value[1]=0.4;
                     break;
                 }
             }
@@ -189,8 +189,8 @@ void updateBomb()
     case 20:
         for(i=0;i<30;i++) {
             if(bombEffects[i].active==1) {
-                bombEffects[i].x+=bombEffects[i].radiusOrScale;
-                bombEffects[i].y+=bombEffects[i].unknown48;
+                bombEffects[i].x+=bombEffects[i].value[1];
+                bombEffects[i].y+=bombEffects[i].value[2];
                 if(bombEffects[i].x< -32.0) bombEffects[i].active=0;
             }
         }
@@ -201,10 +201,10 @@ void updateBomb()
                     bombEffects[i].x=416.0;
                     y=nextSequenceValue(128.0)-64.0;
                     bombEffects[i].y=player.y+y;
-                    bombEffects[i].scaleOrAngle=sin(player.bombTimer*0.1)*0.2+3.1415926535898;
-                    bombEffects[i].radiusOrScale=cos(bombEffects[i].scaleOrAngle)*16.0;
-                    bombEffects[i].unknown48=sin(bombEffects[i].scaleOrAngle)*16.0;
-                    bombEffects[i].brightnessGreen=255.0-fabs(y)*3.0;
+                    bombEffects[i].value[0]=sin(player.bombTimer*0.1)*0.2+3.1415926535898;
+                    bombEffects[i].value[1]=cos(bombEffects[i].value[0])*16.0;
+                    bombEffects[i].value[2]=sin(bombEffects[i].value[0])*16.0;
+                    bombEffects[i].value[3]=255.0-fabs(y)*3.0;
                     break;
                 }
             }
@@ -213,7 +213,7 @@ void updateBomb()
     case 21:
         for(i=0;i<30;i++) {
             if(bombEffects[i].active==1) {
-                bombEffects[i].y+=bombEffects[i].scaleOrAngle;
+                bombEffects[i].y+=bombEffects[i].value[0];
                 if(bombEffects[i].y< -90.0) bombEffects[i].active=0;
             }
         }
@@ -223,8 +223,8 @@ void updateBomb()
                     bombEffects[i].active=1;
                     bombEffects[i].x=nextSequenceValue(400.0)+(-8.0);
                     bombEffects[i].y=538.0;
-                    bombEffects[i].scaleOrAngle=(player.bombTimer-bombDuration[7])*0.07-17.0;
-                    bombEffects[i].radiusOrScale=90.0;
+                    bombEffects[i].value[0]=(player.bombTimer-bombDuration[7])*0.07-17.0;
+                    bombEffects[i].value[1]=90.0;
                     break;
                 }
             }
@@ -232,14 +232,14 @@ void updateBomb()
         break;
     case 22:
         if(player.bombTimer>=bombDuration[8]-99) {
-            bombEffects[0].scaleOrAngle+=bombEffects[0].radiusOrScale;
-            bombEffects[0].radiusOrScale+=0.00015;
+            bombEffects[0].value[0]+=bombEffects[0].value[1];
+            bombEffects[0].value[1]+=0.00015;
         } else if(player.bombTimer>=bombDuration[8]-119) {
-            bombEffects[0].scaleOrAngle*=1.147;
+            bombEffects[0].value[0]*=1.147;
             if(player.bombTimer==bombDuration[8]-100)
                 startScreenShake(4,player.bombTimer);
         } else if(player.bombTimer<=20) {
-            bombEffects[0].scaleOrAngle*=0.85;
+            bombEffects[0].value[0]*=0.85;
             if(player.bombTimer==20) bombEffects[0].stripeColumn=16;
         } else if(player.bombTimer==bombDuration[8]-120) {
             bombEffects[0].stripeColumn=20;
@@ -259,8 +259,8 @@ void processBombHits()
         int columnDamage[7], rowDamage[7];
     case 0:
         for(i=0;i<=3;i++) {
-            theta=i*3.1415926535898/2.0+bombEffects[0].angle+3.1415926535898/4.0;
-            rad=bombEffects[0].scaleOrAngle*50.0*sqrt(2.0);
+            theta=i*3.1415926535898/2.0+bombEffects[0].value[5]+3.1415926535898/4.0;
+            rad=bombEffects[0].value[0]*50.0*sqrt(2.0);
             corners[i].x=cos(theta)*rad+bombEffects[0].x;
             corners[i].y=sin(theta)*rad+bombEffects[0].y;
         }
@@ -288,7 +288,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].commonScale*32.0+enemyCollisionExtent(enemies[j].kind)*0.5)
+                    if(distance<=bombEffects[i].value[6]*32.0+enemyCollisionExtent(enemies[j].kind)*0.5)
                         damageEnemy(j,20);
                 }
             }
@@ -297,7 +297,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].commonScale*32.0)
+                    if(distance<=bombEffects[i].value[6]*32.0)
                         clearProjectile(k,0);
                 }
             }
@@ -309,7 +309,7 @@ void processBombHits()
                 double dx=bombEffects[0].x-enemies[j].x;
                 double dy=bombEffects[0].y-enemies[j].y;
                 double distance=sqrt(dx*dx+dy*dy);
-                if(distance<=bombEffects[0].radiusOrScale*128.0+enemyCollisionExtent(enemies[j].kind)*0.5)
+                if(distance<=bombEffects[0].value[1]*128.0+enemyCollisionExtent(enemies[j].kind)*0.5)
                     damageEnemy(j,24);
             }
         }
@@ -318,7 +318,7 @@ void processBombHits()
                 double dx=bombEffects[0].x-bullets[k].x;
                 double dy=bombEffects[0].y-bullets[k].y;
                 double distance=sqrt(dx*dx+dy*dy);
-                if(distance<=bombEffects[0].radiusOrScale*128.0)
+                if(distance<=bombEffects[0].value[1]*128.0)
                     clearProjectile(k,0);
             }
         }
@@ -330,7 +330,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].scaleOrAngle*64.0+enemyCollisionExtent(enemies[j].kind)*0.5)
+                    if(distance<=bombEffects[i].value[0]*64.0+enemyCollisionExtent(enemies[j].kind)*0.5)
                         damageEnemy(j,48);
                 }
             }
@@ -339,7 +339,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].scaleOrAngle*64.0)
+                    if(distance<=bombEffects[i].value[0]*64.0)
                         clearProjectile(k,0);
                 }
             }
@@ -352,7 +352,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].scaleOrAngle*128.0)
+                    if(distance<=bombEffects[i].value[0]*128.0)
                         damageEnemy(j,2);
                 }
             }
@@ -361,7 +361,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].scaleOrAngle*128.0)
+                    if(distance<=bombEffects[i].value[0]*128.0)
                         clearProjectile(k,0);
                 }
             }
@@ -388,7 +388,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].scaleOrAngle*16.0)
+                    if(distance<=bombEffects[i].value[0]*16.0)
                         damageEnemy(j,8);
                 }
             }
@@ -397,7 +397,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].scaleOrAngle*16.0)
+                    if(distance<=bombEffects[i].value[0]*16.0)
                         clearProjectile(k,0);
                 }
             }
@@ -410,7 +410,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].radiusOrScale)
+                    if(distance<=bombEffects[i].value[1])
                         damageEnemy(j,12);
                 }
             }
@@ -419,7 +419,7 @@ void processBombHits()
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
-                    if(distance<=bombEffects[i].radiusOrScale)
+                    if(distance<=bombEffects[i].value[1])
                         clearProjectile(k,0);
                 }
             }
@@ -431,7 +431,7 @@ void processBombHits()
                 double dx=bombEffects[0].x-enemies[j].x;
                 double dy=bombEffects[0].y-enemies[j].y;
                 double distance=sqrt(dx*dx+dy*dy);
-                if(distance<=bombEffects[0].scaleOrAngle*100.0+enemyCollisionExtent(enemies[j].kind)*0.5)
+                if(distance<=bombEffects[0].value[0]*100.0+enemyCollisionExtent(enemies[j].kind)*0.5)
                     damageEnemy(j,bombEffects[0].stripeColumn);
             }
         }
@@ -440,7 +440,7 @@ void processBombHits()
                 double dx=bombEffects[0].x-bullets[k].x;
                 double dy=bombEffects[0].y-bullets[k].y;
                 double distance=sqrt(dx*dx+dy*dy);
-                if(distance<=bombEffects[0].scaleOrAngle*100.0)
+                if(distance<=bombEffects[0].value[0]*100.0)
                     clearProjectile(k,0);
             }
         }
@@ -471,28 +471,28 @@ void drawBombEffect()
         switch(playerCharacter*10+playerShot)
         {
         case 0:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,(int)bombEffects[0].alpha);
-            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].scaleOrAngle,bombEffects[0].angle,bombGraphs[0][0],TRUE,FALSE);
+            SetDrawBlendMode(DX_BLENDMODE_ADD,(int)bombEffects[0].value[4]);
+            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],bombEffects[0].value[5],bombGraphs[0][0],TRUE,FALSE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 1:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<=7;i++)
-                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[0].commonScale,0.0,bombGraphs[0][1],TRUE,FALSE);
+                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[0].value[6],0.0,bombGraphs[0][1],TRUE,FALSE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 2:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].radiusOrScale,bombEffects[0].scaleOrAngle,bombGraphs[0][2],TRUE,FALSE);
+            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[1],bombEffects[0].value[0],bombGraphs[0][2],TRUE,FALSE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 10:
             for(i=0;i<=1;i++)
             {
-                SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].unknown48*0.3));
-                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].scaleOrAngle*1.4,-player.bombTimer*0.1,bombGraphs[1][0],TRUE,FALSE);
-                SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].unknown48*0.6));
-                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].scaleOrAngle,-player.bombTimer*0.1,bombGraphs[1][0],TRUE,FALSE);
+                SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.3));
+                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0]*1.4,-player.bombTimer*0.1,bombGraphs[1][0],TRUE,FALSE);
+                SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.6));
+                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],-player.bombTimer*0.1,bombGraphs[1][0],TRUE,FALSE);
             }
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
@@ -500,7 +500,7 @@ void drawBombEffect()
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<30;i++)
                 if(bombEffects[i].active==1)
-                    drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].scaleOrAngle,0.0,bombGraphs[1][1],TRUE,FALSE);
+                    drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],0.0,bombGraphs[1][1],TRUE,FALSE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 12:
@@ -528,8 +528,8 @@ void drawBombEffect()
             for(i=0;i<30;i++)
                 if(bombEffects[i].active==1)
                 {
-                    SetDrawBright(32,(int)bombEffects[i].brightnessGreen,32);
-                    drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,1.0,bombEffects[i].scaleOrAngle,bombGraphs[2][0],TRUE,FALSE);
+                    SetDrawBright(32,(int)bombEffects[i].value[3],32);
+                    drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,1.0,bombEffects[i].value[0],bombGraphs[2][0],TRUE,FALSE);
                 }
             SetDrawBright(254,254,254);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
@@ -538,12 +538,12 @@ void drawBombEffect()
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<30;i++)
                 if(bombEffects[i].active==1)
-                    DrawCircle((int)bombEffects[i].x+32,(int)bombEffects[i].y+16,(int)bombEffects[i].radiusOrScale,GetColor(48,221,96),TRUE);
+                    DrawCircle((int)bombEffects[i].x+32,(int)bombEffects[i].y+16,(int)bombEffects[i].value[1],GetColor(48,221,96),TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 22:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].scaleOrAngle,player.animationFrame*0.1,bombGraphs[2][2],TRUE,FALSE);
+            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],player.animationFrame*0.1,bombGraphs[2][2],TRUE,FALSE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         }

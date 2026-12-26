@@ -236,9 +236,8 @@ struct Effect {
 struct BombEffect
 {
     int active, stripeColumn, stripeRow;
-    double x,y, scaleOrAngle, radiusOrScale, unknown48, brightnessGreen, alpha, angle, commonScale;
-    double centerX,centerY;
-    unsigned char unresolved104to111[8];
+    double x, y;
+    double value[10];
 };
 
 struct ScreenShakeState {
