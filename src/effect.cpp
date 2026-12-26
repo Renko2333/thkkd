@@ -1,11 +1,5 @@
 #include "../include/GV.h"
 
-void updateVisualEffects()
-{
-    updateScreenShake();
-    updateEffectLifetimes();
-}
-
 int createEffect(int kind, int color, double x, double y)
 {
     for (int i = 0; i < EFFECT_MAX; i++) {
@@ -81,4 +75,10 @@ void updateEffectLifetimes()
             effects[i].frame++;
         }
     }
+}
+
+void updateVisualEffects()
+{
+    updateScreenShake();
+    updateEffectLifetimes();
 }

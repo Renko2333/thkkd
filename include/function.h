@@ -27,7 +27,6 @@ void recordFunctionTime(const char *label, int finish = 0);
 // effect.cpp
 void updateVisualEffects();
 int createEffect(int kind, int color, double x, double y);
-void updateEffectLifetimes();
 
 // ending.cpp
 void drawEndingStory();
@@ -47,8 +46,6 @@ void scatterPlayerPowerItems();
 void damageEnemy(int index, int damage);
 void initializeOptions(int first, int count);
 void processCollisions();
-void checkPlayerAttackHits();
-void collectItems();
 
 // point.cpp
 int circleIntersectsQuad(pt_t corners[4], pt_t incomingCenter, double radius);
@@ -124,40 +121,15 @@ void initializeProjectileMotion(int index, int movement);
 // menu.cpp
 void initializeTitle();
 int drawTitleScene();
-int updateTitleMenu();
-void drawMenuBackground();
-void updateMenuParticles();
-int extraUnlocked(int character, int shot);
-int omniverseUnlocked();
-const char *titleMenuLabel(int index);
 void returnToTitle();
 void drawRankSelectScene();
-void updateRankSelect();
 void drawCharacterSelectScene();
-void updateCharacterSelect();
-void drawTitleLetters();
-void openRankSelect();
-void openCharacterSelect();
-void updatePortraits();
-void drawPortraits(int a, int b, int c);
-void setPortraitTarget(int character, double x, double y, double scale, double alpha);
 double characterScale(int character, double scale);
-const char *characterDescription(int character, int category, int line);
 void drawExtraStartScene();
-void updateExtraStart();
 void drawOmniverseStartScene();
-void updateOmniverseStart();
 void drawMusicRoomScene();
-void updateMusicRoom();
 void drawKeyConfigScene();
-void updateKeyConfig();
 void drawOptionsScene();
-void updateOptions();
-void openExtraStart();
-void openOmniverseStart();
-void openMusicRoom();
-void openKeyConfig();
-void openOptions();
 
 // save.cpp
 void saveSettingsAndScores();

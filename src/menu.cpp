@@ -3,6 +3,35 @@
 const bool unlockAllExtraShots = false;
 const bool unlockAllPracticeStages = false;
 
+void drawMenuBackground();
+void updateMenuParticles();
+void drawTitleLetters();
+const char *titleMenuLabel(int index);
+int extraUnlocked(int character, int shot);
+int omniverseUnlocked();
+
+void openRankSelect();
+void openCharacterSelect();
+void openExtraStart();
+void openOmniverseStart();
+void openMusicRoom();
+void openKeyConfig();
+void openOptions();
+
+int updateTitleMenu();
+void updateRankSelect();
+void updateCharacterSelect();
+void updateExtraStart();
+void updateOmniverseStart();
+void updateMusicRoom();
+void updateKeyConfig();
+void updateOptions();
+
+void updatePortraits();
+void drawPortraits(int a, int b, int c);
+void setPortraitTarget(int character, double x, double y, double scale, double alpha);
+const char *characterDescription(int character, int category, int line);
+
 void initializeTitle()
 {
     int i;

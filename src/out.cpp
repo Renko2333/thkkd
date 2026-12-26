@@ -649,14 +649,6 @@ void initializeOptions(int first, int count)
     }
 }
 
-void processCollisions()
-{
-    processBombHits();
-    checkPlayerAttackHits();
-    processPlayerHits();
-    collectItems();
-}
-
 void checkPlayerAttackHits()
 {
     int i,j;
@@ -998,4 +990,12 @@ void collectItems()
     }
     if (player.score > 999999999 || player.score < 0)
         player.score = 999999999;
+}
+
+void processCollisions()
+{
+    processBombHits();
+    checkPlayerAttackHits();
+    processPlayerHits();
+    collectItems();
 }
