@@ -1447,7 +1447,7 @@ void updateSpecialChallenge()
                     if(sceneFrame%20==0) {
                         double angle,speed;
                         int enemyIndex;
-                        int markerIndex=createEnemyMarker(14,1,1410065407,142,nextSequenceValue(200.0)*0.1+182.0,nextSequenceValue(200.0)*0.1+214.0);
+                        int markerIndex=createEnemyMarker(14,1,9999999999,142,nextSequenceValue(200.0)*0.1+182.0,nextSequenceValue(200.0)*0.1+214.0);
                         for(int i=0;i<=1;i++) {
                             angle=scratchValues[0];
                             speed=nextSequenceValue(100.0)*0.01+1.2;
@@ -1491,7 +1491,7 @@ void updateSpecialChallenge()
                     double speed;
                     int enemyIndex;
                     int enemyKind=nextSequenceValue(4);
-                    int markerIndex=createEnemyMarker(14,enemyKind,1410065407,143,enemies[boss].x,enemies[boss].y);
+                    int markerIndex=createEnemyMarker(14,enemyKind,9999999999,143,enemies[boss].x,enemies[boss].y);
                     double angle=scratchValues[0];
                     for(int i=0;i<=4;i++) {
                         speed=1.0;

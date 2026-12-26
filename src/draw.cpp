@@ -1120,14 +1120,14 @@ void drawLiveBullet(int i)
             if(bullets[i].count<=29) radius=bullets[i].value[0]*bullets[i].count/30.0;
             else radius=bullets[i].value[0]*(60-bullets[i].count)/30.0;
             for(int j=-7;j<=7;j++)
-                DrawCircle((int)bullets[i].x+32,(int)bullets[i].y+16,(int)(j+radius),65535,FALSE);
+                DrawCircle((int)bullets[i].x+32,(int)bullets[i].y+16,(int)(j+radius),0x00ffff,FALSE);
         }
         else if(bullets[i].counter[0]==2)
         {
             if(bullets[i].count<=29) radius=bullets[i].value[0]*bullets[i].count/30.0;
             else radius=bullets[i].value[0]*(60-bullets[i].count)/30.0;
             for(int j=-7;j<=7;j++)
-                DrawCircle((int)bullets[i].x+32,(int)bullets[i].y+16,(int)(j+radius),16711935,FALSE);
+                DrawCircle((int)bullets[i].x+32,(int)bullets[i].y+16,(int)(j+radius),0xff00ff,FALSE);
         }
         break;
     }
