@@ -271,7 +271,7 @@ void stageThreeOpening()
     else if(sceneFrame>=6001 && sceneFrame<=8500) {
         if(enemies[scratchCounters[0]].active==0) sceneFrame=8800;
     }
-    else if(sceneFrame==9000) clearAllProjectiles(100);
+    else if(sceneFrame==9000) clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==9040) {
         subMode++;
         sceneProgress=0;

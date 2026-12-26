@@ -104,11 +104,11 @@ void drawScenery();
 
 // bullet.cpp
 int bulletInsidePlayfield(int index);
-void clearProjectile(int index, int command);
+void clearProjectile(int index, ClearCommand command);
 int markBubblesContainingPlayer();
 void setBulletColor(int index, int red, int green, int blue);
 void updateProjectiles();
-void clearAllProjectiles(int command);
+void clearAllProjectiles(ClearCommand command);
 int allocateProjectile(int kind, int pool, int red, int green, int blue, int blendMode, int blendParam,
     int animated, int sound = 41);
 void createProjectileSpread(int kind, int pool, int red, int green, int blue, int blendMode,

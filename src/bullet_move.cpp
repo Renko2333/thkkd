@@ -5,7 +5,7 @@ void moveUpperLeft(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveLowerLeft(int index)
@@ -13,7 +13,7 @@ void moveLowerLeft(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].x < -32.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveUpperRight(int index)
@@ -21,7 +21,7 @@ void moveUpperRight(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].x > 416.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveLowerRight(int index)
@@ -29,7 +29,7 @@ void moveLowerRight(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveScaledUpperLeft(int index)
@@ -38,7 +38,7 @@ void moveScaledUpperLeft(int index)
     bullets[index].y = bullets[index].y + bullets[index].moveY * (1.0 + bullets[index].value[0]);
     bullets[index].value[0] = bullets[index].value[0] * bullets[index].value[1];
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveScaledLowerLeft(int index)
@@ -47,7 +47,7 @@ void moveScaledLowerLeft(int index)
     bullets[index].y = bullets[index].y + bullets[index].moveY * (1.0 + bullets[index].value[0]);
     bullets[index].value[0] = bullets[index].value[0] * bullets[index].value[1];
     if (bullets[index].x < -32.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveScaledUpperRight(int index)
@@ -56,7 +56,7 @@ void moveScaledUpperRight(int index)
     bullets[index].y = bullets[index].y + bullets[index].moveY * (1.0 + bullets[index].value[0]);
     bullets[index].value[0] = bullets[index].value[0] * bullets[index].value[1];
     if (bullets[index].x > 416.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveScaledLowerRight(int index)
@@ -65,7 +65,7 @@ void moveScaledLowerRight(int index)
     bullets[index].y = bullets[index].y + bullets[index].moveY * (1.0 + bullets[index].value[0]);
     bullets[index].value[0] = bullets[index].value[0] * bullets[index].value[1];
     if (bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveRampUpperLeft(int index)
@@ -83,7 +83,7 @@ void moveRampUpperLeft(int index)
         bullets[index].y = bullets[index].y + bullets[index].moveY * ratio;
     }
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveRampLowerLeft(int index)
@@ -101,7 +101,7 @@ void moveRampLowerLeft(int index)
         bullets[index].y = bullets[index].y + bullets[index].moveY * ratio;
     }
     if (bullets[index].x < -32.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveRampUpperRight(int index)
@@ -119,7 +119,7 @@ void moveRampUpperRight(int index)
         bullets[index].y = bullets[index].y + bullets[index].moveY * ratio;
     }
     if (bullets[index].x > 416.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveRampLowerRight(int index)
@@ -137,7 +137,7 @@ void moveRampLowerRight(int index)
         bullets[index].y = bullets[index].y + bullets[index].moveY * ratio;
     }
     if (bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveBrakeChangeColor(int index)
@@ -162,7 +162,7 @@ void moveBrakeChangeColor(int index)
         {
             if (bullets[index].y > 468.0 || bullets[index].x <= -100.0 ||
                 bullets[index].x >= 484.0 || bullets[index].y <= -150.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
     }
 }
@@ -202,7 +202,7 @@ void moveBounceAndSignal(int index)
     {
         bullets[index].y = bullets[index].y + 5.0;
         if (bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -243,7 +243,7 @@ void moveBounceAndChange(int index)
     {
         bullets[index].y = bullets[index].y + 3.5;
         if (bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -258,7 +258,7 @@ void moveBriefTurn(int index)
     }
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0 ||
         bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveOscillatingAngle(int index)
@@ -272,7 +272,7 @@ void moveOscillatingAngle(int index)
     }
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0 ||
         bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveChangeDirectionAt40(int index)
@@ -317,7 +317,7 @@ void moveChangeDirectionAt40(int index)
         {
             if (bullets[index].y > 472.0 || bullets[index].x < -24.0 ||
                 bullets[index].x > 408.0 || bullets[index].y <= -100.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
     }
 }
@@ -326,7 +326,7 @@ void moveDownOnly(int index)
 {
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].y >= 463.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAndSpawn(int index)
@@ -372,7 +372,7 @@ void moveAndSpawn(int index)
         bullets[index].x = bullets[index].x + bullets[index].moveX * ratio;
     }
     if (bullets[index].x < -64.0 || 448.0 < bullets[index].x)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveUntilBottom(int index)
@@ -380,7 +380,7 @@ void moveUntilBottom(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].y >= 463.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void movePairedOscillation(int index)
@@ -420,7 +420,7 @@ void moveHorizontalFromEnemy(int index)
     else
         bullets[index].y = bullets[index].y - sin(angle) * distance * bullets[index].value[0];
     if (bullets[index].x >= 393.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveVerticalFromEnemy(int index)
@@ -436,7 +436,7 @@ void moveVerticalFromEnemy(int index)
     else
         bullets[index].x = bullets[index].x - cos(angle) * distance * bullets[index].value[0];
     if (bullets[index].y >= 457.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveTurningRatePhases(int index)
@@ -464,7 +464,7 @@ void moveTurningRatePhases(int index)
     }
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0 ||
         bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void stayStillAlternate(int index)
@@ -491,7 +491,7 @@ void moveBrakeRampTurn(int index)
         bullets[index].value[2] = bullets[index].value[2] + 0.003;
         if (bullets[index].x < -32.0 || bullets[index].y < -32.0 ||
             bullets[index].x > 416.0 || bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -509,7 +509,7 @@ void moveRampThenTurn(int index)
         bullets[index].value[0] = bullets[index].value[0] - 0.003;
         if (bullets[index].x < -32.0 || bullets[index].y < -32.0 ||
             bullets[index].x > 416.0 || bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -527,7 +527,7 @@ void moveDelayedTurn(int index)
         bullets[index].value[0] = bullets[index].value[0] + bullets[index].value[2];
         if (bullets[index].x < -64.0 || bullets[index].y < -64.0 ||
             bullets[index].x > 448.0 || bullets[index].y > 512.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -577,7 +577,7 @@ void moveTurnAndRelease(int index)
         }
         if (bullets[index].x < -64.0 || bullets[index].y < -64.0 ||
             bullets[index].x > 448.0 || bullets[index].y > 512.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -604,7 +604,7 @@ void moveAlternatingTurn(int index)
         }
         if (bullets[index].x < -64.0 || bullets[index].y < -64.0 ||
             bullets[index].x > 448.0 || bullets[index].y > 512.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -634,7 +634,7 @@ void moveOrbitWithRadiusChange(int index)
             bullets[index].value[2] = bullets[index].value[2] + bullets[index].value[3];
         }
         if (bullets[index].value[2] < -400.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -686,7 +686,7 @@ void moveWaveThenFall(int index)
         bullets[index].x = bullets[index].x + bullets[index].value[2];
         bullets[index].y = bullets[index].y + bullets[index].value[1];
         if (bullets[index].y > 456.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -741,7 +741,7 @@ void moveShrinkingOrbit(int index)
         y = 224.0 + sin(bullets[index].value[0]) * bullets[index].value[1];
         bullets[index].angle = atan2(y - bullets[index].y,x - bullets[index].x);
         if (bullets[index].value[1] <= 0.0)
-            clearProjectile(index,0);
+            clearProjectile(index,CLEAR_BULLET);
     }
 }
 
@@ -784,7 +784,7 @@ void moveTurnThenRelease(int index)
             }
         }
         if (bullets[index].x < -64.0 || bullets[index].y < -64.0 || bullets[index].x > 448.0 || bullets[index].y > 512.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -824,7 +824,7 @@ void moveBounceThenBurst(int index)
                 bullets[child].counter[0] = bullets[index].counter[0];
             }
         }
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -864,7 +864,7 @@ void moveBounceThenFan(int index)
                 bullets[child].y = bullets[index].y;
             }
         }
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -885,7 +885,7 @@ void moveDampedBounce(int index)
         bullets[index].x = 376.0;
     }
     if (bullets[index].y > 468.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveCircleThenDisperse(int index)
@@ -937,7 +937,7 @@ void moveCircleThenDisperse(int index)
         bullets[index].x = bullets[index].x+cos(bullets[index].value[5])*bullets[index].value[6];
         bullets[index].y = bullets[index].y+sin(bullets[index].value[5])*bullets[index].value[6];
         if (bullets[index].x < -16.0 || bullets[index].y < -16.0 || bullets[index].x > 400.0 || bullets[index].y > 464.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -956,7 +956,7 @@ void moveAimThenScale(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*(1.0+bullets[index].value[0]);
         bullets[index].value[0] = bullets[index].value[0]*bullets[index].value[1];
         if (bullets[index].y > 480.0 || bullets[index].x < -32.0 || bullets[index].x > 416.0 || bullets[index].y < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -977,7 +977,7 @@ void moveScaledAndEmitPair(int index)
                                2,PI,scratchValues[0],bullets[index].value[2],1,2,1);
     if (bullets[index].y > 704.0 || bullets[index].x < -256.0 ||
         bullets[index].x > 640.0 || bullets[index].y < -256.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAndEmitPair(int index)
@@ -988,7 +988,7 @@ void moveAndEmitPair(int index)
         createProjectileSpread(12,2,128,128,128,0,255,bullets[index].x,bullets[index].y,
                                2,PI,scratchValues[0],bullets[index].value[2],1,2,1);
     if (bullets[index].x < -128.0 || bullets[index].x > 512.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveFallingAndEmitPair(int index)
@@ -1000,7 +1000,7 @@ void moveFallingAndEmitPair(int index)
         createProjectileSpread(12,2,128,128,128,0,255,bullets[index].x,bullets[index].y,
                                2,PI,scratchValues[0],PI/2,1,2,1);
     if (bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveThenEmit(int index)
@@ -1013,7 +1013,7 @@ void moveThenEmit(int index)
                                1,0.0,scratchValues[2],
                                sin(scratchValues[0])*0.45+PI/2-0.2+nextSequenceValue(400.0)*0.001,
                                1,0,0);
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1025,7 +1025,7 @@ void moveAlongPath(int index)
     bullets[index].y = scratchValues[20+segment] + (scratchValues[20+segment+1]-scratchValues[20+segment])/5.0*position;
     bullets[index].angle = atan2(scratchValues[20+segment+1]-scratchValues[20+segment],scratchValues[10+segment+1]-scratchValues[10+segment]);
     if (bullets[index].count == 29)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAlongSplitPath(int index)
@@ -1052,7 +1052,7 @@ void moveAlongSplitPath(int index)
         bullets[index].angle = atan2(scratchValues[20+segment+1]-scratchValues[20+segment],scratchValues[10+segment+1]-scratchValues[10+segment]);
     }
     if (bullets[index].count == 29)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveOrbitsCombined(int index)
@@ -1086,7 +1086,7 @@ void moveBandThenEmit(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].y < -12.0 || bullets[index].y > 460.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     else if (bullets[index].x < 192.0 - scratchValues[1] + bullets[index].counter[0] ||
              bullets[index].x > 192.0 + scratchValues[1] + bullets[index].counter[0])
     {
@@ -1108,7 +1108,7 @@ void moveBandThenEmit(int index)
         }
         createProjectileSpread(20,3,r,g,b,0,255,bullets[index].x,bullets[index].y,
                                1,0.0,1.0 + nextSequenceValue(300.0)*0.001,0.0,0,0,1);
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1131,7 +1131,7 @@ void moveHomingPhase(int index)
     }
     if (bullets[index].y > 480.0 || bullets[index].x < -32.0 ||
         bullets[index].x > 416.0 || bullets[index].y < -64.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveVerticalBand(int index)
@@ -1139,7 +1139,7 @@ void moveVerticalBand(int index)
     bullets[index].x = bullets[index].x + bullets[index].moveX;
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].y > 464.0 || bullets[index].y < -16.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = (scratchCounters[3] != bullets[index].counter[0]);
 }
 
@@ -1154,7 +1154,7 @@ void moveExpandingOrbitalBand(int index)
     bullets[index].value[0] = bullets[index].value[0]+bullets[index].value[1];
     bullets[index].value[2] = bullets[index].value[2]+bullets[index].value[3];
     if (bullets[index].value[2] > 330.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = (scratchCounters[3] != bullets[index].counter[0]);
 }
 
@@ -1297,7 +1297,7 @@ void moveDelayedTriggered(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].y > 456.0 || bullets[index].x < -8.0 ||
             bullets[index].x > 392.0 || bullets[index].y < -8.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1385,7 +1385,7 @@ void moveRotatingTrail(int index)
         bullets[index].value[2] = bullets[index].value[2]+0.015;
     }
     if (bullets[index].count == 700)
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
 }
 
 void moveApproachAndEmit(int index)
@@ -1431,7 +1431,7 @@ void moveNearPlayerBand(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*4.0;
     }
     if (bullets[index].y > 456.0 || bullets[index].x < -8.0 || bullets[index].x > 392.0 || bullets[index].y < -8.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveApproachAndEmitWide(int index)
@@ -1477,7 +1477,7 @@ void moveNearPlayerWideBand(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*4.0;
     }
     if (bullets[index].y > 508.0 || bullets[index].x < -60.0 || bullets[index].x > 444.0 || bullets[index].y < -60.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveGradualHoming(int index)
@@ -1503,7 +1503,7 @@ void moveGradualHoming(int index)
     else if (bullets[index].count >= 301)
     {
         if (bullets[index].y > 464.0 || bullets[index].x < -16.0 || bullets[index].x > 400.0 || bullets[index].y < -16.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1546,14 +1546,14 @@ void moveTimedReflection(int index)
     if (bullets[index].x < -8.0 || bullets[index].x > 392.0)
     {
         if (bullets[index].count >= 400)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         else
             bullets[index].value[0] = bullets[index].value[0]*-1.0;
     }
     if (bullets[index].y < -8.0 || bullets[index].y > 456.0)
     {
         if (bullets[index].count >= 400)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         else
             bullets[index].value[1] = bullets[index].value[1]*-1.0;
     }
@@ -1568,7 +1568,7 @@ void moveDampedTurning(int index)
         bullets[index].x = bullets[index].x+cos(bullets[index].angle)*bullets[index].speed;
         bullets[index].y = bullets[index].y+sin(bullets[index].angle)*bullets[index].speed;
         if (bullets[index].x < -50.0 || bullets[index].y < -50.0 || bullets[index].x > 434.0 || bullets[index].y > 498.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1608,7 +1608,7 @@ void moveSpiralRelease(int index)
             if (bullets[index].count >= 250)
             {
                 if (bullets[index].x < -40.0 || bullets[index].y < -40.0 || bullets[index].x > 424.0 || bullets[index].y > 488.0)
-                    bullets[index].active = 0;
+                    bullets[index].state = BULLET_FREE;
             }
         }
     }
@@ -1632,7 +1632,7 @@ void moveThenTrackPoint(int index)
         bullets[index].y = backgroundValues[6]+bullets[index].value[1];
     }
     if (sceneFrame == bullets[index].counter[1])
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
 }
 
 void moveTrackPoint(int index)
@@ -1648,7 +1648,7 @@ void moveTrackPoint(int index)
         bullets[index].y = backgroundValues[6]+bullets[index].value[1];
     }
     if (sceneFrame == bullets[index].counter[1])
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
 }
 
 void moveOscillatingTurnWide(int index)
@@ -1660,7 +1660,7 @@ void moveOscillatingTurnWide(int index)
         bullets[index].x = bullets[index].x+cos(bullets[index].angle)*bullets[index].speed;
         bullets[index].y = bullets[index].y+sin(bullets[index].angle)*bullets[index].speed;
         if (bullets[index].x < -40.0 || bullets[index].y < -40.0 || bullets[index].x > 424.0 || bullets[index].y > 488.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1669,7 +1669,7 @@ void moveFromTrackedPoint(int index)
     bullets[index].x = backgroundValues[5]+bullets[index].value[0]*bullets[index].count+(192.0-backgroundValues[5])*0.01;
     bullets[index].y = backgroundValues[6]+bullets[index].value[1]*bullets[index].count+(224.0-backgroundValues[6])*0.01;
     if (bullets[index].x < -80.0 || bullets[index].y < -80.0 || bullets[index].x > 464.0 || bullets[index].y > 528.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveContractAndEmit(int index)
@@ -1692,7 +1692,7 @@ void moveContractAndEmit(int index)
     else if (difficulty == 0)
     {
         if (bullets[index].count == 800)
-            clearProjectile(index,100);
+            clearProjectile(index,FORCE_CLEAR_BULLET);
     }
 }
 
@@ -1708,7 +1708,7 @@ void moveFixedDirection(int index)
     bullets[index].x = bullets[index].x+cos(scratchValues[0])*scratchValues[1];
     bullets[index].y = bullets[index].y+sin(scratchValues[0])*scratchValues[1];
     if (bullets[index].count == 420)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void updateBubbleRadius(int index)
@@ -1748,7 +1748,7 @@ void moveTopEmitter(int index)
         bullets[index].value[1] = bullets[index].value[1]+0.037;
     }
     if (bullets[index].x <= -25.0 || bullets[index].x >= 409.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAlternatingTopEmitter(int index)
@@ -1770,7 +1770,7 @@ void moveAlternatingTopEmitter(int index)
         bullets[index].value[1] = bullets[index].value[1]+0.037;
     }
     if (bullets[index].x <= -25.0 || bullets[index].x >= 409.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveFourEdgeEmitter(int index)
@@ -1794,7 +1794,7 @@ void moveFourEdgeEmitter(int index)
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].x >= 409.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].counter[3] == 1)
     {
@@ -1815,7 +1815,7 @@ void moveFourEdgeEmitter(int index)
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].y >= 473.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].counter[3] == 2)
     {
@@ -1836,7 +1836,7 @@ void moveFourEdgeEmitter(int index)
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].x <= -25.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else
     {
@@ -1857,7 +1857,7 @@ void moveFourEdgeEmitter(int index)
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].y <= -25.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -1867,7 +1867,7 @@ void moveWaveDown(int index)
     bullets[index].y = bullets[index].y+1.0;
     bullets[index].value[0] = bullets[index].value[0]+0.0195;
     if (bullets[index].y >= 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void updateBubbleStatic(int index)
@@ -1892,7 +1892,7 @@ void moveRampAndCull(int index)
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].x < -8.0 || bullets[index].x > 392.0 || bullets[index].y < -8.0 || bullets[index].y > 456.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count >= bullets[index].counter[0])
     {
@@ -2005,7 +2005,7 @@ void movePeriodicOrbit(int index)
             bullets[index].value[3] = bullets[index].value[3]+bullets[index].value[5];
     }
     if (bullets[index].x < -24.0 || bullets[index].y < -24.0 || bullets[index].x > 408.0 || bullets[index].y > 472.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveDampedHorizontal(int index)
@@ -2014,7 +2014,7 @@ void moveDampedHorizontal(int index)
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     bullets[index].moveX = bullets[index].moveX*0.99;
     if (bullets[index].y < -8.0 || bullets[index].y > 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void updateBubbleTimedShrink(int index)
@@ -2093,7 +2093,7 @@ void moveVerticalAndMark(int index)
 {
     bullets[index].y = bullets[index].y+bullets[index].value[0];
     if (bullets[index].y > 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
@@ -2103,7 +2103,7 @@ void moveOffsetColumn(int index)
     bullets[index].value[1] = bullets[index].value[1]+bullets[index].value[0];
     bullets[index].y = bullets[index].value[1]+bullets[index].counter[1]*scratchValues[0];
     if (bullets[index].value[1] > 506.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
@@ -2113,7 +2113,7 @@ void moveExpandingOrbit(int index)
     bullets[index].y = sin(scratchValues[0]+bullets[index].value[0])*bullets[index].value[1]+224.0;
     bullets[index].value[1] = bullets[index].value[1]+bullets[index].value[2];
     if (bullets[index].value[1] > 310.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveSpiralEmit(int index)
@@ -2154,7 +2154,7 @@ void moveSpiralEmit(int index)
             createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
     if (bullets[index].x < -80.0 || bullets[index].x > 464.0 || bullets[index].y < -80.0 || bullets[index].y > 528.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveOrbitEmit(int index)
@@ -2239,7 +2239,7 @@ void approachThenBurst(int index)
                 else
                     createProjectileSpread(1,0,255,0,0,2,255,bullets[index].x,bullets[index].y,13,PI2/13,1.0,0.0,0,2,1);
             }
-            clearProjectile(index,100);
+            clearProjectile(index,FORCE_CLEAR_BULLET);
         }
     }
 }
@@ -2269,7 +2269,7 @@ void moveEaseTransition(int index)
         bullets[index].value[0] = bullets[index].value[0]*scratchValues[1];
     }
     if (bullets[index].x < -8.0 || bullets[index].y < -8.0 || bullets[index].x > 392.0 || bullets[index].y > 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveFigureEightEmit(int index)
@@ -2331,7 +2331,7 @@ void approachHorizontalAndColor(int index)
 {
     approachValue(&bullets[index].x,bullets[index].value[0],bullets[index].value[1]);
     if ((double)bullets[index].count == bullets[index].value[2])
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
     if (abs(bullets[index].x-bullets[index].value[0]) <= 30.0)
         setBulletColor(index,255,0,0);
 }
@@ -2340,7 +2340,7 @@ void approachVerticalAndColor(int index)
 {
     approachValue(&bullets[index].y,bullets[index].value[0],bullets[index].value[1]);
     if ((double)bullets[index].count == bullets[index].value[2])
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
     if (abs(bullets[index].y-bullets[index].value[0]) <= 30.0)
         setBulletColor(index,255,0,0);
 }
@@ -2348,7 +2348,7 @@ void approachVerticalAndColor(int index)
 void expireAtFrame80(int index)
 {
     if (bullets[index].count == 80)
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
 }
 
 void emitRotatingShot(int index)
@@ -2373,7 +2373,7 @@ void moveHorizontalAndCull(int index)
 {
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     if (bullets[index].x > 414.0 || bullets[index].x < -30.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAndConvertAtContact(int index)
@@ -2382,17 +2382,17 @@ void moveAndConvertAtContact(int index)
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     for (int i=0; i<BULLET_MAX; i++)
     {
-        if (bullets[i].active == 1 && bullets[i].kind == 11)
+        if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 11)
         {
             if (fabs(bullets[index].x-bullets[i].x) <= 8.0 && fabs(bullets[index].y-bullets[i].y) <= 8.0)
             {
                 createProjectileSpread(9,2,0,255,0,2,255,bullets[index].x,bullets[index].y,1,0.0,scratchValues[0]+0.1,0.0,0,0,1);
-                clearProjectile(index,100);
+                clearProjectile(index,FORCE_CLEAR_BULLET);
             }
         }
     }
     if (bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void updateBubbleFollowPlayer(int index)
@@ -2427,7 +2427,7 @@ void moveWaveringAngle(int index)
         bullets[index].y = bullets[index].y+sin(bullets[index].angle)*bullets[index].speed;
     }
     if (bullets[index].x < -32.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].y > 480.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveApproachSpeed(int index)
@@ -2436,7 +2436,7 @@ void moveApproachSpeed(int index)
     bullets[index].y = bullets[index].y+sin(bullets[index].angle)*bullets[index].speed;
     approachValue(&bullets[index].speed,bullets[index].value[0],30.0);
     if (bullets[index].x < -8.0 || bullets[index].y < -8.0 || bullets[index].x > 392.0 || bullets[index].y > 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAcrossAndScatter(int index)
@@ -2539,7 +2539,7 @@ void moveFallingScatter(int index)
         bullets[index].value[1] = bullets[index].value[1]*0.92;
     }
     if (bullets[index].x < -8.0 || bullets[index].x > 392.0 || bullets[index].y > 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAcrossAndScatterDense(int index)
@@ -2644,12 +2644,12 @@ void moveTowardPlayerAndClear(int index)
         bullets[index].value[0] = bullets[index].value[0]+0.0001;
     for (int i=0; i<BULLET_MAX; i++)
     {
-        if (bullets[i].active == 1 && bullets[i].kind == 0)
+        if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 0)
         {
             dx = bullets[i].x-bullets[index].x;
             dy = bullets[i].y-bullets[index].y;
             if (sqrt(dx*dx+dy*dy) <= 96.0)
-                clearProjectile(i,100);
+                clearProjectile(i,FORCE_CLEAR_BULLET);
         }
     }
 }
@@ -2667,7 +2667,7 @@ void moveDampedThenFall(int index)
     {
         bullets[index].y = bullets[index].y+2.5;
         if (bullets[index].y > 456.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -2678,7 +2678,7 @@ void moveDelayedLinear(int index)
         bullets[index].x = bullets[index].x+bullets[index].value[0];
         bullets[index].y = bullets[index].y+bullets[index].value[1];
         if (bullets[index].x < -20.0 || bullets[index].x > 404.0 || bullets[index].y > 468.0 || bullets[index].y < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -2697,13 +2697,13 @@ void moveDampedThenAim(int index)
         setBulletColor(index,255,0,0);
     }
     if (bullets[index].x < -20.0 || bullets[index].x > 404.0 || bullets[index].y > 468.0 || bullets[index].y < -20.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveOrbitAndSpawnEnemy(int index)
 {
     if (enemies[scratchCounters[0]].active == 0)
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
     else if (bullets[index].count <= 59)
     {
         bullets[index].x = cos(bullets[index].value[4])*(200.0-bullets[index].value[2])+192.0;
@@ -2750,15 +2750,15 @@ void moveTwoStageApproach(int index)
     {
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].y > bullets[index].value[9])
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
 void followProjectileOrbit(int index)
 {
     int parent = bullets[index].counter[0];
-    if (bullets[index].count >= 50 && bullets[parent].active == 0)
-        bullets[index].active = 0;
+    if (bullets[index].count >= 50 && bullets[parent].state == BULLET_FREE)
+        bullets[index].state = BULLET_FREE;
     else
     {
         bullets[index].angle = bullets[parent].angle+bullets[index].value[0];
@@ -2771,8 +2771,8 @@ void followProjectileSegment(int index)
 {
     int first = bullets[index].counter[0];
     int last = bullets[index].counter[1];
-    if (bullets[index].count >= 50 && bullets[first].active == 0 && bullets[last].active == 0)
-        bullets[index].active = 0;
+    if (bullets[index].count >= 50 && bullets[first].state == BULLET_FREE && bullets[last].state == BULLET_FREE)
+        bullets[index].state = BULLET_FREE;
     else
     {
         bullets[index].x = bullets[first].x+(bullets[last].x-bullets[first].x)*bullets[index].value[0];
@@ -2785,7 +2785,7 @@ void moveVerticalFixedAngle(int index)
     bullets[index].angle = scratchValues[0];
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     if (bullets[index].y > bullets[index].value[9])
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveVerticalIndexedAngle(int index)
@@ -2793,7 +2793,7 @@ void moveVerticalIndexedAngle(int index)
     bullets[index].angle = bullets[index].counter[0]*scratchValues[0]+PI/16;
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     if (bullets[index].y > bullets[index].value[9])
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void accelerateSpinAndFollowX(int index)
@@ -2845,7 +2845,7 @@ void moveApproachScaleAndExpire(int index)
     bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].value[0];
     approachValue(&bullets[index].value[0],0.2,30.0);
     if (bullets[index].count == 350)
-        clearProjectile(index,0);
+        clearProjectile(index,CLEAR_BULLET);
 }
 
 void convergeAndScatter(int index)
@@ -2864,7 +2864,7 @@ void convergeAndScatter(int index)
         }
     }
     else if (bullets[index].count == 101)
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
 }
 
 void moveSharedCenterOrbit(int index)
@@ -2901,7 +2901,7 @@ void moveLimitedBounce(int index)
     else
     {
         if (bullets[index].y > 468.0 || bullets[index].x < -20.0 || bullets[index].x > 404.0 || bullets[index].y < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -2922,7 +2922,7 @@ void movePeriodicLinear(int index)
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].x < -32.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -2935,7 +2935,7 @@ void moveDampedAndTurn(int index)
     if (bullets[index].count == 90)
     {
         if (bullets[index].counter[2] == 0)
-            clearProjectile(index,100);
+            clearProjectile(index,FORCE_CLEAR_BULLET);
         else
         {
             if (bullets[index].value[0] >= 0.0)
@@ -2967,7 +2967,7 @@ void movePeriodicUpperLeft(int index)
         bullets[index].x = bullets[index].x+bullets[index].value[0];
         bullets[index].y = bullets[index].y+bullets[index].value[1];
         if (bullets[index].x < -32.0 || bullets[index].y < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -2978,7 +2978,7 @@ void movePeriodicLowerLeft(int index)
         bullets[index].x = bullets[index].x+bullets[index].value[0];
         bullets[index].y = bullets[index].y+bullets[index].value[1];
         if (bullets[index].x < -32.0 || bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -2989,7 +2989,7 @@ void movePeriodicUpperRight(int index)
         bullets[index].x = bullets[index].x+bullets[index].value[0];
         bullets[index].y = bullets[index].y+bullets[index].value[1];
         if (bullets[index].x > 416.0 || bullets[index].y < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -3000,7 +3000,7 @@ void movePeriodicLowerRight(int index)
         bullets[index].x = bullets[index].x+bullets[index].value[0];
         bullets[index].y = bullets[index].y+bullets[index].value[1];
         if (bullets[index].x > 416.0 || bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -3076,7 +3076,7 @@ void moveEdgeArc(int index)
     bullets[index].angle = bullets[index].value[1]+PI/2;
     bullets[index].value[1] = bullets[index].value[1]+scratchValues[0];
     if (bullets[index].value[1] > PI/2)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveRotatedEllipseEmit(int index)
@@ -3124,7 +3124,7 @@ void moveRotatedEllipseEmit(int index)
         bullets[index].x = bullets[index].x+bullets[index].value[4];
         bullets[index].y = bullets[index].y+bullets[index].value[5];
         if (bullets[index].x < -100.0 || bullets[index].y < -100.0 || bullets[index].x > 484.0 || bullets[index].y > 548.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -3155,7 +3155,7 @@ void fadeAndScatterOnContact(int index)
     {
         for (int i=0; i<BULLET_MAX; i++)
         {
-            if (bullets[i].active == 1 && bullets[i].kind == 9)
+            if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 9)
             {
                 double dx = bullets[i].x-bullets[index].x;
                 double dy = bullets[i].y-bullets[index].y;
@@ -3164,7 +3164,7 @@ void fadeAndScatterOnContact(int index)
             }
         }
         if ((bullets[index].x < -90.0 || 474.0 < bullets[index].x) && bullets[index].count >= 600)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else
     {
@@ -3188,7 +3188,7 @@ void fadeAndScatterOnContact(int index)
                     bullets[slot].update = 145;
                 }
             }
-            clearProjectile(index,100);
+            clearProjectile(index,FORCE_CLEAR_BULLET);
         }
     }
 }
@@ -3200,7 +3200,7 @@ void moveRampThenCullTop(int index)
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].y < -30.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count >= bullets[index].counter[0])
     {
@@ -3342,7 +3342,7 @@ void moveWrapRightAndMark(int index)
     if (bullets[index].x >= 392.0)
         bullets[index].x -= 400.0;
     if (bullets[index].y > 464.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
@@ -3353,7 +3353,7 @@ void moveWrapLeftAndMark(int index)
     if (bullets[index].x <= -8.0)
         bullets[index].x += 400.0;
     if (bullets[index].y > 464.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
@@ -3387,7 +3387,7 @@ void moveSharedDirectionTimed(int index)
     bullets[index].x = bullets[index].x+cos(scratchValues[0]+bullets[index].value[0])*scratchValues[1];
     bullets[index].y = bullets[index].y+sin(scratchValues[0]+bullets[index].value[0])*scratchValues[1];
     if (bullets[index].count == 420)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void updateBubbleOrbitRamp(int index)
@@ -3417,7 +3417,7 @@ void moveSpecialEnemyExpandingOrbit(int index)
     bullets[index].value[0] += 0.0038;
     bullets[index].value[1] += 1.4;
     if (bullets[index].value[1] > 420.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void oscillateHorizontal(int index)
@@ -3445,17 +3445,17 @@ void moveThenAimFromEnemy(int index)
         if (bullets[index].moveY >= 0.0)
         {
             if (bullets[index].y > 468.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].moveX >= 0.0)
         {
             if (bullets[index].x > 404.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count >= 120)
         bullets[index].value[1] *= 0.96;
@@ -3480,17 +3480,17 @@ void moveThenAimTowardEnemy(int index)
         if (bullets[index].moveY >= 0.0)
         {
             if (bullets[index].y > 468.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].moveX >= 0.0)
         {
             if (bullets[index].x > 404.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count >= 120)
         bullets[index].value[1] *= 0.96;
@@ -3540,17 +3540,17 @@ void moveDampedThenDirectionalCull(int index)
         if (bullets[index].moveY >= 0.0)
         {
             if (bullets[index].y > 480.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].moveX >= 0.0)
         {
             if (bullets[index].x > 416.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -3561,7 +3561,7 @@ void moveSpecialEnemyReverseOrbit(int index)
     bullets[index].value[0] -= 0.006;
     bullets[index].value[1] += 0.75;
     if (bullets[index].value[1] > 300.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void updateBubbleApproachOrbit(int index)
@@ -3592,7 +3592,7 @@ void moveAndRestoreCapturedVertical(int index)
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].y > 456.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].counter[0] == 1)
     {
@@ -3640,7 +3640,7 @@ void captureAndRelocateProjectiles(int index)
             double distanceX, distanceY;
             for (int i=0; i<BULLET_MAX; i++)
             {
-                if (bullets[i].active == 1 && bullets[i].kind != 29 && bullets[i].counter[0] == 0)
+                if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind != 29 && bullets[i].counter[0] == 0)
                 {
                     distanceX = bullets[index].x-bullets[i].x;
                     distanceY = bullets[index].y-bullets[i].y;
@@ -3668,14 +3668,14 @@ void captureAndRelocateProjectiles(int index)
     else if (bullets[index].counter[0] == 2)
     {
         if (bullets[index].count == 59)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count == 39)
     {
         bullets[index].counter[0] = 2;
         bullets[index].count = 0;
         if (bullets[index].counter[1] == 0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         else if (bullets[index].counter[1] == 1)
             bullets[index].x = scratchValues[0];
         else if (bullets[index].counter[1] == 2)
@@ -3695,17 +3695,17 @@ void moveAndRestoreCapturedDirectional(int index)
         if (bullets[index].moveY >= 0.0)
         {
             if (bullets[index].y > 464.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y < -16.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].moveX >= 0.0)
         {
             if (bullets[index].x > 400.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x < -16.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].counter[0] == 1)
     {
@@ -3925,7 +3925,7 @@ void updateDWeaponEmitter(int index)
                 break;
             }
             int slot = bullets[index].count-40+bullets[index].counter[1];
-            bullets[slot].active = 1;
+            bullets[slot].state = BULLET_ACTIVE;
             bullets[slot].count = 0;
             bullets[slot].lifecycleCount = 0;
             bullets[slot].grazeTimer = 0;
@@ -3959,7 +3959,7 @@ void updateDWeaponEmitter(int index)
         else if (bullets[index].count >= 190)
         {
             int slot = bullets[index].count-190+bullets[index].counter[1];
-            bullets[slot].active = 1;
+            bullets[slot].state = BULLET_ACTIVE;
             bullets[slot].count = bullets[index].count-290;
             bullets[slot].lifecycleCount = 0;
             bullets[slot].grazeTimer = 0;
@@ -4036,7 +4036,7 @@ void updateDWeaponEmitter(int index)
                 slot = bullets[index].count-40+bullets[index].counter[1];
             else
                 slot = 83-(bullets[index].count-40)+bullets[index].counter[1];
-            bullets[slot].active = 1;
+            bullets[slot].state = BULLET_ACTIVE;
             bullets[slot].count = 0;
             bullets[slot].lifecycleCount = 0;
             bullets[slot].grazeTimer = 0;
@@ -4083,7 +4083,7 @@ void updateDWeaponEmitter(int index)
                 slot = bullets[index].count-40+bullets[index].counter[1];
             else
                 slot = 83-(bullets[index].count-40)+bullets[index].counter[1];
-            bullets[slot].active = 1;
+            bullets[slot].state = BULLET_ACTIVE;
             bullets[slot].count = bullets[index].count-140;
             bullets[slot].lifecycleCount = 0;
             bullets[slot].grazeTimer = 0;
@@ -4119,7 +4119,7 @@ void updateDWeaponEmitter(int index)
         {
             bullets[index].y += 4.8;
             int slot = bullets[index].count-40+bullets[index].counter[1];
-            bullets[slot].active = 1;
+            bullets[slot].state = BULLET_ACTIVE;
             bullets[slot].count = 0;
             bullets[slot].lifecycleCount = 0;
             bullets[slot].grazeTimer = 0;
@@ -4152,7 +4152,7 @@ void moveEnabledHorizontal(int index)
         bullets[index].x = bullets[index].x+bullets[index].moveX*bullets[index].counter[0];
         approachValue(&bullets[index].moveX,3.0,100.0);
         if (bullets[index].x < -16.0 || bullets[index].x > 400.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4172,7 +4172,7 @@ void moveVerticalAndEnablePair(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].counter[0];
         approachValue(&bullets[index].moveY,3.0,100.0);
         if (bullets[index].y < -16.0 || bullets[index].y > 464.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4183,7 +4183,7 @@ void moveEnabledVertical(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].counter[0];
         approachValue(&bullets[index].moveY,1.5,100.0);
         if (bullets[index].y < -16.0 || bullets[index].y > 464.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4196,7 +4196,7 @@ void moveVerticalAndEnableParent(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].counter[0];
         approachValue(&bullets[index].moveY,6.0,200.0);
         if (bullets[index].y < -16.0 || bullets[index].y > 464.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4220,7 +4220,7 @@ void moveWideWavering(int index)
         if (bullets[index].count >= 100 && bullets[index].count <= 200)
             bullets[index].value[3] += 0.05;
         if (bullets[index].x < -32.0 || bullets[index].x > 416.0 || bullets[index].y < -32.0 || bullets[index].y > 480.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4231,7 +4231,7 @@ void moveOscillatingScale(int index)
     bullets[index].value[0] += 0.008;
     bullets[index].angle += bullets[index].value[1];
     if (bullets[index].x < -64.0 || bullets[index].x > 448.0 || bullets[index].y < -64.0 || bullets[index].y > 512.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveApproachingScaleDirectional(int index)
@@ -4244,17 +4244,17 @@ void moveApproachingScaleDirectional(int index)
         if (bullets[index].moveY >= 0.0)
         {
             if (bullets[index].y > 480.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].moveX >= 0.0)
         {
             if (bullets[index].x > 416.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4269,17 +4269,17 @@ void moveWideScaleAndSpin(int index)
         if (bullets[index].moveY >= 0.0)
         {
             if (bullets[index].y > 512.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y < -64.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].moveX >= 0.0)
         {
             if (bullets[index].x > 448.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x < -64.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4290,7 +4290,7 @@ void moveScaleAndSpinUp(int index)
     approachValue(&bullets[index].value[0],1.0,60.0);
     bullets[index].angle += bullets[index].value[1];
     if (bullets[index].y < -64.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveOrbitAndEmitSegment(int index)
@@ -4363,7 +4363,7 @@ void moveAlongGrowingSegment(int index)
     bullets[index].x = bullets[bullets[index].counter[0]].x+(bullets[bullets[index].counter[1]].x-bullets[bullets[index].counter[0]].x)*ratio;
     bullets[index].y = bullets[bullets[index].counter[0]].y+(bullets[bullets[index].counter[1]].y-bullets[bullets[index].counter[0]].y)*ratio;
     if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0 || bullets[index].count == scratchCounters[0])
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveThenReverseTrail(int index)
@@ -4407,7 +4407,7 @@ void moveThenReverseTrail(int index)
                     createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,8,PI/4,2.0,nextSequenceValue(6283.0)*0.001,1,0,1);
                     createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,7,PI2/7,1.5,nextSequenceValue(6283.0)*0.001,1,0,1);
                 }
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
             }
         }
     }
@@ -4419,7 +4419,7 @@ void moveReturnCurve(int index)
     bullets[index].y = bullets[index].y+sin(bullets[index].value[0])*2.9;
     bullets[index].value[0] += bullets[index].value[1];
     if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveArcAndEmitDelayed(int index)
@@ -4433,7 +4433,7 @@ void moveArcAndEmitDelayed(int index)
     {
         approachValue(&bullets[index].value[2],0.0,10.0);
         if (bullets[index].value[2] < 16.0)
-            clearProjectile(index,100);
+            clearProjectile(index,FORCE_CLEAR_BULLET);
     }
     else
     {
@@ -4465,7 +4465,7 @@ void moveDelayedOrbitSweep(int index)
         bullets[index].value[0] += bullets[index].value[1];
         approachValue(&bullets[index].value[1],bullets[index].value[2],60.0);
         if (bullets[index].value[0] < -PI*5/2 || bullets[index].value[0] > PI*3/2)
-            clearProjectile(index,0);
+            clearProjectile(index,CLEAR_BULLET);
     }
 }
 
@@ -4488,7 +4488,7 @@ void moveSeekingConversionCircle(int index)
         DxLib::DrawCircle((int)bullets[index].x+FX,(int)bullets[index].y+FY,50,0xeeeeee,0);
         for (int i=0; i<BULLET_MAX; i++)
         {
-            if (bullets[i].active == 1 && bullets[i].kind == 1)
+            if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 1)
             {
                 double dx = bullets[i].x-bullets[index].x;
                 double dy = bullets[i].y-bullets[index].y;
@@ -4512,7 +4512,7 @@ void movePolarTurnInterval(int index)
         bullets[index].value[1] *= 0.98;
     }
     if (bullets[index].y > 464.0 || bullets[index].y < -16.0 || bullets[index].x > 400.0 || bullets[index].x < -16.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveRandomTargetAndEmit(int index)
@@ -4556,7 +4556,7 @@ void moveSharedVertical(int index)
 {
     bullets[index].y += scratchValues[10];
     if (bullets[index].y > 464.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveSharedVerticalComposite(int index)
@@ -4567,7 +4567,7 @@ void moveSharedVerticalComposite(int index)
     else
         bullets[index].x = -999999.0;
     if (bullets[index].y > 464.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void approachAndAimTrail(int index)
@@ -4604,7 +4604,7 @@ void approachAndAimTrail(int index)
         }
     }
     if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveTrailReverse(int index)
@@ -4618,17 +4618,17 @@ void moveTrailReverse(int index)
         if (bullets[index].value[1] >= 0.0)
         {
             if (bullets[index].y < -16.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].y > 464.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
         if (bullets[index].value[0] >= 0.0)
         {
             if (bullets[index].x < -16.0)
-                bullets[index].active = 0;
+                bullets[index].state = BULLET_FREE;
         }
         else if (bullets[index].x > 400.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count >= 350)
     {
@@ -4645,9 +4645,9 @@ void moveSineColumnTimed(int index)
     bullets[index].y = bullets[index].y+bullets[index].counter[0]*scratchValues[3];
     bullets[index].value[0] = bullets[index].value[0]+bullets[index].counter[0]*scratchValues[2];
     if (bullets[index].y > 480.0 || bullets[index].y < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     else if (bullets[index].value[1] != 0.0 && bullets[index].count >= bullets[index].value[1])
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void approachScatterThenDrift(int index)
@@ -4689,7 +4689,7 @@ void approachScatterThenDrift(int index)
         bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].value[3];
         approachValue(&bullets[index].value[3],0.5,50.0);
         if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4704,7 +4704,7 @@ void moveReflectVertical(int index)
         bullets[index].angle = atan2(bullets[index].moveY,bullets[index].moveX);
     }
     if (bullets[index].x < -24.0 || bullets[index].x > 408.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveOrbitAndTrailOffset(int index)
@@ -4776,14 +4776,14 @@ void moveHorizontalOrbitAndTrail(int index)
 void expireAtCounter(int index)
 {
     if (bullets[index].count == bullets[index].counter[0])
-        clearProjectile(index,100);
+        clearProjectile(index,FORCE_CLEAR_BULLET);
 }
 
 void moveLeftAndMarkSide(int index)
 {
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     if (bullets[index].x < -8.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[0] != 0;
 }
 
@@ -4791,7 +4791,7 @@ void moveDownAndMarkSide(int index)
 {
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     if (bullets[index].y > 456.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[0] != 1;
 }
 
@@ -4799,7 +4799,7 @@ void moveRightAndMarkSide(int index)
 {
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     if (bullets[index].x > 392.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[0] != 2;
 }
 
@@ -4807,7 +4807,7 @@ void moveUpAndMarkSide(int index)
 {
     bullets[index].y = bullets[index].y+bullets[index].moveY;
     if (bullets[index].y < -8.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
     bullets[index].noCollision = scratchCounters[0] != 3;
 }
 
@@ -4863,7 +4863,7 @@ void moveInwardOrbitThenRelease(int index)
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -4939,7 +4939,7 @@ void moveApproachLinearSpeed(int index)
     bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].speed;
     approachValue(&bullets[index].speed,bullets[index].value[1],bullets[index].value[0]);
     if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveWaveringAndCull(int index)
@@ -4949,7 +4949,7 @@ void moveWaveringAndCull(int index)
     bullets[index].x = bullets[index].x+cos(bullets[index].angle)*bullets[index].speed;
     bullets[index].y = bullets[index].y+sin(bullets[index].angle)*bullets[index].speed;
     if (bullets[index].y > 480.0 || bullets[index].y < -32.0 || bullets[index].x > 416.0 || bullets[index].x < -32.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveThroughEnemiesAndStop(int index)
@@ -5077,7 +5077,7 @@ void moveRisingScatter(int index)
         bullets[index].value[1] = bullets[index].value[1]*0.95;
     }
     if (bullets[index].x < -8.0 || bullets[index].x > 392.0 || bullets[index].y < -8.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void approachAndEmitFan(int index)
@@ -5134,7 +5134,7 @@ void moveDelayedFanShot(int index)
         else if (bullets[index].count <= 109)
             bullets[index].speed = bullets[index].speed+(0.02*bullets[index].value[0]+0.08);
         if (bullets[index].y > 468.0 || bullets[index].x < -20.0 || bullets[index].x > 404.0 || bullets[index].y < -20.0)
-            bullets[index].active = 0;
+            bullets[index].state = BULLET_FREE;
     }
 }
 
@@ -5508,7 +5508,7 @@ void moveAccelerating(int index)
     bullets[index].speed = bullets[index].speed + 0.03;
     if (bullets[index].y > 468.0 || bullets[index].x < -20.0 ||
         bullets[index].x > 404.0 || bullets[index].y < -20.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveTurningPhases(int index)
@@ -5531,7 +5531,7 @@ void moveTurningPhases(int index)
         bullets[index].speed = bullets[index].speed + bullets[index].value[2] * 1.2;
     if (bullets[index].y > 468.0 || bullets[index].x < -20.0 ||
         bullets[index].x > 404.0 || bullets[index].y < -20.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveContractingOrbit(int index)
@@ -5541,7 +5541,7 @@ void moveContractingOrbit(int index)
     bullets[index].value[2] = bullets[index].value[2] + bullets[index].value[4];
     bullets[index].value[3] = bullets[index].value[3] - bullets[index].value[5];
     if (bullets[index].value[3] <= 2.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveExpandingEllipse(int index)
@@ -5551,7 +5551,7 @@ void moveExpandingEllipse(int index)
     bullets[index].value[2] = bullets[index].value[2] + bullets[index].counter[0] * 0.004;
     bullets[index].value[3] = bullets[index].value[3] + 0.7;
     if (bullets[index].value[3] >= 420.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void emitColoredEnemyRing(int index)
@@ -5627,7 +5627,7 @@ void moveAroundPlayer(int index)
     bullets[index].value[6] = bullets[index].value[6] + bullets[index].value[7];
     bullets[index].value[8] = bullets[index].value[8] * 0.98;
     if (bullets[index].count == bullets[index].counter[0])
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveAndRotate(int index)
@@ -5637,7 +5637,7 @@ void moveAndRotate(int index)
     bullets[index].angle = bullets[index].angle + bullets[index].value[0];
     if (bullets[index].x < -64.0 || bullets[index].x > 448.0 ||
         bullets[index].y < -64.0 || bullets[index].y > 512.0)
-        bullets[index].active = 0;
+        bullets[index].state = BULLET_FREE;
 }
 
 void stayStill(int index)

@@ -1820,7 +1820,7 @@ void updateSpecialChallenge()
                     }
                     double distance,distanceX,distanceY,originX,originY;
                     for(int i=BULLET_GROUP_SIZE;i<BULLET_MAX;i++) {
-                        if(bullets[i].active!=1) continue;
+                        if(bullets[i].state!=BULLET_ACTIVE) continue;
                         distanceX=player.x-bullets[i].x;
                         distanceY=player.y-bullets[i].y;
                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1834,7 +1834,7 @@ void updateSpecialChallenge()
                                     originX=options[i].x-32.0;
                                     originY=options[i].y-16.0;
                                     for(int j=BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
-                                        if(bullets[j].active!=1) continue;
+                                        if(bullets[j].state!=BULLET_ACTIVE) continue;
                                         distanceX=originX-bullets[j].x;
                                         distanceY=originY-bullets[j].y;
                                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1849,7 +1849,7 @@ void updateSpecialChallenge()
                                     originX=options[i].x-32.0;
                                     originY=options[i].y-16.0;
                                     for(int j=BULLET_GROUP_SIZE;j<2*BULLET_GROUP_SIZE;j++) {
-                                        if(bullets[j].active!=1) continue;
+                                        if(bullets[j].state!=BULLET_ACTIVE) continue;
                                         distanceX=originX-bullets[j].x;
                                         distanceY=originY-bullets[j].y;
                                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1857,7 +1857,7 @@ void updateSpecialChallenge()
                                     
                                     }
                                     for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
-                                        if(bullets[j].active!=1) continue;
+                                        if(bullets[j].state!=BULLET_ACTIVE) continue;
                                         distanceX=originX-bullets[j].x;
                                         distanceY=originY-bullets[j].y;
                                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1872,7 +1872,7 @@ void updateSpecialChallenge()
                             originX=weaponShots[i].x;
                             originY=weaponShots[i].y;
                             for(int j=BULLET_GROUP_SIZE;j<2*BULLET_GROUP_SIZE;j++) {
-                                if(bullets[j].active!=1) continue;
+                                if(bullets[j].state!=BULLET_ACTIVE) continue;
                                 distanceX=originX-bullets[j].x;
                                 distanceY=originY-bullets[j].y;
                                 distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1883,7 +1883,7 @@ void updateSpecialChallenge()
                             
                             }
                             for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
-                                if(bullets[j].active!=1) continue;
+                                if(bullets[j].state!=BULLET_ACTIVE) continue;
                                 distanceX=originX-bullets[j].x;
                                 distanceY=originY-bullets[j].y;
                                 distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1904,7 +1904,7 @@ void updateSpecialChallenge()
                                 originX=options[i].x-32.0;
                                 originY=options[i].y-16.0;
                                 for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
-                                    if(bullets[j].active!=1) continue;
+                                    if(bullets[j].state!=BULLET_ACTIVE) continue;
                                     distanceX=player.x-bullets[j].x;
                                     distanceY=player.y-bullets[j].y;
                                     distance=abs(options[i].currentOffsetY-sqrt(distanceX*distanceX+distanceY*distanceY));
@@ -1921,7 +1921,7 @@ void updateSpecialChallenge()
                             originX=weaponShots[i].x;
                             originY=weaponShots[i].y;
                             for(int j=BULLET_GROUP_SIZE;j<2*BULLET_GROUP_SIZE;j++) {
-                                if(bullets[j].active!=1) continue;
+                                if(bullets[j].state!=BULLET_ACTIVE) continue;
                                 distanceX=originX-bullets[j].x;
                                 distanceY=originY-bullets[j].y;
                                 distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1929,7 +1929,7 @@ void updateSpecialChallenge()
                             
                             }
                             for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
-                                if(bullets[j].active!=1) continue;
+                                if(bullets[j].state!=BULLET_ACTIVE) continue;
                                 distanceX=originX-bullets[j].x;
                                 distanceY=originY-bullets[j].y;
                                 distance=sqrt(distanceX*distanceX+distanceY*distanceY);
@@ -1945,7 +1945,7 @@ void updateSpecialChallenge()
                         originX=effects[i].x-32.0;
                         originY=effects[i].y-16.0;
                         for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
-                            if(bullets[j].active!=1) continue;
+                            if(bullets[j].state!=BULLET_ACTIVE) continue;
                             distanceX=originX-bullets[j].x;
                             distanceY=originY-bullets[j].y;
                             distance=sqrt(distanceX*distanceX+distanceY*distanceY);

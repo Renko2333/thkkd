@@ -3466,7 +3466,7 @@ void enemyBehavior106(int i)
     if(scratchCounters[3]==1) {
         int safe=1;
         for(int j=0;j<BULLET_MAX;j++) {
-            if(bullets[j].active==1 && bullets[j].counter[0]==1 &&
+            if(bullets[j].state==BULLET_ACTIVE && bullets[j].counter[0]==1 &&
                circlesOverlap(bullets[j].x,bullets[j].y,player.x,player.y,28.0,1.0)) {
                 safe=0;
                 break;

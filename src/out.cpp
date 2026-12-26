@@ -388,7 +388,7 @@ void processPlayerHits()
 
     for (int i = 0; i < BULLET_MAX; i++)
     {
-        if (bullets[i].active == 1 && bullets[i].noCollision == 0 &&
+        if (bullets[i].state == BULLET_ACTIVE && bullets[i].noCollision == 0 &&
             circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
                            bulletRadius[bullets[i].kind].graze, player.hitRadius))
         {
@@ -430,7 +430,7 @@ void processPlayerHits()
                 if (circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
                                    bulletRadius[bullets[i].kind].hit, player.hitRadius))
                 {
-                    clearProjectile(i, 0);
+                    clearProjectile(i, CLEAR_BULLET);
                     if (player.state == PLAYER_NORMAL && player.invulnerabilityTimer == 0)
                     {
                         player.state = PLAYER_HIT;

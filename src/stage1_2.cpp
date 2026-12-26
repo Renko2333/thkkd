@@ -235,7 +235,7 @@ void stageOneLaterWaves()
             enemies[enemy].value[1]=selectDifficulty(1.5,1.7,1.9,2.1);
         }
     }
-    else if(sceneFrame==2200) clearAllProjectiles(100);
+    else if(sceneFrame==2200) clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==2240) {
         subMode++;
         sceneProgress=0;

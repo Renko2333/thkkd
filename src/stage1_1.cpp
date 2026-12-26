@@ -109,7 +109,7 @@ void stageOneOpening()
         }
     }
     else if(sceneFrame==1300) {
-        clearAllProjectiles(100);
+        clearAllProjectiles(FORCE_CLEAR_BULLET);
         subMode++;
         sceneProgress=0;
         sceneFrame=0;

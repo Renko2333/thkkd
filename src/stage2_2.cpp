@@ -165,7 +165,7 @@ void stageTwoLaterWaves()
             }
         }
     }
-    else if(sceneFrame==2400)clearAllProjectiles(100);
+    else if(sceneFrame==2400)clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==2440)
     {
         subMode++;

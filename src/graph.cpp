@@ -1767,22 +1767,22 @@ void drawBullets()
         begin=group*BULLET_GROUP_SIZE; end=begin+BULLET_GROUP_SIZE;
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         for(i=begin;i<end;i++)
-            if(bullets[i].active==1 && bullets[i].blendMode==0) drawLiveBullet(i);
+            if(bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode==0) drawLiveBullet(i);
         SetDrawBlendMode(DX_BLENDMODE_ADD,255);
         for(i=begin;i<end;i++)
-            if(bullets[i].active==1 && bullets[i].blendMode==2 && bullets[i].blendParam==255) drawLiveBullet(i);
+            if(bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode==2 && bullets[i].blendParam==255) drawLiveBullet(i);
         for(i=begin;i<end;i++)
-            if(bullets[i].active==2 || bullets[i].active==3 ||
-               (bullets[i].active==1 && bullets[i].blendMode!=0 &&
+            if(bullets[i].state==BULLET_APPEARING || bullets[i].state==BULLET_DISAPPEARING ||
+               (bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode!=0 &&
                (bullets[i].blendMode!=2 || bullets[i].blendParam!=255)))
             {
-                if(bullets[i].active==1)
+                if(bullets[i].state==BULLET_ACTIVE)
                 {
                     SetDrawBlendMode(bullets[i].blendMode,bullets[i].blendParam);
                     drawLiveBullet(i);
                 }
-                else if(bullets[i].active==2) drawAppearingBullet(i);
-                else if(bullets[i].active==3) drawDisappearingBullet(i);
+                else if(bullets[i].state==BULLET_APPEARING) drawAppearingBullet(i);
+                else if(bullets[i].state==BULLET_DISAPPEARING) drawDisappearingBullet(i);
             }
     }
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);

@@ -309,7 +309,7 @@ void stageZeroLaterWaves()
         }
         if(enemies[scratchCounters[1]].active==0)sceneFrame=2400;
     }
-    else if(sceneFrame==2560)clearAllProjectiles(100);
+    else if(sceneFrame==2560)clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==2600)
     {
         subMode++;

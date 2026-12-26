@@ -150,15 +150,15 @@ void finishBossPhase(BossPhaseEnd outcome)
             createEnemyDrops(bossState.enemyIndex);
         createEffect(2,GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
         if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
-            clearAllProjectiles(0);
+            clearAllProjectiles(CLEAR_BULLET);
             for (int i=0;i<BULLET_MAX;i++)
                 if (bullets[i].kind == 18) {
                     bullets[i].update = 25;
                     break;
                 }
         } else {
-            clearAllProjectiles(100);
-            clearAllProjectiles(101);
+            clearAllProjectiles(FORCE_CLEAR_BULLET);
+            clearAllProjectiles(FORCE_CLEAR_BUBBLE);
         }
         break;
     case BOSS_TIME_UP:
@@ -188,15 +188,15 @@ void finishBossPhase(BossPhaseEnd outcome)
             saveSpellRecords();
         }
         if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
-            clearAllProjectiles(0);
+            clearAllProjectiles(CLEAR_BULLET);
             for (int j=0;j<BULLET_MAX;j++)
                 if (bullets[j].kind == 18) {
                     bullets[j].update = 25;
                     break;
                 }
         } else {
-            clearAllProjectiles(100);
-            clearAllProjectiles(101);
+            clearAllProjectiles(FORCE_CLEAR_BULLET);
+            clearAllProjectiles(FORCE_CLEAR_BUBBLE);
         }
         break;
     }

@@ -183,7 +183,7 @@ void stageThreeLaterWaves()
             }
         }
     }
-    else if(sceneFrame==3500) clearAllProjectiles(100);
+    else if(sceneFrame==3500) clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==3540) {
         subMode++;
         sceneProgress=0;

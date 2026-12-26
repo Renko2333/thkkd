@@ -157,7 +157,7 @@ void stageFourLaterWaves()
             scratchValues[2]-=0.5;
         }
     }
-    else if(sceneFrame==3650) clearAllProjectiles(100);
+    else if(sceneFrame==3650) clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==3750) {
         subMode++;
         sceneProgress=0;

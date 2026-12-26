@@ -224,9 +224,23 @@ struct BulletRadius {
     double graze, hit;
 };
 
+enum BulletState {
+    BULLET_FREE,
+    BULLET_ACTIVE,
+    BULLET_APPEARING,
+    BULLET_DISAPPEARING
+};
+
+enum ClearCommand {
+    CLEAR_BULLET,
+    CLEAR_BUBBLE,
+    FORCE_CLEAR_BULLET = 100,
+    FORCE_CLEAR_BUBBLE
+};
+
 struct Bullet
 {
-    int active;
+    BulletState state;
     int kind;
     int update;
     int count;

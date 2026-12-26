@@ -8,23 +8,23 @@ int bulletInsidePlayfield(int index)
     return 0;
 }
 
-void clearProjectile(int index, int command)
+void clearProjectile(int index, ClearCommand command)
 {
     if (command < 100 && bullets[index].clearProtection != 0)
         return;
     switch (command % 100)
     {
-    case 0:
-        if (bullets[index].active == 1 || bullets[index].active == 2)
+    case CLEAR_BULLET:
+        if (bullets[index].state == BULLET_ACTIVE || bullets[index].state == BULLET_APPEARING)
         {
-            bullets[index].active = 3;
+            bullets[index].state = BULLET_DISAPPEARING;
             bullets[index].lifecycleCount = 0;
             bullets[index].update = 0;
             if (bullets[index].blendMode == 0)
                 bullets[index].blendMode = 1;
         }
         break;
-    case 1:
+    case CLEAR_BUBBLE:
         bubbles[index].counter[0] = -1;
         break;
     }
@@ -63,45 +63,45 @@ void updateProjectiles()
     int i;
     for (i = 0; i < BULLET_MAX; i++)
     {
-        if (bullets[i].active == 1)
+        if (bullets[i].state == BULLET_ACTIVE)
         {
             updateHandlers[bullets[i].update](i);
             bullets[i].count++;
         }
-        else if (bullets[i].active == 2)
+        else if (bullets[i].state == BULLET_APPEARING)
         {
             if (bullets[i].kind == 22)
             {
                 bullets[i].lifecycleCount++;
                 if (bullets[i].lifecycleCount == 89)
-                    bullets[i].active = 1;
+                    bullets[i].state = BULLET_ACTIVE;
             }
             else if (bullets[i].kind == 18 || bullets[i].kind == 26 || bullets[i].kind == 30)
             {
                 bullets[i].lifecycleCount++;
                 if (bullets[i].lifecycleCount == 29)
-                    bullets[i].active = 1;
+                    bullets[i].state = BULLET_ACTIVE;
             }
             else
             {
                 bullets[i].lifecycleCount++;
                 if (bullets[i].lifecycleCount == 9)
-                    bullets[i].active = 1;
+                    bullets[i].state = BULLET_ACTIVE;
             }
         }
-        else if (bullets[i].active == 3)
+        else if (bullets[i].state == BULLET_DISAPPEARING)
         {
             if (bullets[i].kind == 22)
             {
                 bullets[i].lifecycleCount++;
                 if (bullets[i].lifecycleCount == 90)
-                    bullets[i].active = 0;
+                    bullets[i].state = BULLET_FREE;
             }
             else
             {
                 bullets[i].lifecycleCount++;
                 if (bullets[i].lifecycleCount == 10)
-                    bullets[i].active = 0;
+                    bullets[i].state = BULLET_FREE;
             }
         }
     }
@@ -115,18 +115,18 @@ void updateProjectiles()
     }
 }
 
-void clearAllProjectiles(int command)
+void clearAllProjectiles(ClearCommand command)
 {
     switch (command % 100)
     {
-    case 0:
+    case CLEAR_BULLET:
         for (int i = 0; i < BULLET_MAX; i++)
         {
-            if (bullets[i].active == 1 || bullets[i].active == 2)
+            if (bullets[i].state == BULLET_ACTIVE || bullets[i].state == BULLET_APPEARING)
                 clearProjectile(i, command);
         }
         break;
-    case 1:
+    case CLEAR_BUBBLE:
         for (int i = 0; i < BUBBLE_MAX; i++)
             clearProjectile(i, command);
         break;
@@ -142,9 +142,9 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
         int end = pool * BULLET_GROUP_SIZE;
         for (i = nextBulletSlot[pool]; i < end; i++)
         {
-            if (bullets[i].active == 0)
+            if (bullets[i].state == BULLET_FREE)
             {
-                bullets[i].active = 1 + (animated != 0);
+                bullets[i].state = animated ? BULLET_APPEARING : BULLET_ACTIVE;
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
                 bullets[i].grazeTimer = 0;
@@ -165,9 +165,9 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
         }
         for (i = end - BULLET_GROUP_SIZE; i < nextBulletSlot[pool]; i++)
         {
-            if (bullets[i].active == 0)
+            if (bullets[i].state == BULLET_FREE)
             {
-                bullets[i].active = 1 + (animated != 0);
+                bullets[i].state = animated ? BULLET_APPEARING : BULLET_ACTIVE;
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
                 bullets[i].grazeTimer = 0;
@@ -191,9 +191,9 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
     {
         for (i = nextBulletSlot[0]; i < BULLET_MAX; i++)
         {
-            if (bullets[i].active == 0)
+            if (bullets[i].state == BULLET_FREE)
             {
-                bullets[i].active = 1 + (animated != 0);
+                bullets[i].state = animated ? BULLET_APPEARING : BULLET_ACTIVE;
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
                 bullets[i].grazeTimer = 0;
@@ -214,9 +214,9 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
         }
         for (i = 0; i < nextBulletSlot[0]; i++)
         {
-            if (bullets[i].active == 0)
+            if (bullets[i].state == BULLET_FREE)
             {
-                bullets[i].active = 1 + (animated != 0);
+                bullets[i].state = animated ? BULLET_APPEARING : BULLET_ACTIVE;
                 bullets[i].count = 0;
                 bullets[i].lifecycleCount = 0;
                 bullets[i].grazeTimer = 0;

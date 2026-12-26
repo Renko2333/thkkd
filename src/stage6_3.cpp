@@ -189,7 +189,7 @@ void stageSixLaterWaves()
     else if(sceneFrame>=5001 && sceneFrame<=6999) {
         if(enemies[scratchCounters[0]].active==0) sceneFrame=7000;
     }
-    else if(sceneFrame==7050) clearAllProjectiles(100);
+    else if(sceneFrame==7050) clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==7300) {
         subMode++;
         sceneProgress=0;

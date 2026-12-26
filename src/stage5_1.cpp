@@ -125,7 +125,7 @@ void stageFiveOpening()
             }
         }
     }
-    else if(sceneFrame==6200) clearAllProjectiles(100);
+    else if(sceneFrame==6200) clearAllProjectiles(FORCE_CLEAR_BULLET);
     else if(sceneFrame==6250) {
         subMode++;
         sceneProgress=0;

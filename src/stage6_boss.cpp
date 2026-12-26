@@ -2196,7 +2196,7 @@ void updateSpecialStageScript()
                         for (int j=0; j<=11; j++)
                         {
                             bulletIndex = j*10+200+i;
-                            bullets[bulletIndex].active = 1;
+                            bullets[bulletIndex].state = BULLET_ACTIVE;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
@@ -2215,7 +2215,7 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].y = bullets[1000].value[9]+24.0+bullets[bulletIndex].counter[1]*48;
                             bullets[bulletIndex].update = 155;
                             bulletIndex = j*10+i;
-                            bullets[bulletIndex].active = 1;
+                            bullets[bulletIndex].state = BULLET_ACTIVE;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
@@ -3646,7 +3646,7 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1999)
                     {
-                        clearAllProjectiles(100);
+                        clearAllProjectiles(FORCE_CLEAR_BULLET);
                         scratchValues[10] = -60.0;
                         scratchValues[11] = 444.0;
                     }
@@ -3712,7 +3712,7 @@ void updateSpecialStageScript()
                     }
                     if (sceneFrame == 3999)
                     {
-                        clearAllProjectiles(100);
+                        clearAllProjectiles(FORCE_CLEAR_BULLET);
                         scratchCounters[0] = 0;
                     }
                     approachValue(&scratchValues[0],player.x,scratchValues[2]);
@@ -3933,7 +3933,7 @@ void updateSpecialStageScript()
                     else if (sceneFrame == 390)
                     {
                         int slot = 0;
-                        bullets[slot].active = 2;
+                        bullets[slot].state = BULLET_APPEARING;
                         bullets[slot].count = 0;
                         bullets[slot].lifecycleCount = 0;
                         bullets[slot].grazeTimer = 0;
@@ -3983,7 +3983,7 @@ void updateSpecialStageScript()
                         {
                             scratchCounters[0]++;
                             int slot = scratchCounters[0];
-                            bullets[slot].active = 1;
+                            bullets[slot].state = BULLET_ACTIVE;
                             bullets[slot].count = 0;
                             bullets[slot].lifecycleCount = 0;
                             bullets[slot].grazeTimer = 0;
@@ -4028,7 +4028,7 @@ void updateSpecialStageScript()
                             {
                                 scratchCounters[0]++;
                                 int slot = scratchCounters[0];
-                                bullets[slot].active = 2;
+                                bullets[slot].state = BULLET_APPEARING;
                                 bullets[slot].count = 0;
                                 bullets[slot].lifecycleCount = 0;
                                 bullets[slot].grazeTimer = 0;
@@ -4059,7 +4059,7 @@ void updateSpecialStageScript()
                         {
                             scratchCounters[0]++;
                             int slot = scratchCounters[0];
-                            bullets[slot].active = 2;
+                            bullets[slot].state = BULLET_APPEARING;
                             bullets[slot].count = 0;
                             bullets[slot].lifecycleCount = 0;
                             bullets[slot].grazeTimer = 0;
@@ -4119,7 +4119,7 @@ void updateSpecialStageScript()
                             double angle = atan2(player.y-scratchValues[1],player.x-scratchValues[0]);
                             scratchCounters[0]++;
                             int bulletIndex = scratchCounters[0];
-                            bullets[bulletIndex].active = 2;
+                            bullets[bulletIndex].state = BULLET_APPEARING;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
@@ -4147,7 +4147,7 @@ void updateSpecialStageScript()
                             angle += PI2/3.0;
                             scratchCounters[0]++;
                             bulletIndex = scratchCounters[0];
-                            bullets[bulletIndex].active = 2;
+                            bullets[bulletIndex].state = BULLET_APPEARING;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
@@ -4175,7 +4175,7 @@ void updateSpecialStageScript()
                             angle += PI2/3.0;
                             scratchCounters[0]++;
                             bulletIndex = scratchCounters[0];
-                            bullets[bulletIndex].active = 2;
+                            bullets[bulletIndex].state = BULLET_APPEARING;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
@@ -4266,7 +4266,7 @@ void updateSpecialStageScript()
                     scratchCounters[4] = (int)(nextSequenceValue(6283.0)*0.001);
                     for (int i=DW_RED; i<=DW_YELLOW; i++)
                     {
-                        bullets[i].active = 1;
+                        bullets[i].state = BULLET_ACTIVE;
                         bullets[i].count = 0;
                         bullets[i].lifecycleCount = 0;
                         bullets[i].grazeTimer = 0;
@@ -4593,16 +4593,16 @@ void updateSpecialStageScript()
                         {
                             for (int i=0; i<BULLET_MAX; i++)
                             {
-                                if (bullets[i].active == 1 && bullets[i].kind == 21 && bullets[i].blue == 255)
+                                if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 21 && bullets[i].blue == 255)
                                 {
                                     if (bullets[i].x+20.0 >= (4800-sceneFrame)*2)
-                                        clearProjectile(i,100);
+                                        clearProjectile(i,FORCE_CLEAR_BULLET);
                                 }
                             }
                         }
                         if (sceneFrame == 4800)
                         {
-                            clearAllProjectiles(100);
+                            clearAllProjectiles(FORCE_CLEAR_BULLET);
                             nextSequenceValue(6283.0);
                             nextSequenceValue(6283.0);
                             scratchCounters[0] = 0;
@@ -5458,13 +5458,13 @@ void updateSpecialStageScript()
                 {
                     if (scratchCounters[1] > 9000)
                     {
-                        clearAllProjectiles(0);
+                        clearAllProjectiles(CLEAR_BULLET);
                         scratchCounters[2] = 0;
                     }
                 }
                 else if (enemies[boss].health <= 18000 && scratchCounters[1] > 18000)
                 {
-                    clearAllProjectiles(0);
+                    clearAllProjectiles(CLEAR_BULLET);
                     scratchCounters[2] = 0;
                 }
                 scratchCounters[1] = enemies[boss].health;
@@ -5576,10 +5576,10 @@ void updateSpecialStageScript()
                 if (enemies[boss].health <= 11000)
                 {
                     if (scratchCounters[1] > 11000)
-                        clearAllProjectiles(100);
+                        clearAllProjectiles(FORCE_CLEAR_BULLET);
                 }
                 else if (enemies[boss].health <= 22000 && scratchCounters[1] > 22000)
-                    clearAllProjectiles(100);
+                    clearAllProjectiles(FORCE_CLEAR_BULLET);
                 scratchCounters[1] = enemies[boss].health;
             }
         }
@@ -5672,7 +5672,7 @@ void updateSpecialStageScript()
                     if (scratchCounters[1] > 21000)
                     {
                         scratchCounters[0] = 0;
-                        clearAllProjectiles(100);
+                        clearAllProjectiles(FORCE_CLEAR_BULLET);
                     }
                     if (scratchCounters[0]%440 == 0)
                     {
@@ -5744,7 +5744,7 @@ void updateSpecialStageScript()
                     if (scratchCounters[1] > 14000)
                     {
                         scratchCounters[0] = 0;
-                        clearAllProjectiles(100);
+                        clearAllProjectiles(FORCE_CLEAR_BULLET);
                     }
                     if (scratchCounters[0]%370 == 0)
                     {
@@ -5908,7 +5908,7 @@ void updateSpecialStageScript()
         {
             for (int i=2; i<=4; i++)
                 enemies[scratchCounters[i]].update = 0;
-            clearAllProjectiles(100);
+            clearAllProjectiles(FORCE_CLEAR_BULLET);
         }
         else if (sceneFrame == 32)
         {
@@ -5923,10 +5923,10 @@ void updateSpecialStageScript()
                     enemies[i].active = 0;
                 }
             }
-            clearAllProjectiles(100);
+            clearAllProjectiles(FORCE_CLEAR_BULLET);
         }
         else if (sceneFrame == 33)
-            clearAllProjectiles(100);
+            clearAllProjectiles(FORCE_CLEAR_BULLET);
         else if (sceneFrame == 196)
         {
             sceneProgress++;

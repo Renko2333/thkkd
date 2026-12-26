@@ -273,11 +273,11 @@ void processBombHits()
             }
         }
         for(k=0;k<BULLET_MAX;k++) {
-            if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+            if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                 center.x=bullets[k].x;
                 center.y=bullets[k].y;
                 if(circleIntersectsQuad(corners,center,0.0))
-                    clearProjectile(k,0);
+                    clearProjectile(k,CLEAR_BULLET);
             }
         }
         break;
@@ -293,12 +293,12 @@ void processBombHits()
                 }
             }
             for(k=0;k<BULLET_MAX;k++) {
-                if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+                if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
                     if(distance<=bombEffects[i].value[6]*32.0)
-                        clearProjectile(k,0);
+                        clearProjectile(k,CLEAR_BULLET);
                 }
             }
         }
@@ -314,12 +314,12 @@ void processBombHits()
             }
         }
         for(k=0;k<BULLET_MAX;k++) {
-            if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+            if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                 double dx=bombEffects[0].x-bullets[k].x;
                 double dy=bombEffects[0].y-bullets[k].y;
                 double distance=sqrt(dx*dx+dy*dy);
                 if(distance<=bombEffects[0].value[1]*128.0)
-                    clearProjectile(k,0);
+                    clearProjectile(k,CLEAR_BULLET);
             }
         }
         break;
@@ -335,12 +335,12 @@ void processBombHits()
                 }
             }
             for(k=0;k<BULLET_MAX;k++) {
-                if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+                if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
                     if(distance<=bombEffects[i].value[0]*64.0)
-                        clearProjectile(k,0);
+                        clearProjectile(k,CLEAR_BULLET);
                 }
             }
         }
@@ -357,12 +357,12 @@ void processBombHits()
                 }
             }
             for(k=0;k<BULLET_MAX;k++) {
-                if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+                if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
                     if(distance<=bombEffects[i].value[0]*128.0)
-                        clearProjectile(k,0);
+                        clearProjectile(k,CLEAR_BULLET);
                 }
             }
         }
@@ -379,7 +379,7 @@ void processBombHits()
                 damageEnemy(j,columnDamage[x]+rowDamage[y]);
             }
         }
-        clearAllProjectiles(0);
+        clearAllProjectiles(CLEAR_BULLET);
         break;
     case 20:
         for(i=0;i<30;i++) {
@@ -393,12 +393,12 @@ void processBombHits()
                 }
             }
             for(k=0;k<BULLET_MAX;k++) {
-                if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+                if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
                     if(distance<=bombEffects[i].value[0]*16.0)
-                        clearProjectile(k,0);
+                        clearProjectile(k,CLEAR_BULLET);
                 }
             }
         }
@@ -415,12 +415,12 @@ void processBombHits()
                 }
             }
             for(k=0;k<BULLET_MAX;k++) {
-                if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+                if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
                     double distance=sqrt(dx*dx+dy*dy);
                     if(distance<=bombEffects[i].value[1])
-                        clearProjectile(k,0);
+                        clearProjectile(k,CLEAR_BULLET);
                 }
             }
         }
@@ -436,12 +436,12 @@ void processBombHits()
             }
         }
         for(k=0;k<BULLET_MAX;k++) {
-            if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
+            if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                 double dx=bombEffects[0].x-bullets[k].x;
                 double dy=bombEffects[0].y-bullets[k].y;
                 double distance=sqrt(dx*dx+dy*dy);
                 if(distance<=bombEffects[0].value[0]*100.0)
-                    clearProjectile(k,0);
+                    clearProjectile(k,CLEAR_BULLET);
             }
         }
         break;
