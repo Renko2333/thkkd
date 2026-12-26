@@ -24,7 +24,7 @@ void saveSettingsAndScores()
             for (j = 0; j <= 2; j++) {
                 for (k = 0; k <= 2; k++) {
                     for (l = 0; l <= 6; l++) {
-                        fwrite(&saveData.stageProgress[i][j][k][l], sizeof(int), 1, fp);
+                        fwrite(&saveData.stageProgress[i][j][k][l], sizeof(StageResult), 1, fp);
                     }
                 }
             }
@@ -52,8 +52,8 @@ void saveSpellRecords()
     if (fp != NULL) {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 159; k++) {
-                    for (l = 0; l <= 1; l++) {
+                for (k = 0; k <= SPELL_RECORDS - 1; k++) {
+                    for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         fwrite(&saveData.spellRecord[i][j][k][l], sizeof(int), 1, fp);
                     }
                 }
@@ -65,9 +65,9 @@ void saveSpellRecords()
     if (fp != NULL) {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 39; k++) {
-                    for (l = 0; l <= 1; l++) {
-                        fwrite(&saveData.secondarySpellRecord[i][j][k][l], sizeof(int), 1, fp);
+                for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
+                    for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
+                        fwrite(&saveData.omniverseSpellRecord[i][j][k][l], sizeof(int), 1, fp);
                     }
                 }
             }
@@ -100,7 +100,7 @@ void loadSaveData()
             for (j = 0; j <= 2; j++) {
                 for (k = 0; k <= 2; k++) {
                     for (l = 0; l <= 6; l++) {
-                        saveData.stageProgress[i][j][k][l] = 0;
+                        saveData.stageProgress[i][j][k][l] = STAGE_UNCLEARED;
                     }
                 }
             }
@@ -124,7 +124,7 @@ void loadSaveData()
             for (j = 0; j <= 2; j++) {
                 for (k = 0; k <= 2; k++) {
                     for (l = 0; l <= 6; l++) {
-                        fread(&saveData.stageProgress[i][j][k][l], sizeof(int), 1, fp);
+                        fread(&saveData.stageProgress[i][j][k][l], sizeof(StageResult), 1, fp);
                     }
                 }
             }
@@ -154,16 +154,16 @@ void loadSaveData()
     if (fp == NULL) {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 39; k++) {
-                    saveData.secondaryScore[i][j][k] = 10000;
+                for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
+                    saveData.omniverseScore[i][j][k] = 10000;
                 }
             }
         }
     } else {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 39; k++) {
-                    fread(&saveData.secondaryScore[i][j][k], sizeof(int), 1, fp);
+                for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
+                    fread(&saveData.omniverseScore[i][j][k], sizeof(int), 1, fp);
                 }
             }
         }
@@ -173,8 +173,8 @@ void loadSaveData()
     if (fp == NULL) {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 159; k++) {
-                    for (l = 0; l <= 1; l++) {
+                for (k = 0; k <= SPELL_RECORDS - 1; k++) {
+                    for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         saveData.spellRecord[i][j][k][l] = 0;
                     }
                 }
@@ -183,8 +183,8 @@ void loadSaveData()
     } else {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 159; k++) {
-                    for (l = 0; l <= 1; l++) {
+                for (k = 0; k <= SPELL_RECORDS - 1; k++) {
+                    for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         fread(&saveData.spellRecord[i][j][k][l], sizeof(int), 1, fp);
                     }
                 }
@@ -196,9 +196,9 @@ void loadSaveData()
     if (fp == NULL) {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 39; k++) {
-                    for (l = 0; l <= 1; l++) {
-                        saveData.secondarySpellRecord[i][j][k][l] = 0;
+                for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
+                    for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
+                        saveData.omniverseSpellRecord[i][j][k][l] = 0;
                     }
                 }
             }
@@ -206,9 +206,9 @@ void loadSaveData()
     } else {
         for (i = 0; i <= 2; i++) {
             for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 39; k++) {
-                    for (l = 0; l <= 1; l++) {
-                        fread(&saveData.secondarySpellRecord[i][j][k][l], sizeof(int), 1, fp);
+                for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
+                    for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
+                        fread(&saveData.omniverseSpellRecord[i][j][k][l], sizeof(int), 1, fp);
                     }
                 }
             }

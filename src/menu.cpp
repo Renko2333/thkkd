@@ -162,7 +162,7 @@ int extraUnlocked(int character,int shot)
             for(int i=0;i<=3;i++){
                 for(int j=0;j<=2;j++){
                     for(int k=0;k<=2;k++){
-                        if(saveData.stageProgress[i][j][k][5]==2) return 1;
+                        if(saveData.stageProgress[i][j][k][5]==STAGE_CLEAR_NO_CONTINUE) return 1;
                     }
                 }
             }
@@ -170,12 +170,12 @@ int extraUnlocked(int character,int shot)
     } else if(shot==-1){
         for(int i=0;i<=3;i++){
             for(int j=0;j<=2;j++){
-                if(saveData.stageProgress[i][character][j][5]==2) return 1;
+                if(saveData.stageProgress[i][character][j][5]==STAGE_CLEAR_NO_CONTINUE) return 1;
             }
         }
     } else {
         for(int i=0;i<=3;i++){
-            if(saveData.stageProgress[i][character][shot][5]==2) return 1;
+            if(saveData.stageProgress[i][character][shot][5]==STAGE_CLEAR_NO_CONTINUE) return 1;
         }
     }
     return 0;
@@ -185,7 +185,7 @@ int omniverseUnlocked()
 {
     for(int i=0;i<=2;i++){
         for(int j=0;j<=2;j++){
-            if(saveData.stageProgress[4][i][j][6]==2) return 1;
+            if(saveData.stageProgress[4][i][j][6]==STAGE_CLEAR_NO_CONTINUE) return 1;
         }
     }
     return 0;
@@ -472,7 +472,7 @@ void updateCharacterSelect()
         DrawBox(240,144,400,456,GetColor(80,80,80),1);
         SetDrawBlendMode(0,255);
         for(i=0;i<=5;i++){
-            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][i]!=0 || unlockAllPracticeStages)
+            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][i]!=STAGE_UNCLEARED || unlockAllPracticeStages)
                 drawCenterText(320.0,i*44+176,stageName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
             else
                 drawCenterText(320.0,i*44+176,"------",i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
@@ -486,7 +486,7 @@ void updateCharacterSelect()
             soundRequests[2]=1;
         }
         if(CheckStatePadOrKey(configpad.shot)==1){
-            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][menuValues[MENU_STAGE]]!=0 || unlockAllPracticeStages){
+            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][menuValues[MENU_STAGE]]!=STAGE_UNCLEARED || unlockAllPracticeStages){
                 if(selectPracticePart){
                     if(CheckStatePadOrKey(configpad.left)) practiceStartPart=1;
                     else if(CheckStatePadOrKey(configpad.right)) practiceStartPart=3;

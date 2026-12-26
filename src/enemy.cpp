@@ -130,18 +130,18 @@ void finishBossPhase(int outcome)
     case 0:
         if (bossState.phase == 2) {
             if (difficulty == 5)
-                saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
+                saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
             else
-                saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
             bossState.phaseResultTimer = 160;
             if (bossState.phaseMiss != 0 || bossState.phaseBomb != 0)
                 bossState.phaseResult = 0;
             else {
                 bossState.phaseResult = 1;
                 if (difficulty == 5)
-                    saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][1]++;
+                    saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES]++;
                 else
-                    saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][1]++;
+                    saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_CAPTURES]++;
                 player.score += bossState.bonus;
             }
             saveSpellRecords();
@@ -164,9 +164,9 @@ void finishBossPhase(int outcome)
     case 1:
         if (bossState.phase == 2) {
             if (difficulty == 5)
-                saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
+                saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
             else
-                saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
             if (enemies[bossState.enemyIndex].maxHealth != 0) {
                 bossState.phaseResultTimer = 160;
                 bossState.phaseResult = 0;
@@ -178,9 +178,9 @@ void finishBossPhase(int outcome)
                     bossState.phaseResult = 1;
                     player.score += bossState.bonus;
                     if (difficulty == 5)
-                        saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][1]++;
+                        saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES]++;
                     else
-                        saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][1]++;
+                        saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_CAPTURES]++;
                 }
                 if (bossState.phaseMiss == 0)
                     createEnemyDrops(bossState.enemyIndex);

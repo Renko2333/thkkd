@@ -15,13 +15,29 @@ struct configpad_t {
     int shot, bomb, slow, pause, skip;
 };
 
+enum StageResult {
+    STAGE_UNCLEARED,
+    STAGE_CLEAR_WITH_CONTINUE,
+    STAGE_CLEAR_NO_CONTINUE
+};
+
+enum SpellStat {
+    SPELL_ATTEMPTS,
+    SPELL_CAPTURES,
+    SPELL_STAT_COUNT
+};
+
+const int SPELL_RECORDS = 160;
+const int OMNIVERSE_RECORDS = 40;
+const int FIRST_OMNIVERSE_SPELL = 153;
+
 struct SaveData {
     int matchless, musicVolume, effectVolume, showBackground, optionValue;
     int highScore[5][3][3];
-    int secondaryScore[3][3][40];
-    int stageProgress[5][3][3][7];
-    int spellRecord[3][3][160][2];
-    int secondarySpellRecord[3][3][40][2];
+    int omniverseScore[3][3][OMNIVERSE_RECORDS];
+    StageResult stageProgress[5][3][3][7];
+    int spellRecord[3][3][SPELL_RECORDS][SPELL_STAT_COUNT];
+    int omniverseSpellRecord[3][3][OMNIVERSE_RECORDS][SPELL_STAT_COUNT];
 };
 
 enum PauseState {

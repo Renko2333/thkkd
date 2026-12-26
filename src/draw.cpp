@@ -1509,13 +1509,13 @@ void drawBossHud()
         drawRightText(bossState.titleX-42.0,bossState.titleY+20.0,"History",GetColor(255,220,160),historyFont);
         if(difficulty==5)
         {
-            attempts=saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0];
-            captures=saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][1];
+            attempts=saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS];
+            captures=saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES];
         }
         else
         {
-            attempts=saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0];
-            captures=saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][1];
+            attempts=saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS];
+            captures=saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_CAPTURES];
         }
         if(attempts>=1000)attempts=999;
         if(captures>=1000)captures=999;
@@ -1620,7 +1620,7 @@ void drawHud()
     scoreNum=player.score;
     sprintf(scoreText,"%d%d%d%d%d%d%d%d%d",decimalDigit(scoreNum,8),decimalDigit(scoreNum,7),decimalDigit(scoreNum,6),decimalDigit(scoreNum,5),decimalDigit(scoreNum,4),decimalDigit(scoreNum,3),decimalDigit(scoreNum,2),decimalDigit(scoreNum,1),decimalDigit(scoreNum,0));
     DrawStringToHandle(506,59,scoreText,GetColor(240,240,240),scoreFont,0,FALSE);
-    if(difficulty==5) scoreNum=saveData.secondaryScore[playerCharacter][playerShot][bossState.spellRecordIndex-153];
+    if(difficulty==5) scoreNum=saveData.omniverseScore[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL];
     else scoreNum=saveData.highScore[difficulty][playerCharacter][playerShot];
     if(scoreNum>player.score)
     {

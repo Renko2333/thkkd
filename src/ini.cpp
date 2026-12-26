@@ -80,8 +80,9 @@ void resetStage(int keepStage)
         player.lives = 0;
         player.bombs = 0;
         player.power = 400;
+        // The last three encounters have a different spell for each character.
         if (menuValues[MENU_STAGE] <= 4)
-            bossState.spellRecordIndex = menuValues[MENU_STAGE] + 153;
+            bossState.spellRecordIndex = menuValues[MENU_STAGE] + FIRST_OMNIVERSE_SPELL;
         else
             bossState.spellRecordIndex = (menuValues[MENU_STAGE] - 5) * 3 + playerCharacter + 158;
     } else {

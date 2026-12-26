@@ -59,8 +59,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 scene=10;
                 returnToTitle();
@@ -73,8 +73,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
             }
@@ -153,8 +153,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 scene=10;
                 returnToTitle();
@@ -167,8 +167,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
             }
@@ -233,8 +233,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 scene=10;
                 returnToTitle();
@@ -247,8 +247,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
             }
@@ -315,8 +315,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
                 player.continueCount++;
@@ -328,8 +328,8 @@ int pauseGate()
             {
                 if(bossState.phase==2)
                 {
-                    if(difficulty==5)saveData.secondarySpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-153][0]++;
-                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][0]++;
+                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 scene=10;
                 returnToTitle();
