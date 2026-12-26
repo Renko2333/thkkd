@@ -42,32 +42,32 @@ void startSceneMovies(int rewind)
     case 2:
         if (rewind)
             SeekMovieToGraph(sceneGraphs[0], 0);
-        PlayMovieToGraph(sceneGraphs[0], 1, 0);
+        PlayMovieToGraph(sceneGraphs[0]);
         break;
     case 1:
         if (rewind)
             SeekMovieToGraph(sceneGraphs[2], 0);
         switch (backgroundCounters[0]) {
         case 0:
-            PlayMovieToGraph(sceneGraphs[2], 1, 0);
+            PlayMovieToGraph(sceneGraphs[2]);
             break;
         case 1:
-            PlayMovieToGraph(sceneGraphs[2], 1, 0);
-            PlayMovieToGraph(sceneGraphs[3], 1, 0);
+            PlayMovieToGraph(sceneGraphs[2]);
+            PlayMovieToGraph(sceneGraphs[3]);
             break;
         case 2:
-            PlayMovieToGraph(sceneGraphs[3], 1, 0);
+            PlayMovieToGraph(sceneGraphs[3]);
             break;
         case 3:
-            PlayMovieToGraph(sceneGraphs[3], 1, 0);
-            PlayMovieToGraph(sceneGraphs[4], 1, 0);
+            PlayMovieToGraph(sceneGraphs[3]);
+            PlayMovieToGraph(sceneGraphs[4]);
             break;
         case 4:
-            PlayMovieToGraph(sceneGraphs[4], 1, 0);
+            PlayMovieToGraph(sceneGraphs[4]);
             break;
         case 5:
-            PlayMovieToGraph(sceneGraphs[4], 1, 0);
-            PlayMovieToGraph(sceneGraphs[5], 1, 0);
+            PlayMovieToGraph(sceneGraphs[4]);
+            PlayMovieToGraph(sceneGraphs[5]);
             break;
         }
         break;
@@ -79,12 +79,12 @@ void pauseSceneMovies()
     switch (sceneMode) {
     case 0:
     case 2:
-        PauseMovieToGraph(sceneGraphs[0],0);
+        PauseMovieToGraph(sceneGraphs[0]);
         break;
     case 1:
-        PauseMovieToGraph(sceneGraphs[2],0);
-        PauseMovieToGraph(sceneGraphs[3],0);
-        PauseMovieToGraph(sceneGraphs[4],0);
+        PauseMovieToGraph(sceneGraphs[2]);
+        PauseMovieToGraph(sceneGraphs[3]);
+        PauseMovieToGraph(sceneGraphs[4]);
         break;
     }
 }
@@ -222,26 +222,26 @@ void updateScenery()
             if(--backgroundCounters[1]==0) {
                 backgroundCounters[0]=3; backgroundCounters[1]=255;
                 SeekMovieToGraph(sceneGraphs[4],0);
-                PlayMovieToGraph(sceneGraphs[4],1,0);
+                PlayMovieToGraph(sceneGraphs[4]);
             }
             break;
         case 3:
             if(--backgroundCounters[1]==0) {
                 backgroundCounters[0]=4; backgroundCounters[1]=1920;
-                PauseMovieToGraph(sceneGraphs[3],0);
+                PauseMovieToGraph(sceneGraphs[3]);
             }
             break;
         case 4:
             if(--backgroundCounters[1]==0) {
                 backgroundCounters[0]=5; backgroundCounters[1]=255;
                 SeekMovieToGraph(sceneGraphs[3],0);
-                PlayMovieToGraph(sceneGraphs[3],1,0);
+                PlayMovieToGraph(sceneGraphs[3]);
             }
             break;
         case 5:
             if(--backgroundCounters[1]==0) {
                 backgroundCounters[0]=2; backgroundCounters[1]=1920;
-                PauseMovieToGraph(sceneGraphs[4],0);
+                PauseMovieToGraph(sceneGraphs[4]);
             }
             break;
         }

@@ -10,7 +10,7 @@ void stageOneFinalEncounter()
             backgroundCounters[0]=1;
             backgroundCounters[1]=255;
             SeekMovieToGraph(sceneGraphs[3],0);
-            PlayMovieToGraph(sceneGraphs[3],1,0);
+            PlayMovieToGraph(sceneGraphs[3]);
         }
         break;
     case 1:
