@@ -67,7 +67,7 @@ void initializeTitle()
         titleLetters[i].angleStep=GetRand(120)/2000+0.03;
         titleLetters[i].settled=0;
     }
-    playMusic(0,1);
+    playMusic(BGM_TITLE);
 }
 
 int drawTitleScene()
@@ -897,13 +897,13 @@ void drawMusicRoomScene()
 
 void updateMusicRoom()
 {
-    for (int i=0;i<=16;i++) {
+    for (int i=0;i<=BGM_STAFF_ROLL;i++) {
         if (i==menuValues[MENU_MUSIC]) {
             if (musicListX[i]>60.0) musicListX[i]-=1.0;
         } else {
             if (musicListX[i]<64.0) musicListX[i]+=1.0;
         }
-        if (menuValues[MENU_MUSIC_TOP]<=i && i<=menuValues[MENU_MUSIC_TOP]+9) {
+        if (menuValues[MENU_MUSIC_TOP]<=i && i<=menuValues[MENU_MUSIC_TOP]+(MUSIC_ROOM_ROWS-1)) {
             if (i+1<=9) {
                 DrawFormatString((int)musicListX[i],(i-menuValues[MENU_MUSIC_TOP])*20+98,i==menuValues[MENU_MUSIC]?GetColor(255,255,128):GetColor(128,128,128),"No. %d  %s",i+1,musicTitle(i));
             } else {
@@ -916,19 +916,19 @@ void updateMusicRoom()
     switch(menuValues[MENU_STATE]) {
     case 0:
         if (CheckStatePadOrKey(configpad.up)==1) {
-            if (menuValues[MENU_MUSIC]==0) { menuValues[MENU_MUSIC]=16; menuValues[MENU_MUSIC_TOP]=7; }
+            if (menuValues[MENU_MUSIC]==BGM_TITLE) { menuValues[MENU_MUSIC]=BGM_STAFF_ROLL; menuValues[MENU_MUSIC_TOP]=MUSIC_ROOM_TRACKS-MUSIC_ROOM_ROWS; }
             else menuValues[MENU_MUSIC]--;
             if (menuValues[MENU_MUSIC]<menuValues[MENU_MUSIC_TOP]) menuValues[MENU_MUSIC_TOP]--;
             soundRequests[2]=1;
         }
         if (CheckStatePadOrKey(configpad.down)==1) {
-            if (menuValues[MENU_MUSIC]==16) { menuValues[MENU_MUSIC]=0; menuValues[MENU_MUSIC_TOP]=0; }
+            if (menuValues[MENU_MUSIC]==BGM_STAFF_ROLL) { menuValues[MENU_MUSIC]=BGM_TITLE; menuValues[MENU_MUSIC_TOP]=0; }
             else menuValues[MENU_MUSIC]++;
-            if (menuValues[MENU_MUSIC]>menuValues[MENU_MUSIC_TOP]+9) menuValues[MENU_MUSIC_TOP]++;
+            if (menuValues[MENU_MUSIC]>menuValues[MENU_MUSIC_TOP]+(MUSIC_ROOM_ROWS-1)) menuValues[MENU_MUSIC_TOP]++;
             soundRequests[2]=1;
         }
         if (CheckStatePadOrKey(configpad.shot)==1) {
-            playMusic(menuValues[MENU_MUSIC],1);
+            playMusic(menuValues[MENU_MUSIC]);
         } else if (CheckStatePadOrKey(configpad.bomb)==1) {
             menuValues[MENU_STATE]=1; menuValues[MENU_TIME]=0; soundRequests[1]=1;
         }
@@ -936,7 +936,7 @@ void updateMusicRoom()
     case 1:
         menuValues[MENU_TIME]++;
         if (menuValues[MENU_TIME]==20) {
-            if (currentMusic!=0) playMusic(0,1);
+            if (currentMusic!=BGM_TITLE) playMusic(BGM_TITLE);
             returnToTitle();
         }
         break;
@@ -1152,11 +1152,11 @@ void openOmniverseStart()
 void openMusicRoom()
 {
     scene = 14;
-    menuValues[MENU_MUSIC] = 0;
+    menuValues[MENU_MUSIC] = BGM_TITLE;
     menuValues[MENU_MUSIC_TOP] = 0;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
-    for (int i = 0; i <= 16; i++) {
+    for (int i = 0; i <= BGM_STAFF_ROLL; i++) {
         musicListX[i] = 64.0;
     }
 }

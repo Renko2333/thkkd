@@ -8,7 +8,7 @@ void stageFourOpening()
     backgroundValues[4] = sin(backgroundValues[2])*60.0;
     backgroundValues[5] = cos(backgroundValues[0])*backgroundValues[4]+192.0;
     backgroundValues[6] = sin(backgroundValues[0])*backgroundValues[4]+224.0;
-    if (sceneFrame==1) playMusic(9,1);
+    if (sceneFrame==1) playMusic(BGM_STAGE5);
     else if (sceneFrame==30) {
         n=allocateBasicEnemy();
         if (n!=-1) {

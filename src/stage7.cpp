@@ -50,7 +50,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(2,1);
+                if(player.continueCount==0) playMusic(BGM_BOSS1);
                 boss=allocateSpecialEnemy(0);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -81,7 +81,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(4,1);
+                if(player.continueCount==0) playMusic(BGM_BOSS2);
                 boss=allocateSpecialEnemy(1);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -173,7 +173,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(5,1);
+                if(player.continueCount==0) playMusic(BGM_STAGE3);
                 boss=allocateSpecialEnemy(2);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -203,7 +203,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(6,1);
+                if(player.continueCount==0) playMusic(BGM_BOSS3);
                 boss=allocateSpecialEnemy(3);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -339,7 +339,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(8,1);
+                if(player.continueCount==0) playMusic(BGM_BOSS4);
                 boss=allocateSpecialEnemy(4);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -476,7 +476,7 @@ void updateSpecialChallenge()
         case 0:
             if(playerCharacter==0) {
                 if(sceneFrame==1) {
-                    if(player.continueCount==0) playMusic(10,1);
+                    if(player.continueCount==0) playMusic(BGM_BOSS5);
                     boss=allocateSpecialEnemy(5);
                     enemies[boss].update=14;
                     enemies[boss].x=192.0;
@@ -511,7 +511,7 @@ void updateSpecialChallenge()
             }
             else if(playerCharacter==1) {
                 if(sceneFrame==1) {
-                    if(player.continueCount==0) playMusic(10,1);
+                    if(player.continueCount==0) playMusic(BGM_BOSS5);
                     boss=allocateSpecialEnemy(5);
                     enemies[boss].update=14;
                     enemies[boss].x=192.0;
@@ -544,7 +544,7 @@ void updateSpecialChallenge()
                 }
             }
             else if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(10,1);
+                if(player.continueCount==0) playMusic(BGM_BOSS5);
                 boss=allocateSpecialEnemy(5);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -962,7 +962,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(12,1);
+                if(player.continueCount==0) playMusic(BGM_BOSS6);
                 boss=allocateSpecialEnemy(6);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
@@ -1613,7 +1613,7 @@ void updateSpecialChallenge()
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
-                if(player.continueCount==0) playMusic(14,1);
+                if(player.continueCount==0) playMusic(BGM_EXTRA_BOSS);
                 boss=allocateSpecialEnemy(7);
                 enemies[boss].x=selectCharacter(192,999999,192);
                 enemies[boss].y=selectCharacter(-30,-999999,-30);

@@ -4,7 +4,7 @@ void stageOneOpening()
 {
     int enemy;
     if (sceneFrame==1) {
-        playMusic(3,1);
+        playMusic(BGM_STAGE2);
         startStageTitle();
         backgroundCounters[0]=0;
         scratchCounters[0]=0;

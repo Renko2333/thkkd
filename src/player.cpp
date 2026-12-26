@@ -94,7 +94,7 @@ void updatePlayerLife()
                 menuValues[MENU_PAUSE_SELECTION]=0;
             } else if(player.lives--==0) {
                 pauseState = practiceMode ? PAUSE_PRACTICE_OVER : PAUSE_GAME_OVER;
-                playMusic(17,1);
+                playMusic(BGM_GAME_OVER);
                 menuValues[MENU_STATE]=0;
                 menuValues[MENU_PAUSE_SELECTION]=0;
             } else {

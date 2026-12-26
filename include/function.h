@@ -69,7 +69,7 @@ void initializeSequenceTable();
 void clearSoundRequests();
 void playRequestedEffects();
 void stopMusic();
-void playMusic(int index, int fromStart);
+void playMusic(int index, int fromStart = TRUE);
 
 // talk.cpp
 void initializeDialogue(int event);

@@ -86,7 +86,7 @@ extern int frameGraphs[4];
 extern int mainShotGraphs[3];
 extern int totalFrames;
 extern int menuValues[16];
-extern double musicListX[17];
+extern double musicListX[MUSIC_ROOM_TRACKS];
 extern Enemy enemies[ENEMY_MAX];
 extern Player player;
 extern int scene;

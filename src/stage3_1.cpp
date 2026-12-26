@@ -4,7 +4,7 @@ void stageThreeOpening()
 {
     int enemy;
     if(sceneFrame==1) {
-        playMusic(7,1);
+        playMusic(BGM_STAGE4);
     }
     else if(sceneFrame==30) {
         for(int i=0;i<=11;i++) {

@@ -3,7 +3,7 @@
 void stageSixOpening()
 {
     int n;
-    if(sceneFrame==1) playMusic(13,1);
+    if(sceneFrame==1) playMusic(BGM_EXTRA);
     else if(sceneFrame==30) {
         n=allocateBasicEnemy();
         if(n!=-1) {

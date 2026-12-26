@@ -3,7 +3,7 @@
 void stageFiveOpening()
 {
     int enemy;
-    if(sceneFrame==1) playMusic(11,1);
+    if(sceneFrame==1) playMusic(BGM_STAGE6);
     else if(sceneFrame==30) {
         enemy=allocateBasicEnemy();
         if(enemy!=-1) {

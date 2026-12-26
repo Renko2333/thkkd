@@ -47,6 +47,30 @@ enum PauseState {
     PAUSE_OMNIVERSE_CLEAR
 };
 
+enum MusicTrack {
+    BGM_TITLE,
+    BGM_STAGE1,
+    BGM_BOSS1,
+    BGM_STAGE2,
+    BGM_BOSS2,
+    BGM_STAGE3,
+    BGM_BOSS3,
+    BGM_STAGE4,
+    BGM_BOSS4,
+    BGM_STAGE5,
+    BGM_BOSS5,
+    BGM_STAGE6,
+    BGM_BOSS6,
+    BGM_EXTRA,
+    BGM_EXTRA_BOSS,
+    BGM_ENDING,
+    BGM_STAFF_ROLL,
+    BGM_GAME_OVER
+};
+
+const int MUSIC_ROOM_TRACKS = BGM_STAFF_ROLL + 1;
+const int MUSIC_ROOM_ROWS = 10;
+
 enum FontSlot {
     FONT_TITLE_MENU,
     FONT_TITLE,

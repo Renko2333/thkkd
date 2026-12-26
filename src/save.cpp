@@ -235,23 +235,23 @@ const char *musicTitle(int index)
 {
     switch (index)
     {
-    case 0: return "水面から出流る水底";
-    case 1: return "大洋の風情　～ Fantastic Sea";
-    case 2: return "捕らぬ狸の壺算用";
-    case 3: return "大きな水塊の眺望";
-    case 4: return "ナルコストリーム";
-    case 5: return "海燕の鳴動　～ Natural Forecast";
-    case 6: return "唄う座頭は天を仰ぎ見る";
-    case 7: return "未開拓世界　～ インナースペース";
-    case 8: return "サブマリン幻視幻覚";
-    case 9: return "二百海里は宴もたけなわ　～ Prayed Feast";
-    case 10: return "神造人魚は人間の夢を見るか？";
-    case 11: return "活命の泉";
-    case 12: return "深海七花　～ Forgotten Benefit";
-    case 13: return "トリエステ号の足跡";
-    case 14: return "旅人アイザックの胡蝶";
-    case 15: return "干き汐の頃";
-    case 16: return "海乙女の詩　～ Cobalt Dream";
+    case BGM_TITLE: return "水面から出流る水底";
+    case BGM_STAGE1: return "大洋の風情　～ Fantastic Sea";
+    case BGM_BOSS1: return "捕らぬ狸の壺算用";
+    case BGM_STAGE2: return "大きな水塊の眺望";
+    case BGM_BOSS2: return "ナルコストリーム";
+    case BGM_STAGE3: return "海燕の鳴動　～ Natural Forecast";
+    case BGM_BOSS3: return "唄う座頭は天を仰ぎ見る";
+    case BGM_STAGE4: return "未開拓世界　～ インナースペース";
+    case BGM_BOSS4: return "サブマリン幻視幻覚";
+    case BGM_STAGE5: return "二百海里は宴もたけなわ　～ Prayed Feast";
+    case BGM_BOSS5: return "神造人魚は人間の夢を見るか？";
+    case BGM_STAGE6: return "活命の泉";
+    case BGM_BOSS6: return "深海七花　～ Forgotten Benefit";
+    case BGM_EXTRA: return "トリエステ号の足跡";
+    case BGM_EXTRA_BOSS: return "旅人アイザックの胡蝶";
+    case BGM_ENDING: return "干き汐の頃";
+    case BGM_STAFF_ROLL: return "海乙女の詩　～ Cobalt Dream";
     default: return "error";
     }
 }
@@ -260,23 +260,23 @@ const char *themeDescription(int index)
 {
     switch (index)
     {
-    case 0: return "　タイトル画面のテーマです。";
-    case 1: return "　１面のテーマです。";
-    case 2: return "　須佐乃森　このはのテーマです。";
-    case 3: return "　２面のテーマです。";
-    case 4: return "　渦島　鳴子のテーマです。";
-    case 5: return "　３面のテーマです。";
-    case 6: return "　水無月　つばめのテーマです。";
-    case 7: return "　４面のテーマです。";
-    case 8: return "　深堂　香澄のテーマです。";
-    case 9: return "　５面のテーマです。";
-    case 10: return "　八百比　恵のテーマです。";
-    case 11: return "　６面のテーマです。";
-    case 12: return "　八百比　海琴のテーマです。";
-    case 13: return "　エキストラステージのテーマです。";
-    case 14: return "　観福宮　()70]-[!|v|￡のテーマです。";
-    case 15: return "　エンディングのテーマです。";
-    case 16: return "　スタッフロールのテーマです。";
+    case BGM_TITLE: return "　タイトル画面のテーマです。";
+    case BGM_STAGE1: return "　１面のテーマです。";
+    case BGM_BOSS1: return "　須佐乃森　このはのテーマです。";
+    case BGM_STAGE2: return "　２面のテーマです。";
+    case BGM_BOSS2: return "　渦島　鳴子のテーマです。";
+    case BGM_STAGE3: return "　３面のテーマです。";
+    case BGM_BOSS3: return "　水無月　つばめのテーマです。";
+    case BGM_STAGE4: return "　４面のテーマです。";
+    case BGM_BOSS4: return "　深堂　香澄のテーマです。";
+    case BGM_STAGE5: return "　５面のテーマです。";
+    case BGM_BOSS5: return "　八百比　恵のテーマです。";
+    case BGM_STAGE6: return "　６面のテーマです。";
+    case BGM_BOSS6: return "　八百比　海琴のテーマです。";
+    case BGM_EXTRA: return "　エキストラステージのテーマです。";
+    case BGM_EXTRA_BOSS: return "　観福宮　()70]-[!|v|￡のテーマです。";
+    case BGM_ENDING: return "　エンディングのテーマです。";
+    case BGM_STAFF_ROLL: return "　スタッフロールのテーマです。";
     default: return "error";
     }
 }

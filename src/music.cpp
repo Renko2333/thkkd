@@ -40,7 +40,7 @@ void playMusic(int index, int fromStart)
                 sprintf(musicBanner.title, "BGM %s", musicTitle(index));
             }
         }
-        if (index == 0)
+        if (index == BGM_TITLE)
             musicHandle = DxLib::LoadSoundMem("bgm/bgm00.mp3");
         else
         {

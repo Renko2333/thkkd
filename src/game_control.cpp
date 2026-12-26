@@ -36,7 +36,7 @@ int pauseGate()
                 CheckStatePadOrKey(configpad.bomb)==1 || CheckStatePadOrKey(configpad.pause)==1)
             {
                 startSceneMovies(0);
-                playMusic(currentMusic,0);
+                playMusic(currentMusic,FALSE);
                 pauseState = PAUSE_NONE;
             }
             else if(CheckStatePadOrKey(configpad.shot)==1)

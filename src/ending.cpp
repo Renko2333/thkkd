@@ -801,7 +801,7 @@ void drawEndingStory()
         if(ending.fade>=255)
         {
             scene=102;
-            playMusic(16,1);
+            playMusic(BGM_STAFF_ROLL);
             ending.frame=0;
             sceneGraphs[0]=LoadGraph("dat/img/ending/staff00.png");
             sceneGraphs[1]=LoadGraph("dat/img/ending/staff01.png");

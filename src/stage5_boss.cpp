@@ -1564,7 +1564,7 @@ void stageFiveFinalEncounter()
         else if(sceneFrame==256) ending.fade=1;
         else if(sceneFrame==511) {
             pauseSceneMovies();
-            playMusic(15,1);
+            playMusic(BGM_ENDING);
             scene=101;
             if(player.continueCount!=0) {
                 ending.storyKind=playerCharacter*2+1;
