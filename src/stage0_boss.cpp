@@ -56,9 +56,9 @@ void stageZeroFinalEncounter()
             case 19:
             phaseOneTripleShot:
                 scratchCounters[2]=2;break;
-            case 3: goto phaseOneQuadShot;
+            case 3:
             case 4: goto phaseOneQuadShot;
-            case 17: goto phaseOneQuadShot;
+            case 17:
             case 18:
             phaseOneQuadShot:
                 scratchCounters[2]=3;break;
@@ -285,9 +285,9 @@ void stageZeroFinalEncounter()
             case 19:
             phaseThreeTripleShot:
                 scratchCounters[2]=2;break;
-            case 3: goto phaseThreeQuadShot;
+            case 3:
             case 4: goto phaseThreeQuadShot;
-            case 17: goto phaseThreeQuadShot;
+            case 17:
             case 18:
             phaseThreeQuadShot:
                 scratchCounters[2]=3;break;

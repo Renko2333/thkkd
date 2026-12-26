@@ -1205,7 +1205,7 @@ void drawAppearingBullet(int i)
     case 12: goto drawFirstGraphPair;
     case 16: goto drawFirstGraphPair;
     case 21: goto drawFirstGraphPair;
-    case 23: goto drawFirstGraphPair;
+    case 23:
     case 24:
     drawFirstGraphPair:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
