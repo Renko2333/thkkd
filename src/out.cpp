@@ -4,13 +4,13 @@
 
 int cshot_range[CSHOT_RANGE_MAX] = {6};
 
-int enemyCollisionExtent(int category)
+int enemyCollisionExtent(int kind)
 {
-    if (category <= 4)
+    if (kind <= FAIRY_YELLOW)
         return 16;
-    else if (category == 5)
+    else if (kind == FAIRY_MAGENTA)
         return 24;
-    else if (category <= 19)
+    else if (kind <= 19)
         return 32;
     else
         return 16;
@@ -47,17 +47,17 @@ void setOptionParameters(Option *option, double slowX, double slowY, double norm
 void checkEnemyDeath(int index)
 {
     if (enemies[index].health <= 0) {
-    if (enemies[index].kind >= 100) {
+    if (enemies[index].kind >= FAIRY_NO_DROP) {
         enemies[index].active = 0;
-        switch (enemies[index].kind - 100) {
-        case 0: createEffect(0,GetColor(255,0,0),enemies[index].x,enemies[index].y);break;
-        case 1: createEffect(0,GetColor(0,0,255),enemies[index].x,enemies[index].y);break;
-        case 2: createEffect(0,GetColor(0,255,0),enemies[index].x,enemies[index].y);break;
-        case 3: createEffect(0,GetColor(0,255,255),enemies[index].x,enemies[index].y);break;
-        case 4: createEffect(0,GetColor(255,128,0),enemies[index].x,enemies[index].y);break;
-        case 5: createEffect(0,GetColor(255,0,255),enemies[index].x,enemies[index].y);break;
+        switch (enemies[index].kind - FAIRY_NO_DROP) {
+        case FAIRY_RED: createEffect(0,GetColor(255,0,0),enemies[index].x,enemies[index].y);break;
+        case FAIRY_BLUE: createEffect(0,GetColor(0,0,255),enemies[index].x,enemies[index].y);break;
+        case FAIRY_GREEN: createEffect(0,GetColor(0,255,0),enemies[index].x,enemies[index].y);break;
+        case FAIRY_CYAN: createEffect(0,GetColor(0,255,255),enemies[index].x,enemies[index].y);break;
+        case FAIRY_YELLOW: createEffect(0,GetColor(255,128,0),enemies[index].x,enemies[index].y);break;
+        case FAIRY_MAGENTA: createEffect(0,GetColor(255,0,255),enemies[index].x,enemies[index].y);break;
         }
-    } else if (enemies[index].kind >= 10) {
+    } else if (enemies[index].kind >= BOSS_KIND_BASE) {
         if (sceneMode == STAGE_EXTRA && subMode == 3 && sceneProgress == 22) {
             scratchCounters[5]++;
             if (scratchCounters[5] == 3) {
@@ -128,21 +128,21 @@ void checkEnemyDeath(int index)
     } else {
         enemies[index].active = 0;
         switch (enemies[index].kind) {
-        case 0: createEffect(0,GetColor(255,0,0),enemies[index].x,enemies[index].y);break;
-        case 1: createEffect(0,GetColor(0,0,255),enemies[index].x,enemies[index].y);break;
-        case 2: createEffect(0,GetColor(0,255,0),enemies[index].x,enemies[index].y);break;
-        case 3: createEffect(0,GetColor(0,255,255),enemies[index].x,enemies[index].y);break;
-        case 4: createEffect(0,GetColor(255,128,0),enemies[index].x,enemies[index].y);break;
-        case 5: createEffect(0,GetColor(255,0,255),enemies[index].x,enemies[index].y);break;
+        case FAIRY_RED: createEffect(0,GetColor(255,0,0),enemies[index].x,enemies[index].y);break;
+        case FAIRY_BLUE: createEffect(0,GetColor(0,0,255),enemies[index].x,enemies[index].y);break;
+        case FAIRY_GREEN: createEffect(0,GetColor(0,255,0),enemies[index].x,enemies[index].y);break;
+        case FAIRY_CYAN: createEffect(0,GetColor(0,255,255),enemies[index].x,enemies[index].y);break;
+        case FAIRY_YELLOW: createEffect(0,GetColor(255,128,0),enemies[index].x,enemies[index].y);break;
+        case FAIRY_MAGENTA: createEffect(0,GetColor(255,0,255),enemies[index].x,enemies[index].y);break;
         }
         if (sceneMode == 5 && subMode == 3 && sceneProgress == 11 && enemies[index].dropCount != 0) {
             switch (enemies[index].kind) {
-            case 0: createProjectileSpread(4,0,255,0,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.02,scratchValues[0],0,0,0,1);break;
-            case 1: createProjectileSpread(4,0,0,0,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.07,scratchValues[0],0,0,0,1);break;
-            case 2: createProjectileSpread(4,0,0,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.12,scratchValues[0],0,0,0,1);break;
-            case 3: createProjectileSpread(0,0,0,255,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[3],0.05,scratchValues[0],0,0,0,1);break;
-            case 4: createProjectileSpread(1,0,255,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[4],0.05,scratchValues[0],0,0,0,1);break;
-            case 5: createProjectileSpread(2,0,255,0,255,2,255,enemies[index].x,enemies[index].y,scratchCounters[5],0.75,scratchValues[0],0,0,0,1);break;
+            case FAIRY_RED: createProjectileSpread(4,0,255,0,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.02,scratchValues[0],0,0,0,1);break;
+            case FAIRY_BLUE: createProjectileSpread(4,0,0,0,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.07,scratchValues[0],0,0,0,1);break;
+            case FAIRY_GREEN: createProjectileSpread(4,0,0,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.12,scratchValues[0],0,0,0,1);break;
+            case FAIRY_CYAN: createProjectileSpread(0,0,0,255,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[3],0.05,scratchValues[0],0,0,0,1);break;
+            case FAIRY_YELLOW: createProjectileSpread(1,0,255,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[4],0.05,scratchValues[0],0,0,0,1);break;
+            case FAIRY_MAGENTA: createProjectileSpread(2,0,255,0,255,2,255,enemies[index].x,enemies[index].y,scratchCounters[5],0.75,scratchValues[0],0,0,0,1);break;
             }
             if (player.bombTimer == 0)
                 createEnemyDrops(index);
@@ -168,7 +168,7 @@ void createEnemyDrops(int index)
     double angle,speed;
     int slot;
     ItemKind type;
-    if (enemies[index].kind >= 10) {
+    if (enemies[index].kind >= BOSS_KIND_BASE) {
         double x,y;
         if (sceneMode == STAGE_EXTRA && subMode == 3 && (sceneProgress == 17 || sceneProgress == 18)) {
             x = 192.0;
@@ -252,7 +252,7 @@ void createEnemyDrops(int index)
             }
         }
     }
-    if (enemies[index].kind == 5) {
+    if (enemies[index].kind == FAIRY_MAGENTA) {
         if (enemies[index].dropCount >= 1) {
             for (int i=0;i<=2;i++) {
                 slot = findItemSlot();
@@ -281,13 +281,13 @@ void createEnemyDrops(int index)
         }
     } else {
         switch (enemies[index].kind) {
-        case 0:
+        case FAIRY_RED:
             type = sceneMode == 5 && subMode == 3 && sceneProgress == 11 ? ITEM_POWER : (player.power < 400 ? ITEM_POWER : ITEM_HYDROGEN);
             break;
-        case 1: type = ITEM_POINT; break;
-        case 2: type = ITEM_HYDROGEN; break;
-        case 3: type = ITEM_LARGE_HYDROGEN; break;
-        case 4: type = ITEM_LARGE_OXYGEN; break;
+        case FAIRY_BLUE: type = ITEM_POINT; break;
+        case FAIRY_GREEN: type = ITEM_HYDROGEN; break;
+        case FAIRY_CYAN: type = ITEM_LARGE_HYDROGEN; break;
+        case FAIRY_YELLOW: type = ITEM_LARGE_OXYGEN; break;
         default: return;
         }
         for (int i=0;i<enemies[index].dropCount;i++) {

@@ -73,26 +73,26 @@ void drawEnemies()
     {
         if(enemies[i].active==1)
         {
-            if(enemies[i].kind>=100)
+            if(enemies[i].kind>=FAIRY_NO_DROP)
             {
-                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].spriteFrame],TRUE,enemies[i].direction==ENEMY_LEFT);
+                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-FAIRY_NO_DROP][enemies[i].spriteFrame],TRUE,enemies[i].direction==ENEMY_LEFT);
                 unsigned int color;
-                switch(enemies[i].kind-100)
+                switch(enemies[i].kind-FAIRY_NO_DROP)
                 {
-                case 0: color=GetColor(255,64,64);break;
-                case 1: color=GetColor(64,64,255);break;
-                case 2: color=GetColor(64,255,64);break;
-                case 3: color=GetColor(64,255,255);break;
-                case 4: color=GetColor(255,255,64);break;
-                case 5: color=GetColor(255,64,255);break;
+                case FAIRY_RED: color=GetColor(255,64,64);break;
+                case FAIRY_BLUE: color=GetColor(64,64,255);break;
+                case FAIRY_GREEN: color=GetColor(64,255,64);break;
+                case FAIRY_CYAN: color=GetColor(64,255,255);break;
+                case FAIRY_YELLOW: color=GetColor(255,255,64);break;
+                case FAIRY_MAGENTA: color=GetColor(255,64,255);break;
                 }
                 int width=(int)((double)enemies[i].health/enemies[i].maxHealth*24.0);
                 DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32));
                 DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color);
             }
-            else if(enemies[i].kind>=10)
+            else if(enemies[i].kind>=BOSS_KIND_BASE)
             {
-                int kind=enemies[i].kind-10;
+                int kind=enemies[i].kind-BOSS_KIND_BASE;
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.alpha);
                 switch(kind)
                 {
@@ -792,12 +792,12 @@ void drawEnemies()
                 unsigned int color;
                 switch(enemies[i].kind)
                 {
-                case 0: color=GetColor(255,64,64);break;
-                case 1: color=GetColor(64,64,255);break;
-                case 2: color=GetColor(64,255,64);break;
-                case 3: color=GetColor(64,255,255);break;
-                case 4: color=GetColor(255,255,64);break;
-                case 5: color=GetColor(255,64,255);break;
+                case FAIRY_RED: color=GetColor(255,64,64);break;
+                case FAIRY_BLUE: color=GetColor(64,64,255);break;
+                case FAIRY_GREEN: color=GetColor(64,255,64);break;
+                case FAIRY_CYAN: color=GetColor(64,255,255);break;
+                case FAIRY_YELLOW: color=GetColor(255,255,64);break;
+                case FAIRY_MAGENTA: color=GetColor(255,64,255);break;
                 }
                 int width=(int)((double)enemies[i].health/enemies[i].maxHealth*24.0);
                 DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32));

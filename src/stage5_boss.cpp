@@ -5,14 +5,14 @@ int createEnemyMarker(int kind,int colorIndex,int health,int update,double x,dou
     int slot;
     switch(colorIndex)
     {
-    case 0: slot = createEffect(kind,GetColor(255,0,0),x,y); break;
-    case 1: slot = createEffect(kind,GetColor(0,0,255),x,y); break;
-    case 2: slot = createEffect(kind,GetColor(0,255,0),x,y); break;
-    case 3: slot = createEffect(kind,GetColor(0,128,128),x,y); break;
-    case 4: slot = createEffect(kind,GetColor(128,128,0),x,y); break;
-    case 5: slot = createEffect(kind,GetColor(128,0,128),x,y); break;
+    case FAIRY_RED: slot = createEffect(kind,GetColor(255,0,0),x,y); break;
+    case FAIRY_BLUE: slot = createEffect(kind,GetColor(0,0,255),x,y); break;
+    case FAIRY_GREEN: slot = createEffect(kind,GetColor(0,255,0),x,y); break;
+    case FAIRY_CYAN: slot = createEffect(kind,GetColor(0,128,128),x,y); break;
+    case FAIRY_YELLOW: slot = createEffect(kind,GetColor(128,128,0),x,y); break;
+    case FAIRY_MAGENTA: slot = createEffect(kind,GetColor(128,0,128),x,y); break;
     }
-    effects[slot].enemyKind = colorIndex+100;
+    effects[slot].enemyKind = colorIndex+FAIRY_NO_DROP;
     effects[slot].enemyHealth = health;
     effects[slot].enemyUpdate = update;
     return slot;
@@ -86,7 +86,7 @@ void stageFiveFinalEncounter()
                     deltaY=player.y-enemyY;
                 } while(sqrt(deltaX*deltaX+deltaY*deltaY)<=140.0);
                 int colorIndex=nextSequenceValue(difficulty>2?5:4);
-                int effectSlot=createEnemyMarker(14,colorIndex,colorIndex==5?200:30,111,enemyX,enemyY);
+                int effectSlot=createEnemyMarker(14,colorIndex,colorIndex==FAIRY_MAGENTA?200:30,111,enemyX,enemyY);
                 int n=allocateBasicEnemy();
                 if(n!=-1) {
                     enemies[n].kind=effects[effectSlot].enemyKind;
@@ -96,23 +96,23 @@ void stageFiveFinalEncounter()
                     enemies[n].x=effects[effectSlot].x;
                     enemies[n].y=effects[effectSlot].y;
                 }
-                switch(enemies[n].kind-100) {
-                case 0:
+                switch(enemies[n].kind-FAIRY_NO_DROP) {
+                case FAIRY_RED:
                     createProjectileSpread(15,1,255,0,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
-                case 1:
+                case FAIRY_BLUE:
                     createProjectileSpread(15,1,0,0,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
-                case 2:
+                case FAIRY_GREEN:
                     createProjectileSpread(15,1,0,255,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
-                case 3:
+                case FAIRY_CYAN:
                     createProjectileSpread(15,1,0,255,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
-                case 4:
+                case FAIRY_YELLOW:
                     createProjectileSpread(15,1,255,255,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
-                case 5:
+                case FAIRY_MAGENTA:
                     createProjectileSpread(15,1,255,0,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 }
@@ -256,7 +256,7 @@ void stageFiveFinalEncounter()
                 }
                 else if(scratchCounters[0]++==40) {
                     scratchCounters[0]=0;
-                    int markerIndex=createEnemyMarker(14,1,120,112,enemies[enemy].x,enemies[enemy].y);
+                    int markerIndex=createEnemyMarker(14,FAIRY_BLUE,120,112,enemies[enemy].x,enemies[enemy].y);
                     double angle, speed;
                     int enemyIndex;
                     for(int i=0;i<=scratchCounters[1];i++) {
@@ -265,12 +265,12 @@ void stageFiveFinalEncounter()
                         enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
                             if(i==0) {
-                                enemies[enemyIndex].kind=105;
+                                enemies[enemyIndex].kind=FAIRY_MAGENTA+FAIRY_NO_DROP;
                                 enemies[enemyIndex].maxHealth=difficulty==0?1000:1200;
                                 enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             }
                             else {
-                                enemies[enemyIndex].kind=i%5+100;
+                                enemies[enemyIndex].kind=i%5+FAIRY_NO_DROP;
                                 enemies[enemyIndex].maxHealth=difficulty==0?80:90;
                                 enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             }
@@ -301,7 +301,7 @@ void stageFiveFinalEncounter()
                 }
                 else if(scratchCounters[0]++==40) {
                     scratchCounters[0]=0;
-                    int markerIndex=createEnemyMarker(14,1,100,112,enemies[enemy].x,enemies[enemy].y);
+                    int markerIndex=createEnemyMarker(14,FAIRY_BLUE,100,112,enemies[enemy].x,enemies[enemy].y);
                     double angle, speed;
                     int enemyIndex;
                     for(int i=0;i<=scratchCounters[1];i++) {
@@ -457,7 +457,7 @@ void stageFiveFinalEncounter()
                 if(sceneFrame%60==0) {
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -471,7 +471,7 @@ void stageFiveFinalEncounter()
                     }
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -502,7 +502,7 @@ void stageFiveFinalEncounter()
                 if(sceneFrame%60==0) {
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -516,7 +516,7 @@ void stageFiveFinalEncounter()
                     }
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -540,7 +540,7 @@ void stageFiveFinalEncounter()
                 if(sceneFrame%60==0) {
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -554,7 +554,7 @@ void stageFiveFinalEncounter()
                     }
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -579,7 +579,7 @@ void stageFiveFinalEncounter()
                 if(sceneFrame%60==0) {
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -593,7 +593,7 @@ void stageFiveFinalEncounter()
                     }
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=500;
                         enemies[enemy].health=500;
                         enemies[enemy].update=113;
@@ -607,7 +607,7 @@ void stageFiveFinalEncounter()
                     }
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=100;
                         enemies[enemy].health=100;
                         enemies[enemy].update=114;
@@ -621,7 +621,7 @@ void stageFiveFinalEncounter()
                     }
                     enemy=allocateBasicEnemy();
                     if(enemy!=-1) {
-                        enemies[enemy].kind=nextSequenceValue(4)+100;
+                        enemies[enemy].kind=nextSequenceValue(4)+FAIRY_NO_DROP;
                         enemies[enemy].maxHealth=100;
                         enemies[enemy].health=100;
                         enemies[enemy].update=114;
@@ -1089,10 +1089,10 @@ void stageFiveFinalEncounter()
                 double dy=enemies[bossState.enemyIndex].y-player.y;
                 if(sqrt(dx*dx+dy*dy)<=70.0) {
                     if(sceneFrame%50==0) {
-                        int markerIndex=createEnemyMarker(14,5,1,138,40.0,20.0);
+                        int markerIndex=createEnemyMarker(14,FAIRY_MAGENTA,1,138,40.0,20.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1102,10 +1102,10 @@ void stageFiveFinalEncounter()
                         }
                     }
                     else if(sceneFrame%50==25) {
-                        int markerIndex=createEnemyMarker(14,5,1,138,344.0,20.0);
+                        int markerIndex=createEnemyMarker(14,FAIRY_MAGENTA,1,138,344.0,20.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1120,10 +1120,10 @@ void stageFiveFinalEncounter()
                 bubbles[0].targetRadius-=0.006;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
                 if(sceneFrame%42==0) {
-                    int markerIndex=createEnemyMarker(14,0,160,116,192.0,120.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_RED,160,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1135,10 +1135,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==14) {
-                    int markerIndex=createEnemyMarker(14,1,160,117,192.0,100.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_BLUE,160,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1150,10 +1150,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==28) {
-                    int markerIndex=createEnemyMarker(14,2,160,116,192.0,80.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_GREEN,160,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1185,10 +1185,10 @@ void stageFiveFinalEncounter()
                 bubbles[0].targetRadius-=0.032;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
                 if(sceneFrame%42==0) {
-                    int markerIndex=createEnemyMarker(14,0,120,116,192.0,120.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_RED,120,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1198,10 +1198,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
-                    markerIndex=createEnemyMarker(14,3,320,117,192.0,60.0);
+                    markerIndex=createEnemyMarker(14,FAIRY_CYAN,320,117,192.0,60.0);
                     enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1213,10 +1213,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==14) {
-                    int markerIndex=createEnemyMarker(14,1,120,117,192.0,100.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_BLUE,120,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1228,10 +1228,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==28) {
-                    int markerIndex=createEnemyMarker(14,2,120,116,192.0,80.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_GREEN,120,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1263,10 +1263,10 @@ void stageFiveFinalEncounter()
                 bubbles[0].targetRadius-=0.11;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
                 if(sceneFrame%42==0) {
-                    int markerIndex=createEnemyMarker(14,0,80,116,192.0,120.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_RED,80,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1276,10 +1276,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
-                    markerIndex=createEnemyMarker(14,3,160,117,192.0,60.0);
+                    markerIndex=createEnemyMarker(14,FAIRY_CYAN,160,117,192.0,60.0);
                     enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1291,10 +1291,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==14) {
-                    int markerIndex=createEnemyMarker(14,1,80,117,192.0,100.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_BLUE,80,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1304,10 +1304,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].value[1]=60.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
-                    markerIndex=createEnemyMarker(14,4,320,116,192.0,40.0);
+                    markerIndex=createEnemyMarker(14,FAIRY_YELLOW,320,116,192.0,40.0);
                     enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1319,10 +1319,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==28) {
-                    int markerIndex=createEnemyMarker(14,2,80,116,192.0,80.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_GREEN,80,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1354,10 +1354,10 @@ void stageFiveFinalEncounter()
                 bubbles[0].targetRadius-=0.18;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
                 if(sceneFrame%42==0) {
-                    int markerIndex=createEnemyMarker(14,0,20,116,192.0,120.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_RED,20,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1367,10 +1367,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
-                    markerIndex=createEnemyMarker(14,3,40,117,192.0,60.0);
+                    markerIndex=createEnemyMarker(14,FAIRY_CYAN,40,117,192.0,60.0);
                     enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1382,10 +1382,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==14) {
-                    int markerIndex=createEnemyMarker(14,1,20,117,192.0,100.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_BLUE,20,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1395,10 +1395,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].value[1]=60.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
-                    markerIndex=createEnemyMarker(14,4,60,116,192.0,40.0);
+                    markerIndex=createEnemyMarker(14,FAIRY_YELLOW,60,116,192.0,40.0);
                     enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1410,10 +1410,10 @@ void stageFiveFinalEncounter()
                     }
                 }
                 else if(sceneFrame%42==28) {
-                    int markerIndex=createEnemyMarker(14,2,20,116,192.0,80.0);
+                    int markerIndex=createEnemyMarker(14,FAIRY_GREEN,20,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1423,10 +1423,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].value[1]=80.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
-                    markerIndex=createEnemyMarker(14,5,330,117,192.0,20.0);
+                    markerIndex=createEnemyMarker(14,FAIRY_MAGENTA,330,117,192.0,20.0);
                     enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
-                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                        enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                         enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                         enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1453,10 +1453,10 @@ void stageFiveFinalEncounter()
                         createProjectileSpread(11,0,255,0,0,0,255,enemies[enemy].x,enemies[enemy].y,9,0.08,5.0,0.0,0,0,1);
                     }
                     if(sceneFrame%42==0) {
-                        int markerIndex=createEnemyMarker(14,0,40,116,192.0,120.0);
+                        int markerIndex=createEnemyMarker(14,FAIRY_RED,40,116,192.0,120.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1466,10 +1466,10 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].value[1]=40.0;
                             enemies[enemyIndex].counter[0]=336;
                         }
-                        markerIndex=createEnemyMarker(14,3,100,117,192.0,60.0);
+                        markerIndex=createEnemyMarker(14,FAIRY_CYAN,100,117,192.0,60.0);
                         enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1481,10 +1481,10 @@ void stageFiveFinalEncounter()
                         }
                     }
                     else if(sceneFrame%42==14) {
-                        int markerIndex=createEnemyMarker(14,1,40,117,192.0,100.0);
+                        int markerIndex=createEnemyMarker(14,FAIRY_BLUE,40,117,192.0,100.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1494,10 +1494,10 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].value[1]=60.0;
                             enemies[enemyIndex].counter[0]=336;
                         }
-                        markerIndex=createEnemyMarker(14,4,200,116,192.0,40.0);
+                        markerIndex=createEnemyMarker(14,FAIRY_YELLOW,200,116,192.0,40.0);
                         enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1509,10 +1509,10 @@ void stageFiveFinalEncounter()
                         }
                     }
                     else if(sceneFrame%42==28) {
-                        int markerIndex=createEnemyMarker(14,2,40,116,192.0,80.0);
+                        int markerIndex=createEnemyMarker(14,FAIRY_GREEN,40,116,192.0,80.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
@@ -1522,10 +1522,10 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].value[1]=80.0;
                             enemies[enemyIndex].counter[0]=336;
                         }
-                        markerIndex=createEnemyMarker(14,5,500,117,192.0,20.0);
+                        markerIndex=createEnemyMarker(14,FAIRY_MAGENTA,500,117,192.0,20.0);
                         enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
-                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-100;
+                            enemies[enemyIndex].kind=effects[markerIndex].enemyKind-FAIRY_NO_DROP;
                             enemies[enemyIndex].maxHealth=effects[markerIndex].enemyHealth;
                             enemies[enemyIndex].health=enemies[enemyIndex].maxHealth;
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;

@@ -11,9 +11,9 @@ void stageTwoOpening()
             enemy=allocateBasicEnemy();
             if(enemy!=-1)
             {
-                if(i<=1)enemies[enemy].kind=2;
-                else if(i<=3)enemies[enemy].kind=1;
-                else enemies[enemy].kind=0;
+                if(i<=1)enemies[enemy].kind=FAIRY_GREEN;
+                else if(i<=3)enemies[enemy].kind=FAIRY_BLUE;
+                else enemies[enemy].kind=FAIRY_RED;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
                 enemies[enemy].dropCount=1;
@@ -33,9 +33,9 @@ void stageTwoOpening()
             enemy=allocateBasicEnemy();
             if(enemy!=-1)
             {
-                if(i<=1)enemies[enemy].kind=2;
-                else if(i<=3)enemies[enemy].kind=1;
-                else enemies[enemy].kind=0;
+                if(i<=1)enemies[enemy].kind=FAIRY_GREEN;
+                else if(i<=3)enemies[enemy].kind=FAIRY_BLUE;
+                else enemies[enemy].kind=FAIRY_RED;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
                 enemies[enemy].dropCount=1;
@@ -55,9 +55,9 @@ void stageTwoOpening()
             enemy=allocateBasicEnemy();
             if(enemy!=-1)
             {
-                if(i<=1)enemies[enemy].kind=2;
-                else if(i<=3)enemies[enemy].kind=1;
-                else enemies[enemy].kind=0;
+                if(i<=1)enemies[enemy].kind=FAIRY_GREEN;
+                else if(i<=3)enemies[enemy].kind=FAIRY_BLUE;
+                else enemies[enemy].kind=FAIRY_RED;
                 enemies[enemy].maxHealth=80;
                 enemies[enemy].health=80;
                 enemies[enemy].dropCount=1;
@@ -83,19 +83,19 @@ void stageTwoOpening()
             count=8;
             interval=selectDifficulty(35,25,16,12);
         }
+        // Even with no kills or exits, only 55 fairies have entered by frame 1320.
         for(int i=0;i<count;i++)
         {
             if(sceneFrame==640 || sceneFrame==1200)
             {
                 enemy=allocateBasicEnemy();
-                if(enemy!=-1)enemies[enemy].kind=2;
+                if(enemy!=-1)enemies[enemy].kind=FAIRY_GREEN;
             }
             else
             {
                 enemy=allocateBasicEnemy();
-                if(enemy!=-1)enemies[enemy].kind=0;
+                if(enemy!=-1)enemies[enemy].kind=FAIRY_RED;
             }
-            // The original writes all these fields even if allocation returned -1.
             enemies[enemy].maxHealth=50;
             enemies[enemy].health=50;
             enemies[enemy].dropCount=1;
@@ -113,7 +113,7 @@ void stageTwoOpening()
         enemy=allocateBasicEnemy();
         if(enemy!=-1)
         {
-            enemies[enemy].kind=5;
+            enemies[enemy].kind=FAIRY_MAGENTA;
             enemies[enemy].maxHealth=2800;
             enemies[enemy].health=2800;
             enemies[enemy].dropCount=1;
@@ -143,7 +143,7 @@ void stageTwoOpening()
             enemy=allocateBasicEnemy();
             if(enemy!=-1)
             {
-                enemies[enemy].kind=0;
+                enemies[enemy].kind=FAIRY_RED;
                 enemies[enemy].maxHealth=60;
                 enemies[enemy].health=60;
                 enemies[enemy].dropCount=1;
@@ -188,14 +188,14 @@ void stageTwoOpening()
             {
                 if(i==0)
                 {
-                    enemies[enemy].kind=5;
+                    enemies[enemy].kind=FAIRY_MAGENTA;
                     enemies[enemy].maxHealth=2000;
                     enemies[enemy].health=2000;
                     enemies[enemy].dropCount=1;
                 }
                 else if(i<=4)
                 {
-                    enemies[enemy].kind=4;
+                    enemies[enemy].kind=FAIRY_YELLOW;
                     enemies[enemy].maxHealth=200;
                     enemies[enemy].health=200;
                     enemies[enemy].dropCount=1;
@@ -205,7 +205,7 @@ void stageTwoOpening()
                 }
                 else if(i<=8)
                 {
-                    enemies[enemy].kind=3;
+                    enemies[enemy].kind=FAIRY_CYAN;
                     enemies[enemy].maxHealth=200;
                     enemies[enemy].health=200;
                     enemies[enemy].dropCount=1;
@@ -215,7 +215,7 @@ void stageTwoOpening()
                 }
                 else if(i<=12)
                 {
-                    enemies[enemy].kind=2;
+                    enemies[enemy].kind=FAIRY_GREEN;
                     enemies[enemy].maxHealth=100;
                     enemies[enemy].health=100;
                     enemies[enemy].dropCount=3;
@@ -225,7 +225,7 @@ void stageTwoOpening()
                 }
                 else if(i<=22)
                 {
-                    enemies[enemy].kind=1;
+                    enemies[enemy].kind=FAIRY_BLUE;
                     enemies[enemy].maxHealth=100;
                     enemies[enemy].health=100;
                     enemies[enemy].dropCount=3;
@@ -235,7 +235,7 @@ void stageTwoOpening()
                 }
                 else
                 {
-                    enemies[enemy].kind=0;
+                    enemies[enemy].kind=FAIRY_RED;
                     enemies[enemy].maxHealth=100;
                     enemies[enemy].health=100;
                     enemies[enemy].dropCount=3;
@@ -270,7 +270,7 @@ void stageTwoOpening()
         enemy=allocateBasicEnemy();
         if(enemy!=-1)
         {
-            enemies[enemy].kind=5;
+            enemies[enemy].kind=FAIRY_MAGENTA;
             enemies[enemy].maxHealth=11000;
             enemies[enemy].health=11000;
             enemies[enemy].dropCount=1;

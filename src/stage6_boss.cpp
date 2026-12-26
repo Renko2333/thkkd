@@ -1853,7 +1853,7 @@ void updateSpecialStageScript()
                             createEffect(15,GetColor(255,0,255),bubbles[0].x,bubbles[0].y);
                         else if (scratchCounters[2] == 0)
                         {
-                            int effect = createEnemyMarker(14,5,99999999,136,bubbles[0].x,bubbles[0].y);
+                            int effect = createEnemyMarker(14,FAIRY_MAGENTA,99999999,136,bubbles[0].x,bubbles[0].y);
                             int slot = allocateBasicEnemy();
                             if (slot != -1)
                             {

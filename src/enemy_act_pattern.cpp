@@ -3721,12 +3721,12 @@ void enemyBehavior112(int i)
     enemies[i].y+=enemies[i].moveY;
     if(enemies[i].x<20.0 || enemies[i].x>364.0) enemies[i].moveX*=-1.0;
     if(enemies[i].y<20.0 || enemies[i].y>428.0) enemies[i].moveY*=-1.0;
-    if(enemies[i].count==60) enemies[i].kind=103;
-    else if(enemies[i].count==120) enemies[i].kind=102;
-    else if(enemies[i].count==180) enemies[i].kind=104;
-    else if(enemies[i].count==240) enemies[i].kind=100;
-    else if(enemies[i].count==300) enemies[i].kind=105;
-    if(enemies[i].kind==105 && enemies[i].count%enemies[i].counter[0]==0) {
+    if(enemies[i].count==60) enemies[i].kind=FAIRY_CYAN+FAIRY_NO_DROP;
+    else if(enemies[i].count==120) enemies[i].kind=FAIRY_GREEN+FAIRY_NO_DROP;
+    else if(enemies[i].count==180) enemies[i].kind=FAIRY_YELLOW+FAIRY_NO_DROP;
+    else if(enemies[i].count==240) enemies[i].kind=FAIRY_RED+FAIRY_NO_DROP;
+    else if(enemies[i].count==300) enemies[i].kind=FAIRY_MAGENTA+FAIRY_NO_DROP;
+    if(enemies[i].kind==FAIRY_MAGENTA+FAIRY_NO_DROP && enemies[i].count%enemies[i].counter[0]==0) {
         if(difficulty<=1)
             createProjectileSpread(12,0,230,20,255,0,255,enemies[i].x,enemies[i].y,3,PI2/3,2.5,0.0,0,0,1);
         else
@@ -4097,7 +4097,7 @@ void enemyBehavior142(int n){
  enemies[n].x+=enemies[n].moveX;enemies[n].y+=enemies[n].moveY;
  if(enemies[n].x<10||enemies[n].x>374)enemies[n].moveX*=-1;
  if(enemies[n].y<10||enemies[n].y>438)enemies[n].moveY*=-1;
- if(sceneFrame==500)enemies[n].kind=103;else if(sceneFrame==1000)enemies[n].kind=102;else if(sceneFrame==1500)enemies[n].kind=104;else if(sceneFrame==2000)enemies[n].kind=100;else if(sceneFrame==2500)enemies[n].kind=105;
+ if(sceneFrame==500)enemies[n].kind=FAIRY_CYAN+FAIRY_NO_DROP;else if(sceneFrame==1000)enemies[n].kind=FAIRY_GREEN+FAIRY_NO_DROP;else if(sceneFrame==1500)enemies[n].kind=FAIRY_YELLOW+FAIRY_NO_DROP;else if(sceneFrame==2000)enemies[n].kind=FAIRY_RED+FAIRY_NO_DROP;else if(sceneFrame==2500)enemies[n].kind=FAIRY_MAGENTA+FAIRY_NO_DROP;
  switch(enemies[n].kind){
  case 103:if(enemies[n].count%110<=12&&enemies[n].count%3==0){int j=allocateProjectile(4,0,0,255,255,0,255,1);if(j!=-1){bullets[j].x=enemies[n].x;bullets[j].y=enemies[n].y;bullets[j].update=202;bullets[j].counter[0]=120;}}break;
  case 102:if(enemies[n].count%130<=24&&enemies[n].count%3==0){int j=allocateProjectile(4,0,0,255,0,0,255,1);if(j!=-1){bullets[j].x=enemies[n].x;bullets[j].y=enemies[n].y;bullets[j].update=202;bullets[j].counter[0]=120;}}break;

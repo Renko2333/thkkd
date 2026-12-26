@@ -1447,7 +1447,7 @@ void updateSpecialChallenge()
                     if(sceneFrame%20==0) {
                         double angle,speed;
                         int enemyIndex;
-                        int markerIndex=createEnemyMarker(14,1,9999999999,142,nextSequenceValue(200.0)*0.1+182.0,nextSequenceValue(200.0)*0.1+214.0);
+                        int markerIndex=createEnemyMarker(14,FAIRY_BLUE,9999999999,142,nextSequenceValue(200.0)*0.1+182.0,nextSequenceValue(200.0)*0.1+214.0);
                         for(int i=0;i<=1;i++) {
                             angle=scratchValues[0];
                             speed=nextSequenceValue(100.0)*0.01+1.2;
@@ -1758,7 +1758,7 @@ void updateSpecialChallenge()
                         else kind=nextSequenceValue(4);
                         boss=allocateBasicEnemy();
                         if(boss!=-1) {
-                            enemies[boss].kind=kind+100;
+                            enemies[boss].kind=kind+FAIRY_NO_DROP;
                             enemies[boss].maxHealth=120;
                             enemies[boss].health=120;
                             enemies[boss].dropCount=0;
@@ -1965,14 +1965,14 @@ void updateSpecialChallenge()
             if(bossState.phaseResult==SPELL_FAILED) sceneProgress=3;
             bossState.alpha=255;
             bossState.damageMode=0;
-            if(enemies[boss].kind-10==BOSS_OTOHIME && playerCharacter==PLAYER_MARISA) {
+            if(enemies[boss].kind-BOSS_KIND_BASE==BOSS_OTOHIME && playerCharacter==PLAYER_MARISA) {
                 enemies[scratchCounters[0]].update=ENEMY_HOLD;
                 enemies[scratchCounters[0]].noContact=1;
                 enemies[scratchCounters[0]].bossMotion=BOSS_IDLE;
             }
         }
         else if(sceneFrame==32) {
-            if(enemies[boss].kind-10==BOSS_OTOHIME) {
+            if(enemies[boss].kind-BOSS_KIND_BASE==BOSS_OTOHIME) {
                 if(playerCharacter==PLAYER_REIMU) createEffect(1,GetColor(0,0,0),192.0,80.0);
                 else if(playerCharacter==PLAYER_MARISA && enemies[scratchCounters[0]].active==1) {
                     enemies[scratchCounters[0]].health=0;

@@ -213,6 +213,19 @@ struct MainShot {
     double y;
 };
 
+enum FairyColor {
+    FAIRY_RED,
+    FAIRY_BLUE,
+    FAIRY_GREEN,
+    FAIRY_CYAN,
+    FAIRY_YELLOW,
+    FAIRY_MAGENTA,
+    FAIRY_COUNT
+};
+
+const int BOSS_KIND_BASE = 10;
+const int FAIRY_NO_DROP = 100;
+
 enum EnemyDirection {
     ENEMY_FRONT,
     ENEMY_LEFT,

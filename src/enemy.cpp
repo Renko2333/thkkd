@@ -37,7 +37,7 @@ int allocateSpecialEnemy(BossId kind)
         if (enemies[i].active==0)
         {
             enemies[i].active=1;
-            enemies[i].kind=kind+10;
+            enemies[i].kind=kind+BOSS_KIND_BASE;
             enemies[i].count=0;
             bossState.active=1;
             bossState.enemyIndex=i;
@@ -248,7 +248,7 @@ void beginBossPhase(int spell,int duration,int hp,int record)
         else
             bossState.bonusDecay = 0;
     }
-    switch (enemies[i].kind - 10) {
+    switch (enemies[i].kind - BOSS_KIND_BASE) {
     case BOSS_KONOHA: strcpy(bossState.bossDisplayName,"Susanomori Konoha");break;
     case BOSS_NARUKO: strcpy(bossState.bossDisplayName,"Uzushima Naruko");break;
     case BOSS_MIYO: strcpy(bossState.bossDisplayName,"Amazu Miyo");break;
@@ -278,7 +278,7 @@ void removeBoss(BossExit mode)
         enemies[i].active = 0;
         bossState.introMode = 0;
         startScreenShake(10,8);
-        switch (enemies[i].kind - 10) {
+        switch (enemies[i].kind - BOSS_KIND_BASE) {
         case BOSS_KONOHA: createEffect(1,GetColor(0,221,0),enemies[i].x,enemies[i].y);break;
         case BOSS_NARUKO: createEffect(1,GetColor(255,128,0),enemies[i].x,enemies[i].y);break;
         case BOSS_MIYO: createEffect(1,GetColor(0,255,255),enemies[i].x,enemies[i].y);break;

@@ -50,7 +50,7 @@ extern flash_t flash;
 extern int sequenceTable[SEQUENCE_LENGTH];
 extern int scratchCounters[40];
 extern MenuParticle menuParticles[50];
-extern int fairyGraphs[6][4];
+extern int fairyGraphs[FAIRY_COUNT][4];
 extern int currentMusic;
 extern PauseState pauseState;
 extern int dialogueTitleAlpha;

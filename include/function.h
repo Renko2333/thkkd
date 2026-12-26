@@ -37,7 +37,7 @@ void waitFrame();
 void drawFPS(int x, int y);
 
 // out.cpp
-int enemyCollisionExtent(int category);
+int enemyCollisionExtent(int kind);
 int circlesOverlap(double x1, double y1, double x2, double y2, double radius1, double radius2);
 int findItemSlot();
 void checkEnemyDeath(int index);
