@@ -47,8 +47,8 @@ void damageEnemy(int index, int damage);
 void initializeOptions(int first, int count);
 void processCollisions();
 
-// point.cpp
-int circleIntersectsQuad(pt_t corners[4], pt_t incomingCenter, double radius);
+// out_lazer.cpp
+int hitjudge_square_and_circle(pt_t corners[4], pt_t center, double radius);
 
 // ini.cpp
 void resetStage(int keepStage);

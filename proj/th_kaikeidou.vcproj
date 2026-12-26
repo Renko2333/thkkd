@@ -209,7 +209,7 @@
 				>
 			</File>
 			<File
-				RelativePath="..\src\point.cpp"
+				RelativePath="..\src\out_lazer.cpp"
 				>
 			</File>
 			<Filter

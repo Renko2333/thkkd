@@ -270,7 +270,7 @@ void processBombHits()
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                 center.x=enemies[j].x;
                 center.y=enemies[j].y;
-                if(circleIntersectsQuad(corners,center,enemyCollisionExtent(enemies[j].kind)*0.5))
+                if(hitjudge_square_and_circle(corners,center,enemyCollisionExtent(enemies[j].kind)*0.5))
                     damageEnemy(j,24);
             }
         }
@@ -278,7 +278,7 @@ void processBombHits()
             if(bullets[k].state==BULLET_ACTIVE && bulletInsidePlayfield(k)) {
                 center.x=bullets[k].x;
                 center.y=bullets[k].y;
-                if(circleIntersectsQuad(corners,center,0.0))
+                if(hitjudge_square_and_circle(corners,center,0.0))
                     clearProjectile(k,CLEAR_BULLET);
             }
         }
