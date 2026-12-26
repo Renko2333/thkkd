@@ -457,8 +457,8 @@ void drawBombCaption()
 {
     if(player.bombTimer==0)return;
     {
-        DrawStringToHandle((int)player.bombNameX+33,(int)player.bombNameY+17,player.bombName,GetColor(0,0,0),bombNameFont,0,FALSE);
-        DrawStringToHandle((int)player.bombNameX+32,(int)player.bombNameY+16,player.bombName,GetColor(240,240,240),bombNameFont,0,FALSE);
+        DrawStringToHandle((int)player.bombNameX+33,(int)player.bombNameY+17,player.bombName,GetColor(0,0,0),fonts[FONT_BOMB_NAME],0,FALSE);
+        DrawStringToHandle((int)player.bombNameX+32,(int)player.bombNameY+16,player.bombName,GetColor(240,240,240),fonts[FONT_BOMB_NAME],0,FALSE);
     }
 }
 

@@ -81,10 +81,10 @@ int pauseGate()
             break;
         }
         drawScene();
-        DrawStringToHandle(50,260,"一時停止",GetColor(255,255,255),pauseFont,0,FALSE);
-        DrawStringToHandle(100,300,"一時停止を解除する",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
-        DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
-        DrawStringToHandle(100,380,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==2?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
+        DrawStringToHandle(50,260,"一時停止",GetColor(255,255,255),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,300,"一時停止を解除する",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,380,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==2?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
         return 1;
     case PAUSE_GAME_OVER:
         switch(menuValues[MENU_STATE])
@@ -178,10 +178,10 @@ int pauseGate()
         SetDrawBlendMode(3,180);
         DrawBox(0,0,640,480,GetColor(0,255,255),TRUE);
         SetDrawBlendMode(0,255);
-        DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),pauseFont,0,FALSE);
-        DrawStringToHandle(100,300,"続けて再挑戦する",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
-        DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
-        DrawStringToHandle(100,380,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==2?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
+        DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,300,"続けて再挑戦する",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,380,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==2?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
         return 1;
     case PAUSE_PRACTICE_OVER:
     case PAUSE_PRACTICE_CLEAR:
@@ -259,11 +259,11 @@ int pauseGate()
         DrawBox(0,0,640,480,pauseState == PAUSE_PRACTICE_OVER?GetColor(0,255,255):GetColor(255,0,255),TRUE);
         SetDrawBlendMode(0,255);
         if(pauseState == PAUSE_PRACTICE_OVER)
-            DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),pauseFont,0,FALSE);
+            DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),fonts[FONT_PAUSE],0,FALSE);
         else
-            DrawStringToHandle(50,260,"練習終了",GetColor(255,255,255),pauseFont,0,FALSE);
-        DrawStringToHandle(100,300,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
-        DrawStringToHandle(100,340,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
+            DrawStringToHandle(50,260,"練習終了",GetColor(255,255,255),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,300,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,340,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
         return 1;
     case PAUSE_OMNIVERSE_OVER:
     case PAUSE_OMNIVERSE_CLEAR:
@@ -342,11 +342,11 @@ int pauseGate()
         DrawBox(0,0,640,480,GetColor(0,255,255),TRUE);
         SetDrawBlendMode(0,255);
         if(pauseState == PAUSE_PRACTICE_OVER)
-            DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),pauseFont,0,FALSE);
+            DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),fonts[FONT_PAUSE],0,FALSE);
         else
-            DrawStringToHandle(50,260,"終了",GetColor(255,255,255),pauseFont,0,FALSE);
-        DrawStringToHandle(100,300,"再挑戦する",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
-        DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
+            DrawStringToHandle(50,260,"終了",GetColor(255,255,255),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,300,"再挑戦する",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
+        DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),fonts[FONT_PAUSE],0,FALSE);
         return 1;
     }
     return 0;

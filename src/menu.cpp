@@ -58,7 +58,7 @@ int updateTitleMenu()
     switch(menuValues[MENU_STATE]){
     case 0:
         for(int i=0;i<=7;i++){
-            DrawStringToHandle(465-i*26,i*30+225,titleMenuLabel(i),menuValues[MENU_TITLE]==i?GetColor(255,207,0):GetColor(128,128,128),titleMenuFont,GetColor(0,0,0));
+            DrawStringToHandle(465-i*26,i*30+225,titleMenuLabel(i),menuValues[MENU_TITLE]==i?GetColor(255,207,0):GetColor(128,128,128),fonts[FONT_TITLE_MENU],GetColor(0,0,0));
         }
         if(CheckStatePadOrKey(configpad.up)==1){
             if(menuValues[MENU_TITLE]==0) menuValues[MENU_TITLE]=7;
@@ -95,7 +95,7 @@ int updateTitleMenu()
         for(int i=0;i<=7;i++){
             if(i==menuValues[MENU_TITLE]) SetDrawBlendMode(0,255);
             else SetDrawBlendMode(1,alpha);
-            DrawStringToHandle(465-i*26,i*30+225,titleMenuLabel(i),menuValues[MENU_TITLE]==i?GetColor(255,207,0):GetColor(128,128,128),titleMenuFont,GetColor(207,207,207));
+            DrawStringToHandle(465-i*26,i*30+225,titleMenuLabel(i),menuValues[MENU_TITLE]==i?GetColor(255,207,0):GetColor(128,128,128),fonts[FONT_TITLE_MENU],GetColor(207,207,207));
         }
         SetDrawBlendMode(0,255);
         menuValues[MENU_TIME]++;
@@ -150,8 +150,8 @@ void updateMenuParticles()
 void drawMenuTitle(const char *hint, const char *title)
 {
     SetDrawBlendMode(2, 255);
-    DrawStringToHandle(20, 30, hint, GetColor(0,255,0), hintFont, 0, 0);
-    DrawStringToHandle(10, 10, title, GetColor(96,0,0), titleFont, 0, 0);
+    DrawStringToHandle(20, 30, hint, GetColor(0,255,0), fonts[FONT_HINT], 0, 0);
+    DrawStringToHandle(10, 10, title, GetColor(96,0,0), fonts[FONT_TITLE], 0, 0);
     SetDrawBlendMode(0, 255);
 }
 
@@ -290,13 +290,13 @@ void updateCharacterSelect()
     DrawRotaGraphF(512.0f,(float)rankTitle[difficulty].position,0.2,0.0,rankGraphs[difficulty],0,0);
     SetDrawBlendMode(0,255);
     if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],-1) && !unlockAllExtraShots){
-        drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(127,103,0),nameFont);
-        DrawStringToHandle(192,98,characterDescription(menuValues[MENU_CHARACTER],4,0),GetColor(127,127,111),descriptionFont);
-        DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(127,127,111),descriptionFont);
+        drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(127,103,0),fonts[FONT_NAME]);
+        DrawStringToHandle(192,98,characterDescription(menuValues[MENU_CHARACTER],4,0),GetColor(127,127,111),fonts[FONT_DESCRIPTION]);
+        DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(127,127,111),fonts[FONT_DESCRIPTION]);
     } else {
-        drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(255,207,0),nameFont);
-        DrawStringToHandle(192,98,characterDescription(menuValues[MENU_CHARACTER],4,0),GetColor(255,255,223),descriptionFont);
-        DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(255,255,223),descriptionFont);
+        drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(255,207,0),fonts[FONT_NAME]);
+        DrawStringToHandle(192,98,characterDescription(menuValues[MENU_CHARACTER],4,0),GetColor(255,255,223),fonts[FONT_DESCRIPTION]);
+        DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(255,255,223),fonts[FONT_DESCRIPTION]);
     }
     approachValue(&shotPanelAlpha,shotPanelTargetAlpha,4.0);
     if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) && !unlockAllExtraShots){
@@ -304,20 +304,20 @@ void updateCharacterSelect()
             approachValue(&shotChoice[i].position,shotChoice[i].targetPosition,4.0);
             approachValue(&shotChoice[i].alpha,shotChoice[i].targetAlpha,4.0);
             SetDrawBlendMode(1,(int)shotPanelAlpha);
-            DrawStringToHandle((int)shotChoice[i].position,i*100+170,characterDescription(menuValues[MENU_CHARACTER],i,0),GetColor(64,128,128),nameFont);
+            DrawStringToHandle((int)shotChoice[i].position,i*100+170,characterDescription(menuValues[MENU_CHARACTER],i,0),GetColor(64,128,128),fonts[FONT_NAME]);
             SetDrawBlendMode(1,(int)shotChoice[i].alpha);
-            DrawStringToHandle((int)shotChoice[i].position,i*100+210,characterDescription(menuValues[MENU_CHARACTER],i,1),GetColor(111,128,128),descriptionFont);
-            DrawStringToHandle((int)shotChoice[i].position,i*100+230,characterDescription(menuValues[MENU_CHARACTER],i,2),GetColor(111,128,128),descriptionFont);
+            DrawStringToHandle((int)shotChoice[i].position,i*100+210,characterDescription(menuValues[MENU_CHARACTER],i,1),GetColor(111,128,128),fonts[FONT_DESCRIPTION]);
+            DrawStringToHandle((int)shotChoice[i].position,i*100+230,characterDescription(menuValues[MENU_CHARACTER],i,2),GetColor(111,128,128),fonts[FONT_DESCRIPTION]);
         }
     } else {
         for(i=0;i<=2;i++){
             approachValue(&shotChoice[i].position,shotChoice[i].targetPosition,4.0);
             approachValue(&shotChoice[i].alpha,shotChoice[i].targetAlpha,4.0);
             SetDrawBlendMode(1,(int)shotPanelAlpha);
-            DrawStringToHandle((int)shotChoice[i].position,i*100+170,characterDescription(menuValues[MENU_CHARACTER],i,0),i==menuValues[MENU_SHOT]?GetColor(128,255,255):GetColor(64,128,128),nameFont);
+            DrawStringToHandle((int)shotChoice[i].position,i*100+170,characterDescription(menuValues[MENU_CHARACTER],i,0),i==menuValues[MENU_SHOT]?GetColor(128,255,255):GetColor(64,128,128),fonts[FONT_NAME]);
             SetDrawBlendMode(1,(int)shotChoice[i].alpha);
-            DrawStringToHandle((int)shotChoice[i].position,i*100+210,characterDescription(menuValues[MENU_CHARACTER],i,1),GetColor(223,255,255),descriptionFont);
-            DrawStringToHandle((int)shotChoice[i].position,i*100+230,characterDescription(menuValues[MENU_CHARACTER],i,2),GetColor(223,255,255),descriptionFont);
+            DrawStringToHandle((int)shotChoice[i].position,i*100+210,characterDescription(menuValues[MENU_CHARACTER],i,1),GetColor(223,255,255),fonts[FONT_DESCRIPTION]);
+            DrawStringToHandle((int)shotChoice[i].position,i*100+230,characterDescription(menuValues[MENU_CHARACTER],i,2),GetColor(223,255,255),fonts[FONT_DESCRIPTION]);
         }
     }
     SetDrawBlendMode(0,255);
@@ -473,9 +473,9 @@ void updateCharacterSelect()
         SetDrawBlendMode(0,255);
         for(i=0;i<=5;i++){
             if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][i]!=STAGE_UNCLEARED || unlockAllPracticeStages)
-                drawCenterText(320.0,i*44+176,stageName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
+                drawCenterText(320.0,i*44+176,stageName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),fonts[FONT_STAGE]);
             else
-                drawCenterText(320.0,i*44+176,"------",i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
+                drawCenterText(320.0,i*44+176,"------",i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),fonts[FONT_STAGE]);
         }
         if(CheckStatePadOrKey(configpad.up)==1){
             if(menuValues[MENU_STAGE]==0) menuValues[MENU_STAGE]=5; else menuValues[MENU_STAGE]--;
@@ -522,7 +522,7 @@ void updateCharacterSelect()
         DrawBox(320,144,480,456,GetColor(80,80,80),1);
         SetDrawBlendMode(0,255);
         for(i=0;i<=7;i++){
-            drawCenterText(400.0,i*32+176,bossName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
+            drawCenterText(400.0,i*32+176,bossName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),fonts[FONT_STAGE]);
         }
         if(CheckStatePadOrKey(configpad.up)==1){
             if(menuValues[MENU_STAGE]==0) menuValues[MENU_STAGE]=7; else menuValues[MENU_STAGE]--;

@@ -1446,8 +1446,8 @@ void drawBossHud()
     char hudText[12];
     if(musicBanner.frames!=0)
     {
-        drawRightText(musicBanner.x+1.0,431.0,musicBanner.title,GetColor(0,0,0),bombNameFont);
-        drawRightText(musicBanner.x,430.0,musicBanner.title,GetColor(240,240,240),bombNameFont);
+        drawRightText(musicBanner.x+1.0,431.0,musicBanner.title,GetColor(0,0,0),fonts[FONT_BOMB_NAME]);
+        drawRightText(musicBanner.x,430.0,musicBanner.title,GetColor(240,240,240),fonts[FONT_BOMB_NAME]);
     }
     if(bossState.phaseResultTimer!=0)
     {
@@ -1459,7 +1459,7 @@ void drawBossHud()
             {
                 char text[12];
                 sprintf(text,"%d",bossState.bonus);
-                drawCenterText(224.0,166.0,text,GetColor(255,196,128),scoreFont);
+                drawCenterText(224.0,166.0,text,GetColor(255,196,128),fonts[FONT_SCORE]);
             }
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         }
@@ -1472,7 +1472,7 @@ void drawBossHud()
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.phaseResultTimer*10);
                 char text[12];
                 sprintf(text,"%d",bossState.bonus);
-                drawCenterText(224.0,166.0,text,GetColor(255,196,128),scoreFont);
+                drawCenterText(224.0,166.0,text,GetColor(255,196,128),fonts[FONT_SCORE]);
                 SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             }
         }
@@ -1483,7 +1483,7 @@ void drawBossHud()
             {
                 char text[12];
                 sprintf(text,"%d",bossState.bonus);
-                drawCenterText(224.0,166.0,text,GetColor(255,196,128),scoreFont);
+                drawCenterText(224.0,166.0,text,GetColor(255,196,128),fonts[FONT_SCORE]);
             }
         }
     }
@@ -1504,9 +1504,9 @@ void drawBossHud()
         }
         if(player.y<96.0) SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(player.y*255.0/96.0));
         else SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-        drawRightText(bossState.titleX+1.0,bossState.titleY+1.0,bossState.phaseDisplayName,GetColor(0,0,0),bombNameFont);
-        drawRightText(bossState.titleX,bossState.titleY,bossState.phaseDisplayName,GetColor(240,240,240),bombNameFont);
-        drawRightText(bossState.titleX-42.0,bossState.titleY+20.0,"History",GetColor(255,220,160),historyFont);
+        drawRightText(bossState.titleX+1.0,bossState.titleY+1.0,bossState.phaseDisplayName,GetColor(0,0,0),fonts[FONT_BOMB_NAME]);
+        drawRightText(bossState.titleX,bossState.titleY,bossState.phaseDisplayName,GetColor(240,240,240),fonts[FONT_BOMB_NAME]);
+        drawRightText(bossState.titleX-42.0,bossState.titleY+20.0,"History",GetColor(255,220,160),fonts[FONT_HISTORY]);
         if(difficulty==5)
         {
             attempts=saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS];
@@ -1520,11 +1520,11 @@ void drawBossHud()
         if(attempts>=1000)attempts=999;
         if(captures>=1000)captures=999;
         sprintf(hudText,"%d/%d",captures,attempts);
-        drawRightText(bossState.titleX-5.0,bossState.titleY+20.0,hudText,GetColor(240,240,240),historyFont);
-        drawRightText(bossState.titleX-126.0,bossState.titleY+20.0,"Bonus",GetColor(255,220,160),historyFont);
+        drawRightText(bossState.titleX-5.0,bossState.titleY+20.0,hudText,GetColor(240,240,240),fonts[FONT_HISTORY]);
+        drawRightText(bossState.titleX-126.0,bossState.titleY+20.0,"Bonus",GetColor(255,220,160),fonts[FONT_HISTORY]);
         if(bossState.phaseMiss!=0 || bossState.phaseBomb!=0) sprintf(hudText,"%s","Failed ");
         else sprintf(hudText,"%d",bossState.bonus);
-        drawRightText(bossState.titleX-84.0,bossState.titleY+20.0,hudText,GetColor(240,240,240),historyFont);
+        drawRightText(bossState.titleX-84.0,bossState.titleY+20.0,hudText,GetColor(240,240,240),fonts[FONT_HISTORY]);
     }
     else
     {
@@ -1542,8 +1542,8 @@ void drawBossHud()
         DrawBox(40,23,right,25,GetColor(255,240,240),TRUE);
         DrawBox(40,25,right,26,GetColor(0,0,0),TRUE);
     }
-    DrawStringToHandle(41,27,bossState.bossDisplayName,GetColor(0,0,0),historyFont,0,FALSE);
-    DrawStringToHandle(40,26,bossState.bossDisplayName,GetColor(255,255,32),historyFont,0,FALSE);
+    DrawStringToHandle(41,27,bossState.bossDisplayName,GetColor(0,0,0),fonts[FONT_HISTORY],0,FALSE);
+    DrawStringToHandle(40,26,bossState.bossDisplayName,GetColor(255,255,32),fonts[FONT_HISTORY],0,FALSE);
     for(int i=1;i<=bossState.spellsLeft;i++)
     {
         if(i<=5) DrawRotaGraph(i*10+32,41,0.7,0.0,overlayGraphs[9],TRUE,FALSE);
@@ -1552,9 +1552,9 @@ void drawBossHud()
     if(bossState.phaseSeconds>=100)
     {
         strcpy(hudText,"99.");
-        drawRightText(370.0,0.0,hudText,GetColor(255,255,255),timerIntegerFont);
+        drawRightText(370.0,0.0,hudText,GetColor(255,255,255),fonts[FONT_TIMER_INTEGER]);
         strcpy(hudText,"99");
-        drawRightText(384.0,4.5,hudText,GetColor(255,255,255),timerFractionFont);
+        drawRightText(384.0,4.5,hudText,GetColor(255,255,255),fonts[FONT_TIMER_FRACTION]);
     }
     else if(bossState.phaseSeconds>=0)
     {
@@ -1562,17 +1562,17 @@ void drawBossHud()
         unsigned int color=bossState.phaseSeconds>=10?GetColor(255,255,255):GetColor(240,0,0);
         if(bossState.phaseSeconds<=9) sprintf(hudText,"0%d.",bossState.phaseSeconds);
         else sprintf(hudText,"%d.",bossState.phaseSeconds);
-        drawRightText(370.0,0.0,hudText,color,timerIntegerFont);
+        drawRightText(370.0,0.0,hudText,color,fonts[FONT_TIMER_INTEGER]);
         if(fraction<=9) sprintf(hudText,"0%d",fraction);
         else sprintf(hudText,"%d",fraction);
-        drawRightText(384.0,4.5,hudText,color,timerFractionFont);
+        drawRightText(384.0,4.5,hudText,color,fonts[FONT_TIMER_FRACTION]);
     }
     else
     {
         strcpy(hudText,"00.");
-        drawRightText(370.0,0.0,hudText,GetColor(240,0,0),timerIntegerFont);
+        drawRightText(370.0,0.0,hudText,GetColor(240,0,0),fonts[FONT_TIMER_INTEGER]);
         strcpy(hudText,"00");
-        drawRightText(384.0,4.5,hudText,GetColor(240,0,0),timerFractionFont);
+        drawRightText(384.0,4.5,hudText,GetColor(240,0,0),fonts[FONT_TIMER_FRACTION]);
     }
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
@@ -1595,10 +1595,10 @@ void drawStageBanners()
         else if(player.clearBonusFrame<=25) SetDrawBlendMode(DX_BLENDMODE_ALPHA,player.clearBonusFrame*10);
         char text[12];
         sprintf(text,"%d",player.clearBonus);
-        drawCenterText(225.0,113.0,"Stage Clear",GetColor(48,0,0),titleFont);
-        drawCenterText(224.0,112.0,"Stage Clear",GetColor(207,0,0),titleFont);
-        drawCenterText(224.0,166.0,"CLEAR BONUS",GetColor(175,175,175),scoreFont);
-        drawCenterText(224.0,191.0,text,GetColor(175,175,175),scoreFont);
+        drawCenterText(225.0,113.0,"Stage Clear",GetColor(48,0,0),fonts[FONT_TITLE]);
+        drawCenterText(224.0,112.0,"Stage Clear",GetColor(207,0,0),fonts[FONT_TITLE]);
+        drawCenterText(224.0,166.0,"CLEAR BONUS",GetColor(175,175,175),fonts[FONT_SCORE]);
+        drawCenterText(224.0,191.0,text,GetColor(175,175,175),fonts[FONT_SCORE]);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
     }
     if(musicBanner.frames!=0)
@@ -1619,43 +1619,43 @@ void drawHud()
     char powerText[4], grazeText[12];
     scoreNum=player.score;
     sprintf(scoreText,"%d%d%d%d%d%d%d%d%d",decimalDigit(scoreNum,8),decimalDigit(scoreNum,7),decimalDigit(scoreNum,6),decimalDigit(scoreNum,5),decimalDigit(scoreNum,4),decimalDigit(scoreNum,3),decimalDigit(scoreNum,2),decimalDigit(scoreNum,1),decimalDigit(scoreNum,0));
-    DrawStringToHandle(506,59,scoreText,GetColor(240,240,240),scoreFont,0,FALSE);
+    DrawStringToHandle(506,59,scoreText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
     if(difficulty==5) scoreNum=saveData.omniverseScore[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL];
     else scoreNum=saveData.highScore[difficulty][playerCharacter][playerShot];
     if(scoreNum>player.score)
     {
         sprintf(scoreText,"%d%d%d%d%d%d%d%d%d",decimalDigit(scoreNum,8),decimalDigit(scoreNum,7),decimalDigit(scoreNum,6),decimalDigit(scoreNum,5),decimalDigit(scoreNum,4),decimalDigit(scoreNum,3),decimalDigit(scoreNum,2),decimalDigit(scoreNum,1),decimalDigit(scoreNum,0));
-        DrawStringToHandle(506,38,scoreText,GetColor(240,240,240),scoreFont,0,FALSE);
+        DrawStringToHandle(506,38,scoreText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
     }
-    else DrawStringToHandle(506,38,scoreText,GetColor(240,240,240),scoreFont,0,FALSE);
+    else DrawStringToHandle(506,38,scoreText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
     for(i=0;i<player.lives;i++) DrawGraph(i*12+508,98,overlayGraphs[8],TRUE);
     for(i=0;i<player.bombs;i++) DrawGraph(i*12+508,130,overlayGraphs[9],TRUE);
     sprintf(powerText,"%d.",player.power/100);
     sprintf(decimalText,"%d%d",player.power/10%10,player.power%10);
-    DrawStringToHandle(508,157,powerText,GetColor(240,240,240),scoreFont,0,FALSE);
-    DrawStringToHandle(530,160,decimalText,GetColor(240,240,240),decimalFont,0,FALSE);
+    DrawStringToHandle(508,157,powerText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
+    DrawStringToHandle(530,160,decimalText,GetColor(240,240,240),fonts[FONT_DECIMAL],0,FALSE);
     sprintf(grazeText,"%d",player.graze);
-    DrawStringToHandle(508,190,grazeText,GetColor(240,240,240),scoreFont,0,FALSE);
+    DrawStringToHandle(508,190,grazeText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
     switch(difficulty)
     {
     case 0:
         strcpy(difficultyText,"EASY");
-        DrawStringToHandle(505,13,difficultyText,GetColor(240,240,240),difficultyFont,GetColor(32,196,32),FALSE);break;
+        DrawStringToHandle(505,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,196,32),FALSE);break;
     case 1:
         strcpy(difficultyText,"NORMAL");
-        DrawStringToHandle(490,13,difficultyText,GetColor(240,240,240),difficultyFont,GetColor(32,128,128),FALSE);break;
+        DrawStringToHandle(490,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,128,128),FALSE);break;
     case 2:
         strcpy(difficultyText,"HARD");
-        DrawStringToHandle(505,13,difficultyText,GetColor(240,240,240),difficultyFont,GetColor(32,32,196),FALSE);break;
+        DrawStringToHandle(505,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,32,196),FALSE);break;
     case 3:
         strcpy(difficultyText,"LUNATIC");
-        DrawStringToHandle(485,13,difficultyText,GetColor(240,240,240),difficultyFont,GetColor(140,32,140),FALSE);break;
+        DrawStringToHandle(485,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(140,32,140),FALSE);break;
     case 4:
         strcpy(difficultyText,"EXTRA");
-        DrawStringToHandle(500,13,difficultyText,GetColor(16,16,16),difficultyFont,GetColor(240,240,240),FALSE);break;
+        DrawStringToHandle(500,13,difficultyText,GetColor(16,16,16),fonts[FONT_DIFFICULTY],GetColor(240,240,240),FALSE);break;
     case 5:
         strcpy(difficultyText,"OMNIVERSE");
-        DrawStringToHandle(470,13,difficultyText,GetColor(240,240,240),difficultyFont,GetColor(32,32,32),FALSE);break;
+        DrawStringToHandle(470,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,32,32),FALSE);break;
     }
     DrawGraph(1,player.oxygen+10,overlayGraphs[10],TRUE);
     DrawGraph(1,player.oxygen+10+player.hydrogen,overlayGraphs[12],TRUE);

@@ -784,14 +784,14 @@ void drawEndingStory()
         }
     }
     drawFieldRotaGraph(288.0,224.0,1.0,0.0,endingGraphs[playerCharacter][ending.picture],TRUE,FALSE);
-    DrawStringToHandle(58,375,ending.text[0],GetColor(255,255,255),storyFont,0,FALSE);
-    DrawStringToHandle(57,374,ending.text[0],ending.color[0],storyFont,0,FALSE);
-    DrawStringToHandle(58,395,ending.text[1],GetColor(255,255,255),storyFont,0,FALSE);
-    DrawStringToHandle(57,394,ending.text[1],ending.color[1],storyFont,0,FALSE);
-    DrawStringToHandle(58,415,ending.text[2],GetColor(255,255,255),storyFont,0,FALSE);
-    DrawStringToHandle(57,414,ending.text[2],ending.color[2],storyFont,0,FALSE);
-    DrawStringToHandle(58,435,ending.text[3],GetColor(255,255,255),storyFont,0,FALSE);
-    DrawStringToHandle(57,434,ending.text[3],ending.color[3],storyFont,0,FALSE);
+    DrawStringToHandle(58,375,ending.text[0],GetColor(255,255,255),fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(57,374,ending.text[0],ending.color[0],fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(58,395,ending.text[1],GetColor(255,255,255),fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(57,394,ending.text[1],ending.color[1],fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(58,415,ending.text[2],GetColor(255,255,255),fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(57,414,ending.text[2],ending.color[2],fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(58,435,ending.text[3],GetColor(255,255,255),fonts[FONT_STORY],0,FALSE);
+    DrawStringToHandle(57,434,ending.text[3],ending.color[3],fonts[FONT_STORY],0,FALSE);
     if(ending.fade>=1 && ending.fade<=260)
     {
         SetDrawBlendMode(3,ending.fade);

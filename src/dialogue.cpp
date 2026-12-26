@@ -5070,16 +5070,16 @@ void drawDialogue()
         }
         break;
     }
-    DrawStringToHandle(56,373,line1,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(58,375,line1,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(56,375,line1,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(58,373,line1,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(57,374,line1,GetColor(255,255,255),dialogueFont,0,FALSE);
-    DrawStringToHandle(56,393,line2,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(58,395,line2,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(56,395,line2,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(58,393,line2,color,dialogueFont,0,FALSE);
-    DrawStringToHandle(57,394,line2,GetColor(255,255,255),dialogueFont,0,FALSE);
+    DrawStringToHandle(56,373,line1,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(58,375,line1,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(56,375,line1,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(58,373,line1,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(57,374,line1,GetColor(255,255,255),fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(56,393,line2,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(58,395,line2,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(56,395,line2,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(58,393,line2,color,fonts[FONT_DIALOGUE],0,FALSE);
+    DrawStringToHandle(57,394,line2,GetColor(255,255,255),fonts[FONT_DIALOGUE],0,FALSE);
     if(pauseState == PAUSE_NONE && dialogue.waitFrames==0)
     {
         if(CheckStatePadOrKey(configpad.shot)==1 || CheckStatePadOrKey(configpad.skip)!=0)
