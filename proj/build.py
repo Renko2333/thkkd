@@ -114,7 +114,7 @@ def build(tag, jobs, *, exact=True):
     cfg = project()
     base = output(tag)
     check(not base.exists(), 'Choose a new output folder')
-    ids = sources(ROOT/'src', cfg, exact=exact)
+    ids = sources(ROOT, cfg, exact=exact)
     if not safe(TOOLS).exists():
         from prepare import prepare
         prepare()
@@ -126,7 +126,7 @@ def build(tag, jobs, *, exact=True):
     tmp.mkdir()
     env = environment(cfg, tmp)
     for name in ids:
-        write(base/'source'/name, read(ROOT/'src'/name))
+        write(base/'source'/name, read(ROOT/name))
     check(sources(base/'source', cfg, exact=exact) == ids, 'Snapshot changed')
     write(work/'application.ico', read(PROJECT/'application.ico'))
     write(work/'application.rc', read(PROJECT/'application.rc'))
@@ -199,7 +199,7 @@ def build(tag, jobs, *, exact=True):
     final = read(exe)
     at = Image(mid).opt+64
     check(mid[:at] == final[:at] and mid[at+4:] == final[at+4:], 'Unexpected checksum edits')
-    check(sources(base/'source', cfg, exact=exact) == sources(ROOT/'src', cfg, exact=exact) == ids,
+    check(sources(base/'source', cfg, exact=exact) == sources(ROOT, cfg, exact=exact) == ids,
           'Sources changed')
     check(all(sha(read(work/r['name'])) == r['sha256'] for r in compiled), 'An object changed')
     check(toolchain() == tools and project() == cfg, 'Toolchain changed')

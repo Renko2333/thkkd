@@ -13,8 +13,8 @@ BUILD = ROOT / 'build'
 TOOLS = BUILD / 'vc9-inputs'
 TARGET_SIZE = 3208192
 TARGET_SHA = '14547c3d93c24b90563c241dc257b3b17021fd6e3d8f48e4ab009a7b9154fd61'
-CONFIG_SHA = '0fbf59cb0e32dfdac3c056642128ed940eedf6a71424ba182a3d03d1c95689f5'
-SOURCE_SHA = '34e57e84851dc8760f4da431b61d1c4a23d9b9f1ed2ec9ccfdab54ede5749463'
+CONFIG_SHA = '99cd3e5d07c31b86fd9fad3f15481765480b37b40b1f85826fd492bb66510793'
+SOURCE_SHA = '5eb1280163fc570090cb244ecea77411084d7bc5579dd777845cb5a768d4b2c9'
 TOOL_SHA = 'ead5086d5ed56281aa6861ad4bc674bb6969d0730c9c17aa8482b686eab64093'
 RC_SHA = '5b42dbfab91f6cd031ace84c0b7a188e569b2bda61feabbf28cfa48a5e2bd02f'
 ICON_SHA = 'bc81d88ceb2a2daa1452236dcf3ceb50d4570b3c8902fb86b5fefddebd8da57e'
@@ -107,9 +107,12 @@ def inventory(root):
 
 
 def sources(root, cfg, *, exact=True):
-    records = inventory(root)
+    records = {}
+    for folder in ('src', 'include'):
+        for name, file_hash in inventory(root / folder).items():
+            records[folder + '/' + name] = file_hash
     if exact:
-        check(len(records) == 177 and digest(records) == SOURCE_SHA,
+        check(digest(records) == SOURCE_SHA,
               'Source snapshot differs from the verified CP932 tree. '
               'Check line endings or use --native-only for a modified tree.')
     check({s for s in records if s.endswith('.cpp')} ==
