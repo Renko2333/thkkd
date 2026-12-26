@@ -312,17 +312,17 @@ void updateOptionPositions()
     case 11:
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++) {
-                approachValue(&options[i].currentOffsetX,options[i].rate,5.0);
-                approachValue(&options[i].currentOffsetY,options[i].secondRate,5.0);
-                options[i].x=player.x+options[i].currentOffsetX;
-                options[i].y=player.y+options[i].currentOffsetY;
+                approachValue(&options[i].offset.x,options[i].slow.x,5.0);
+                approachValue(&options[i].offset.y,options[i].slow.y,5.0);
+                options[i].x=player.x+options[i].offset.x;
+                options[i].y=player.y+options[i].offset.y;
             }
         } else {
             for(i=0;i<numOptions;i++) {
-                approachValue(&options[i].currentOffsetX,options[i].distance,5.0);
-                approachValue(&options[i].currentOffsetY,options[i].secondDistance,5.0);
-                options[i].x=player.x+options[i].currentOffsetX;
-                options[i].y=player.y+options[i].currentOffsetY;
+                approachValue(&options[i].offset.x,options[i].normal.x,5.0);
+                approachValue(&options[i].offset.y,options[i].normal.y,5.0);
+                options[i].x=player.x+options[i].offset.x;
+                options[i].y=player.y+options[i].offset.y;
             }
         }
         break;
@@ -330,19 +330,19 @@ void updateOptionPositions()
         double angle;
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++) {
-                angle=player.animationFrame*0.02+i*PI*options[0].distance;
-                if(options[i].currentOffsetX>48.0) options[i].currentOffsetX-=1.0;
-                if(options[i].currentOffsetY<32.0) options[i].currentOffsetY+=1.0;
-                options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
-                options[i].y=player.y-fabs(sin(angle))*options[i].currentOffsetY;
+                angle=player.animationFrame*0.02+i*PI*options[0].normal.x;
+                if(options[i].offset.x>48.0) options[i].offset.x-=1.0;
+                if(options[i].offset.y<32.0) options[i].offset.y+=1.0;
+                options[i].x=cos(angle)*options[i].offset.x+player.x;
+                options[i].y=player.y-fabs(sin(angle))*options[i].offset.y;
             }
         } else {
             for(i=0;i<numOptions;i++) {
-                angle=player.animationFrame*0.02+i*PI*options[0].distance;
-                if(options[i].currentOffsetX<192.0) options[i].currentOffsetX+=1.0;
-                if(options[i].currentOffsetY<32.0) options[i].currentOffsetY+=1.0;
-                options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
-                options[i].y=player.y-fabs(sin(angle))*options[i].currentOffsetY;
+                angle=player.animationFrame*0.02+i*PI*options[0].normal.x;
+                if(options[i].offset.x<192.0) options[i].offset.x+=1.0;
+                if(options[i].offset.y<32.0) options[i].offset.y+=1.0;
+                options[i].x=cos(angle)*options[i].offset.x+player.x;
+                options[i].y=player.y-fabs(sin(angle))*options[i].offset.y;
             }
         }
         break;
@@ -363,11 +363,11 @@ void updateOptionPositions()
     case 12:
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++) {
-                approachValue(&options[i].currentOffsetX,options[i].rate,5.0);
-                approachValue(&options[i].currentOffsetY,options[i].secondRate,5.0);
-                double angle=PI/2.0+options[0].historyAngle[0]+options[i].currentOffsetX;
-                options[i].x=cos(angle)*options[i].currentOffsetY+player.x;
-                options[i].y=sin(angle)*options[i].currentOffsetY+player.y;
+                approachValue(&options[i].offset.x,options[i].slow.x,5.0);
+                approachValue(&options[i].offset.y,options[i].slow.y,5.0);
+                double angle=PI/2.0+options[0].historyAngle[0]+options[i].offset.x;
+                options[i].x=cos(angle)*options[i].offset.y+player.x;
+                options[i].y=sin(angle)*options[i].offset.y+player.y;
             }
         } else {
             if(CheckStatePadOrKey(configpad.down)) {
@@ -384,11 +384,11 @@ void updateOptionPositions()
                     approachValue(&options[0].historyAngle[0],-1.2,35.0);
             }
             for(i=0;i<numOptions;i++) {
-                approachValue(&options[i].currentOffsetX,options[i].distance,5.0);
-                approachValue(&options[i].currentOffsetY,options[i].secondDistance,5.0);
-                double angle=PI/2.0+options[0].historyAngle[0]+options[i].currentOffsetX;
-                options[i].x=cos(angle)*options[i].currentOffsetY+player.x;
-                options[i].y=sin(angle)*options[i].currentOffsetY+player.y;
+                approachValue(&options[i].offset.x,options[i].normal.x,5.0);
+                approachValue(&options[i].offset.y,options[i].normal.y,5.0);
+                double angle=PI/2.0+options[0].historyAngle[0]+options[i].offset.x;
+                options[i].x=cos(angle)*options[i].offset.y+player.x;
+                options[i].y=sin(angle)*options[i].offset.y+player.y;
             }
         }
         break;
@@ -406,26 +406,26 @@ void updateOptionPositions()
     case 21:
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++)
-                approachValue(&options[i].currentOffsetY,options[i].secondRate,5.0);
+                approachValue(&options[i].offset.y,options[i].slow.y,5.0);
         } else {
             for(i=0;i<numOptions;i++)
-                approachValue(&options[i].currentOffsetY,options[i].secondDistance,5.0);
+                approachValue(&options[i].offset.y,options[i].normal.y,5.0);
         }
         break;
     case 22:
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++) {
-                double angle=player.animationFrame*options[i].rate+PI/2.0;
-                approachValue(&options[i].currentOffsetX,0.0,5.0);
-                options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
-                options[i].y=sin(angle)*options[i].currentOffsetX+player.y;
+                double angle=player.animationFrame*options[i].slow.x+PI/2.0;
+                approachValue(&options[i].offset.x,0.0,5.0);
+                options[i].x=cos(angle)*options[i].offset.x+player.x;
+                options[i].y=sin(angle)*options[i].offset.x+player.y;
             }
         } else {
             for(i=0;i<numOptions;i++) {
-                double angle=player.animationFrame*options[i].rate+PI/2.0;
-                approachValue(&options[i].currentOffsetX,options[i].distance,5.0);
-                options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
-                options[i].y=sin(angle)*options[i].currentOffsetX+player.y;
+                double angle=player.animationFrame*options[i].slow.x+PI/2.0;
+                approachValue(&options[i].offset.x,options[i].normal.x,5.0);
+                options[i].x=cos(angle)*options[i].offset.x+player.x;
+                options[i].y=sin(angle)*options[i].offset.x+player.y;
             }
         }
         break;

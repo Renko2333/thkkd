@@ -36,12 +36,12 @@ int findItemSlot()
     return -1;
 }
 
-void setOptionParameters(Option *option, double rate, double secondRate, double distance, double secondDistance)
+void setOptionParameters(Option *option, double slowX, double slowY, double normalX, double normalY)
 {
-    option->rate = rate;
-    option->secondRate = secondRate;
-    option->distance = distance;
-    option->secondDistance = secondDistance;
+    option->slow.x = slowX;
+    option->slow.y = slowY;
+    option->normal.x = normalX;
+    option->normal.y = normalY;
 }
 
 void checkEnemyDeath(int index)
@@ -480,8 +480,8 @@ void initializeOptions(int first, int count)
     switch (playerCharacter * 10 + playerShot) {
     case 0:
         for (i = first; i < count; i++) {
-            options[i].currentOffsetX = 0.0;
-            options[i].currentOffsetY = 0.0;
+            options[i].offset.x = 0.0;
+            options[i].offset.y = 0.0;
             options[i].x = player.x;
             options[i].y = player.y;
         }
@@ -503,8 +503,8 @@ void initializeOptions(int first, int count)
         break;
     case 1:
         for (i = first; i < count; i++) {
-            options[i].currentOffsetX = 0.0;
-            options[i].currentOffsetY = 0.0;
+            options[i].offset.x = 0.0;
+            options[i].offset.y = 0.0;
             options[i].x = player.x;
             options[i].y = player.y;
         }
@@ -526,17 +526,18 @@ void initializeOptions(int first, int count)
         break;
     case 2:
         for (i = first; i < count; i++) {
-            options[i].currentOffsetX = 0.0;
-            options[i].currentOffsetY = 0.0;
+            options[i].offset.x = 0.0;
+            options[i].offset.y = 0.0;
             options[i].x = player.x;
             options[i].y = player.y;
         }
+        // Angular spacing in units of PI.
         if (count >= 4)
-            options[0].distance = 0.5;
+            options[0].normal.x = 0.5;
         else if (count >= 3)
-            options[0].distance = 2.0 / 3;
+            options[0].normal.x = 2.0 / 3;
         else if (count >= 2)
-            options[0].distance = 1.0;
+            options[0].normal.x = 1.0;
         break;
     case 10:
         for (i = first; i < count; i++) {
@@ -546,8 +547,8 @@ void initializeOptions(int first, int count)
         break;
     case 11:
         for (i = first; i < count; i++) {
-            options[i].currentOffsetX = 0.0;
-            options[i].currentOffsetY = 0.0;
+            options[i].offset.x = 0.0;
+            options[i].offset.y = 0.0;
             options[i].x = player.x;
             options[i].y = player.y;
         }
@@ -569,8 +570,8 @@ void initializeOptions(int first, int count)
         break;
     case 12:
         for (i = first; i < count; i++) {
-            options[i].currentOffsetX = 0.0;
-            options[i].currentOffsetY = 0.0;
+            options[i].offset.x = 0.0;
+            options[i].offset.y = 0.0;
             options[i].x = player.x;
             options[i].y = player.y;
         }
@@ -602,7 +603,7 @@ void initializeOptions(int first, int count)
         break;
     case 21:
         for (i = first; i < count; i++)
-            options[i].currentOffsetY = 0.0;
+            options[i].offset.y = 0.0;
         if (count >= 4) {
             options[0].historyX[0] = 2.0;
             options[1].historyX[0] = 2.0;
@@ -641,7 +642,7 @@ void initializeOptions(int first, int count)
         break;
     case 22:
         for (i = first; i < count; i++) {
-            options[i].currentOffsetX = 0.0;
+            options[i].offset.x = 0.0;
             options[i].x = player.x;
             options[i].y = player.y;
         }
@@ -794,8 +795,8 @@ void checkPlayerAttackHits()
                         dx=player.x-enemies[j].x;
                         dy=player.y-enemies[j].y;
                         distance=sqrt(dx*dx+dy*dy);
-                        if(options[i].currentOffsetY-enemyCollisionExtent(enemies[j].kind)<=distance &&
-                           distance<=options[i].currentOffsetY+enemyCollisionExtent(enemies[j].kind))
+                        if(options[i].offset.y-enemyCollisionExtent(enemies[j].kind)<=distance &&
+                           distance<=options[i].offset.y+enemyCollisionExtent(enemies[j].kind))
                             damageEnemy(j,attackDamage);
                     }
                 }

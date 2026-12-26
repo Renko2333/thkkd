@@ -161,7 +161,8 @@ struct Player {
 
 struct Option {
     unsigned char unrecovered0[8];
-    double x,y,distance,secondDistance,rate,secondRate,currentOffsetX,currentOffsetY;
+    double x, y;
+    pt_t normal, slow, offset;
     int targetEnemy,targetSerial;
     double historyX[HOMING_LENGTH], historyY[HOMING_LENGTH], historyAngle[HOMING_LENGTH];
 };

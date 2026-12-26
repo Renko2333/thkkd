@@ -113,14 +113,15 @@ void resetStage(int keepStage)
     case 21: strcpy(player.bombName, "翠符「翡翠色の海」"); break;
     case 22:
         strcpy(player.bombName, "碧符「グリーンフラッシュ」");
-        options[0].distance = 32.0;
-        options[1].distance = 48.0;
-        options[2].distance = 64.0;
-        options[3].distance = 80.0;
-        options[0].rate = 0.08;
-        options[1].rate = 0.05;
-        options[2].rate = 0.03;
-        options[3].rate = 0.02;
+        // This formation uses normal.x for the radius and slow.x for angular speed.
+        options[0].normal.x = 32.0;
+        options[1].normal.x = 48.0;
+        options[2].normal.x = 64.0;
+        options[3].normal.x = 80.0;
+        options[0].slow.x = 0.08;
+        options[1].slow.x = 0.05;
+        options[2].slow.x = 0.03;
+        options[3].slow.x = 0.02;
         break;
     }
     loadSceneGraphics(sceneMode);

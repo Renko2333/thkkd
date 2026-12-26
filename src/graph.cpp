@@ -930,12 +930,12 @@ void drawPlayerAttacks()
         {
             for(i=0;i<optionCount;i++)
                 for(int j=0;j<=15;j++)
-                    DrawCircle((int)player.x+FX,(int)player.y+FY,(int)(options[i].currentOffsetY-7.5)+j,GetColor(96,96,96),FALSE);
+                    DrawCircle((int)player.x+FX,(int)player.y+FY,(int)(options[i].offset.y-7.5)+j,GetColor(96,96,96),FALSE);
         }
         else
         {
             for(i=0;i<optionCount;i++)
-                DrawCircle((int)player.x+FX,(int)player.y+FY,(int)options[i].currentOffsetY,GetColor(96,96,96),FALSE);
+                DrawCircle((int)player.x+FX,(int)player.y+FY,(int)options[i].offset.y,GetColor(96,96,96),FALSE);
         }
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         break;

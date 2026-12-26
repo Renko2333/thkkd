@@ -1907,7 +1907,7 @@ void updateSpecialChallenge()
                                     if(bullets[j].state!=BULLET_ACTIVE) continue;
                                     distanceX=player.x-bullets[j].x;
                                     distanceY=player.y-bullets[j].y;
-                                    distance=abs(options[i].currentOffsetY-sqrt(distanceX*distanceX+distanceY*distanceY));
+                                    distance=abs(options[i].offset.y-sqrt(distanceX*distanceX+distanceY*distanceY));
                                     if(distance<=15.0) bullets[j].blendParam-=255;
                                     else if(distance<=30.0) bullets[j].blendParam-=255-(int)((distance-15.0)/15.0*255.0);
                                 
