@@ -1,8 +1,8 @@
 #include "../include/GV.h"
 
-int findSmallSlot() {
-    for (int i = 0; i < 20; i++) {
-        if (smallShots[i].active == 0) {
+int findMainShotSlot() {
+    for (int i = 0; i < MAIN_SHOT_MAX; i++) {
+        if (mainShots[i].active == 0) {
             return i;
         }
     }
@@ -11,7 +11,7 @@ int findSmallSlot() {
 
 int findVertical56Slot() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 0) {
+        if (weaponShots[i].active == 0) {
             return i;
         }
     }
@@ -20,7 +20,7 @@ int findVertical56Slot() {
 
 int findVertical40Slot() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 0) {
+        if (weaponShots[i].active == 0) {
             return i;
         }
     }
@@ -29,7 +29,7 @@ int findVertical40Slot() {
 
 int findVertical32Slot() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 0) {
+        if (weaponShots[i].active == 0) {
             return i;
         }
     }
@@ -38,7 +38,7 @@ int findVertical32Slot() {
 
 int findAngledSlot() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 0) {
+        if (weaponShots[i].active == 0) {
             return i;
         }
     }
@@ -46,8 +46,8 @@ int findAngledSlot() {
 }
 
 int findDriftingSlot() {
-    for (int i = 0; i < 80; i++) {
-        if (moving[i].active == 0) {
+    for (int i = 0; i < WEAPON_SHOT_MAX; i++) {
+        if (weaponShots[i].active == 0) {
             return i;
         }
     }
@@ -56,19 +56,19 @@ int findDriftingSlot() {
 
 int findRisingSlot() {
     for (int i = 0; i < 16; i++) {
-        if (moving[i].active == 0) {
+        if (weaponShots[i].active == 0) {
             return i;
         }
     }
     return -1;
 }
 
-void updateSmallVertical() {
-    for (int i = 0; i < 20; i++) {
-        if (smallShots[i].active == 1) {
-            smallShots[i].y -= 24.0;
-            if (smallShots[i].y < -56.0) {
-                smallShots[i].active = 0;
+void updateMainShots() {
+    for (int i = 0; i < MAIN_SHOT_MAX; i++) {
+        if (mainShots[i].active == 1) {
+            mainShots[i].y -= 24.0;
+            if (mainShots[i].y < -56.0) {
+                mainShots[i].active = 0;
             }
         }
     }
@@ -76,10 +76,10 @@ void updateSmallVertical() {
 
 void updateVertical56() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 1) {
-            moving[i].y -= 24.0;
-            if (moving[i].y < -56.0) {
-                moving[i].active = 0;
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -56.0) {
+                weaponShots[i].active = 0;
             }
         }
     }
@@ -87,10 +87,10 @@ void updateVertical56() {
 
 void updateVertical40() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 1) {
-            moving[i].y -= 24.0;
-            if (moving[i].y < -40.0) {
-                moving[i].active = 0;
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -40.0) {
+                weaponShots[i].active = 0;
             }
         }
     }
@@ -98,10 +98,10 @@ void updateVertical40() {
 
 void updateVertical32() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 1) {
-            moving[i].y -= 24.0;
-            if (moving[i].y < -32.0) {
-                moving[i].active = 0;
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -32.0) {
+                weaponShots[i].active = 0;
             }
         }
     }
@@ -109,23 +109,23 @@ void updateVertical32() {
 
 void updateAngled() {
     for (int i = 0; i < 40; i++) {
-        if (moving[i].active == 1) {
-            moving[i].x += cos(moving[i].angle) * 24.0;
-            moving[i].y += sin(moving[i].angle) * 24.0;
-            if (moving[i].y < -48.0 || moving[i].x < -48.0 || moving[i].x > 432.0) {
-                moving[i].active = 0;
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].x += cos(weaponShots[i].angle) * 24.0;
+            weaponShots[i].y += sin(weaponShots[i].angle) * 24.0;
+            if (weaponShots[i].y < -48.0 || weaponShots[i].x < -48.0 || weaponShots[i].x > 432.0) {
+                weaponShots[i].active = 0;
             }
         }
     }
 }
 
 void updateDrifting() {
-    for (int i = 0; i < 80; i++) {
-        if (moving[i].active == 1) {
-            moving[i].x += moving[i].move;
-            moving[i].y -= 24.0;
-            if (moving[i].y < -46.0) {
-                moving[i].active = 0;
+    for (int i = 0; i < WEAPON_SHOT_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].x += weaponShots[i].move;
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -46.0) {
+                weaponShots[i].active = 0;
             }
         }
     }
@@ -133,33 +133,33 @@ void updateDrifting() {
 
 void updateRising() {
     for (int i = 0; i < 16; i++) {
-        if (moving[i].active == 1) {
-            moving[i].y -= moving[i].move;
-            if (moving[i].count++ <= 7) {
-                moving[i].scale += 0.24;
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= weaponShots[i].move;
+            if (weaponShots[i].count++ <= 7) {
+                weaponShots[i].scale += 0.24;
             } else {
-                moving[i].scale -= 0.04;
+                weaponShots[i].scale -= 0.04;
             }
-            if (moving[i].scale < 0.04) {
-                moving[i].active = 0;
+            if (weaponShots[i].scale < 0.04) {
+                weaponShots[i].active = 0;
             }
         }
     }
 }
 
-void fireSmallShots()
+void fireMainShots()
 {
     player.shotFrame++;
     if(player.shotFrame%3!=0) return;
     int powerLevel=(int)floor(player.power*0.01);
     int index;
     for(int i=0;i<=1;i++) {
-        index=findSmallSlot();
+        index=findMainShotSlot();
         if(index!=-1) {
-            smallShots[index].active=1;
-            smallShots[index].x=smallShotX[i]+player.x;
-            smallShots[index].y=player.y-36.0;
-            smallShots[index].damage=selectCharacter(30-powerLevel*3,30-powerLevel*3,36-powerLevel*4);
+            mainShots[index].active=1;
+            mainShots[index].x=mainShotX[i]+player.x;
+            mainShots[index].y=player.y-36.0;
+            mainShots[index].damage=selectCharacter(30-powerLevel*3,30-powerLevel*3,36-powerLevel*4);
         }
     }
     soundRequests[10]=1;
@@ -173,10 +173,10 @@ void fireVertical56Shots()
     for(int i=0;i<powerLevel;i++) {
         index=findVertical56Slot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].x=options[i].x;
-            moving[index].y=options[i].y-24.0;
-            moving[index].damage=6;
+            weaponShots[index].active=1;
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y-24.0;
+            weaponShots[index].damage=6;
         }
     }
     soundRequests[10]=1;
@@ -190,11 +190,11 @@ void fireVertical40Shots()
     for(int i=0;i<powerLevel;i++) {
         index=findVertical40Slot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].angle=player.animationFrame*0.08;
-            moving[index].x=options[i].x;
-            moving[index].y=options[i].y;
-            moving[index].damage=10;
+            weaponShots[index].active=1;
+            weaponShots[index].angle=player.animationFrame*0.08;
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y;
+            weaponShots[index].damage=10;
         }
     }
     soundRequests[10]=1;
@@ -208,10 +208,10 @@ void fireVertical32Shots()
     for(int i=0;i<powerLevel;i++) {
         index=findVertical32Slot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].x=options[i].x;
-            moving[index].y=options[i].y;
-            moving[index].damage=6;
+            weaponShots[index].active=1;
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y;
+            weaponShots[index].damage=6;
         }
     }
     soundRequests[10]=1;
@@ -222,16 +222,16 @@ void fireAngledShots()
     if(player.shotFrame%3!=1) return;
     int powerLevel=(int)floor(player.power*0.01);
     int index;
-    double direction=PI*3.0/2.0+options[0].historyAux[0];
+    double direction=PI*3.0/2.0+options[0].historyAngle[0];
     for(int i=0;i<powerLevel;i++) {
         index=findAngledSlot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].x=options[i].x;
-            moving[index].y=options[i].y;
-            moving[index].angle=direction;
-            moving[index].move=24.0;
-            moving[index].damage=6;
+            weaponShots[index].active=1;
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y;
+            weaponShots[index].angle=direction;
+            weaponShots[index].move=24.0;
+            weaponShots[index].damage=6;
         }
     }
     soundRequests[10]=1;
@@ -251,13 +251,13 @@ void fireDriftingShots()
     for(int i=0;i<powerLevel;i++) {
         index=findDriftingSlot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].x=player.x;
-            moving[index].y=player.y-16.0;
-            moving[index].move=move;
+            weaponShots[index].active=1;
+            weaponShots[index].x=player.x;
+            weaponShots[index].y=player.y-16.0;
+            weaponShots[index].move=move;
             move+=0.24;
-            moving[index].damage=5;
-            moving[index].count=(int)floor((player.shotFrame%180)/60.0);
+            weaponShots[index].damage=5;
+            weaponShots[index].count=(int)floor((player.shotFrame%180)/60.0);
         }
     }
     soundRequests[10]=1;
@@ -270,15 +270,15 @@ void fireRisingShots()
         if(player.power<100) return;
         int index=findRisingSlot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].x=player.x;
-            moving[index].y=player.y;
-            moving[index].move=0.0;
-            moving[index].damage=player.bombTimer!=0
+            weaponShots[index].active=1;
+            weaponShots[index].x=player.x;
+            weaponShots[index].y=player.y;
+            weaponShots[index].move=0.0;
+            weaponShots[index].damage=player.bombTimer!=0
                 ? (int)floor(player.power*0.01)
                 : (int)floor(player.power*0.1)+10;
-            moving[index].scale=0.16;
-            moving[index].count=0;
+            weaponShots[index].scale=0.16;
+            weaponShots[index].count=0;
         }
     } else {
         if(player.shotFrame%12!=0) return;
@@ -287,13 +287,13 @@ void fireRisingShots()
         if(i>=powerLevel) return;
         int index=findRisingSlot();
         if(index!=-1) {
-            moving[index].active=1;
-            moving[index].x=options[i].x;
-            moving[index].y=options[i].y;
-            moving[index].move=10.0;
-            moving[index].damage=3;
-            moving[index].scale=0.16;
-            moving[index].count=0;
+            weaponShots[index].active=1;
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y;
+            weaponShots[index].move=10.0;
+            weaponShots[index].damage=3;
+            weaponShots[index].scale=0.16;
+            weaponShots[index].count=0;
         }
     }
     soundRequests[10]=1;
@@ -363,40 +363,40 @@ void updateOptionPositions()
             for(i=0;i<numOptions;i++) {
                 approachValue(&options[i].currentOffsetX,options[i].rate,5.0);
                 approachValue(&options[i].currentOffsetY,options[i].secondRate,5.0);
-                double angle=PI/2.0+options[0].historyAux[0]+options[i].currentOffsetX;
+                double angle=PI/2.0+options[0].historyAngle[0]+options[i].currentOffsetX;
                 options[i].x=cos(angle)*options[i].currentOffsetY+player.x;
                 options[i].y=sin(angle)*options[i].currentOffsetY+player.y;
             }
         } else {
             if(CheckStatePadOrKey(configpad.down)) {
                 if(CheckStatePadOrKey(configpad.left))
-                    approachValue(&options[0].historyAux[0],0.6,20.0);
+                    approachValue(&options[0].historyAngle[0],0.6,20.0);
                 else if(CheckStatePadOrKey(configpad.right))
-                    approachValue(&options[0].historyAux[0],-0.6,20.0);
+                    approachValue(&options[0].historyAngle[0],-0.6,20.0);
                 else
-                    approachValue(&options[0].historyAux[0],0.0,10.0);
+                    approachValue(&options[0].historyAngle[0],0.0,10.0);
             } else {
                 if(CheckStatePadOrKey(configpad.left))
-                    approachValue(&options[0].historyAux[0],1.2,35.0);
+                    approachValue(&options[0].historyAngle[0],1.2,35.0);
                 else if(CheckStatePadOrKey(configpad.right))
-                    approachValue(&options[0].historyAux[0],-1.2,35.0);
+                    approachValue(&options[0].historyAngle[0],-1.2,35.0);
             }
             for(i=0;i<numOptions;i++) {
                 approachValue(&options[i].currentOffsetX,options[i].distance,5.0);
                 approachValue(&options[i].currentOffsetY,options[i].secondDistance,5.0);
-                double angle=PI/2.0+options[0].historyAux[0]+options[i].currentOffsetX;
+                double angle=PI/2.0+options[0].historyAngle[0]+options[i].currentOffsetX;
                 options[i].x=cos(angle)*options[i].currentOffsetY+player.x;
                 options[i].y=sin(angle)*options[i].currentOffsetY+player.y;
             }
         }
         break;
     case 20:
-        options[0].historyAux[0]+=0.018;
-        options[0].historyAux[1]+=sin(options[0].historyAux[2])*0.015+0.025;
-        options[0].historyAux[2]+=0.01;
-        radius=sin(options[0].historyAux[1])*256.0;
+        options[0].historyAngle[0]+=0.018;
+        options[0].historyAngle[1]+=sin(options[0].historyAngle[2])*0.015+0.025;
+        options[0].historyAngle[2]+=0.01;
+        radius=sin(options[0].historyAngle[1])*256.0;
         for(i=0;i<=2;i++) {
-            double angle=i*PI*2.0/3.0+options[0].historyAux[0];
+            double angle=i*PI*2.0/3.0+options[0].historyAngle[0];
             options[i].x=32.0+player.x+cos(angle)*radius;
             options[i].y=16.0+player.y+sin(angle)*radius;
         }
@@ -432,18 +432,18 @@ void updateOptionPositions()
 
 void updateHomingShots()
 {
-    for(int i=0;i<=3;i++) {
-        for(int j=19;j>=1;j--) {
+    for(int i=0;i<=OPTION_MAX-1;i++) {
+        for(int j=HOMING_LENGTH-1;j>=1;j--) {
             options[i].historyX[j]=options[i].historyX[j-1];
             options[i].historyY[j]=options[i].historyY[j-1];
-            options[i].historyAux[j]=options[i].historyAux[j-1];
+            options[i].historyAngle[j]=options[i].historyAngle[j-1];
         }
         int first=0;
-        for(int k=0;k<20;k++) {
-            int index=i*20+k;
-            if(moving[index].active==1) {
-                if(moving[index].count!=0) {
-                    moving[index].count--;
+        for(int k=0;k<HOMING_LENGTH;k++) {
+            int index=i*HOMING_LENGTH+k;
+            if(weaponShots[index].active==1) {
+                if(weaponShots[index].count!=0) {
+                    weaponShots[index].count--;
                     continue;
                 }
                 if(first==0) {
@@ -451,18 +451,18 @@ void updateHomingShots()
                     int target=options[i].targetEnemy;
                     if(enemies[target].active!=0 && enemies[target].serial==options[i].targetSerial &&
                        enemyInsidePlayfield(target))
-                        moving[index].angle=atan2(enemies[target].y-moving[index].y,enemies[target].x-moving[index].x);
-                    moving[index].x+=cos(moving[index].angle)*moving[index].move;
-                    moving[index].y+=sin(moving[index].angle)*moving[index].move;
-                    options[i].historyX[0]=moving[index].x;
-                    options[i].historyY[0]=moving[index].y;
-                    options[i].historyAux[0]=moving[index].angle;
-                    if(moving[index].x< -20.0 || moving[index].x>404.0 || moving[index].y< -20.0 || moving[index].y>468.0)
-                        moving[index].active=0;
+                        weaponShots[index].angle=atan2(enemies[target].y-weaponShots[index].y,enemies[target].x-weaponShots[index].x);
+                    weaponShots[index].x+=cos(weaponShots[index].angle)*weaponShots[index].move;
+                    weaponShots[index].y+=sin(weaponShots[index].angle)*weaponShots[index].move;
+                    options[i].historyX[0]=weaponShots[index].x;
+                    options[i].historyY[0]=weaponShots[index].y;
+                    options[i].historyAngle[0]=weaponShots[index].angle;
+                    if(weaponShots[index].x< -20.0 || weaponShots[index].x>404.0 || weaponShots[index].y< -20.0 || weaponShots[index].y>468.0)
+                        weaponShots[index].active=0;
                 } else {
-                    moving[index].x=options[i].historyX[k];
-                    moving[index].y=options[i].historyY[k];
-                    moving[index].angle=options[i].historyAux[k];
+                    weaponShots[index].x=options[i].historyX[k];
+                    weaponShots[index].y=options[i].historyY[k];
+                    weaponShots[index].angle=options[i].historyAngle[k];
                 }
             }
         }
@@ -477,21 +477,21 @@ void fireHomingShots()
     int powerLevel=(int)floor(player.power*0.01);
     int i=(int)floor((player.animationFrame%80)/20.0);
     if(i>=powerLevel) return;
-    for(index=i*20;index<i*20+20;index++)
-        if(moving[index].active!=0) return;
-    for(index=i*20;index<i*20+20;index++) {
-        moving[index].active=1;
-        moving[index].damage=7;
-        moving[index].move=8.0;
-        moving[index].count=index-i*20;
-        if(index==i*20) {
+    for(index=i*HOMING_LENGTH;index<i*HOMING_LENGTH+HOMING_LENGTH;index++)
+        if(weaponShots[index].active!=0) return;
+    for(index=i*HOMING_LENGTH;index<i*HOMING_LENGTH+HOMING_LENGTH;index++) {
+        weaponShots[index].active=1;
+        weaponShots[index].damage=7;
+        weaponShots[index].move=8.0;
+        weaponShots[index].count=index-i*HOMING_LENGTH;
+        if(index==i*HOMING_LENGTH) {
             switch(i) {
             case 0:
                 for(n=0;n<ENEMY_MAX;n++)
                     if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
                 break;
             case 1:
-                for(n=79;n>=0;n--)
+                for(n=ENEMY_MAX-1;n>=0;n--)
                     if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
                 break;
             case 2:
@@ -505,7 +505,7 @@ void fireHomingShots()
                 break;
             case 3:
                 totalCount=countEnemiesInsidePlayfield();
-                for(n=79;n>=0;n--) {
+                for(n=ENEMY_MAX-1;n>=0;n--) {
                     if(enemies[n].active==1 && enemyInsidePlayfield(n)) {
                         enemyCounter++;
                         if(enemyCounter>=(int)floor(totalCount/2.0)) break;
@@ -513,23 +513,23 @@ void fireHomingShots()
                 }
                 break;
             }
-            moving[index].x=options[i].x;
-            moving[index].y=options[i].y;
-            if(n>=0 && n<80) {
-                moving[index].angle=atan2(enemies[n].y-moving[index].y,enemies[n].x-moving[index].x);
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y;
+            if(n>=0 && n<ENEMY_MAX) {
+                weaponShots[index].angle=atan2(enemies[n].y-weaponShots[index].y,enemies[n].x-weaponShots[index].x);
                 options[i].targetSerial=enemies[n].serial;
             } else {
-                moving[index].angle=-PI/2.0;
+                weaponShots[index].angle=-PI/2.0;
                 options[i].targetSerial=-1;
             }
             options[i].targetEnemy=n;
-            options[i].historyX[0]=moving[index].x;
-            options[i].historyY[0]=moving[index].y;
-            options[i].historyAux[0]=moving[index].angle;
+            options[i].historyX[0]=weaponShots[index].x;
+            options[i].historyY[0]=weaponShots[index].y;
+            options[i].historyAngle[0]=weaponShots[index].angle;
         } else {
-            moving[index].x=options[i].historyX[0];
-            moving[index].y=options[i].historyY[0];
-            moving[index].angle=options[i].historyAux[0];
+            weaponShots[index].x=options[i].historyX[0];
+            weaponShots[index].y=options[i].historyY[0];
+            weaponShots[index].angle=options[i].historyAngle[0];
         }
     }
     soundRequests[10]=1;
@@ -537,7 +537,7 @@ void fireHomingShots()
 
 void updatePlayerShots()
 {
-    updateSmallVertical();
+    updateMainShots();
     switch(playerCharacter*10+playerShot) {
     case 0: updateVertical56(); break;
     case 1: updateHomingShots(); break;
@@ -554,7 +554,7 @@ void firePlayerShots()
     if(CheckStatePadOrKey(configpad.shot)==0 || dialogue.lineStep!=0) {
         player.shotFrame=0;
     } else {
-        fireSmallShots();
+        fireMainShots();
         switch(playerCharacter*10+playerShot) {
         case 0: fireVertical56Shots(); break;
         case 1: fireHomingShots(); break;
@@ -576,4 +576,4 @@ void updatePlayerAttacks()
     firePlayerShots();
 }
 
-int smallShotX[2]={-12,12};
+int mainShotX[2]={-12,12};

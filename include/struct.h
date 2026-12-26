@@ -125,10 +125,10 @@ struct Option {
     unsigned char unrecovered0[8];
     double x,y,distance,secondDistance,rate,secondRate,currentOffsetX,currentOffsetY;
     int targetEnemy,targetSerial;
-    double historyX[20],historyY[20],historyAux[20];
+    double historyX[HOMING_LENGTH], historyY[HOMING_LENGTH], historyAngle[HOMING_LENGTH];
 };
 
-struct PlayerAttack {
+struct WeaponShot {
     int active;
     int damage;
     int count;
@@ -139,7 +139,7 @@ struct PlayerAttack {
     double scale;
 };
 
-struct SmallPlayerAttack {
+struct MainShot {
     int active;
     int damage;
     double x;

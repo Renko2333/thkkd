@@ -45,8 +45,8 @@ void resetStage(int keepStage)
     memset(&player, 0, sizeof(player));
     memset(enemies, 0, sizeof(enemies));
     memset(bullets, 0, sizeof(bullets));
-    memset(smallShots, 0, sizeof(smallShots));
-    memset(moving, 0, sizeof(moving));
+    memset(mainShots, 0, sizeof(mainShots));
+    memset(weaponShots, 0, sizeof(weaponShots));
     memset(options, 0, sizeof(options));
     memset(effects, 0, sizeof(effects));
     memset(bubbles, 0, sizeof(bubbles));
@@ -102,9 +102,9 @@ void resetStage(int keepStage)
     case 12: strcpy(player.bombName, "蒼符「ブルースカイサンライト」"); break;
     case 20:
         strcpy(player.bombName, "緑符「スプリングイーストウィンド」");
-        options[0].historyAux[0] = 0.0;
-        options[0].historyAux[1] = PI/2;
-        options[0].historyAux[2] = 0.0;
+        options[0].historyAngle[0] = 0.0;
+        options[0].historyAngle[1] = PI/2;
+        options[0].historyAngle[2] = 0.0;
         break;
     case 21: strcpy(player.bombName, "翠符「翡翠色の海」"); break;
     case 22:
