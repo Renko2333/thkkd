@@ -89,58 +89,58 @@ VECTOR spherePoints[100] = {0};
 
 void applyDisplayConfig()
 {
-    int windowedMode, graphWidth, graphHeight, colorDepth, use3D;
+    int windowedMode, graphWidth, graphHeight, colorDepth, useDirectDraw;
     double rate;
     FILE *fp;
-    char config[6];
+    char text0[6];
 
     fp = fopen("config.txt", "r");
     if (fp == NULL)
     {
-        strcpy(config, "00100");
+        strcpy(text0, "00100");
         fp = fopen("config.txt", "w");
-        fputs(config, fp);
+        fputs(text0, fp);
         fclose(fp);
     }
     else
     {
-        fgets(config, 6, fp);
+        fgets(text0, sizeof(text0), fp);
     }
 
-    if (config[0] == '0') windowedMode = 1;
-    else if (config[0] == '1') windowedMode = 0;
+    if (text0[0] == '0') windowedMode = 1;
+    else if (text0[0] == '1') windowedMode = 0;
     else windowedMode = 1;
 
-    if (config[1] == '0') rate = 1.0;
-    else if (config[1] == '1') rate = 1.5;
-    else if (config[1] == '2') rate = 1.6;
-    else if (config[1] == '3') rate = 2.0;
+    if (text0[1] == '0') rate = 1.0;
+    else if (text0[1] == '1') rate = 1.5;
+    else if (text0[1] == '2') rate = 1.6;
+    else if (text0[1] == '3') rate = 2.0;
     else rate = 1.0;
 
-    if (config[2] == '0') { graphWidth = 320; graphHeight = 240; }
-    else if (config[2] == '1') { graphWidth = 640; graphHeight = 480; }
-    else if (config[2] == '2') { graphWidth = 800; graphHeight = 600; }
-    else if (config[2] == '3') { graphWidth = 1024; graphHeight = 768; }
-    else if (config[2] == '4') { graphWidth = 1280; graphHeight = 800; }
-    else if (config[2] == '5') { graphWidth = 1280; graphHeight = 1024; }
+    if (text0[2] == '0') { graphWidth = 320; graphHeight = 240; }
+    else if (text0[2] == '1') { graphWidth = 640; graphHeight = 480; }
+    else if (text0[2] == '2') { graphWidth = 800; graphHeight = 600; }
+    else if (text0[2] == '3') { graphWidth = 1024; graphHeight = 768; }
+    else if (text0[2] == '4') { graphWidth = 1280; graphHeight = 800; }
+    else if (text0[2] == '5') { graphWidth = 1280; graphHeight = 1024; }
     else { graphWidth = 640; graphHeight = 480; }
 
-    if (config[3] == '0') colorDepth = 16;
-    else if (config[3] == '1') colorDepth = 32;
+    if (text0[3] == '0') colorDepth = 16;
+    else if (text0[3] == '1') colorDepth = 32;
     else colorDepth = 16;
 
-    if (config[4] == '0') use3D = 1;
-    else if (config[4] == '1') use3D = 0;
-    else use3D = 1;
+    if (text0[4] == '0') useDirectDraw = 1;
+    else if (text0[4] == '1') useDirectDraw = 0;
+    else useDirectDraw = 1;
 
-    DxLib::SetGraphMode(graphWidth, graphHeight, colorDepth, 60);
+    DxLib::SetGraphMode(graphWidth, graphHeight, colorDepth);
     if (windowedMode)
     {
         DxLib::ChangeWindowMode(TRUE);
         DxLib::SetWindowSizeExtendRate(rate);
         DxLib::SetWindowInitPosition(16, 16);
     }
-    if (!use3D) DxLib::SetUseDirectDrawFlag(FALSE);
+    if (!useDirectDraw) DxLib::SetUseDirectDrawFlag(FALSE);
 }
 
 int prepareFrame()
