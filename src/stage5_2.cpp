@@ -212,7 +212,7 @@ void stageFiveMiddleEncounter()
         if(enemies[enemy].value[1]<20.0) enemies[enemy].value[3]=1.4;
         else if(enemies[enemy].value[1]>428.0) enemies[enemy].value[3]=-1.4;
         if(sceneFrame%30==1) {
-            for(int i=0;i<32;i++) {
+            for(int i=0;i<BUBBLE_MAX;i++) {
                 if(bubbles[i].active==0) {
                     bubbles[i].active=1;
                     bubbles[i].x=enemies[enemy].value[0];

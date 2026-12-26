@@ -69,7 +69,7 @@ void setMovementScale(double scale)
 void updateItems()
 {
     if (player.state == 2 && player.stateFrame <= 39) {
-        for (int i=0;i<100;i++) {
+        for (int i=0;i<ITEM_MAX;i++) {
             if (items[i].active == 0)
                 continue;
             if (items[i].moveState == ITEM_ATTRACTED) {
@@ -98,7 +98,7 @@ void updateItems()
             }
         }
     } else {
-        for (int i=0;i<100;i++) {
+        for (int i=0;i<ITEM_MAX;i++) {
             if (items[i].active == 0)
                 continue;
             if (items[i].moveState == ITEM_FALLING) {

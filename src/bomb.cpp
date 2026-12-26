@@ -119,7 +119,7 @@ void updateBomb()
             bombEffects[0].value[5]+=0.0001;
             if(player.bombTimer<=19) bombEffects[0].value[6]-=0.05;
         }
-        for(j=0;j<80;j++) {
+        for(j=0;j<ENEMY_MAX;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                 angle=atan2(enemies[j].y-bombEffects[0].value[8],enemies[j].x-bombEffects[0].value[7]);
                 bombEffects[0].value[7]+=cos(angle)*bombEffects[0].value[4];
@@ -264,7 +264,7 @@ void processBombHits()
             corners[i].x=cos(theta)*rad+bombEffects[0].x;
             corners[i].y=sin(theta)*rad+bombEffects[0].y;
         }
-        for(j=0;j<80;j++) {
+        for(j=0;j<ENEMY_MAX;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                 center.x=enemies[j].x;
                 center.y=enemies[j].y;
@@ -272,7 +272,7 @@ void processBombHits()
                     damageEnemy(j,24);
             }
         }
-        for(k=0;k<3000;k++) {
+        for(k=0;k<BULLET_MAX;k++) {
             if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                 center.x=bullets[k].x;
                 center.y=bullets[k].y;
@@ -283,7 +283,7 @@ void processBombHits()
         break;
     case 1:
         for(i=0;i<=7;i++) {
-            for(j=0;j<80;j++) {
+            for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
@@ -292,7 +292,7 @@ void processBombHits()
                         damageEnemy(j,20);
                 }
             }
-            for(k=0;k<3000;k++) {
+            for(k=0;k<BULLET_MAX;k++) {
                 if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
@@ -304,7 +304,7 @@ void processBombHits()
         }
         break;
     case 2:
-        for(j=0;j<80;j++) {
+        for(j=0;j<ENEMY_MAX;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                 double dx=bombEffects[0].x-enemies[j].x;
                 double dy=bombEffects[0].y-enemies[j].y;
@@ -313,7 +313,7 @@ void processBombHits()
                     damageEnemy(j,24);
             }
         }
-        for(k=0;k<3000;k++) {
+        for(k=0;k<BULLET_MAX;k++) {
             if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                 double dx=bombEffects[0].x-bullets[k].x;
                 double dy=bombEffects[0].y-bullets[k].y;
@@ -325,7 +325,7 @@ void processBombHits()
         break;
     case 10:
         for(i=0;i<=1;i++) {
-            for(j=0;j<80;j++) {
+            for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
@@ -334,7 +334,7 @@ void processBombHits()
                         damageEnemy(j,48);
                 }
             }
-            for(k=0;k<3000;k++) {
+            for(k=0;k<BULLET_MAX;k++) {
                 if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
@@ -347,7 +347,7 @@ void processBombHits()
         break;
     case 11:
         for(i=0;i<30;i++) {
-            for(j=0;j<80;j++) {
+            for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j) && bombEffects[i].active==1) {
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
@@ -356,7 +356,7 @@ void processBombHits()
                         damageEnemy(j,2);
                 }
             }
-            for(k=0;k<3000;k++) {
+            for(k=0;k<BULLET_MAX;k++) {
                 if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
@@ -372,7 +372,7 @@ void processBombHits()
             columnDamage[i]=7-abs(bombEffects[0].stripeColumn-i);
             rowDamage[i]=7-abs(bombEffects[0].stripeRow-i);
         }
-        for(j=0;j<80;j++) {
+        for(j=0;j<ENEMY_MAX;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                 x=(int)floor((enemies[j].x+32.0)/64.0);
                 y=(int)floor(enemies[j].y/64.0);
@@ -383,7 +383,7 @@ void processBombHits()
         break;
     case 20:
         for(i=0;i<30;i++) {
-            for(j=0;j<80;j++) {
+            for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j) && bombEffects[i].active==1) {
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
@@ -392,7 +392,7 @@ void processBombHits()
                         damageEnemy(j,8);
                 }
             }
-            for(k=0;k<3000;k++) {
+            for(k=0;k<BULLET_MAX;k++) {
                 if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
@@ -405,7 +405,7 @@ void processBombHits()
         break;
     case 21:
         for(i=0;i<30;i++) {
-            for(j=0;j<80;j++) {
+            for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j) && bombEffects[i].active==1) {
                     double dx=bombEffects[i].x-enemies[j].x;
                     double dy=bombEffects[i].y-enemies[j].y;
@@ -414,7 +414,7 @@ void processBombHits()
                         damageEnemy(j,12);
                 }
             }
-            for(k=0;k<3000;k++) {
+            for(k=0;k<BULLET_MAX;k++) {
                 if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                     double dx=bombEffects[i].x-bullets[k].x;
                     double dy=bombEffects[i].y-bullets[k].y;
@@ -426,7 +426,7 @@ void processBombHits()
         }
         break;
     case 22:
-        for(j=0;j<80;j++) {
+        for(j=0;j<ENEMY_MAX;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                 double dx=bombEffects[0].x-enemies[j].x;
                 double dy=bombEffects[0].y-enemies[j].y;
@@ -435,7 +435,7 @@ void processBombHits()
                     damageEnemy(j,bombEffects[0].stripeColumn);
             }
         }
-        for(k=0;k<3000;k++) {
+        for(k=0;k<BULLET_MAX;k++) {
             if(bullets[k].active==1 && bulletInsidePlayfield(k)) {
                 double dx=bombEffects[0].x-bullets[k].x;
                 double dy=bombEffects[0].y-bullets[k].y;

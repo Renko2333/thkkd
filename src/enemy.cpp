@@ -10,7 +10,7 @@ int enemyInsidePlayfield(int index)
 
 int allocateBasicEnemy()
 {
-    for (int i=0; i<80; i++)
+    for (int i=0; i<ENEMY_MAX; i++)
     {
         if (enemies[i].active==0)
         {
@@ -32,7 +32,7 @@ int allocateBasicEnemy()
 
 int allocateSpecialEnemy(int kind)
 {
-    for (int i=0; i<80; i++)
+    for (int i=0; i<ENEMY_MAX; i++)
     {
         if (enemies[i].active==0)
         {
@@ -96,7 +96,7 @@ int allocateSpecialEnemy(int kind)
 int countEnemiesInsidePlayfield()
 {
     int count=0;
-    for (int i=0; i<80; i++)
+    for (int i=0; i<ENEMY_MAX; i++)
     {
         if (enemies[i].active==1 && enemyInsidePlayfield(i))
             count++;
@@ -151,7 +151,7 @@ void finishBossPhase(int outcome)
         createEffect(2,GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
         if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
             clearAllProjectiles(0);
-            for (int i=0;i<3000;i++)
+            for (int i=0;i<BULLET_MAX;i++)
                 if (bullets[i].kind == 18) {
                     bullets[i].update = 25;
                     break;
@@ -189,7 +189,7 @@ void finishBossPhase(int outcome)
         }
         if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
             clearAllProjectiles(0);
-            for (int j=0;j<3000;j++)
+            for (int j=0;j<BULLET_MAX;j++)
                 if (bullets[j].kind == 18) {
                     bullets[j].update = 25;
                     break;
@@ -202,7 +202,7 @@ void finishBossPhase(int outcome)
     }
     bossState.phase = 0;
     bossState.effectMode = 0;
-    for (int k=0;k<80;k++)
+    for (int k=0;k<ENEMY_MAX;k++)
         if (enemies[k].active == 1)
             if (enemies[k].kind <= 9 || enemies[k].kind >= 100) {
                 enemies[k].health = 0;
@@ -266,7 +266,7 @@ void removeBoss(int mode)
     int j;
     switch (mode) {
     case 0:
-        for(j=0;j<100;j++) {
+        for(j=0;j<ITEM_MAX;j++) {
             if (items[j].active == 0)
                 continue;
             if (items[j].moveState == ITEM_FALLING)
@@ -358,7 +358,7 @@ void updateEnemies()
         break;
     case 7: updateSpecialChallenge();break;
     }
-    for(int i=0;i<80;i++) {
+    for(int i=0;i<ENEMY_MAX;i++) {
         if(enemies[i].active==1) {
             enemyUpdateHandlers[enemies[i].update](i);
             enemies[i].count++;

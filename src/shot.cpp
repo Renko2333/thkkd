@@ -487,7 +487,7 @@ void fireHomingShots()
         if(index==i*20) {
             switch(i) {
             case 0:
-                for(n=0;n<80;n++)
+                for(n=0;n<ENEMY_MAX;n++)
                     if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
                 break;
             case 1:
@@ -496,7 +496,7 @@ void fireHomingShots()
                 break;
             case 2:
                 totalCount=countEnemiesInsidePlayfield();
-                for(n=0;n<80;n++) {
+                for(n=0;n<ENEMY_MAX;n++) {
                     if(enemies[n].active==1 && enemyInsidePlayfield(n)) {
                         enemyCounter++;
                         if(enemyCounter>=(int)floor(totalCount/2.0)) break;

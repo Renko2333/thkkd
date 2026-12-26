@@ -2380,7 +2380,7 @@ void moveAndConvertAtContact(int index)
 {
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     bullets[index].y = bullets[index].y+bullets[index].moveY;
-    for (int i=0; i<3000; i++)
+    for (int i=0; i<BULLET_MAX; i++)
     {
         if (bullets[i].active == 1 && bullets[i].kind == 11)
         {
@@ -2642,7 +2642,7 @@ void moveTowardPlayerAndClear(int index)
     bullets[index].y = bullets[index].y+sin(angle)*speed;
     if (bullets[index].value[0] < 0.035)
         bullets[index].value[0] = bullets[index].value[0]+0.0001;
-    for (int i=0; i<3000; i++)
+    for (int i=0; i<BULLET_MAX; i++)
     {
         if (bullets[i].active == 1 && bullets[i].kind == 0)
         {
@@ -3153,7 +3153,7 @@ void fadeAndScatterOnContact(int index)
 {
     if (bullets[index].red == 255)
     {
-        for (int i=0; i<3000; i++)
+        for (int i=0; i<BULLET_MAX; i++)
         {
             if (bullets[i].active == 1 && bullets[i].kind == 9)
             {
@@ -3638,7 +3638,7 @@ void captureAndRelocateProjectiles(int index)
         {
             double radius = bullets[index].value[0]*(60-bullets[index].count)/30.0;
             double distanceX, distanceY;
-            for (int i=0; i<3000; i++)
+            for (int i=0; i<BULLET_MAX; i++)
             {
                 if (bullets[i].active == 1 && bullets[i].kind != 29 && bullets[i].counter[0] == 0)
                 {
@@ -4485,7 +4485,7 @@ void moveSeekingConversionCircle(int index)
         approachValue(&bullets[index].x,bullets[index].value[0],80.0);
         approachValue(&bullets[index].y,bullets[index].value[1],80.0);
         DxLib::DrawCircle((int)bullets[index].x+32,(int)bullets[index].y+16,50,0xeeeeee,0);
-        for (int i=0; i<3000; i++)
+        for (int i=0; i<BULLET_MAX; i++)
         {
             if (bullets[i].active == 1 && bullets[i].kind == 1)
             {
@@ -4955,7 +4955,7 @@ void moveThroughEnemiesAndStop(int index)
 {
     bullets[index].x = bullets[index].x+bullets[index].moveX;
     bullets[index].y = bullets[index].y+bullets[index].moveY;
-    for (int i=1; i<80; i++)
+    for (int i=1; i<ENEMY_MAX; i++)
     {
         if (enemies[i].active == 1)
         {

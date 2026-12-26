@@ -34,7 +34,7 @@ int markBubblesContainingPlayer()
 {
     int count = 0;
     double dx, dy, distance;
-    for (int i = 0; i < 32; i++)
+    for (int i = 0; i < BUBBLE_MAX; i++)
     {
         if (bubbles[i].active == 1)
         {
@@ -61,7 +61,7 @@ void setBulletColor(int index, int red, int green, int blue)
 void updateProjectiles()
 {
     int i;
-    for (i = 0; i < 3000; i++)
+    for (i = 0; i < BULLET_MAX; i++)
     {
         if (bullets[i].active == 1)
         {
@@ -105,7 +105,7 @@ void updateProjectiles()
             }
         }
     }
-    for (i = 0; i < 32; i++)
+    for (i = 0; i < BUBBLE_MAX; i++)
     {
         if (bubbles[i].active == 1)
         {
@@ -120,14 +120,14 @@ void clearAllProjectiles(int command)
     switch (command % 100)
     {
     case 0:
-        for (int i = 0; i < 3000; i++)
+        for (int i = 0; i < BULLET_MAX; i++)
         {
             if (bullets[i].active == 1 || bullets[i].active == 2)
                 clearProjectile(i, command);
         }
         break;
     case 1:
-        for (int i = 0; i < 32; i++)
+        for (int i = 0; i < BUBBLE_MAX; i++)
             clearProjectile(i, command);
         break;
     }
@@ -139,7 +139,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
     int i;
     if (pool >= 1)
     {
-        int end = pool * 1000;
+        int end = pool * BULLET_GROUP_SIZE;
         for (i = nextBulletSlot[pool]; i < end; i++)
         {
             if (bullets[i].active == 0)
@@ -157,13 +157,13 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].slot = i;
                 nextBulletSlot[pool] = i + 1;
                 if (nextBulletSlot[pool] == end)
-                    nextBulletSlot[0] = end - 1000;
+                    nextBulletSlot[0] = end - BULLET_GROUP_SIZE;
                 setBulletColor(i, red, green, blue);
                 soundRequests[sound] = 1;
                 return i;
             }
         }
-        for (i = end - 1000; i < nextBulletSlot[pool]; i++)
+        for (i = end - BULLET_GROUP_SIZE; i < nextBulletSlot[pool]; i++)
         {
             if (bullets[i].active == 0)
             {
@@ -180,7 +180,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].slot = i;
                 nextBulletSlot[pool] = i + 1;
                 if (nextBulletSlot[pool] == end)
-                    nextBulletSlot[0] = end - 1000;
+                    nextBulletSlot[0] = end - BULLET_GROUP_SIZE;
                 setBulletColor(i, red, green, blue);
                 soundRequests[sound] = 1;
                 return i;
@@ -189,7 +189,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
     }
     else
     {
-        for (i = nextBulletSlot[0]; i < 3000; i++)
+        for (i = nextBulletSlot[0]; i < BULLET_MAX; i++)
         {
             if (bullets[i].active == 0)
             {
@@ -205,7 +205,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].scale = 1.0;
                 bullets[i].slot = i;
                 nextBulletSlot[0] = i + 1;
-                if (nextBulletSlot[0] == 3000)
+                if (nextBulletSlot[0] == BULLET_MAX)
                     nextBulletSlot[0] = 0;
                 setBulletColor(i, red, green, blue);
                 soundRequests[sound] = 1;
@@ -228,7 +228,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 bullets[i].scale = 1.0;
                 bullets[i].slot = i;
                 nextBulletSlot[0] = i + 1;
-                if (nextBulletSlot[0] == 3000)
+                if (nextBulletSlot[0] == BULLET_MAX)
                     nextBulletSlot[0] = 0;
                 setBulletColor(i, red, green, blue);
                 soundRequests[sound] = 1;

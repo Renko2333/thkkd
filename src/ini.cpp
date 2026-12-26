@@ -13,8 +13,8 @@ void resetStage(int keepStage)
     enemySerial = 0;
     nextBulletSlot[0] = 0;
     nextBulletSlot[1] = 0;
-    nextBulletSlot[2] = 1000;
-    nextBulletSlot[3] = 2000;
+    nextBulletSlot[2] = BULLET_GROUP_SIZE;
+    nextBulletSlot[3] = 2*BULLET_GROUP_SIZE;
     if (practiceMode == 0 && sceneMode != 6 && sceneMode != 7 && keepStage == 0)
         sceneMode = 0;
     if (0) {

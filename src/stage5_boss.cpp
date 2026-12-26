@@ -1169,7 +1169,7 @@ void stageFiveFinalEncounter()
                 }
                 else {
                     if(enemies[bossState.enemyIndex].health<=18000) {
-                        for(int i=0;i<80;i++) {
+                        for(int i=0;i<ENEMY_MAX;i++) {
                             if(enemies[i].active==1 && (enemies[i].kind<=9 || enemies[i].kind>=100)) {
                                 enemies[i].health=0;
                                 enemies[i].dropCount=0;
@@ -1247,7 +1247,7 @@ void stageFiveFinalEncounter()
                 }
                 else {
                     if(enemies[bossState.enemyIndex].health<=12000) {
-                        for(int i=0;i<80;i++) {
+                        for(int i=0;i<ENEMY_MAX;i++) {
                             if(enemies[i].active==1 && (enemies[i].kind<=9 || enemies[i].kind>=100)) {
                                 enemies[i].health=0;
                                 enemies[i].dropCount=0;
@@ -1338,7 +1338,7 @@ void stageFiveFinalEncounter()
                 }
                 else {
                     if(enemies[bossState.enemyIndex].health<=6000) {
-                        for(int i=0;i<80;i++) {
+                        for(int i=0;i<ENEMY_MAX;i++) {
                             if(enemies[i].active==1 && (enemies[i].kind<=9 || enemies[i].kind>=100)) {
                                 enemies[i].health=0;
                                 enemies[i].dropCount=0;
@@ -1540,7 +1540,7 @@ void stageFiveFinalEncounter()
             }
             if(scratchCounters[0]<=2 && bossState.phaseSeconds<=29) {
                 scratchCounters[0]=4;
-                for(int i=0;i<80;i++) {
+                for(int i=0;i<ENEMY_MAX;i++) {
                     if(enemies[i].active==1 && (enemies[i].kind<=9 || enemies[i].kind>=100)) {
                         enemies[i].health=0;
                         enemies[i].dropCount=0;

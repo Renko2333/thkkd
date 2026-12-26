@@ -61,7 +61,7 @@ int decimalDigit(int number, int place)
 
 void drawItems()
 {
-    for(int i=0;i<100;i++)
+    for(int i=0;i<ITEM_MAX;i++)
         if(items[i].active==1)
             drawFieldRotaGraph(items[i].x,items[i].y,1.0,0.0,itemGraphs[items[i].kind],TRUE,FALSE);
 }
@@ -69,7 +69,7 @@ void drawItems()
 void drawEnemies()
 {
     int i;
-    for(i=0;i<80;i++)
+    for(i=0;i<ENEMY_MAX;i++)
     {
         if(enemies[i].active==1)
         {
@@ -1668,7 +1668,7 @@ extern const char decimalFormat[] = "%d";
 
 void drawEffectsEarly()
 {
-    for (int i = 0; i < 50; i++) {
+    for (int i = 0; i < EFFECT_MAX; i++) {
         if (effects[i].active != 1)
             continue;
         switch (effects[i].kind) {
@@ -1689,7 +1689,7 @@ void drawEffectsEarly()
             break;
         }
     }
-    for (int j = 0; j < 32; j++) {
+    for (int j = 0; j < BUBBLE_MAX; j++) {
         if (bubbles[j].active != 1)
             continue;
         SetDrawBlendMode(DX_BLENDMODE_ADD, 255);
@@ -1701,7 +1701,7 @@ void drawEffectsEarly()
 
 void drawEffectsLate()
 {
-    for (int i = 0; i < 50; i++) {
+    for (int i = 0; i < EFFECT_MAX; i++) {
         if (effects[i].active != 1)
             continue;
         switch (effects[i].kind) {
@@ -1738,7 +1738,7 @@ void drawEffectsLate()
         }
     }
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
-    for (int j = 0; j < 32; j++) {
+    for (int j = 0; j < BUBBLE_MAX; j++) {
         if (bubbles[j].active != 1)
             continue;
         setScaledDrawBright(bubbles[j].red, bubbles[j].green, bubbles[j].blue);
@@ -1761,10 +1761,10 @@ void drawWhiteFlash()
 void drawBullets()
 {
     int begin,group,end;
-    for(group=0;group<=2;group++)
+    for(group=0;group<=BULLET_GROUPS-1;group++)
     {
         int i;
-        begin=group*1000; end=begin+1000;
+        begin=group*BULLET_GROUP_SIZE; end=begin+BULLET_GROUP_SIZE;
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         for(i=begin;i<end;i++)
             if(bullets[i].active==1 && bullets[i].blendMode==0) drawLiveBullet(i);

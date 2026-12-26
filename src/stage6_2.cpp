@@ -81,7 +81,7 @@ void stageSixMiddleEncounter()
             enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==300) {
-            for(int i=0;i<3000;i++) {
+            for(int i=0;i<BULLET_MAX;i++) {
                 if(bullets[i].kind==18 && bullets[i].update==25) {
                     bullets[i].update=111;
                     bullets[i].value[1]=0.1;

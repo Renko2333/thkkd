@@ -4577,7 +4577,7 @@ void updateSpecialStageScript()
                     {
                         if (sceneFrame >= 4588 && sceneFrame <= 4800)
                         {
-                            for (int i=0; i<3000; i++)
+                            for (int i=0; i<BULLET_MAX; i++)
                             {
                                 if (bullets[i].active == 1 && bullets[i].kind == 21 && bullets[i].blue == 255)
                                 {
@@ -5043,8 +5043,8 @@ void updateSpecialStageScript()
             {
                 nextBulletSlot[0] = 0;
                 nextBulletSlot[1] = 0;
-                nextBulletSlot[2] = 1000;
-                nextBulletSlot[3] = 2000;
+                nextBulletSlot[2] = BULLET_GROUP_SIZE;
+                nextBulletSlot[3] = 2*BULLET_GROUP_SIZE;
                 enemies[boss].update = 17;
                 enemies[boss].value[0] = 192.0;
                 enemies[boss].value[1] = 224.0;
@@ -5901,7 +5901,7 @@ void updateSpecialStageScript()
             bossState.active = 0;
             bossState.introMode = 0;
             startScreenShake(10,8);
-            for (int i=0; i<80; i++)
+            for (int i=0; i<ENEMY_MAX; i++)
             {
                 if (enemies[i].active == 1)
                 {

@@ -24,7 +24,7 @@ int circlesOverlap(double x1, double y1, double x2, double y2, double radius1, d
 
 int findItemSlot()
 {
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < ITEM_MAX; i++)
     {
         if (items[i].active == 0)
             return i;
@@ -382,7 +382,7 @@ void processPlayerHits()
     if (saveData.matchless && (practiceMode || false))
         return;
 
-    for (int i = 0; i < 3000; i++)
+    for (int i = 0; i < BULLET_MAX; i++)
     {
         if (bullets[i].active == 1 && bullets[i].noCollision == 0 &&
             circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
@@ -442,7 +442,7 @@ void processPlayerHits()
     if (player.state != 0 || player.invulnerabilityTimer != 0)
         return;
 
-    for (int j = 0; j < 80; j++)
+    for (int j = 0; j < ENEMY_MAX; j++)
     {
         if (enemies[j].active == 1 && enemies[j].noContact == 0)
         {
@@ -658,7 +658,7 @@ void checkPlayerAttackHits()
     int i,j;
     for(i=0;i<20;i++) {
         if(smallShots[i].active==1) {
-            for(j=0;j<80;j++) {
+            for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                     if(enemies[j].y+enemyCollisionExtent(enemies[j].kind) < smallShots[i].y-32 ||
                        enemies[j].x+enemyCollisionExtent(enemies[j].kind) < smallShots[i].x-6 ||
@@ -676,7 +676,7 @@ void checkPlayerAttackHits()
     case 0:
         for(i=0;i<40;i++) {
             if(moving[i].active==1) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,4,4,32,32)) {
                         moving[i].active=0;
                         damageEnemy(j,moving[i].damage);
@@ -704,7 +704,7 @@ void checkPlayerAttackHits()
     case 2:
         for(i=0;i<40;i++) {
             if(moving[i].active==1) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,16,16,16,16)) {
                         moving[i].active=0;
                         damageEnemy(j,moving[i].damage);
@@ -717,7 +717,7 @@ void checkPlayerAttackHits()
     case 10:
         for(i=0;i<40;i++) {
             if(moving[i].active==1) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,8,8,8,8)) {
                         moving[i].active=0;
                         damageEnemy(j,moving[i].damage);
@@ -732,7 +732,7 @@ void checkPlayerAttackHits()
             int optionCount;
             optionCount=(int)floor(player.power*0.01);
             for(i=0;i<optionCount;i++) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                         if(enemies[j].x+enemyCollisionExtent(enemies[j].kind) < options[i].x-2 ||
                            options[i].x+2 < enemies[j].x-enemyCollisionExtent(enemies[j].kind) ||
@@ -747,7 +747,7 @@ void checkPlayerAttackHits()
     case 12:
         for(i=0;i<40;i++) {
             if(moving[i].active==1) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,8,8,8,8)) {
                         moving[i].active=0;
                         damageEnemy(j,moving[i].damage);
@@ -763,7 +763,7 @@ void checkPlayerAttackHits()
             damage=(int)ceil(options[0].historyX[0]/(countEnemiesInsidePlayfield()*0.2+1.0));
             if(player.bombTimer!=0) damage=(int)ceil(damage*0.5);
             for(i=0;i<=2;i++) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) &&
                        circlesOverlap(options[i].x,options[i].y,enemies[j].x,enemies[j].y,60,enemyCollisionExtent(enemies[j].kind)))
                         damageEnemy(j,damage);
@@ -772,7 +772,7 @@ void checkPlayerAttackHits()
         }
         for(i=0;i<80;i++) {
             if(moving[i].active==1) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,8,8,8,8)) {
                         moving[i].active=0;
                         damageEnemy(j,moving[i].damage);
@@ -792,7 +792,7 @@ void checkPlayerAttackHits()
                     attackDamage=(int)ceil(options[i].historyX[1]/(countEnemiesInsidePlayfield()*0.2+1.0)+0.1);
                 else
                     attackDamage=(int)ceil(options[i].historyX[0]/(countEnemiesInsidePlayfield()*0.1+1.0)+1.0);
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                         double dx,dy,distance;
                         dx=player.x-enemies[j].x;
@@ -809,7 +809,7 @@ void checkPlayerAttackHits()
     case 22:
         for(i=0;i<16;i++) {
             if(moving[i].active==1) {
-                for(j=0;j<80;j++) {
+                for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
                         double dx,dy,distance;
                         dx=moving[i].x-enemies[j].x;
@@ -830,7 +830,7 @@ void collectItems()
     int i;
     int oldPower = player.power;
     int level1 = (int)floor(oldPower * 0.01);
-    for (i=0;i<100;i++) {
+    for (i=0;i<ITEM_MAX;i++) {
         if (items[i].active >= 1) {
             double dx = items[i].x - player.x;
             double dy = items[i].y - player.y;

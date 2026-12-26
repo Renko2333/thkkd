@@ -8,7 +8,7 @@ void updateVisualEffects()
 
 int createEffect(int kind, int color, double x, double y)
 {
-    for (int i = 0; i < 50; i++) {
+    for (int i = 0; i < EFFECT_MAX; i++) {
         if (effects[i].active == 0) {
             effects[i].active = 1;
             effects[i].frame = 0;
@@ -38,7 +38,7 @@ int createEffect(int kind, int color, double x, double y)
 
 void updateEffectLifetimes()
 {
-    for (int i = 0; i < 50; i++) {
+    for (int i = 0; i < EFFECT_MAX; i++) {
         if (effects[i].active == 1) {
             switch (effects[i].kind) {
             case 0:
