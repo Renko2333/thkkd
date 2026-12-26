@@ -12,7 +12,7 @@ void drawModiGraphDouble(double x1, double y1, double x2, double y2, double x3, 
 
 void drawFieldGraph(int x, int y, int graph, int trans)
 {
-    DrawGraph(x + (int)shakeState.screenOffsetX + 32, y + (int)shakeState.screenOffsetY + 16, graph, trans);
+    DrawGraph(x + (int)dn.x + 32, y + (int)dn.y + 16, graph, trans);
 }
 
 void drawCenterText(double x, double y, const char *text, int color, int font)
@@ -34,21 +34,21 @@ void drawRightText(double x, double y, const char *text, int color, int font)
 
 void setScaledDrawBright(double r, double g, double b)
 {
-    SetDrawBright((int)(drawBrightness * r), (int)(drawBrightness * g), (int)(drawBrightness * b));
+    SetDrawBright((int)(bright_set.brt * r), (int)(bright_set.brt * g), (int)(bright_set.brt * b));
 }
 
 void drawFieldRotaGraph(double x, double y, double scale, double angle, int graph, int trans, int turn)
 {
-    drawRotaGraphDouble((float)x + 32.0 + shakeState.screenOffsetX, (float)y + 16.0 + shakeState.screenOffsetY,
+    drawRotaGraphDouble((float)x + 32.0 + dn.x, (float)y + 16.0 + dn.y,
                         scale, angle, graph, trans, turn);
 }
 
 void drawFieldModiGraph(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
 {
-    drawModiGraphDouble((float)x1 + 32.0 + shakeState.screenOffsetX, (float)y1 + 16.0 + shakeState.screenOffsetY,
-                        (float)x2 + 32.0 + shakeState.screenOffsetX, (float)y2 + 16.0 + shakeState.screenOffsetY,
-                        (float)x3 + 32.0 + shakeState.screenOffsetX, (float)y3 + 16.0 + shakeState.screenOffsetY,
-                        (float)x4 + 32.0 + shakeState.screenOffsetX, (float)y4 + 16.0 + shakeState.screenOffsetY, graph, trans);
+    drawModiGraphDouble((float)x1 + 32.0 + dn.x, (float)y1 + 16.0 + dn.y,
+                        (float)x2 + 32.0 + dn.x, (float)y2 + 16.0 + dn.y,
+                        (float)x3 + 32.0 + dn.x, (float)y3 + 16.0 + dn.y,
+                        (float)x4 + 32.0 + dn.x, (float)y4 + 16.0 + dn.y, graph, trans);
 }
 
 int decimalDigit(int number, int place)
@@ -1837,26 +1837,26 @@ void drawFieldFrame()
 
 void drawScene()
 {
-    if(drawBrightness!=255) SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+    if(bright_set.brt!=255) SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
     drawScenery();
     if(pauseState != PAUSE_MENU || practiceMode!=0 || false)
     {
-        if(drawBrightness!=255) SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        if(bright_set.brt!=255) SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         drawEffectsEarly();
         drawPlayerAttacks();
         drawItems();
         drawEnemies();
-        if(drawBrightness!=255) SetDrawBright(254,254,254);
+        if(bright_set.brt!=255) SetDrawBright(254,254,254);
         drawBombEffect();
         drawPlayerSprite();
-        if(drawBrightness!=255) SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        if(bright_set.brt!=255) SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         drawBullets();
         drawEffectsLate();
-        if(drawBrightness!=255) SetDrawBright(254,254,254);
+        if(bright_set.brt!=255) SetDrawBright(254,254,254);
         if(CheckStatePadOrKey(configpad.slow)>0)
             drawFieldRotaGraph(player.x,player.y,1.0,0.0,focusGraphs[0],TRUE,FALSE);
     }
-    if(drawBrightness!=255) SetDrawBright(254,254,254);
+    if(bright_set.brt!=255) SetDrawBright(254,254,254);
     drawDialogue();
     drawBossHud();
     drawBombCaption();

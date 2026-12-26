@@ -53,8 +53,8 @@ void resetStage(int keepStage)
     memset(bombEffects, 0, sizeof(bombEffects));
     memset(&dialogue, 0, sizeof(dialogue));
     memset(&ending, 0, sizeof(ending));
-    memset(&drawBrightness, 0, sizeof(drawBrightness));
-    memset(&shakeState, 0, sizeof(shakeState));
+    memset(&bright_set, 0, sizeof(bright_set_t));
+    memset(&dn, 0, sizeof(dn_t));
     memset(&bossState, 0, sizeof(bossState));
     memset(&stageTitle, 0, sizeof(stageTitle));
     memset(items, 0, sizeof(items));
@@ -121,7 +121,7 @@ void resetStage(int keepStage)
     }
     loadSceneGraphics(sceneMode);
     startSceneMovies(1);
-    drawBrightness = 255;
+    bright_set.brt = 255;
 }
 
 void initializeMenuAndSaveState()

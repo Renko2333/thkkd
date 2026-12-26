@@ -278,13 +278,13 @@ struct BombEffect
     double value[10];
 };
 
-struct ScreenShakeState {
-    int shakeActive;
-    int shakeFrames;
-    unsigned char unrecovered8[4];
-    int shakeStrength;
-    double screenOffsetX;
-    double screenOffsetY;
+struct bright_set_t {
+    unsigned char brt;
+};
+
+struct dn_t {
+    int flag, cnt, time, size;
+    double x, y;
 };
 
 enum BossPhase {

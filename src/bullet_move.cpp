@@ -2473,7 +2473,7 @@ void moveAcrossAndScatter(int index)
                     bullets[child].value[4] = nextSequenceValue(100.0)*0.001+0.95;
                 }
             }
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(6,12);
         }
         else
@@ -2515,7 +2515,7 @@ void moveAcrossAndScatter(int index)
                     bullets[child].value[4] = nextSequenceValue(100.0)*0.001+0.95;
                 }
             }
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(6,12);
         }
         else
@@ -2577,7 +2577,7 @@ void moveAcrossAndScatterDense(int index)
                     bullets[child].value[4] = nextSequenceValue(100.0)*0.001+0.95;
                 }
             }
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(6,12);
         }
         else
@@ -2620,7 +2620,7 @@ void moveAcrossAndScatterDense(int index)
                     bullets[child].value[4] = nextSequenceValue(100.0)*0.001+0.95;
                 }
             }
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(6,12);
         }
         else
@@ -3137,7 +3137,7 @@ void moveRampThenShake(int index)
         if (bullets[index].y >= 428.0)
         {
             bullets[index].update = 144;
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(4,8);
         }
     }
@@ -5008,7 +5008,7 @@ void moveAcrossAndScatterRising(int index)
                     bullets[child].value[4] = -0.95-nextSequenceValue(100.0)*0.001;
                 }
             }
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(6,12);
         }
         else
@@ -5051,7 +5051,7 @@ void moveAcrossAndScatterRising(int index)
                     bullets[child].value[4] = -0.95-nextSequenceValue(100.0)*0.001;
                 }
             }
-            if (shakeState.shakeActive == 0)
+            if (dn.flag == 0)
                 startScreenShake(6,12);
         }
         else

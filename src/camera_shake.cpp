@@ -2,21 +2,21 @@
 
 void startScreenShake(int strength, int frames)
 {
-    shakeState.shakeActive = 1;
-    shakeState.shakeFrames = frames;
-    shakeState.shakeStrength = strength;
+    dn.flag = 1;
+    dn.cnt = frames;
+    dn.size = strength;
 }
 
 void updateScreenShake()
 {
-    if (shakeState.shakeActive == 1) {
-        shakeState.screenOffsetX = nextSequenceValue((double)(shakeState.shakeStrength * 20)) / 10.0 - shakeState.shakeStrength;
-        shakeState.screenOffsetY = nextSequenceValue((double)(shakeState.shakeStrength * 20)) / 10.0 - shakeState.shakeStrength;
-        if (shakeState.shakeFrames-- == 0) {
-            shakeState.shakeFrames = 0;
-            shakeState.shakeActive = 0;
-            shakeState.screenOffsetX = 0.0;
-            shakeState.screenOffsetY = 0.0;
+    if (dn.flag == 1) {
+        dn.x = nextSequenceValue((double)(dn.size * 20)) / 10.0 - dn.size;
+        dn.y = nextSequenceValue((double)(dn.size * 20)) / 10.0 - dn.size;
+        if (dn.cnt-- == 0) {
+            dn.cnt = 0;
+            dn.flag = 0;
+            dn.x = 0.0;
+            dn.y = 0.0;
         }
     }
 }

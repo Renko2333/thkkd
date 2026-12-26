@@ -80,14 +80,14 @@ void movePlayer()
 void updatePlayerLife()
 {
     if(player.state==1) {
-        drawBrightness=80;
+        bright_set.brt=80;
         nextSequenceValue(1);
         if(player.stateFrame>selectCharacter(16,8,8)) {
             player.state=2;
             player.stateFrame=0;
             player.invulnerabilityTimer=310;
             bossState.phaseMiss=1;
-            drawBrightness=255;
+            bright_set.brt=255;
             if(difficulty==5) {
                 pauseState = PAUSE_OMNIVERSE_OVER;
                 menuValues[MENU_STATE]=0;
@@ -121,7 +121,7 @@ void updatePlayerLife()
     if(player.invulnerabilityTimer>=1) {
         player.invulnerabilityTimer--;
         if(player.bombTimer>=1 && --player.bombTimer==0) {
-            drawBrightness=255;
+            bright_set.brt=255;
             setMovementScale(1.0);
         }
     }

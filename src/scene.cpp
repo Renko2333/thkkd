@@ -103,7 +103,7 @@ void drawStageBackground1()
     case 1:
         setScaledDrawBright(0.1,0.7,1.0);
         drawFieldGraph(0,0,sceneGraphs[3],1);
-        SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         SetDrawBlendMode(1,backgroundCounters[1]);
         drawFieldGraph(0,0,sceneGraphs[2],0);
         SetDrawBlendMode(0,255);
@@ -111,7 +111,7 @@ void drawStageBackground1()
     case 2:
         setScaledDrawBright(0.1,0.7,1.0);
         drawFieldGraph(0,0,sceneGraphs[3],1);
-        SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     case 3:
         setScaledDrawBright(0.1,0.7,1.0);
@@ -119,12 +119,12 @@ void drawStageBackground1()
         SetDrawBlendMode(1,backgroundCounters[1]);
         drawFieldGraph(0,0,sceneGraphs[3],1);
         SetDrawBlendMode(0,255);
-        SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     case 4:
         setScaledDrawBright(0.1,0.7,1.0);
         drawFieldGraph(0,0,sceneGraphs[4],0);
-        SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     case 5:
         setScaledDrawBright(0.1,0.7,1.0);
@@ -132,7 +132,7 @@ void drawStageBackground1()
         SetDrawBlendMode(1,backgroundCounters[1]);
         drawFieldGraph(0,0,sceneGraphs[4],0);
         SetDrawBlendMode(0,255);
-        SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     }
 }
@@ -548,7 +548,7 @@ void drawBossBackground0()
     rate=backgroundValues[1]<=0.0?0.0:backgroundValues[1]/648.0;
     setScaledDrawBright(rate*0.55,0.3,0.1-rate*0.1);
     drawFieldRotaGraph(192.0,backgroundValues[1],1.0,0.0,sceneGraphs[3],1,0);
-    SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+    SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
 }
 
 void drawBossBackground1()
@@ -559,7 +559,7 @@ void drawBossBackground1()
     SetDrawBlendMode(2,255);
     drawFieldRotaGraph(192.0,224.0,1.2,backgroundValues[0],sceneGraphs[1],1,0);
     SetDrawBlendMode(0,255);
-    SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
+    SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
 }
 
 void drawBossBackground3()
@@ -679,7 +679,7 @@ void drawScenery()
 {
     if(saveData.showBackground!=0)
     {
-        SetDrawArea((int)shakeState.screenOffsetX+32,(int)shakeState.screenOffsetY+16,(int)shakeState.screenOffsetX+416,(int)shakeState.screenOffsetY+464);
+        SetDrawArea((int)dn.x+32,(int)dn.y+16,(int)dn.x+416,(int)dn.y+464);
         if(bossState.phase==BOSS_PHASE_SPELL || sceneMode==7)
         {
             switch(sceneMode)
