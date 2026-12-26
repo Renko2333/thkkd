@@ -227,7 +227,7 @@ void setMusicVolume(int percent)
 
 void setEffectVolume(int percent)
 {
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < SE_MAX; i++)
         DxLib::ChangeVolumeSoundMem((int)(percent / 100.0 * 255.0), soundEffects[i]);
 }
 

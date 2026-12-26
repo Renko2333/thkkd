@@ -11,13 +11,14 @@
 #include "function.h"
 
 const bool selectPracticePart = false;
+const int SE_MAX = 100;
 
 extern BombEffect bombEffects[30];
 extern int playerGraphs[3][12];
 extern int portraitGraphs[3][8];
 extern DialogueState dialogue;
 extern TitleLetter titleLetters[5];
-extern int soundRequests[100];
+extern int soundRequests[SE_MAX];
 extern int sceneProgress;
 extern int rankGraphs[6];
 extern configpad_t configpad;
@@ -58,7 +59,7 @@ extern int currentMusic;
 extern PauseState pauseState;
 extern int dialogueTitleAlpha;
 extern int titleLetterGraphs[5];
-extern int soundEffects[100];
+extern int soundEffects[SE_MAX];
 extern StageTitleState stageTitle;
 extern int nextBulletSlot[4];
 extern int bossColorGraphs[2];

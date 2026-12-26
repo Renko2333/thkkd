@@ -46,7 +46,7 @@ void stageFourFinalEncounter()
             scratchValues[1]=1.6;
             enemies[boss].counter[0]=selectDifficulty(48,40,32,32);
             enemies[boss].counter[1]=selectDifficulty(6,7,9,11);
-            int n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+            int n=allocateProjectile(11,1,255,0,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
                 bullets[n].value[1]=0.8;
@@ -55,7 +55,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+            n=allocateProjectile(11,1,255,0,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
                 bullets[n].value[1]=-0.8;
@@ -64,7 +64,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+            n=allocateProjectile(11,1,255,0,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=54.6;
                 bullets[n].value[1]=0.45;
@@ -73,7 +73,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+            n=allocateProjectile(11,1,255,0,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=54.6;
                 bullets[n].value[1]=-0.45;
@@ -82,7 +82,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+            n=allocateProjectile(11,1,255,0,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=65.0;
                 bullets[n].value[1]=0.2;
@@ -91,7 +91,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+            n=allocateProjectile(11,1,255,0,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=65.0;
                 bullets[n].value[1]=-0.2;
@@ -101,7 +101,7 @@ void stageFourFinalEncounter()
                 bullets[n].clearProtection=1;
             }
             for(int i=-2;i<=3;i++) {
-                n=allocateProjectile(11,1,255,0,0,0,255,0,41);
+                n=allocateProjectile(11,1,255,0,0,0,255,0);
                 if(n!=-1) {
                     bullets[n].value[0]=i*26;
                     bullets[n].value[1]=0.0;
@@ -119,7 +119,7 @@ void stageFourFinalEncounter()
                 double angle=nextSequenceValue(6283.0)*0.001;
                 int n;
                 for(int i=0;i<enemies[boss].counter[1];i++) {
-                    n=allocateProjectile(0,3,128,0,0,0,255,1,41);
+                    n=allocateProjectile(0,3,128,0,0,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x+cos(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
                         bullets[n].y=enemies[boss].y+sin(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
@@ -127,7 +127,7 @@ void stageFourFinalEncounter()
                     }
                 }
                 if(difficulty!=0) {
-                    n=allocateProjectile(1,2,255,0,0,0,255,1,41);
+                    n=allocateProjectile(1,2,255,0,0,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;
@@ -241,7 +241,7 @@ void stageFourFinalEncounter()
             scratchValues[1]=1.5;
             enemies[boss].counter[0]=selectDifficulty(32,28,24,24);
             enemies[boss].counter[1]=selectDifficulty(6,8,10,12);
-            int n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+            int n=allocateProjectile(11,1,0,255,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
                 bullets[n].value[1]=0.8;
@@ -250,7 +250,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+            n=allocateProjectile(11,1,0,255,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
                 bullets[n].value[1]=-0.8;
@@ -259,7 +259,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+            n=allocateProjectile(11,1,0,255,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=54.6;
                 bullets[n].value[1]=0.45;
@@ -268,7 +268,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+            n=allocateProjectile(11,1,0,255,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=54.6;
                 bullets[n].value[1]=-0.45;
@@ -277,7 +277,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+            n=allocateProjectile(11,1,0,255,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=65.0;
                 bullets[n].value[1]=0.2;
@@ -286,7 +286,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+            n=allocateProjectile(11,1,0,255,0,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=65.0;
                 bullets[n].value[1]=-0.2;
@@ -296,7 +296,7 @@ void stageFourFinalEncounter()
                 bullets[n].clearProtection=1;
             }
             for(int i=-2;i<=3;i++) {
-                n=allocateProjectile(11,1,0,255,0,0,255,0,41);
+                n=allocateProjectile(11,1,0,255,0,0,255,0);
                 if(n!=-1) {
                     bullets[n].value[0]=i*26;
                     bullets[n].value[1]=0.0;
@@ -314,7 +314,7 @@ void stageFourFinalEncounter()
                 double angle=nextSequenceValue(6283.0)*0.001;
                 int n;
                 for(int i=0;i<enemies[boss].counter[1];i++) {
-                    n=allocateProjectile(0,3,0,128,0,0,255,1,41);
+                    n=allocateProjectile(0,3,0,128,0,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x+cos(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
                         bullets[n].y=enemies[boss].y+sin(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
@@ -322,7 +322,7 @@ void stageFourFinalEncounter()
                     }
                 }
                 if(difficulty!=0) {
-                    n=allocateProjectile(1,2,0,255,0,0,255,1,41);
+                    n=allocateProjectile(1,2,0,255,0,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;
@@ -489,7 +489,7 @@ void stageFourFinalEncounter()
                 scratchValues[1]=24.0;
                 scratchValues[2]=-32.0;
                 scratchValues[3]=-3.1415926535898/2;
-                int n=allocateProjectile(2,0,255,255,0,2,255,1,41);
+                int n=allocateProjectile(2,0,255,255,0,2,255,1);
                 if(n!=-1) {
                     bullets[n].update=25;
                     bullets[n].x=192.0;
@@ -537,7 +537,7 @@ void stageFourFinalEncounter()
             scratchValues[1]=1.6;
             enemies[boss].counter[0]=selectDifficulty(70,50,40,30);
             enemies[boss].counter[1]=selectDifficulty(6,8,9,10);
-            int n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+            int n=allocateProjectile(11,1,0,0,255,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
                 bullets[n].value[1]=0.8;
@@ -546,7 +546,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+            n=allocateProjectile(11,1,0,0,255,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
                 bullets[n].value[1]=-0.8;
@@ -555,7 +555,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+            n=allocateProjectile(11,1,0,0,255,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=54.6;
                 bullets[n].value[1]=0.45;
@@ -564,7 +564,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+            n=allocateProjectile(11,1,0,0,255,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=54.6;
                 bullets[n].value[1]=-0.45;
@@ -573,7 +573,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+            n=allocateProjectile(11,1,0,0,255,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=65.0;
                 bullets[n].value[1]=0.2;
@@ -582,7 +582,7 @@ void stageFourFinalEncounter()
                 bullets[n].update=73;
                 bullets[n].clearProtection=1;
             }
-            n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+            n=allocateProjectile(11,1,0,0,255,0,255,0);
             if(n!=-1) {
                 bullets[n].value[0]=65.0;
                 bullets[n].value[1]=-0.2;
@@ -592,7 +592,7 @@ void stageFourFinalEncounter()
                 bullets[n].clearProtection=1;
             }
             for(int i=-2;i<=3;i++) {
-                n=allocateProjectile(11,1,0,0,255,0,255,0,41);
+                n=allocateProjectile(11,1,0,0,255,0,255,0);
                 if(n!=-1) {
                     bullets[n].value[0]=i*26;
                     bullets[n].value[1]=0.0;
@@ -610,7 +610,7 @@ void stageFourFinalEncounter()
                 double angle=nextSequenceValue(6283.0)*0.001;
                 int n;
                 for(int i=0;i<enemies[boss].counter[1];i++) {
-                    n=allocateProjectile(0,3,0,0,128,0,255,1,41);
+                    n=allocateProjectile(0,3,0,0,128,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x+cos(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
                         bullets[n].y=enemies[boss].y+sin(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
@@ -618,7 +618,7 @@ void stageFourFinalEncounter()
                     }
                 }
                 if(difficulty!=0) {
-                    n=allocateProjectile(1,2,0,0,255,0,255,1,41);
+                    n=allocateProjectile(1,2,0,0,255,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;

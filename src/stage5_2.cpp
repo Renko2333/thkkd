@@ -98,7 +98,7 @@ void stageFiveMiddleEncounter()
                 enemies[enemy].bossFrame=0;
             }
             else if(sceneFrame==140) {
-                int bullet=allocateProjectile(18,2,255,255,255,0,255,1,41);
+                int bullet=allocateProjectile(18,2,255,255,255,0,255,1);
                 if(bullet!=-1) {
                     bullets[bullet].x=192.0;
                     bullets[bullet].y=224.0;

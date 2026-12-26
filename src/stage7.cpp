@@ -144,7 +144,7 @@ void updateSpecialChallenge()
                     if(scratchCounters[3]==0) scratchCounters[0]=0;
                 }
                 if(sceneFrame%5==0) {
-                    int n=allocateProjectile(0,0,scratchCounters[1],scratchCounters[2],scratchCounters[3],0,255,0,41);
+                    int n=allocateProjectile(0,0,scratchCounters[1],scratchCounters[2],scratchCounters[3],0,255,0);
                     if(n!=-1) {
                         bullets[n].x=sin(scratchValues[0])*192.0+192.0;
                         bullets[n].y=-20.0;
@@ -153,7 +153,7 @@ void updateSpecialChallenge()
                         bullets[n].value[1]=(sceneFrame%80<=scratchCounters[4])?0.0:scratchValues[4];
                         bullets[n].counter[0]=1;
                     }
-                    n=allocateProjectile(0,0,scratchCounters[1],scratchCounters[2],scratchCounters[3],0,255,0,41);
+                    n=allocateProjectile(0,0,scratchCounters[1],scratchCounters[2],scratchCounters[3],0,255,0);
                     if(n!=-1) {
                         bullets[n].x=sin(-scratchValues[0])*192.0+192.0;
                         bullets[n].y=468.0;
@@ -227,7 +227,7 @@ void updateSpecialChallenge()
             else if(sceneFrame==80) createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
             else if(sceneFrame==100) createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
             else if(sceneFrame==140) {
-                int n=allocateProjectile(18,1,0,255,0,2,255,1,41);
+                int n=allocateProjectile(18,1,0,255,0,2,255,1);
                 if(n!=-1) {
                     bullets[n].value[0]=3.1415926535898/2;
                     bullets[n].value[1]=0.0;
@@ -241,7 +241,7 @@ void updateSpecialChallenge()
                     bullets[n].update=199;
                     bullets[n].clearProtection=1;
                 }
-                n=allocateProjectile(18,1,0,255,0,2,255,1,41);
+                n=allocateProjectile(18,1,0,255,0,2,255,1);
                 if(n!=-1) {
                     bullets[n].value[0]=3.1415926535898/2;
                     bullets[n].value[1]=0.0;
@@ -255,7 +255,7 @@ void updateSpecialChallenge()
                     bullets[n].update=199;
                     bullets[n].clearProtection=1;
                 }
-                n=allocateProjectile(18,1,0,0,255,2,255,1,41);
+                n=allocateProjectile(18,1,0,0,255,2,255,1);
                 if(n!=-1) {
                     bullets[n].value[0]=3.1415926535898/2;
                     bullets[n].value[1]=0.0;
@@ -269,7 +269,7 @@ void updateSpecialChallenge()
                     bullets[n].update=200;
                     bullets[n].clearProtection=1;
                 }
-                n=allocateProjectile(18,1,0,0,255,2,255,1,41);
+                n=allocateProjectile(18,1,0,0,255,2,255,1);
                 if(n!=-1) {
                     bullets[n].value[0]=3.1415926535898/2;
                     bullets[n].value[1]=0.0;
@@ -283,7 +283,7 @@ void updateSpecialChallenge()
                     bullets[n].update=200;
                     bullets[n].clearProtection=1;
                 }
-                n=allocateProjectile(18,1,255,0,0,2,255,1,41);
+                n=allocateProjectile(18,1,255,0,0,2,255,1);
                 if(n!=-1) {
                     bullets[n].value[0]=3.1415926535898/2;
                     bullets[n].value[1]=0.0;
@@ -296,7 +296,7 @@ void updateSpecialChallenge()
                     bullets[n].update=201;
                     bullets[n].clearProtection=1;
                 }
-                n=allocateProjectile(18,1,255,0,0,2,255,1,41);
+                n=allocateProjectile(18,1,255,0,0,2,255,1);
                 if(n!=-1) {
                     bullets[n].value[0]=3.1415926535898/2;
                     bullets[n].value[1]=0.0;
@@ -318,7 +318,7 @@ void updateSpecialChallenge()
                         scratchValues[1]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x);
                     }
                     scratchValues[0]+=0.1;
-                    int n=allocateProjectile(15,3,64,64,0,2,255,0,41);
+                    int n=allocateProjectile(15,3,64,64,0,2,255,0);
                     if(n!=-1) {
                         bullets[n].value[0]=scratchValues[0];
                         bullets[n].value[1]=scratchValues[1];
@@ -404,7 +404,7 @@ void updateSpecialChallenge()
                     double cy,cx;
                     cy=nextSequenceValue(1200.0)*0.01+(-8.0);
                     while(cy<=456.0) {
-                        n=allocateProjectile(21,0,0,0,255,0,255,0,41);
+                        n=allocateProjectile(21,0,0,0,255,0,255,0);
                         if(n!=-1) {
                             bullets[n].x=394.0;
                             bullets[n].y=cy;
@@ -415,7 +415,7 @@ void updateSpecialChallenge()
                     }
                     cx=nextSequenceValue(1200.0)*0.01+(-8.0);
                     while(cx<=392.0) {
-                        n=allocateProjectile(21,0,0,255,0,0,255,0,41);
+                        n=allocateProjectile(21,0,0,255,0,0,255,0);
                         if(n!=-1) {
                             bullets[n].x=cx;
                             bullets[n].y=-10.0;
@@ -426,7 +426,7 @@ void updateSpecialChallenge()
                     }
                     cy=nextSequenceValue(1200.0)*0.01+(-8.0);
                     while(cy<=456.0) {
-                        n=allocateProjectile(21,0,255,0,0,0,255,0,41);
+                        n=allocateProjectile(21,0,255,0,0,0,255,0);
                         if(n!=-1) {
                             bullets[n].x=-10.0;
                             bullets[n].y=cy;
@@ -443,7 +443,7 @@ void updateSpecialChallenge()
                     double cx=nextSequenceValue(1000.0)*0.01+(-8.0);
                     double cy=458.0;
                     while(cx<=392.0) {
-                        n=allocateProjectile(21,0,255,0,255,0,255,0,41);
+                        n=allocateProjectile(21,0,255,0,255,0,255,0);
                         if(n!=-1) {
                             bullets[n].x=cx;
                             bullets[n].y=cy;
@@ -456,7 +456,7 @@ void updateSpecialChallenge()
                     cx=392.0-nextSequenceValue(1000.0)*0.01;
                     cy=458.0;
                     while(cx>=-8.0) {
-                        n=allocateProjectile(21,0,255,0,255,0,255,0,41);
+                        n=allocateProjectile(21,0,255,0,255,0,255,0);
                         if(n!=-1) {
                             bullets[n].x=cx;
                             bullets[n].y=cy;
@@ -574,7 +574,7 @@ void updateSpecialChallenge()
                 }
                 else if(sceneFrame>=100) {
                     if(sceneFrame%5==0) {
-                        int n=allocateProjectile(9,0,255,0,0,2,255,1,41);
+                        int n=allocateProjectile(9,0,255,0,0,2,255,1);
                         if(n!=-1) {
                             bullets[n].value[0]=scratchValues[2];
                             bullets[n].value[1]=176.0;
@@ -592,7 +592,7 @@ void updateSpecialChallenge()
                         scratchValues[2]-=0.4587989505128286;
                     }
                     if(sceneFrame%25==0) {
-                        int n=allocateProjectile(9,0,255,0,255,2,255,1,41);
+                        int n=allocateProjectile(9,0,255,0,255,2,255,1);
                         if(n!=-1) {
                             bullets[n].value[0]=atan2(player.y-224.0,player.x-192.0);
                             bullets[n].value[1]=170.0;
@@ -694,9 +694,9 @@ void updateSpecialChallenge()
                             items[n].moveY=0.0;
                             items[n].fallSpeed=1.5;
                         }
-                        if(scratchCounters[0]==0) createProjectileSpread(9,2,255,0,0,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
-                        else if(scratchCounters[0]==1) createProjectileSpread(9,2,0,0,255,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
-                        else createProjectileSpread(9,2,0,255,0,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
+                        if(scratchCounters[0]==0) createProjectileSpread(9,2,255,0,0,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
+                        else if(scratchCounters[0]==1) createProjectileSpread(9,2,0,0,255,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
+                        else createProjectileSpread(9,2,0,255,0,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
                         if(scratchCounters[0]++==2) scratchCounters[0]=0;
                     }
                     if(sceneFrame%80==40) {
@@ -721,30 +721,30 @@ void updateSpecialChallenge()
                             double angle=nextSequenceValue(6283.0)*0.001;
                             if(scratchCounters[2]==0) {
                                 for(int i=0;i<=8;i++) {
-                                    createProjectileSpread(1,2,0,255,255,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
+                                    createProjectileSpread(1,2,0,255,255,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
                                     angle+=3.1415926535898*2/9;
                                 }
-                                createProjectileSpread(2,2,0,255,255,2,255,items[n].x,items[n].y,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
+                                createProjectileSpread(2,2,0,255,255,2,255,items[n].x,items[n].y,1,0.0,1.5,3.1415926535898/2,1,0,0);
                             }
                             else {
                                 for(int i=0;i<=8;i++) {
-                                    createProjectileSpread(1,2,255,255,0,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
+                                    createProjectileSpread(1,2,255,255,0,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
                                     angle+=3.1415926535898*2/9;
                                 }
-                                createProjectileSpread(2,2,255,255,0,2,255,items[n].x,items[n].y,1,0.0,1.5,3.1415926535898/2,1,0,0,41);
+                                createProjectileSpread(2,2,255,255,0,2,255,items[n].x,items[n].y,1,0.0,1.5,3.1415926535898/2,1,0,0);
                             }
                         }
                         scratchCounters[2]=1-scratchCounters[2];
                     }
                     double speed=2.0;
                     while(scratchCounters[1]>=1) {
-                        createProjectileSpread(10,1,255,0,127,0,255,enemies[boss].x,enemies[boss].y,4,0.65,speed,0.0,0,0,0,41);
+                        createProjectileSpread(10,1,255,0,127,0,255,enemies[boss].x,enemies[boss].y,4,0.65,speed,0.0,0,0,0);
                         scratchCounters[1]--;
                         speed+=0.3;
                     }
                     speed=1.7;
                     while(scratchCounters[3]>=1) {
-                        createProjectileSpread(11,1,127,0,255,0,255,enemies[boss].x,enemies[boss].y,3,0.5,speed,0.0,0,0,0,41);
+                        createProjectileSpread(11,1,127,0,255,0,255,enemies[boss].x,enemies[boss].y,3,0.5,speed,0.0,0,0,0);
                         scratchCounters[3]--;
                         speed+=0.7;
                         enemies[boss].value[1]-=0.7;
@@ -778,7 +778,7 @@ void updateSpecialChallenge()
                         if(i==0) {r=0;g=127;b=255;angle=-3.1415926535898*2/3;}
                         else if(i==1) {r=127;g=255;b=0;angle=0.0;}
                         else {r=255;g=0;b=127;angle=3.1415926535898*2/3;}
-                        n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                        n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=72.8;
                             bullets[n].value[1]=0.54;
@@ -788,7 +788,7 @@ void updateSpecialChallenge()
                             bullets[n].update=156;
                             bullets[n].clearProtection=1;
                         }
-                        n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                        n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=72.8;
                             bullets[n].value[1]=-0.54;
@@ -798,7 +798,7 @@ void updateSpecialChallenge()
                             bullets[n].update=156;
                             bullets[n].clearProtection=1;
                         }
-                        n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                        n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=80.60000000000001;
                             bullets[n].value[1]=0.315;
@@ -808,7 +808,7 @@ void updateSpecialChallenge()
                             bullets[n].update=156;
                             bullets[n].clearProtection=1;
                         }
-                        n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                        n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=80.60000000000001;
                             bullets[n].value[1]=-0.315;
@@ -818,7 +818,7 @@ void updateSpecialChallenge()
                             bullets[n].update=156;
                             bullets[n].clearProtection=1;
                         }
-                        n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                        n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=91.0;
                             bullets[n].value[1]=0.14;
@@ -828,7 +828,7 @@ void updateSpecialChallenge()
                             bullets[n].update=156;
                             bullets[n].clearProtection=1;
                         }
-                        n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                        n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=91.0;
                             bullets[n].value[1]=-0.14;
@@ -839,7 +839,7 @@ void updateSpecialChallenge()
                             bullets[n].clearProtection=1;
                         }
                         for(int j=1;j<=4;j++) {
-                            n=allocateProjectile(11,1,r,g,b,0,255,0,41);
+                            n=allocateProjectile(11,1,r,g,b,0,255,0);
                             if(n!=-1) {
                                 bullets[n].value[0]=j*26;
                                 bullets[n].value[1]=0.0;
@@ -853,7 +853,7 @@ void updateSpecialChallenge()
                     }
                     angle=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x);
                     for(int i=0;i<=11;i++) {
-                        n=allocateProjectile(1,0,200,0,0,0,255,1,41);
+                        n=allocateProjectile(1,0,200,0,0,0,255,1);
                         if(n!=-1) {
                             bullets[n].x=enemies[boss].x;
                             bullets[n].y=enemies[boss].y;
@@ -872,7 +872,7 @@ void updateSpecialChallenge()
                     int n;
                     double angle=nextSequenceValue(1)?0.0:3.1415926535898;
                     for(int i=0;i<=49;i++) {
-                        n=allocateProjectile(15,0,16,32,64,2,255,0,41);
+                        n=allocateProjectile(15,0,16,32,64,2,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=angle;
                             bullets[n].value[1]=-3.1415926535898*2/3;
@@ -901,7 +901,7 @@ void updateSpecialChallenge()
                     int n;
                     double angle=nextSequenceValue(1)?0.0:3.1415926535898;
                     for(int i=0;i<=49;i++) {
-                        n=allocateProjectile(15,0,32,64,16,2,255,0,41);
+                        n=allocateProjectile(15,0,32,64,16,2,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=angle;
                             bullets[n].value[1]=0.0;
@@ -930,7 +930,7 @@ void updateSpecialChallenge()
                     int n;
                     double angle=nextSequenceValue(1)?0.0:3.1415926535898;
                     for(int i=0;i<=49;i++) {
-                        n=allocateProjectile(15,0,64,16,32,2,255,0,41);
+                        n=allocateProjectile(15,0,64,16,32,2,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=angle;
                             bullets[n].value[1]=3.1415926535898*2/3;
@@ -1334,8 +1334,8 @@ void updateSpecialChallenge()
                             scratchCounters[1]-=2;
                             scratchCounters[2]=scratchCounters[1];
                             double angle=nextSequenceValue(6283.0)*0.001;
-                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,3.1415926535898*2/10,2.6,angle,0,0,1,41);
-                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,3.1415926535898*2/10,1.7,angle+3.1415926535898/10,0,0,1,41);
+                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,3.1415926535898*2/10,2.6,angle,0,0,1);
+                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,3.1415926535898*2/10,1.7,angle+3.1415926535898/10,0,0,1);
                         }
                         for(i=1;i<=scratchCounters[0];i++) {
                             if(enemies[i].counter[0]==1) {
@@ -1421,9 +1421,9 @@ void updateSpecialChallenge()
                                         // The two moving circles stay apart. The later circles are concentric.
                                     }
                                     if(0.0<=xP && xP<=384.0 && 0.0<=yP && yP<=448.0)
-                                        createProjectileSpread(4,0,255,255,255,0,255,xP,yP,1,0.0,1.5,0.0,0,0,1,41);
+                                        createProjectileSpread(4,0,255,255,255,0,255,xP,yP,1,0.0,1.5,0.0,0,0,1);
                                     if(0.0<=otherX && otherX<=384.0 && 0.0<=otherY && otherY<=448.0)
-                                        createProjectileSpread(4,0,255,255,255,0,255,otherX,otherY,1,0.0,1.5,0.0,0,0,1,41);
+                                        createProjectileSpread(4,0,255,255,255,0,255,otherX,otherY,1,0.0,1.5,0.0,0,0,1);
                                 }
                             }
                         }
@@ -1475,7 +1475,7 @@ void updateSpecialChallenge()
                     int n;
                     double angle=nextSequenceValue(6283.0)*0.001;
                     for(int i=0;i<=59;i++) {
-                        n=allocateProjectile(2,1,0,0,0,0,255,1,41);
+                        n=allocateProjectile(2,1,0,0,0,0,255,1);
                         if(n!=-1) {
                             bullets[n].x=enemies[boss].x;
                             bullets[n].y=enemies[boss].y;
@@ -1518,10 +1518,10 @@ void updateSpecialChallenge()
                         createEffect(10,GetColor(0,0,255),376.0,440.0);
                     }
                     else if(sceneFrame%300==140) {
-                        createProjectileSpread(2,0,0,0,255,2,255,8.0,8.0,1,0.0,2.0,0.0,0,0,1,41);
-                        createProjectileSpread(2,0,0,0,255,2,255,8.0,440.0,1,0.0,2.0,0.0,0,0,1,41);
-                        createProjectileSpread(2,0,0,0,255,2,255,376.0,8.0,1,0.0,2.0,0.0,0,0,1,41);
-                        createProjectileSpread(2,0,0,0,255,2,255,376.0,440.0,1,0.0,2.0,0.0,0,0,1,41);
+                        createProjectileSpread(2,0,0,0,255,2,255,8.0,8.0,1,0.0,2.0,0.0,0,0,1);
+                        createProjectileSpread(2,0,0,0,255,2,255,8.0,440.0,1,0.0,2.0,0.0,0,0,1);
+                        createProjectileSpread(2,0,0,0,255,2,255,376.0,8.0,1,0.0,2.0,0.0,0,0,1);
+                        createProjectileSpread(2,0,0,0,255,2,255,376.0,440.0,1,0.0,2.0,0.0,0,0,1);
                     }
                 }
             }
@@ -1535,7 +1535,7 @@ void updateSpecialChallenge()
                     scratchValues[0]=192.0;
                     scratchValues[1]=0.05;
                     scratchValues[2]=0.0;
-                    int n=allocateProjectile(18,0,0,0,255,2,255,1,41);
+                    int n=allocateProjectile(18,0,0,0,255,2,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;
@@ -1567,7 +1567,7 @@ void updateSpecialChallenge()
                 }
                 else if(sceneFrame==1660) createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==1700) {
-                    int n=allocateProjectile(18,0,255,0,0,2,255,1,41);
+                    int n=allocateProjectile(18,0,255,0,0,2,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;
@@ -1592,7 +1592,7 @@ void updateSpecialChallenge()
                 }
                 else if(sceneFrame==2960) createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==3000) {
-                    int n=allocateProjectile(18,0,0,255,0,2,255,1,41);
+                    int n=allocateProjectile(18,0,0,255,0,2,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;
@@ -1641,7 +1641,7 @@ void updateSpecialChallenge()
                 else if(sceneFrame==100) createEffect(12,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==140) {
                     createEffect(14,GetColor(255,255,255),enemies[boss].x,enemies[boss].y);
-                    int n=allocateProjectile(18,0,255,255,255,0,255,1,41);
+                    int n=allocateProjectile(18,0,255,255,255,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=enemies[boss].x;
                         bullets[n].y=enemies[boss].y;
@@ -1651,11 +1651,11 @@ void updateSpecialChallenge()
                         bullets[n].clearProtection=1;
                     }
                     for(int i=0;i<=11;i++) {
-                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x,enemies[boss].y,1,0.0,i*0.5+3.5,0.0,0,0,1,41);
-                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x+35.0,enemies[boss].y+8.0,1,0.0,i*0.5+3.5,0.0,0,0,1,41);
-                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x-35.0,enemies[boss].y+8.0,1,0.0,i*0.5+3.5,0.0,0,0,1,41);
-                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x+80.0,enemies[boss].y+20.0,1,0.0,i*0.5+3.5,0.0,0,0,1,41);
-                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x-80.0,enemies[boss].y+20.0,1,0.0,i*0.5+3.5,0.0,0,0,1,41);
+                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x,enemies[boss].y,1,0.0,i*0.5+3.5,0.0,0,0,1);
+                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x+35.0,enemies[boss].y+8.0,1,0.0,i*0.5+3.5,0.0,0,0,1);
+                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x-35.0,enemies[boss].y+8.0,1,0.0,i*0.5+3.5,0.0,0,0,1);
+                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x+80.0,enemies[boss].y+20.0,1,0.0,i*0.5+3.5,0.0,0,0,1);
+                        createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x-80.0,enemies[boss].y+20.0,1,0.0,i*0.5+3.5,0.0,0,0,1);
                     }
                     enemies[boss].update=0;
                     enemies[boss].x=999999.0;
@@ -1674,7 +1674,7 @@ void updateSpecialChallenge()
                 else if(sceneFrame==100) createEffect(10,GetColor(255,255,255),192.0,140.0);
                 else if(sceneFrame==140) {
                     createEffect(14,GetColor(255,255,255),192.0,140.0);
-                    int n=allocateProjectile(30,0,255,255,255,0,255,1,41);
+                    int n=allocateProjectile(30,0,255,255,255,0,255,1);
                     if(n!=-1) {
                         bullets[n].x=192.0;
                         bullets[n].y=140.0;
@@ -1715,7 +1715,7 @@ void updateSpecialChallenge()
                         int n;
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<30;i++) {
-                            n=allocateProjectile(37,3,0,0,0,1,255,0,41);
+                            n=allocateProjectile(37,3,0,0,0,1,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+i*(3.1415926535898*2/30);
                                 bullets[n].update=226;
@@ -1731,7 +1731,7 @@ void updateSpecialChallenge()
                         }
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<30;i++) {
-                            n=allocateProjectile(37,2,0,0,0,1,255,0,41);
+                            n=allocateProjectile(37,2,0,0,0,1,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+i*(3.1415926535898*2/30);
                                 bullets[n].update=226;
@@ -1781,7 +1781,7 @@ void updateSpecialChallenge()
                         int n;
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<scratchCounters[0];i++) {
-                            n=allocateProjectile(37,3,0,0,0,1,255,0,41);
+                            n=allocateProjectile(37,3,0,0,0,1,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+3.1415926535898*2/scratchCounters[0]*i;
                                 bullets[n].update=226;
@@ -1802,7 +1802,7 @@ void updateSpecialChallenge()
                         int n;
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<scratchCounters[1];i++) {
-                            n=allocateProjectile(37,2,0,0,0,1,255,0,41);
+                            n=allocateProjectile(37,2,0,0,0,1,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+3.1415926535898*2/scratchCounters[1]*i;
                                 bullets[n].update=226;

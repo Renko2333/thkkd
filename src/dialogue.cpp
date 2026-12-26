@@ -3777,7 +3777,7 @@ void drawDialogue()
                     if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
-                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
+                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].counter[0]=1;
@@ -3791,7 +3791,7 @@ void drawDialogue()
                             bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
-                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
+                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].counter[0]=2;
@@ -4162,7 +4162,7 @@ void drawDialogue()
                     if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
-                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
+                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].counter[0]=2;
@@ -4176,7 +4176,7 @@ void drawDialogue()
                             bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
-                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
+                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].counter[0]=0;
@@ -4548,7 +4548,7 @@ void drawDialogue()
                     if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
-                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
+                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].counter[0]=0;
@@ -4562,7 +4562,7 @@ void drawDialogue()
                             bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
-                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
+                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].counter[0]=1;

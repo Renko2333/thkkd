@@ -111,7 +111,7 @@ void stageZeroMiddleEncounter()
             {
                 if(frame==86)
                 {
-                    bulletIndex=allocateProjectile(2,2,255,0,0,2,255,0,41);
+                    bulletIndex=allocateProjectile(2,2,255,0,0,2,255,0);
                     if(bulletIndex!=-1)
                     {
                         bullets[bulletIndex].update=13;
@@ -128,7 +128,7 @@ void stageZeroMiddleEncounter()
                 }
                 else
                 {
-                    bulletIndex=allocateProjectile(1,1,0,0,255,0,255,0,41);
+                    bulletIndex=allocateProjectile(1,1,0,0,255,0,255,0);
                     if(bulletIndex!=-1)
                     {
                         bullets[bulletIndex].x=enemies[boss].x;
@@ -147,7 +147,7 @@ void stageZeroMiddleEncounter()
                 {
                     for(int i=0;i<=20;i++)
                     {
-                        bulletIndex=allocateProjectile(0,3,255,0,255,0,255,1,41);
+                        bulletIndex=allocateProjectile(0,3,255,0,255,0,255,1);
                         if(bulletIndex!=-1)
                         {
                             bullets[bulletIndex].x=enemies[boss].x;
@@ -163,7 +163,7 @@ void stageZeroMiddleEncounter()
             {
                 if(sceneFrame%17==0)
                 {
-                    bulletIndex=allocateProjectile(0,3,255,0,255,0,255,0,41);
+                    bulletIndex=allocateProjectile(0,3,255,0,255,0,255,0);
                     if(bulletIndex!=-1)
                     {
                         bullets[bulletIndex].x=192.0;

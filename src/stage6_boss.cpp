@@ -168,7 +168,7 @@ void updateSpecialStageScript()
                 {
                     int leftShotIndex, rightShotIndex, slot;
                     double rotationAngle = nextSequenceValue(6283.0)*0.001;
-                    int leftController = allocateProjectile(18,1,0,0,255,2,255,1,41);
+                    int leftController = allocateProjectile(18,1,0,0,255,2,255,1);
                     if (leftController != -1)
                     {
                         bullets[leftController].x = enemies[boss].x;
@@ -181,7 +181,7 @@ void updateSpecialStageScript()
                         bullets[leftController].value[9] = 528.0;
                         bullets[leftController].clearProtection = 1;
                     }
-                    int rightController = allocateProjectile(18,1,0,0,255,2,255,1,41);
+                    int rightController = allocateProjectile(18,1,0,0,255,2,255,1);
                     if (rightController != -1)
                     {
                         bullets[rightController].x = enemies[boss].x;
@@ -196,7 +196,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=0; i<=7; i++)
                     {
-                        leftShotIndex = allocateProjectile(1,2,0,0,255,0,255,1,41);
+                        leftShotIndex = allocateProjectile(1,2,0,0,255,0,255,1);
                         if (leftShotIndex != -1)
                         {
                             bullets[leftShotIndex].counter[0] = leftController;
@@ -209,7 +209,7 @@ void updateSpecialStageScript()
                             bullets[leftShotIndex].update = 118;
                             bullets[leftShotIndex].clearProtection = 1;
                         }
-                        rightShotIndex = allocateProjectile(1,2,0,0,255,0,255,1,41);
+                        rightShotIndex = allocateProjectile(1,2,0,0,255,0,255,1);
                         if (rightShotIndex != -1)
                         {
                             bullets[rightShotIndex].counter[0] = rightController;
@@ -226,7 +226,7 @@ void updateSpecialStageScript()
                         {
                             for (int j=1; j<10; j++)
                             {
-                                slot = allocateProjectile(0,3,0,0,255,0,255,1,41);
+                                slot = allocateProjectile(0,3,0,0,255,0,255,1);
                                 if (slot != -1)
                                 {
                                     bullets[slot].counter[0] = leftShotIndex;
@@ -338,7 +338,7 @@ void updateSpecialStageScript()
                                 cx = cos(scratchValues[i%2])*220.0+192.0+cos(rad)*radius;
                                 cy = sin(scratchValues[i%2])*220.0+224.0+sin(rad)*radius;
                             } while (cx < 0.0 || 384.0 < cx || cy < 0.0 || 448.0 < cy);
-                            projectileIndex = allocateProjectile(4,0,scratchCounters[2],scratchCounters[3],scratchCounters[4],0,255,1,41);
+                            projectileIndex = allocateProjectile(4,0,scratchCounters[2],scratchCounters[3],scratchCounters[4],0,255,1);
                             if (projectileIndex != -1)
                             {
                                 bullets[projectileIndex].x = cx;
@@ -357,7 +357,7 @@ void updateSpecialStageScript()
                     }
                     else if (scratchCounters[0] == 60)
                     {
-                        int slot = allocateProjectile(18,0,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,0,41);
+                        int slot = allocateProjectile(18,0,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].x = enemies[boss].x;
@@ -404,7 +404,7 @@ void updateSpecialStageScript()
                     int slot;
                     for (int i=0; i<=5; i++)
                     {
-                        slot = allocateProjectile(1,3,0,127,255,2,255,1,41);
+                        slot = allocateProjectile(1,3,0,127,255,2,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = i;
@@ -421,7 +421,7 @@ void updateSpecialStageScript()
                     {
                         for (int j=1; j<=4; j++)
                         {
-                            slot = allocateProjectile(9,2,0,127,255,2,255,1,41);
+                            slot = allocateProjectile(9,2,0,127,255,2,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].counter[0] = i;
@@ -434,7 +434,7 @@ void updateSpecialStageScript()
                             }
                         }
                     }
-                    slot = allocateProjectile(9,3,64,255,64,2,255,1,41);
+                    slot = allocateProjectile(9,3,64,255,64,2,255,1);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = nextSequenceValue(6283.0)*0.001;
@@ -457,7 +457,7 @@ void updateSpecialStageScript()
                         if (scratchCounters[6]%4 == 0)
                         {
                             int i = (scratchCounters[6]-320)/40;
-                            int slot = allocateProjectile(9,0,255,0,0,2,255,0,41);
+                            int slot = allocateProjectile(9,0,255,0,0,2,255,0);
                             if (slot != -1)
                             {
                                 bullets[slot].x = bullets[scratchCounters[i]].x;
@@ -477,7 +477,7 @@ void updateSpecialStageScript()
                         approachValue(&scratchValues[3],0.05,40.0);
                         if (scratchCounters[6]%40 < 20 && scratchCounters[6]%3 == 0)
                         {
-                            int slot = allocateProjectile(9,1,200,0,250,2,255,0,41);
+                            int slot = allocateProjectile(9,1,200,0,250,2,255,0);
                             if (slot != -1)
                             {
                                 bullets[slot].x = bullets[scratchCounters[0]].x;
@@ -495,7 +495,7 @@ void updateSpecialStageScript()
                         approachValue(&scratchValues[3],0.0,30.0);
                         if (scratchCounters[6]%40 < 20 && scratchCounters[6]%3 == 0)
                         {
-                            int slot = allocateProjectile(9,1,200,0,250,2,255,0,41);
+                            int slot = allocateProjectile(9,1,200,0,250,2,255,0);
                             if (slot != -1)
                             {
                                 bullets[slot].x = bullets[scratchCounters[0]].x;
@@ -561,7 +561,7 @@ void updateSpecialStageScript()
                         double radius = nextSequenceValue(600.0)*0.1;
                         int color = nextSequenceValue(97);
                         scratchCounters[1] = nextSequenceValue(80)+120;
-                        createProjectileSpread(0,0,color+157,color+97,color+97,0,255,cos(phaseOffset)*radius+scratchValues[0],sin(phaseOffset)*radius+scratchValues[1],1,0.0,2.0,theta,1,2,1,41);
+                        createProjectileSpread(0,0,color+157,color+97,color+97,0,255,cos(phaseOffset)*radius+scratchValues[0],sin(phaseOffset)*radius+scratchValues[1],1,0.0,2.0,theta,1,2,1);
                     }
                     else if (sceneFrame%4 == 2)
                     {
@@ -570,7 +570,7 @@ void updateSpecialStageScript()
                         double radius = nextSequenceValue(600.0)*0.1;
                         int color = nextSequenceValue(97);
                         scratchCounters[1] = nextSequenceValue(80)+120;
-                        createProjectileSpread(0,0,color+97,color+97,color+157,0,255,192.0-scratchValues[0]+192.0+cos(phaseOffset)*radius,224.0-scratchValues[1]+224.0+sin(phaseOffset)*radius,1,0.0,2.0,theta,1,2,1,41);
+                        createProjectileSpread(0,0,color+97,color+97,color+157,0,255,192.0-scratchValues[0]+192.0+cos(phaseOffset)*radius,224.0-scratchValues[1]+224.0+sin(phaseOffset)*radius,1,0.0,2.0,theta,1,2,1);
                     }
                     if (sceneFrame%300 == 269)
                     {
@@ -609,7 +609,7 @@ void updateSpecialStageScript()
                 {
                     int leftShotIndex, rightShotIndex, slot;
                     double rotationAngle = nextSequenceValue(6283.0)*0.001;
-                    int leftController = allocateProjectile(18,1,0,255,255,2,255,1,41);
+                    int leftController = allocateProjectile(18,1,0,255,255,2,255,1);
                     if (leftController != -1)
                     {
                         bullets[leftController].x = enemies[boss].x;
@@ -624,7 +624,7 @@ void updateSpecialStageScript()
                         bullets[leftController].value[9] = 528.0;
                         bullets[leftController].clearProtection = 1;
                     }
-                    int rightController = allocateProjectile(18,1,0,255,255,2,255,1,41);
+                    int rightController = allocateProjectile(18,1,0,255,255,2,255,1);
                     if (rightController != -1)
                     {
                         bullets[rightController].x = enemies[boss].x;
@@ -641,7 +641,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=0; i<=7; i++)
                     {
-                        leftShotIndex = allocateProjectile(1,2,0,255,255,0,255,1,41);
+                        leftShotIndex = allocateProjectile(1,2,0,255,255,0,255,1);
                         if (leftShotIndex != -1)
                         {
                             bullets[leftShotIndex].counter[0] = leftController;
@@ -654,7 +654,7 @@ void updateSpecialStageScript()
                             bullets[leftShotIndex].update = 118;
                             bullets[leftShotIndex].clearProtection = 1;
                         }
-                        rightShotIndex = allocateProjectile(1,2,0,255,255,0,255,1,41);
+                        rightShotIndex = allocateProjectile(1,2,0,255,255,0,255,1);
                         if (rightShotIndex != -1)
                         {
                             bullets[rightShotIndex].counter[0] = rightController;
@@ -671,7 +671,7 @@ void updateSpecialStageScript()
                         {
                             for (int j=1; j<8; j++)
                             {
-                                slot = allocateProjectile(0,3,0,255,255,0,255,1,41);
+                                slot = allocateProjectile(0,3,0,255,255,0,255,1);
                                 if (slot != -1)
                                 {
                                     bullets[slot].counter[0] = leftShotIndex;
@@ -747,7 +747,7 @@ void updateSpecialStageScript()
                         double angle = nextSequenceValue(6283.0)*0.001;
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,2,255,0,0,0,255,0,41);
+                            bulletIndex = allocateProjectile(1,2,255,0,0,0,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].update = 134;
@@ -774,7 +774,7 @@ void updateSpecialStageScript()
                         double angle = nextSequenceValue(6283.0)*0.001;
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,2,255,0,0,0,255,0,41);
+                            bulletIndex = allocateProjectile(1,2,255,0,0,0,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].update = 134;
@@ -801,7 +801,7 @@ void updateSpecialStageScript()
                         double angle = nextSequenceValue(6283.0)*0.001;
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,3,255,0,0,0,255,0,41);
+                            bulletIndex = allocateProjectile(1,3,255,0,0,0,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].update = 134;
@@ -828,7 +828,7 @@ void updateSpecialStageScript()
                         double angle = nextSequenceValue(6283.0)*0.001;
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,3,255,0,0,0,255,0,41);
+                            bulletIndex = allocateProjectile(1,3,255,0,0,0,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].update = 134;
@@ -856,7 +856,7 @@ void updateSpecialStageScript()
                         double angle = atan2(player.y-enemies[boss].y,player.x-enemies[boss].y)-3.1415926535898;
                         for (int i=0; i<=47; i++)
                         {
-                            bulletIndex = allocateProjectile(2,1,255,0,255,2,255,0,41);
+                            bulletIndex = allocateProjectile(2,1,255,0,255,2,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].update = 134;
@@ -904,7 +904,7 @@ void updateSpecialStageScript()
                 {
                     if (sceneFrame%2 == 0)
                     {
-                        int slot = allocateProjectile(12,1,0,0,255,0,255,1,41);
+                        int slot = allocateProjectile(12,1,0,0,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].update = 135;
@@ -968,7 +968,7 @@ void updateSpecialStageScript()
                     }
                     else if (scratchCounters[0] >= 60 && scratchCounters[0] <= 79)
                     {
-                        int slot = allocateProjectile(1,0,255,127,0,0,255,0,41);
+                        int slot = allocateProjectile(1,0,255,127,0,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].update = 134;
@@ -992,7 +992,7 @@ void updateSpecialStageScript()
                     }
                     else if (scratchCounters[0] >= 195 && scratchCounters[0] <= 214)
                     {
-                        int slot = allocateProjectile(1,0,0,255,127,0,255,0,41);
+                        int slot = allocateProjectile(1,0,0,255,127,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].update = 134;
@@ -1036,7 +1036,7 @@ void updateSpecialStageScript()
                 {
                     int leftShotIndex, rightShotIndex, slot;
                     double rotationAngle = nextSequenceValue(6283.0)*0.001;
-                    int leftController = allocateProjectile(scratchCounters[0]==1 ? 18 : 26,1,0,255,0,2,255,1,41);
+                    int leftController = allocateProjectile(scratchCounters[0]==1 ? 18 : 26,1,0,255,0,2,255,1);
                     if (leftController != -1)
                     {
                         bullets[leftController].x = enemies[boss].x;
@@ -1049,7 +1049,7 @@ void updateSpecialStageScript()
                         bullets[leftController].value[9] = 568.0;
                         bullets[leftController].clearProtection = 1;
                     }
-                    int rightController = allocateProjectile(scratchCounters[0]==1 ? 26 : 18,1,0,255,0,2,255,1,41);
+                    int rightController = allocateProjectile(scratchCounters[0]==1 ? 26 : 18,1,0,255,0,2,255,1);
                     if (rightController != -1)
                     {
                         bullets[rightController].x = enemies[boss].x;
@@ -1064,7 +1064,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=0; i<=7; i++)
                     {
-                        leftShotIndex = allocateProjectile(1,2,0,255,0,0,255,1,41);
+                        leftShotIndex = allocateProjectile(1,2,0,255,0,0,255,1);
                         if (leftShotIndex != -1)
                         {
                             bullets[leftShotIndex].counter[0] = leftController;
@@ -1077,7 +1077,7 @@ void updateSpecialStageScript()
                             bullets[leftShotIndex].update = 118;
                             bullets[leftShotIndex].clearProtection = 1;
                         }
-                        rightShotIndex = allocateProjectile(1,2,0,255,0,0,255,1,41);
+                        rightShotIndex = allocateProjectile(1,2,0,255,0,0,255,1);
                         if (rightShotIndex != -1)
                         {
                             bullets[rightShotIndex].counter[0] = rightController;
@@ -1094,7 +1094,7 @@ void updateSpecialStageScript()
                         {
                             for (int j=1; j<9; j++)
                             {
-                                slot = allocateProjectile(0,3,0,255,0,0,255,1,41);
+                                slot = allocateProjectile(0,3,0,255,0,0,255,1);
                                 if (slot != -1)
                                 {
                                     bullets[slot].counter[0] = leftShotIndex;
@@ -1159,7 +1159,7 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 250)
                 {
-                    int slot = allocateProjectile(26,1,255,0,0,2,255,1,41);
+                    int slot = allocateProjectile(26,1,255,0,0,2,255,1);
                     if (slot != -1)
                     {
                         bullets[slot].x = enemies[boss].x;
@@ -1210,7 +1210,7 @@ void updateSpecialStageScript()
                     }
                     if (scratchCounters[0] == 0)
                     {
-                        int slot = allocateProjectile(26,1,0,0,255,2,255,1,41);
+                        int slot = allocateProjectile(26,1,0,0,255,2,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].value[0] = 3.1415926535898;
@@ -1253,7 +1253,7 @@ void updateSpecialStageScript()
                 {
                     if (scratchCounters[2]%10 == 0)
                     {
-                        int slot = allocateProjectile(18,1,255,255,0,0,255,1,41);
+                        int slot = allocateProjectile(18,1,255,255,0,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -1293,7 +1293,7 @@ void updateSpecialStageScript()
                             double radiusX = i*30+25;
                             double radiusY = i*18+15;
                             double startAngle = i*0.08*scratchCounters[3]+scratchValues[0];
-                            slot = allocateProjectile(9,0,0,255,255,2,255,1,41);
+                            slot = allocateProjectile(9,0,0,255,255,2,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].x = cos(scratchValues[1])*radiusX*cos(startAngle)-sin(scratchValues[1])*radiusY*sin(startAngle)+enemies[boss].x;
@@ -1360,7 +1360,7 @@ void updateSpecialStageScript()
                     int childIndex;
                     if (sceneFrame == 80)
                     {
-                        parent = allocateProjectile(18,1,255,255,0,2,255,0,41);
+                        parent = allocateProjectile(18,1,255,255,0,2,255,0);
                         if (parent != -1)
                         {
                             bullets[parent].x = scratchCounters[0]==1 ? 20 : 364;
@@ -1373,7 +1373,7 @@ void updateSpecialStageScript()
                         }
                         for (int i=0; i<=7; i++)
                         {
-                            bulletIndex = allocateProjectile(1,2,255,255,0,0,255,0,41);
+                            bulletIndex = allocateProjectile(1,2,255,255,0,0,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].counter[0] = parent;
@@ -1393,7 +1393,7 @@ void updateSpecialStageScript()
                         }
                         scratchCounters[0] *= -1;
                     }
-                    parent = allocateProjectile(18,1,255,255,0,2,255,0,41);
+                    parent = allocateProjectile(18,1,255,255,0,2,255,0);
                     if (parent != -1)
                     {
                         bullets[parent].x = scratchCounters[0]==1 ? 20 : 364;
@@ -1408,7 +1408,7 @@ void updateSpecialStageScript()
                     scratchCounters[4] = scratchCounters[2];
                     for (int i=0; i<=7; i++)
                     {
-                        bulletIndex = allocateProjectile(1,2,255,255,0,0,255,0,41);
+                        bulletIndex = allocateProjectile(1,2,255,255,0,0,255,0);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].counter[0] = parent;
@@ -1425,7 +1425,7 @@ void updateSpecialStageScript()
                         {
                             for (int j=1; j<9; j++)
                             {
-                                childIndex = allocateProjectile(0,3,255,255,0,0,255,0,41);
+                                childIndex = allocateProjectile(0,3,255,255,0,0,255,0);
                                 if (childIndex != -1)
                                 {
                                     bullets[childIndex].counter[0] = scratchCounters[3];
@@ -1442,7 +1442,7 @@ void updateSpecialStageScript()
                         {
                             for (int j=1; j<9; j++)
                             {
-                                childIndex = allocateProjectile(0,3,255,255,0,0,255,0,41);
+                                childIndex = allocateProjectile(0,3,255,255,0,0,255,0);
                                 if (childIndex != -1)
                                 {
                                     bullets[childIndex].counter[0] = scratchCounters[4];
@@ -1646,7 +1646,7 @@ void updateSpecialStageScript()
                     {
                         for (int j=0; j<=9; j++)
                         {
-                            slot = allocateProjectile(9,0,255-i*25,0,i*25,2,255,1,41);
+                            slot = allocateProjectile(9,0,255-i*25,0,i*25,2,255,1);
                             if (slot != -1)
                             {
                                 spherePoints[i*10+j].x = (float)(cos(j*(3.1415926535898*2.0/10.0))*sin(i*(3.1415926535898/10.0)));
@@ -1662,7 +1662,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=0; i<=1; i++)
                     {
-                        slot = allocateProjectile(1,0,255-i*255,0,i*255,2,255,1,41);
+                        slot = allocateProjectile(1,0,255-i*255,0,i*255,2,255,1);
                         if (slot != -1)
                         {
                             spherePoints[i].x = 0.0f;
@@ -1752,7 +1752,7 @@ void updateSpecialStageScript()
                     int slot;
                     for (int i=0; i<=4; i++)
                     {
-                        slot = allocateProjectile(2,1,255,0,0,2,255,1,41);
+                        slot = allocateProjectile(2,1,255,0,0,2,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].value[0] = (i*3.1415926535898*2.0)/5.0;
@@ -1766,7 +1766,7 @@ void updateSpecialStageScript()
                             scratchCounters[i] = slot;
                         }
                     }
-                    slot = allocateProjectile(18,1,255,240,0,0,255,1,41);
+                    slot = allocateProjectile(18,1,255,240,0,0,255,1);
                     if (slot != -1)
                     {
                         bullets[slot].x = 192.0;
@@ -1887,7 +1887,7 @@ void updateSpecialStageScript()
                 {
                     int leftShotIndex, rightShotIndex, slot;
                     double rotationAngle = nextSequenceValue(6283.0)*0.001;
-                    int leftController = allocateProjectile(18,1,255,0,0,2,255,1,41);
+                    int leftController = allocateProjectile(18,1,255,0,0,2,255,1);
                     if (leftController != -1)
                     {
                         bullets[leftController].x = enemies[boss].x;
@@ -1900,7 +1900,7 @@ void updateSpecialStageScript()
                         bullets[leftController].value[9] = 528.0;
                         bullets[leftController].clearProtection = 1;
                     }
-                    int rightController = allocateProjectile(18,1,255,0,0,2,255,1,41);
+                    int rightController = allocateProjectile(18,1,255,0,0,2,255,1);
                     if (rightController != -1)
                     {
                         bullets[rightController].x = enemies[boss].x;
@@ -1915,7 +1915,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=0; i<=15; i++)
                     {
-                        leftShotIndex = allocateProjectile(1,2,255,0,0,0,255,1,41);
+                        leftShotIndex = allocateProjectile(1,2,255,0,0,0,255,1);
                         if (leftShotIndex != -1)
                         {
                             bullets[leftShotIndex].counter[0] = leftController;
@@ -1928,7 +1928,7 @@ void updateSpecialStageScript()
                             bullets[leftShotIndex].update = 118;
                             bullets[leftShotIndex].clearProtection = 1;
                         }
-                        rightShotIndex = allocateProjectile(1,2,255,0,0,0,255,1,41);
+                        rightShotIndex = allocateProjectile(1,2,255,0,0,0,255,1);
                         if (rightShotIndex != -1)
                         {
                             bullets[rightShotIndex].counter[0] = rightController;
@@ -1945,7 +1945,7 @@ void updateSpecialStageScript()
                         {
                             for (int j=1; j<7; j++)
                             {
-                                slot = allocateProjectile(0,3,255,0,0,0,255,1,41);
+                                slot = allocateProjectile(0,3,255,0,0,0,255,1);
                                 if (slot != -1)
                                 {
                                     bullets[slot].counter[0] = leftShotIndex;
@@ -2036,8 +2036,8 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame >= 1200 && sceneFrame%6 == 0)
                     {
-                        createProjectileSpread(12,2,255,0,0,0,255,enemies[boss].x,enemies[boss].y-50.0,2,3.1415926535898,1.5,scratchValues[0],1,0,1,41);
-                        createProjectileSpread(12,2,255,0,0,0,255,enemies[boss].x,enemies[boss].y-50.0,2,3.1415926535898,1.7,-scratchValues[0]*1.3,1,0,1,41);
+                        createProjectileSpread(12,2,255,0,0,0,255,enemies[boss].x,enemies[boss].y-50.0,2,3.1415926535898,1.5,scratchValues[0],1,0,1);
+                        createProjectileSpread(12,2,255,0,0,0,255,enemies[boss].x,enemies[boss].y-50.0,2,3.1415926535898,1.7,-scratchValues[0]*1.3,1,0,1);
                         scratchValues[0] += 0.18;
                     }
                     if (sceneFrame%240 == 40)
@@ -2049,7 +2049,7 @@ void updateSpecialStageScript()
                         int above = nextSequenceValue(24);
                         for (int i=0; i<=24; i++)
                         {
-                            slot = allocateProjectile(21,1,0,0,255,0,255,1,41);
+                            slot = allocateProjectile(21,1,0,0,255,0,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].x = 0.0-spreadOffset+i*16;
@@ -2064,7 +2064,7 @@ void updateSpecialStageScript()
                             {
                                 for (int j=1; j<=2; j++)
                                 {
-                                    slot = allocateProjectile(21,1,0,0,255,0,255,1,41);
+                                    slot = allocateProjectile(21,1,0,0,255,0,255,1);
                                     if (slot != -1)
                                     {
                                         bullets[slot].x = 0.0-spreadOffset+i*16;
@@ -2081,7 +2081,7 @@ void updateSpecialStageScript()
                             {
                                 for (int j=1; j<=2; j++)
                                 {
-                                    slot = allocateProjectile(21,1,0,0,255,0,255,1,41);
+                                    slot = allocateProjectile(21,1,0,0,255,0,255,1);
                                     if (slot != -1)
                                     {
                                         bullets[slot].x = 0.0-spreadOffset+i*16;
@@ -2105,7 +2105,7 @@ void updateSpecialStageScript()
                         int above = nextSequenceValue(24);
                         for (int i=0; i<=24; i++)
                         {
-                            slot = allocateProjectile(21,1,0,255,0,0,255,1,41);
+                            slot = allocateProjectile(21,1,0,255,0,0,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].x = 384.0+spreadOffset-i*16;
@@ -2120,7 +2120,7 @@ void updateSpecialStageScript()
                             {
                                 for (int j=1; j<=2; j++)
                                 {
-                                    slot = allocateProjectile(21,1,0,255,0,0,255,1,41);
+                                    slot = allocateProjectile(21,1,0,255,0,0,255,1);
                                     if (slot != -1)
                                     {
                                         bullets[slot].x = 384.0+spreadOffset-i*16;
@@ -2137,7 +2137,7 @@ void updateSpecialStageScript()
                             {
                                 for (int j=1; j<=2; j++)
                                 {
-                                    slot = allocateProjectile(21,1,0,255,0,0,255,1,41);
+                                    slot = allocateProjectile(21,1,0,255,0,0,255,1);
                                     if (slot != -1)
                                     {
                                         bullets[slot].x = 384.0+spreadOffset-i*16;
@@ -2254,8 +2254,8 @@ void updateSpecialStageScript()
                         {
                             for (int i=0; i<=1; i++)
                             {
-                                createProjectileSpread(12,2,0,0,255,0,255,enemies[boss].x,enemies[boss].y+20.0,9,3.1415926535898*2.0/9.0,i*0.4+1.2,3.1415926535898,0,0,1,41);
-                                createProjectileSpread(12,2,0,0,255,0,255,enemies[boss].x,enemies[boss].y+20.0,9,3.1415926535898*2.0/9.0,i*0.4+2.4,0.0,0,0,1,41);
+                                createProjectileSpread(12,2,0,0,255,0,255,enemies[boss].x,enemies[boss].y+20.0,9,3.1415926535898*2.0/9.0,i*0.4+1.2,3.1415926535898,0,0,1);
+                                createProjectileSpread(12,2,0,0,255,0,255,enemies[boss].x,enemies[boss].y+20.0,9,3.1415926535898*2.0/9.0,i*0.4+2.4,0.0,0,0,1);
                             }
                         }
                         bullets[1000].value[9] += 0.8;
@@ -2363,7 +2363,7 @@ void updateSpecialStageScript()
                     scratchValues[2] = 3.9415926535898;
                     scratchValues[3] = 296.0;
                     scratchCounters[0] = -1;
-                    int slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                    int slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 72.8;
@@ -2374,7 +2374,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 72.8;
@@ -2385,7 +2385,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 80.60000000000001;
@@ -2396,7 +2396,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 80.60000000000001;
@@ -2407,7 +2407,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 91.0;
@@ -2418,7 +2418,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 91.0;
@@ -2431,7 +2431,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=1; i<=4; i++)
                     {
-                        slot = allocateProjectile(11,1,0,0,255,0,255,0,41);
+                        slot = allocateProjectile(11,1,0,0,255,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].value[0] = i*26;
@@ -2448,7 +2448,7 @@ void updateSpecialStageScript()
                     createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
                 else if (sceneFrame == 270)
                 {
-                    int slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                    int slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 72.8;
@@ -2459,7 +2459,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 72.8;
@@ -2470,7 +2470,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 80.60000000000001;
@@ -2481,7 +2481,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 80.60000000000001;
@@ -2492,7 +2492,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 91.0;
@@ -2503,7 +2503,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 91.0;
@@ -2516,7 +2516,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=1; i<=4; i++)
                     {
-                        slot = allocateProjectile(11,1,0,255,0,0,255,0,41);
+                        slot = allocateProjectile(11,1,0,255,0,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].value[0] = i*26;
@@ -2533,7 +2533,7 @@ void updateSpecialStageScript()
                     createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                 else if (sceneFrame == 320)
                 {
-                    int slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                    int slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 72.8;
@@ -2544,7 +2544,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 72.8;
@@ -2555,7 +2555,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 80.60000000000001;
@@ -2566,7 +2566,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 80.60000000000001;
@@ -2577,7 +2577,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 91.0;
@@ -2588,7 +2588,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 156;
                         bullets[slot].clearProtection = 1;
                     }
-                    slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                    slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
                         bullets[slot].value[0] = 91.0;
@@ -2601,7 +2601,7 @@ void updateSpecialStageScript()
                     }
                     for (int i=1; i<=4; i++)
                     {
-                        slot = allocateProjectile(11,1,255,0,0,0,255,0,41);
+                        slot = allocateProjectile(11,1,255,0,0,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].value[0] = i*26;
@@ -2633,7 +2633,7 @@ void updateSpecialStageScript()
                         int slot;
                         if (scratchCounters[0] <=3)
                         {
-                            slot = allocateProjectile(0,3,0,0,128,0,255,1,41);
+                            slot = allocateProjectile(0,3,0,0,128,0,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].x = cx;
@@ -2644,7 +2644,7 @@ void updateSpecialStageScript()
                         }
                         else if (scratchCounters[0] >= 4 && scratchCounters[0] <= 7)
                         {
-                            slot = allocateProjectile(0,3,0,128,0,0,255,1,41);
+                            slot = allocateProjectile(0,3,0,128,0,0,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].x = cx;
@@ -2657,7 +2657,7 @@ void updateSpecialStageScript()
                         {
                             if (scratchCounters[0] == 11)
                                 scratchCounters[0] = -1;
-                            slot = allocateProjectile(0,3,128,0,0,0,255,1,41);
+                            slot = allocateProjectile(0,3,128,0,0,0,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].x = cx;
@@ -2702,7 +2702,7 @@ void updateSpecialStageScript()
                 if (sceneFrame%150 == 80)
                 {
                     int bulletIndex;
-                    int parent = allocateProjectile(26,1,255,0,255,2,255,0,41);
+                    int parent = allocateProjectile(26,1,255,0,255,2,255,0);
                     if (parent != -1)
                     {
                         bullets[parent].x = scratchCounters[0]*90+192;
@@ -2718,7 +2718,7 @@ void updateSpecialStageScript()
                     {
                         for (int j=0; j<=2; j++)
                         {
-                            bulletIndex = allocateProjectile(1,2,255,0,255,0,255,0,41);
+                            bulletIndex = allocateProjectile(1,2,255,0,255,0,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].counter[0] = parent;
@@ -3022,7 +3022,7 @@ void updateSpecialStageScript()
                     int slot;
                     for (int i=0; i<=11; i++)
                     {
-                        slot = allocateProjectile(0,0,200,0,240,0,255,1,41);
+                        slot = allocateProjectile(0,0,200,0,240,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].value[0] = i*(3.1415926535898/6.0)+scratchValues[0];
@@ -3084,7 +3084,7 @@ void updateSpecialStageScript()
                     scratchCounters[2]++;
                     if (scratchCounters[2]%8 <=5 && scratchCounters[3] == 0)
                     {
-                        int slot = allocateProjectile(2,1,0,0,255,2,255,1,41);
+                        int slot = allocateProjectile(2,1,0,0,255,2,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].moveX = cos(scratchValues[0])*3.2;
@@ -3117,7 +3117,7 @@ void updateSpecialStageScript()
                         int slot;
                         for (int i=0; i<=2; i++)
                         {
-                            slot = allocateProjectile(3,2,255,127,255,0,255,1,41);
+                            slot = allocateProjectile(3,2,255,127,255,0,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].value[0] = atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+0.65+i*0.15;
@@ -3164,9 +3164,9 @@ void updateSpecialStageScript()
                         for (int i=0; i<=23; i++)
                         {
                             if (i%2 == 0)
-                                createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.24,bubbles[i].value[0],1,0,1,41);
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.46,bubbles[i].value[0],1,0,1,41);
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.68,bubbles[i].value[0],1,0,1,41);
+                                createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.24,bubbles[i].value[0],1,0,1);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.46,bubbles[i].value[0],1,0,1);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.68,bubbles[i].value[0],1,0,1);
                         }
                     }
                     else if (frame == 120)
@@ -3210,7 +3210,7 @@ void updateSpecialStageScript()
                     else if (frame == 550)
                     {
                         for (int i=0; i<=23; i++)
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.29,bubbles[i].value[0],1,0,1,41);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.29,bubbles[i].value[0],1,0,1);
                     }
                     else if (frame == 650)
                     {
@@ -3234,7 +3234,7 @@ void updateSpecialStageScript()
                             bubbles[i*4+3].value[5] = 100.0;
                         }
                         for (int i=0; i<=23; i++)
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.38,bubbles[i].value[0],1,0,1,41);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.38,bubbles[i].value[0],1,0,1);
                     }
                     else if (frame == 900)
                     {
@@ -3258,9 +3258,9 @@ void updateSpecialStageScript()
                         for (int i=0; i<=23; i++)
                         {
                             if (i%2 == 1)
-                                createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.24,bubbles[i].value[0],1,0,1,41);
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.46,bubbles[i].value[0],1,0,1,41);
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.68,bubbles[i].value[0],1,0,1,41);
+                                createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.24,bubbles[i].value[0],1,0,1);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.46,bubbles[i].value[0],1,0,1);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.68,bubbles[i].value[0],1,0,1);
                         }
                     }
                     else if (frame == 1020)
@@ -3304,7 +3304,7 @@ void updateSpecialStageScript()
                     else if (frame == 1450)
                     {
                         for (int i=0; i<=23; i++)
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.29,bubbles[i].value[0],1,0,1,41);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.29,bubbles[i].value[0],1,0,1);
                     }
                     else if (frame == 1550)
                     {
@@ -3328,7 +3328,7 @@ void updateSpecialStageScript()
                             bubbles[i*4+2].value[5] = 100.0;
                         }
                         for (int i=0; i<=23; i++)
-                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.38,bubbles[i].value[0],1,0,1,41);
+                            createProjectileSpread(10,0,(int)(bubbles[i].red*254.0),(int)(bubbles[i].green*254.0),(int)(bubbles[i].blue*254.0),0,255,enemies[boss].x,enemies[boss].y,1,0.0,0.38,bubbles[i].value[0],1,0,1);
                     }
                 }
             }
@@ -3355,7 +3355,7 @@ void updateSpecialStageScript()
                 if (sceneFrame == 80)
                 {
                     int leftShotIndex, rightShotIndex;
-                    int leftController = allocateProjectile(26,1,64,64,64,0,255,1,41);
+                    int leftController = allocateProjectile(26,1,64,64,64,0,255,1);
                     if (leftController != -1)
                     {
                         bullets[leftController].x = 50.0;
@@ -3367,7 +3367,7 @@ void updateSpecialStageScript()
                         bullets[leftController].value[2] = 0.0;
                         bullets[leftController].clearProtection = 1;
                     }
-                    int rightController = allocateProjectile(26,1,64,64,64,0,255,1,41);
+                    int rightController = allocateProjectile(26,1,64,64,64,0,255,1);
                     if (rightController != -1)
                     {
                         bullets[rightController].x = 334.0;
@@ -3385,7 +3385,7 @@ void updateSpecialStageScript()
                     scratchValues[1] = 0.94;
                     for (int i=0; i<=7; i++)
                     {
-                        leftShotIndex = allocateProjectile(33,2,0,0,0,0,255,1,41);
+                        leftShotIndex = allocateProjectile(33,2,0,0,0,0,255,1);
                         if (leftShotIndex != -1)
                         {
                             bullets[leftShotIndex].counter[0] = leftController;
@@ -3398,7 +3398,7 @@ void updateSpecialStageScript()
                             bullets[leftShotIndex].update = 118;
                             bullets[leftShotIndex].clearProtection = 1;
                         }
-                        rightShotIndex = allocateProjectile(33,2,0,0,0,0,255,1,41);
+                        rightShotIndex = allocateProjectile(33,2,0,0,0,0,255,1);
                         if (rightShotIndex != -1)
                         {
                             bullets[rightShotIndex].counter[0] = rightController;
@@ -3413,7 +3413,7 @@ void updateSpecialStageScript()
                         }
                         if (i == 0)
                         {
-                            leftShotIndex = allocateProjectile(20,2,0,0,0,0,255,1,41);
+                            leftShotIndex = allocateProjectile(20,2,0,0,0,0,255,1);
                             if (leftShotIndex != -1)
                             {
                                 bullets[leftShotIndex].counter[0] = leftController;
@@ -3426,7 +3426,7 @@ void updateSpecialStageScript()
                                 bullets[leftShotIndex].update = 118;
                                 bullets[leftShotIndex].clearProtection = 1;
                             }
-                            rightShotIndex = allocateProjectile(20,2,0,0,0,0,255,1,41);
+                            rightShotIndex = allocateProjectile(20,2,0,0,0,0,255,1);
                             if (rightShotIndex != -1)
                             {
                                 bullets[rightShotIndex].counter[0] = rightController;
@@ -3445,11 +3445,11 @@ void updateSpecialStageScript()
                 if (abs(bullets[scratchCounters[1]].x-bullets[scratchCounters[0]].x) <= 187.0)
                 {
                     if (sceneFrame%5 == 0)
-                        createProjectileSpread(0,2,nextSequenceValue(255),nextSequenceValue(255),nextSequenceValue(255),0,255,(bullets[scratchCounters[0]].x+bullets[scratchCounters[1]].x)/2.0,bullets[scratchCounters[0]].y-8.0+nextSequenceValue(160.0)*0.1,2,3.1415926535898,nextSequenceValue(100.0)*0.01+1.3,nextSequenceValue(120.0)*0.01+(-0.6),1,1,0,41);
+                        createProjectileSpread(0,2,nextSequenceValue(255),nextSequenceValue(255),nextSequenceValue(255),0,255,(bullets[scratchCounters[0]].x+bullets[scratchCounters[1]].x)/2.0,bullets[scratchCounters[0]].y-8.0+nextSequenceValue(160.0)*0.1,2,3.1415926535898,nextSequenceValue(100.0)*0.01+1.3,nextSequenceValue(120.0)*0.01+(-0.6),1,1,0);
                     if (sceneFrame%9 == 0)
-                        createProjectileSpread(0,2,nextSequenceValue(255),nextSequenceValue(255),nextSequenceValue(255),0,255,(bullets[scratchCounters[0]].x+bullets[scratchCounters[1]].x)/2.0,bullets[scratchCounters[0]].y-8.0+nextSequenceValue(160.0)*0.1,2,3.1415926535898,nextSequenceValue(100.0)*0.01+1.5,nextSequenceValue(80.0)*0.01+(-0.4),1,1,0,41);
+                        createProjectileSpread(0,2,nextSequenceValue(255),nextSequenceValue(255),nextSequenceValue(255),0,255,(bullets[scratchCounters[0]].x+bullets[scratchCounters[1]].x)/2.0,bullets[scratchCounters[0]].y-8.0+nextSequenceValue(160.0)*0.1,2,3.1415926535898,nextSequenceValue(100.0)*0.01+1.5,nextSequenceValue(80.0)*0.01+(-0.4),1,1,0);
                     if (sceneFrame%7 == 0)
-                        createProjectileSpread(4,3,nextSequenceValue(255),nextSequenceValue(255),nextSequenceValue(255),0,255,(bullets[scratchCounters[0]].x+bullets[scratchCounters[1]].x)/2.0,bullets[scratchCounters[0]].y-8.0+nextSequenceValue(160.0)*0.1,2,3.1415926535898,nextSequenceValue(100.0)*0.01+0.9,nextSequenceValue(150.0)*0.01+(-0.75),1,1,0,41);
+                        createProjectileSpread(4,3,nextSequenceValue(255),nextSequenceValue(255),nextSequenceValue(255),0,255,(bullets[scratchCounters[0]].x+bullets[scratchCounters[1]].x)/2.0,bullets[scratchCounters[0]].y-8.0+nextSequenceValue(160.0)*0.1,2,3.1415926535898,nextSequenceValue(100.0)*0.01+0.9,nextSequenceValue(150.0)*0.01+(-0.75),1,1,0);
                 }
                 if (sceneFrame%300 == 79)
                 {
@@ -3488,7 +3488,7 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 150)
                 {
-                    int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                    int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                     if (slot != -1)
                     {
                         bullets[slot].counter[0] = 0;
@@ -3529,7 +3529,7 @@ void updateSpecialStageScript()
                 {
                     if (sceneFrame%2 != 0)
                     {
-                        int slot = allocateProjectile(0,0,255,127,0,0,255,0,41);
+                        int slot = allocateProjectile(0,0,255,127,0,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3542,7 +3542,7 @@ void updateSpecialStageScript()
                     }
                     if (sceneFrame == 600)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3557,7 +3557,7 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 800)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3572,7 +3572,7 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1000)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3587,7 +3587,7 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1200)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3602,7 +3602,7 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1400)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3617,7 +3617,7 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1600)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3652,7 +3652,7 @@ void updateSpecialStageScript()
                     }
                     if (sceneFrame%3 == 0 && sceneFrame <=3860)
                     {
-                        int slot = allocateProjectile(16,0,0,200,40,0,255,0,41);
+                        int slot = allocateProjectile(16,0,0,200,40,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3663,7 +3663,7 @@ void updateSpecialStageScript()
                             bullets[slot].update = 167;
                             bullets[slot].angle = 3.1415926535898/2.0;
                         }
-                        slot = allocateProjectile(16,0,230,0,0,0,255,0,41);
+                        slot = allocateProjectile(16,0,230,0,0,0,255,0);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3683,7 +3683,7 @@ void updateSpecialStageScript()
                         scratchValues[11] += 504.0;
                     if (sceneFrame%200 == 100 && sceneFrame <=3860)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3734,7 +3734,7 @@ void updateSpecialStageScript()
                             {
                                 for (int i=0; i<=79; i++)
                                 {
-                                    bulletIndex = allocateProjectile(12,0,0,0,255,0,255,0,41);
+                                    bulletIndex = allocateProjectile(12,0,0,0,255,0,255,0);
                                     if (bulletIndex != -1)
                                     {
                                         bullets[bulletIndex].counter[0] = 0;
@@ -3752,7 +3752,7 @@ void updateSpecialStageScript()
                             {
                                 for (int i=0; i<=79; i++)
                                 {
-                                    bulletIndex = allocateProjectile(12,0,255,255,0,0,255,0,41);
+                                    bulletIndex = allocateProjectile(12,0,255,255,0,0,255,0);
                                     if (bulletIndex != -1)
                                     {
                                         bullets[bulletIndex].counter[0] = 0;
@@ -3787,7 +3787,7 @@ void updateSpecialStageScript()
                                 angle = nextSequenceValue(6283.0)*0.001;
                                 for (int j=0; j<=109; j++)
                                 {
-                                    bulletIndex = allocateProjectile(12,0,255,0,255,0,255,0,41);
+                                    bulletIndex = allocateProjectile(12,0,255,0,255,0,255,0);
                                     if (bulletIndex != -1)
                                     {
                                         bullets[bulletIndex].counter[0] = 0;
@@ -3806,7 +3806,7 @@ void updateSpecialStageScript()
                                 for (int j=0; j<=5; j++)
                                 {
                                     angle = j*(3.1415926535898/3.0);
-                                    bulletIndex = allocateProjectile(12,0,255,0,255,0,255,0,41);
+                                    bulletIndex = allocateProjectile(12,0,255,0,255,0,255,0);
                                     if (bulletIndex != -1)
                                     {
                                         bullets[bulletIndex].counter[0] = 0;
@@ -3823,7 +3823,7 @@ void updateSpecialStageScript()
                     }
                     if (sceneFrame%200 == 100)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1,41);
+                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
                             bullets[slot].counter[0] = 0;
@@ -3884,18 +3884,18 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 240)
                 {
-                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.8,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.6,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.3,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.9,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.4,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,2.8,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.8,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.6,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.3,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.9,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.4,-3.1415926535898/2.0,1,0,1,41);
-                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,2.8,-3.1415926535898/2.0,1,0,1,41);
+                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.8,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.6,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.3,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.9,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.4,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(2,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,2.8,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.8,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.6,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,4.3,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.9,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,3.4,-3.1415926535898/2.0,1,0,1);
+                    createProjectileSpread(1,0,0,255,255,2,255,192.0,150.0,11,3.1415926535898*2.0/11.0,2.8,-3.1415926535898/2.0,1,0,1);
                 }
                 else if (sceneFrame == 245)
                 {
@@ -4631,7 +4631,7 @@ void updateSpecialStageScript()
                                 scratchCounters[0] += 8;
                             if (sceneFrame%2 == 0)
                             {
-                                int leftController = allocateProjectile(0,0,255,0,0,0,255,0,41);
+                                int leftController = allocateProjectile(0,0,255,0,0,0,255,0);
                                 if (leftController != -1)
                                 {
                                     bullets[leftController].counter[0] = 0;
@@ -4639,7 +4639,7 @@ void updateSpecialStageScript()
                                     bullets[leftController].update = 192;
                                     bullets[leftController].clearProtection = 1;
                                 }
-                                int rightController = allocateProjectile(0,0,0,0,255,0,255,0,41);
+                                int rightController = allocateProjectile(0,0,0,0,255,0,255,0);
                                 if (rightController != -1)
                                 {
                                     bullets[rightController].counter[0] = 0;
@@ -4647,7 +4647,7 @@ void updateSpecialStageScript()
                                     bullets[rightController].update = 192;
                                     bullets[rightController].clearProtection = 1;
                                 }
-                                int linkSlot = allocateProjectile(9,0,255,0,255,2,255,0,41);
+                                int linkSlot = allocateProjectile(9,0,255,0,255,2,255,0);
                                 if (linkSlot != -1)
                                 {
                                     bullets[linkSlot].x = -999999.0;
@@ -4722,7 +4722,7 @@ void updateSpecialStageScript()
                     {
                         for (int j=0; j<=9; j++)
                         {
-                            slot = allocateProjectile(14,2,254,254,254,0,255,0,41);
+                            slot = allocateProjectile(14,2,254,254,254,0,255,0);
                             if (slot != -1)
                             {
                                 bullets[slot].update = 177;
@@ -4745,7 +4745,7 @@ void updateSpecialStageScript()
                         double angle;
                         for (int i=0; i<scratchCounters[0]; i++)
                         {
-                            slot = allocateProjectile(31,1,254,254,254,0,255,1,41);
+                            slot = allocateProjectile(31,1,254,254,254,0,255,1);
                             if (slot != -1)
                             {
                                 angle = enemies[boss].value[0]+(3.1415926535898*2.0/scratchCounters[0])*i;
@@ -4798,7 +4798,7 @@ void updateSpecialStageScript()
                         for (int i=0; i<=3; i++)
                         {
                             radius = i*30+160;
-                            projectileIndex = allocateProjectile(14,2,0,0,0,0,255,0,41);
+                            projectileIndex = allocateProjectile(14,2,0,0,0,0,255,0);
                             if (projectileIndex != -1)
                             {
                                 bullets[projectileIndex].update = 179;
@@ -4814,7 +4814,7 @@ void updateSpecialStageScript()
                         }
                         for (int i=0; i<=2; i++)
                         {
-                            orb = allocateProjectile(31,1,0,0,0,0,255,1,41);
+                            orb = allocateProjectile(31,1,0,0,0,0,255,1);
                             if (orb != -1)
                             {
                                 bullets[orb].update = 180;
@@ -4873,7 +4873,7 @@ void updateSpecialStageScript()
                         case 4: redChannel=255; greenChannel=0; blueChannel=0; break;
                         case 5: redChannel=255; greenChannel=0; blueChannel=255; break;
                         }
-                        createProjectileSpread(14,2,redChannel,greenChannel,blueChannel,0,255,scratchValues[1],-8.0,1,0.0,1.9,scratchValues[0]>0.0 ? 3.1415926535898/2.0-0.1 : 3.1415926535898/2.0+0.1,1,0,1,41);
+                        createProjectileSpread(14,2,redChannel,greenChannel,blueChannel,0,255,scratchValues[1],-8.0,1,0.0,1.9,scratchValues[0]>0.0 ? 3.1415926535898/2.0-0.1 : 3.1415926535898/2.0+0.1,1,0,1);
                         scratchValues[1] += scratchValues[0];
                         if (scratchValues[0] > 0.0)
                         {
@@ -4953,7 +4953,7 @@ void updateSpecialStageScript()
                             }
                             for (int i=0; i<=2; i++)
                             {
-                                bulletIndex = allocateProjectile(31,1,redChannel,greenChannel,blueChannel,0,255,0,41);
+                                bulletIndex = allocateProjectile(31,1,redChannel,greenChannel,blueChannel,0,255,0);
                                 if (bulletIndex != -1)
                                 {
                                     bullets[bulletIndex].update = 181;
@@ -5007,7 +5007,7 @@ void updateSpecialStageScript()
             }
             for (int i=0; i<=31; i++)
             {
-                bulletIndex = allocateProjectile(31,3,redChannel,greenChannel,blueChannel,0,255,1,41);
+                bulletIndex = allocateProjectile(31,3,redChannel,greenChannel,blueChannel,0,255,1);
                 if (bulletIndex != -1)
                 {
                     phaseAngle = i*(3.1415926535898/16.0)+spreadAngle+nextSequenceValue(50.0)*0.001-0.1;
@@ -5065,7 +5065,7 @@ void updateSpecialStageScript()
                 enemies[boss].bossFrame = 0;
             }
             else if (sceneFrame == 80)
-                createProjectileSpread(2,3,0,0,0,0,255,192.0,224.0,16,3.1415926535898/8.0,1.1,0.0,0,0,1,41);
+                createProjectileSpread(2,3,0,0,0,0,255,192.0,224.0,16,3.1415926535898/8.0,1.1,0.0,0,0,1);
             else if (sceneFrame == 170)
             {
                 createEffect(10,GetColor(255,255,255),192.0,224.0);
@@ -5076,7 +5076,7 @@ void updateSpecialStageScript()
             else if (sceneFrame == 210)
             {
                 int bulletIndex;
-                int parent = allocateProjectile(26,1,255,255,255,2,255,1,41);
+                int parent = allocateProjectile(26,1,255,255,255,2,255,1);
                 if (parent != -1)
                 {
                     bullets[parent].x = 192.0;
@@ -5089,7 +5089,7 @@ void updateSpecialStageScript()
                 {
                     for (int j=0; j<=2; j++)
                     {
-                        bulletIndex = allocateProjectile(1,2,255,255,255,0,255,1,41);
+                        bulletIndex = allocateProjectile(1,2,255,255,255,0,255,1);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].counter[0] = parent;
@@ -5140,7 +5140,7 @@ void updateSpecialStageScript()
                     case 2: redChannel=0; greenChannel=0; blueChannel=255; break;
                     }
                     theta = i*(3.1415926535898*2.0/3.0)+(-3.1415926535898/2.0);
-                    parent = allocateProjectile(18,1,redChannel,greenChannel,blueChannel,2,255,1,41);
+                    parent = allocateProjectile(18,1,redChannel,greenChannel,blueChannel,2,255,1);
                     if (parent != -1)
                     {
                         bullets[parent].x = cos(theta)*scratchValues[10]+192.0;
@@ -5154,7 +5154,7 @@ void updateSpecialStageScript()
                     {
                         for (int k=0; k<=2; k++)
                         {
-                            bulletIndex = allocateProjectile(1,2,redChannel,greenChannel,blueChannel,0,255,1,41);
+                            bulletIndex = allocateProjectile(1,2,redChannel,greenChannel,blueChannel,0,255,1);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].counter[0] = parent;
@@ -5170,7 +5170,7 @@ void updateSpecialStageScript()
                         }
                     }
                 }
-                parent = allocateProjectile(18,1,0,0,0,0,255,1,41);
+                parent = allocateProjectile(18,1,0,0,0,0,255,1);
                 if (parent != -1)
                 {
                     bullets[parent].x = 192.0;
@@ -5183,7 +5183,7 @@ void updateSpecialStageScript()
                 {
                     for (int j=0; j<=3; j++)
                     {
-                        bulletIndex = allocateProjectile(1,2,0,0,0,0,255,1,41);
+                        bulletIndex = allocateProjectile(1,2,0,0,0,0,255,1);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].counter[0] = parent;
@@ -5202,7 +5202,7 @@ void updateSpecialStageScript()
                             scratchCounters[4] = bulletIndex;
                     }
                 }
-                parent = allocateProjectile(18,2,0,255,255,0,255,1,41);
+                parent = allocateProjectile(18,2,0,255,255,0,255,1);
                 if (parent != -1)
                 {
                     bullets[parent].x = cos(3.1415926535898*4.0/3.0)*170.0+192.0;
@@ -5215,7 +5215,7 @@ void updateSpecialStageScript()
                 {
                     for (int j=0; j<=2; j++)
                     {
-                        bulletIndex = allocateProjectile(1,3,0,255,255,0,255,1,41);
+                        bulletIndex = allocateProjectile(1,3,0,255,255,0,255,1);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].counter[0] = parent;
@@ -5230,7 +5230,7 @@ void updateSpecialStageScript()
                         }
                     }
                 }
-                parent = allocateProjectile(2,2,255,255,0,0,255,1,41);
+                parent = allocateProjectile(2,2,255,255,0,0,255,1);
                 if (parent != -1)
                 {
                     bullets[parent].x = cos(3.1415926535898*4.0/3.0)*170.0+192.0+cos(-3.1415926535898/6.0)*140.0;
@@ -5243,7 +5243,7 @@ void updateSpecialStageScript()
                 {
                     for (int j=0; j<=2; j++)
                     {
-                        bulletIndex = allocateProjectile(0,3,255,255,0,0,255,1,41);
+                        bulletIndex = allocateProjectile(0,3,255,255,0,0,255,1);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].counter[0] = parent;
@@ -5261,7 +5261,7 @@ void updateSpecialStageScript()
                 int pairedSlot;
                 for (int i=1; i<12; i++)
                 {
-                    pairedSlot = allocateProjectile(0,3,255,0,255,0,255,1,41);
+                    pairedSlot = allocateProjectile(0,3,255,0,255,0,255,1);
                     if (pairedSlot != -1)
                     {
                         bullets[pairedSlot].counter[0] = scratchCounters[3];
@@ -5274,7 +5274,7 @@ void updateSpecialStageScript()
                 }
                 for (int i=1; i<12; i++)
                 {
-                    pairedSlot = allocateProjectile(0,3,255,0,255,0,255,1,41);
+                    pairedSlot = allocateProjectile(0,3,255,0,255,0,255,1);
                     if (pairedSlot != -1)
                     {
                         bullets[pairedSlot].counter[0] = scratchCounters[4];
@@ -5401,7 +5401,7 @@ void updateSpecialStageScript()
                     double innerDirection = nextSequenceValue(6283.0)*0.001;
                     for (int i=0; i<=15; i++)
                     {
-                        parent = allocateProjectile(1,0,255,0,0,2,255,1,41);
+                        parent = allocateProjectile(1,0,255,0,0,2,255,1);
                         if (parent != -1)
                         {
                             bullets[parent].value[0] = i*(3.1415926535898/8.0)+parentDirection;
@@ -5411,7 +5411,7 @@ void updateSpecialStageScript()
                             bullets[parent].update = 183;
                             bullets[parent].clearProtection = 1;
                         }
-                        bulletIndex = allocateProjectile(1,0,255,0,0,2,255,1,41);
+                        bulletIndex = allocateProjectile(1,0,255,0,0,2,255,1);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].counter[0] = parent;
@@ -5432,8 +5432,8 @@ void updateSpecialStageScript()
                 approachValue(&scratchValues[3],enemies[boss].y,150.0);
                 if (sceneFrame%50 == 0)
                 {
-                    createProjectileSpread(16,0,255,0,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,2.0,0.0,0,0,1,41);
-                    createProjectileSpread(16,0,255,0,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.7,3.1415926535898/16.0,0,0,1,41);
+                    createProjectileSpread(16,0,255,0,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,2.0,0.0,0,0,1);
+                    createProjectileSpread(16,0,255,0,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.7,3.1415926535898/16.0,0,0,1);
                 }
                 if (sceneFrame%400 == 339)
                 {
@@ -5493,7 +5493,7 @@ void updateSpecialStageScript()
                     {
                         if (sceneFrame%22 == 0)
                         {
-                            int slot = allocateProjectile(1,0,0,0,255,2,255,1,41);
+                            int slot = allocateProjectile(1,0,0,0,255,2,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].counter[0] = 0;
@@ -5511,7 +5511,7 @@ void updateSpecialStageScript()
                     {
                         if (sceneFrame%34 == 0)
                         {
-                            int slot = allocateProjectile(1,0,0,0,255,2,255,1,41);
+                            int slot = allocateProjectile(1,0,0,0,255,2,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].counter[0] = 0;
@@ -5529,7 +5529,7 @@ void updateSpecialStageScript()
                     {
                         if (sceneFrame%48 == 0)
                         {
-                            int slot = allocateProjectile(1,0,0,0,255,2,255,1,41);
+                            int slot = allocateProjectile(1,0,0,0,255,2,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].counter[0] = 0;
@@ -5544,7 +5544,7 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame%48 == 24)
                         {
-                            int slot = allocateProjectile(1,0,0,0,255,2,255,1,41);
+                            int slot = allocateProjectile(1,0,0,0,255,2,255,1);
                             if (slot != -1)
                             {
                                 bullets[slot].counter[0] = 0;
@@ -5599,7 +5599,7 @@ void updateSpecialStageScript()
                         int gap = nextSequenceValue(5);
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,0,0,0,255,2,255,0,41);
+                            bulletIndex = allocateProjectile(1,0,0,0,255,2,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].value[0] = 0.0;
@@ -5621,7 +5621,7 @@ void updateSpecialStageScript()
                         int gap = nextSequenceValue(5);
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,0,255,0,0,2,255,0,41);
+                            bulletIndex = allocateProjectile(1,0,255,0,0,2,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].value[0] = 0.0;
@@ -5639,18 +5639,18 @@ void updateSpecialStageScript()
                     }
                     else if (scratchCounters[0]%300 == 180)
                     {
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,2.0,0.0,0,0,1,41);
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.0,3.1415926535898/16.0,0,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,2.0,0.0,0,0,1);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.0,3.1415926535898/16.0,0,0,1);
                     }
                     else if (scratchCounters[0]%300 == 230)
                     {
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.75,0.0,0,0,1,41);
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,0.75,3.1415926535898/16.0,0,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.75,0.0,0,0,1);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,0.75,3.1415926535898/16.0,0,0,1);
                     }
                     else if (scratchCounters[0]%300 == 280)
                     {
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.5,0.0,0,0,1,41);
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,0.5,3.1415926535898/16.0,0,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.5,0.0,0,0,1);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,0.5,3.1415926535898/16.0,0,0,1);
                     }
                 }
                 else if (enemies[boss].health > 14000)
@@ -5676,7 +5676,7 @@ void updateSpecialStageScript()
                         int gap = nextSequenceValue(5);
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,0,0,0,255,2,255,0,41);
+                            bulletIndex = allocateProjectile(1,0,0,0,255,2,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].value[0] = 0.0;
@@ -5698,7 +5698,7 @@ void updateSpecialStageScript()
                         int gap = nextSequenceValue(5);
                         for (int i=0; i<=31; i++)
                         {
-                            bulletIndex = allocateProjectile(1,0,255,0,0,2,255,0,41);
+                            bulletIndex = allocateProjectile(1,0,255,0,0,2,255,0);
                             if (bulletIndex != -1)
                             {
                                 bullets[bulletIndex].value[0] = 0.0;
@@ -5716,13 +5716,13 @@ void updateSpecialStageScript()
                     }
                     else if (scratchCounters[0]%440 == 100 || scratchCounters[0]%440 == 320)
                     {
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,2.0,0.0,0,0,1,41);
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.0,3.1415926535898/16.0,0,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,2.0,0.0,0,0,1);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.0,3.1415926535898/16.0,0,0,1);
                     }
                     else if (scratchCounters[0]%440 == 160 || scratchCounters[0]%440 == 380)
                     {
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.5,0.0,0,0,1,41);
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,0.5,3.1415926535898/16.0,0,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,1.5,0.0,0,0,1);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,16,3.1415926535898/8.0,0.5,3.1415926535898/16.0,0,0,1);
                     }
                 }
                 else
@@ -5750,7 +5750,7 @@ void updateSpecialStageScript()
                         {
                             if (i%4 <=1)
                             {
-                                bulletIndex = allocateProjectile(1,0,0,0,255,2,255,0,41);
+                                bulletIndex = allocateProjectile(1,0,0,0,255,2,255,0);
                                 if (bulletIndex != -1)
                                 {
                                     bullets[bulletIndex].value[0] = 0.0;
@@ -5767,7 +5767,7 @@ void updateSpecialStageScript()
                             }
                             else
                             {
-                                bulletIndex = allocateProjectile(1,0,255,0,0,2,255,0,41);
+                                bulletIndex = allocateProjectile(1,0,255,0,0,2,255,0);
                                 if (bulletIndex != -1)
                                 {
                                     bullets[bulletIndex].value[0] = 0.0;
@@ -5786,18 +5786,18 @@ void updateSpecialStageScript()
                     }
                     if (scratchCounters[0]%80 == 0)
                     {
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,1.5,0.0,0,0,1,41);
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,0.7,3.1415926535898,0,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,1.5,0.0,0,0,1);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,0.7,3.1415926535898,0,0,1);
                         for (int i=1; i<=2; i++)
                         {
-                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,1.5,i*0.04,0,0,1,41);
-                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,1.5,i*-0.04,0,0,1,41);
-                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,0.7,i*0.04+3.1415926535898,0,0,1,41);
-                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,0.7,i*-0.04+3.1415926535898,0,0,1,41);
+                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,1.5,i*0.04,0,0,1);
+                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,1.5,i*-0.04,0,0,1);
+                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,0.7,i*0.04+3.1415926535898,0,0,1);
+                            createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,5,3.1415926535898*2.0/5.0,0.7,i*-0.04+3.1415926535898,0,0,1);
                         }
                     }
                     if (scratchCounters[0]%160 == 0)
-                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,19,3.1415926535898*2.0/19.0,2.0,3.1415926535898/2.0,1,0,1,41);
+                        createProjectileSpread(16,0,0,255,0,0,255,enemies[boss].x,enemies[boss].y,19,3.1415926535898*2.0/19.0,2.0,3.1415926535898/2.0,1,0,1);
                 }
                 scratchCounters[0]++;
                 scratchCounters[1] = enemies[boss].health;

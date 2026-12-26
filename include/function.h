@@ -119,10 +119,10 @@ void setBulletColor(int index, int red, int green, int blue);
 void updateProjectiles();
 void clearAllProjectiles(int command);
 int allocateProjectile(int kind, int pool, int red, int green, int blue, int blendMode, int blendParam,
-    int animated, int effect);
+    int animated, int sound = 41);
 void createProjectileSpread(int kind, int pool, int red, int green, int blue, int blendMode,
     int blendParam, double x, double y, int count, double spacing, double speed, double angle,
-    int useAbsoluteAngle, int movement, int animated, int effect);
+    int useAbsoluteAngle, int movement, int animated, int sound = 41);
 
 // bullet_ini.cpp
 void initializeProjectileMotion(int index, int movement);

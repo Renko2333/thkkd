@@ -77,7 +77,7 @@ void stageZeroFinalEncounter()
             }
             for(i=0;i<=scratchCounters[2];i++)
             {
-                index=allocateProjectile(10,0,0,255,10,0,255,1,41);
+                index=allocateProjectile(10,0,0,255,10,0,255,1);
                 if(index!=-1)
                 {
                     double offset=(scratchCounters[2]*0.5-i)*50.0;
@@ -161,7 +161,7 @@ void stageZeroFinalEncounter()
                     scratchCounters[i]--;
                     if(scratchCounters[i]%scratchCounters[7]==0)
                     {
-                        index=allocateProjectile(9,0,0,128,255,2,255,1,41);
+                        index=allocateProjectile(9,0,0,128,255,2,255,1);
                         if(index!=-1)
                         {
                             bullets[index].x=scratchValues[i];
@@ -193,7 +193,7 @@ void stageZeroFinalEncounter()
                 {
                     scratchCounters[0]=i*6;
                     scratchCounters[1]=i*6+1;
-                    createProjectileSpread(11,1,0,255,0,2,255,shotX,shotY,1,0.0,1.12,angle,1,2,0,41);
+                    createProjectileSpread(11,1,0,255,0,2,255,shotX,shotY,1,0.0,1.12,angle,1,2,0);
                 }
             }
             else if(patternFrame==16)
@@ -207,7 +207,7 @@ void stageZeroFinalEncounter()
                     scratchCounters[0]=i*5;
                     scratchCounters[1]=i*5+1;
                     scratchCounters[3]=i*scratchCounters[2]/6;
-                    createProjectileSpread(11,1,187,51,0,2,255,shotX,92.0,1,0.0,2.1,angle,1,19,0,41);
+                    createProjectileSpread(11,1,187,51,0,2,255,shotX,92.0,1,0.0,2.1,angle,1,19,0);
                 }
             }
             else if(patternFrame==48)
@@ -306,7 +306,7 @@ void stageZeroFinalEncounter()
             else{bulletSpeed=(patternFrame*2-25)*0.5;bulletMode=1;shotFrame=patternFrame-14;}
             for(i=0;i<=scratchCounters[2];i++)
             {
-                index=allocateProjectile(10,0,0,255,10,0,255,1,41);
+                index=allocateProjectile(10,0,0,255,10,0,255,1);
                 if(index!=-1)
                 {
                     double offset=(scratchCounters[2]*0.5-i)*50.0;
@@ -365,7 +365,7 @@ void stageZeroFinalEncounter()
             {
                 if(sceneFrame%20==0)
                 {
-                    index=allocateProjectile(2,1,0,255,0,2,255,0,41);
+                    index=allocateProjectile(2,1,0,255,0,2,255,0);
                     bullets[index].value[0]=3.1415926535898;
                     bullets[index].value[1]=92.0;
                     bullets[index].value[2]=0.0130899693899575;
@@ -376,7 +376,7 @@ void stageZeroFinalEncounter()
                 }
                 else if(sceneFrame%20==10)
                 {
-                    index=allocateProjectile(2,1,255,0,0,2,255,0,41);
+                    index=allocateProjectile(2,1,255,0,0,2,255,0);
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=292.0;
                     bullets[index].value[2]=0.0130899693899575;
@@ -395,7 +395,7 @@ void stageZeroFinalEncounter()
             {
                 if(sceneFrame%20==10)
                 {
-                    index=allocateProjectile(2,1,0,255,0,2,255,0,41);
+                    index=allocateProjectile(2,1,0,255,0,2,255,0);
                     bullets[index].value[0]=3.1415926535898;
                     bullets[index].value[1]=92.0;
                     bullets[index].value[2]=0.0130899693899575;
@@ -406,7 +406,7 @@ void stageZeroFinalEncounter()
                 }
                 else if(sceneFrame%20==0)
                 {
-                    index=allocateProjectile(2,1,255,0,0,2,255,0,41);
+                    index=allocateProjectile(2,1,255,0,0,2,255,0);
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=292.0;
                     bullets[index].value[2]=0.0130899693899575;
@@ -445,8 +445,8 @@ void stageZeroFinalEncounter()
                     }
                     else if(sceneFrame==128){if(i>=8)continue;}
                     else if(i<=7)continue;
-                    index=allocateProjectile(2,1,255,0,0,2,255,0,41);
-                    int pairIndex=allocateProjectile(2,1,0,255,0,2,255,0,41);
+                    index=allocateProjectile(2,1,255,0,0,2,255,0);
+                    int pairIndex=allocateProjectile(2,1,0,255,0,2,255,0);
                     if(difficulty==1)bullets[pairIndex].value[7]=-0.5625;
                     else if(difficulty==2)
                     {
@@ -477,7 +477,7 @@ void stageZeroFinalEncounter()
             if(sceneFrame==130)createEffect(10,GetColor(0,255,0),enemies[bossSlot].x,enemies[bossSlot].y);
             if(sceneFrame>=170 && sceneFrame%4==0)
             {
-                index=allocateProjectile(10,2,0,200,0,0,255,1,41);
+                index=allocateProjectile(10,2,0,200,0,0,255,1);
                 bullets[index].value[0]=nextSequenceValue(6283.0)*0.001;
                 bullets[index].value[1]=1.0;
                 bullets[index].x=enemies[bossSlot].x+cos(bullets[index].value[0])*16.0;
@@ -490,7 +490,7 @@ void stageZeroFinalEncounter()
             if(sceneFrame==290)createEffect(13,GetColor(255,0,0),enemies[bossSlot].x,enemies[bossSlot].y);
             if(sceneFrame>=330 && sceneFrame%5==2)
             {
-                index=allocateProjectile(10,2,200,0,0,0,255,1,41);
+                index=allocateProjectile(10,2,200,0,0,0,255,1);
                 bullets[index].value[0]=nextSequenceValue(6283.0)*0.001;
                 bullets[index].value[1]=1.0;
                 bullets[index].x=cos(bullets[index].value[0])*64.0+player.x;
@@ -504,7 +504,7 @@ void stageZeroFinalEncounter()
             {
                 if(sceneFrame%300==100)createEffect(10,GetColor(0,255,0),enemies[bossSlot].x,enemies[bossSlot].y);
                 else if(sceneFrame%300==140)
-                    createProjectileSpread(2,1,0,255,0,2,255,enemies[bossSlot].x,enemies[bossSlot].y,1,0.0,3.4,0.0,0,0,1,41);
+                    createProjectileSpread(2,1,0,255,0,2,255,enemies[bossSlot].x,enemies[bossSlot].y,1,0.0,3.4,0.0,0,0,1);
             }
         }
         break;

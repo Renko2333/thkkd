@@ -52,7 +52,7 @@ void stageThreeFinalEncounter()
             enemies[enemy].bossFrame=0;
             int index;
             if(difficulty<=1) {
-                index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1,41);
+                index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[0]=selectCharacter(1,2,0);
                     bullets[index].counter[1]=0;
@@ -66,7 +66,7 @@ void stageThreeFinalEncounter()
                     bullets[index].update=55;
                     bullets[index].clearProtection=1;
                 }
-                index=allocateProjectile(22,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1,41);
+                index=allocateProjectile(22,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[0]=selectCharacter(2,0,1);
                     bullets[index].counter[1]=1;
@@ -82,7 +82,7 @@ void stageThreeFinalEncounter()
                 }
             }
             else {
-                index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1,41);
+                index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[0]=selectCharacter(1,2,0);
                     bullets[index].counter[1]=0;
@@ -98,7 +98,7 @@ void stageThreeFinalEncounter()
                     bullets[index].counter[8]=0;
                     bullets[index].counter[9]=0;
                 }
-                index=allocateProjectile(22,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1,41);
+                index=allocateProjectile(22,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[0]=selectCharacter(2,0,1);
                     bullets[index].counter[1]=1;
@@ -189,7 +189,7 @@ void stageThreeFinalEncounter()
             enemies[enemy].update=0;
             enemies[enemy].x=192.0;
             enemies[enemy].y=224.0;
-            int index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1,41);
+            int index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[0]=selectCharacter(1,2,0);
                 bullets[index].counter[1]=0;
@@ -212,7 +212,7 @@ void stageThreeFinalEncounter()
                     bullets[index].moveY=0.0;
                 }
             }
-            index=allocateProjectile(22,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1,41);
+            index=allocateProjectile(22,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[0]=selectCharacter(2,0,1);
                 bullets[index].counter[1]=1;
@@ -255,7 +255,7 @@ void stageThreeFinalEncounter()
             int index;
             double dx,dy;
             for(int i=0;i<=7;i++) {
-                index=allocateProjectile(2,2,scratchCounters[10+(i%2)*10],scratchCounters[11+(i%2)*10],scratchCounters[12+(i%2)*10],2,255,1,41);
+                index=allocateProjectile(2,2,scratchCounters[10+(i%2)*10],scratchCounters[11+(i%2)*10],scratchCounters[12+(i%2)*10],2,255,1);
                 if(index!=-1) {
                     bullets[index].x=cos(i*0.78539816339745)*48.0+192.0;
                     bullets[index].y=sin(i*0.78539816339745)*48.0+224.0;
@@ -342,7 +342,7 @@ void stageThreeFinalEncounter()
             enemies[enemy].update=78;
             enemies[enemy].x=192.0;
             enemies[enemy].y=60.0;
-            int index=allocateProjectile(22,3,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1,41);
+            int index=allocateProjectile(22,3,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[0]=selectCharacter(1,2,0);
                 bullets[index].counter[1]=0;
@@ -357,7 +357,7 @@ void stageThreeFinalEncounter()
                 bullets[index].counter[8]=0;
                 bullets[index].counter[9]=0;
             }
-            index=allocateProjectile(22,3,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1,41);
+            index=allocateProjectile(22,3,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[0]=selectCharacter(2,0,1);
                 bullets[index].counter[1]=1;
@@ -429,7 +429,7 @@ void stageThreeFinalEncounter()
                 scratchCounters[6]=selectDifficulty(16,12,12,33);
                 scratchCounters[7]=selectDifficulty(17,17,21,41);
                 for(int i=0;i<=scratchCounters[5];i++) {
-                    index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1,41);
+                    index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1);
                     if(index!=-1) {
                         scratchCounters[20+i]=index;
                         bullets[index].counter[0]=0;
@@ -448,7 +448,7 @@ void stageThreeFinalEncounter()
                 }
                 if(difficulty>=2) {
                     for(int i=0;i<=scratchCounters[8];i++) {
-                        index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1,41);
+                        index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1);
                         if(index!=-1) {
                             scratchCounters[30+i]=index;
                             bullets[index].counter[0]=0;
@@ -477,9 +477,9 @@ void stageThreeFinalEncounter()
                     bullets[index].value[2]+=0.008;
                     if(sceneFrame>=300 && bullets[index].count%scratchCounters[6]==0) {
                         if(bullets[index].counter[1]==0)
-                            createProjectileSpread(16,2,255,0,0,0,255,bullets[index].x,bullets[index].y,1,0.0,1.4,0.0,0,53,1,41);
+                            createProjectileSpread(16,2,255,0,0,0,255,bullets[index].x,bullets[index].y,1,0.0,1.4,0.0,0,53,1);
                         else
-                            createProjectileSpread(16,2,220,0,220,0,255,bullets[index].x,bullets[index].y,1,0.0,2.1,1.5707963267949,0,53,1,41);
+                            createProjectileSpread(16,2,220,0,220,0,255,bullets[index].x,bullets[index].y,1,0.0,2.1,1.5707963267949,0,53,1);
                         bullets[index].counter[1]=1-bullets[index].counter[1];
                     }
                 }
@@ -493,9 +493,9 @@ void stageThreeFinalEncounter()
                         bullets[index].value[2]+=0.0131;
                         if(sceneFrame>=300 && bullets[index].count%scratchCounters[7]==0) {
                             if(bullets[index].counter[1]==0)
-                                createProjectileSpread(16,2,255,128,0,0,255,bullets[index].x,bullets[index].y,1,0.0,1.4,0.0,0,53,1,41);
+                                createProjectileSpread(16,2,255,128,0,0,255,bullets[index].x,bullets[index].y,1,0.0,1.4,0.0,0,53,1);
                             else
-                                createProjectileSpread(16,2,0,128,255,0,255,bullets[index].x,bullets[index].y,1,0.0,2.1,-1.5707963267949,0,53,1,41);
+                                createProjectileSpread(16,2,0,128,255,0,255,bullets[index].x,bullets[index].y,1,0.0,2.1,-1.5707963267949,0,53,1);
                             bullets[index].counter[1]=1-bullets[index].counter[1];
                         }
                     }
@@ -527,7 +527,7 @@ void stageThreeFinalEncounter()
             else if(sceneFrame==121) {
                 int index;
                 int r,g,b;
-                index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1,41);
+                index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1);
                 if(index!=-1) {
                     scratchCounters[3]=index;
                     bullets[index].counter[0]=1;
@@ -554,7 +554,7 @@ void stageThreeFinalEncounter()
                     case 4:r=0;g=255;b=255;break;
                     case 5:r=0;g=0;b=255;break;
                     }
-                    index=allocateProjectile(25,2,r,g,b,0,255,1,41);
+                    index=allocateProjectile(25,2,r,g,b,0,255,1);
                     if(index!=-1) {
                         scratchCounters[5+i]=index;
                         bullets[index].value[0]=192.0;
@@ -613,7 +613,7 @@ void stageThreeFinalEncounter()
                             case 4:r=0;g=255;b=255;break;
                             case 5:r=0;g=0;b=255;break;
                             }
-                            other=allocateProjectile(25,2,r,g,b,1,128,1,41);
+                            other=allocateProjectile(25,2,r,g,b,1,128,1);
                             if(other!=-1) {
                                 bullets[other].x=bullets[scratchCounters[5+i]].x;
                                 bullets[other].y=bullets[scratchCounters[5+i]].y;
@@ -673,7 +673,7 @@ void stageThreeFinalEncounter()
                             case 4:r=0;g=255;b=255;break;
                             case 5:r=0;g=0;b=255;break;
                             }
-                            other=allocateProjectile(25,2,r,g,b,1,128,1,41);
+                            other=allocateProjectile(25,2,r,g,b,1,128,1);
                             if(other!=-1) {
                                 bullets[other].x=bullets[scratchCounters[5+i]].x;
                                 bullets[other].y=bullets[scratchCounters[5+i]].y;
@@ -720,7 +720,7 @@ void stageThreeFinalEncounter()
             }
             if(difficulty<=1) {
                 if(sceneFrame==100) {
-                    int index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0,41);
+                    int index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0);
                     if(index!=-1) {
                         bullets[index].counter[0]=2;
                         bullets[index].value[0]=224.0;
@@ -739,7 +739,7 @@ void stageThreeFinalEncounter()
             else if(sceneFrame==100) {
                 int index;
                 if(difficulty==3) {
-                    index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0,41);
+                    index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0);
                     if(index!=-1) {
                         bullets[index].counter[0]=2;
                         bullets[index].value[0]=224.0;
@@ -753,7 +753,7 @@ void stageThreeFinalEncounter()
                     }
                     createEffect(10,GetColor(scratchCounters[0],scratchCounters[1],scratchCounters[2]),bullets[index].x,bullets[index].value[0]);
                 }
-                index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0,41);
+                index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0);
                 if(index!=-1) {
                     bullets[index].counter[0]=2;
                     bullets[index].value[0]=difficulty==2?200:90;
@@ -766,7 +766,7 @@ void stageThreeFinalEncounter()
                     bullets[index].counter[9]=0;
                 }
                 createEffect(10,GetColor(scratchCounters[0],scratchCounters[1],scratchCounters[2]),bullets[index].x,bullets[index].value[0]);
-                index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0,41);
+                index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,0);
                 if(index!=-1) {
                     bullets[index].counter[0]=2;
                     bullets[index].value[0]=difficulty==2?200:90;

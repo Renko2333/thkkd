@@ -7,7 +7,7 @@ void clearSoundRequests()
 
 void playRequestedEffects()
 {
-    for (int i = 0; i < 100; i++)
+    for (int i = 0; i < SE_MAX; i++)
     {
         if (soundRequests[i] == 1)
         {

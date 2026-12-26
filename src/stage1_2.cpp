@@ -62,7 +62,7 @@ void stageOneMiddleEncounter()
                 if(scratchCounters[0]!=0) {
                     scratchCounters[0]=1-scratchCounters[0];
                     for(i=-1;i<=scratchCounters[2];i++) {
-                        index=allocateProjectile(0,0,235,0,0,0,255,1,41);
+                        index=allocateProjectile(0,0,235,0,0,0,255,1);
                         if(index!=-1) {
                             bullets[index].x=-6.0;
                             bullets[index].y=i*scratchValues[0]+offset;
@@ -73,7 +73,7 @@ void stageOneMiddleEncounter()
                 } else {
                     scratchCounters[0]=1-scratchCounters[0];
                     for(i=-1;i<=scratchCounters[2];i++) {
-                        index=allocateProjectile(0,0,0,16,255,0,255,1,41);
+                        index=allocateProjectile(0,0,0,16,255,0,255,1);
                         if(index!=-1) {
                             bullets[index].x=-6.0;
                             bullets[index].y=i*scratchValues[0]+offset;
@@ -86,7 +86,7 @@ void stageOneMiddleEncounter()
                     double offset=nextSequenceValue(420.0)/10.0-21.0;
                     if(scratchCounters[0]!=0) {
                         for(i=-1;i<=scratchCounters[3];i++) {
-                            index=allocateProjectile(0,0,235,0,0,0,255,1,41);
+                            index=allocateProjectile(0,0,235,0,0,0,255,1);
                             if(index!=-1) {
                                 bullets[index].x=i*scratchValues[3]+offset;
                                 bullets[index].y=-6.0;
@@ -96,7 +96,7 @@ void stageOneMiddleEncounter()
                         }
                     } else {
                         for(i=-1;i<=scratchCounters[3];i++) {
-                            index=allocateProjectile(0,0,0,16,255,0,255,1,41);
+                            index=allocateProjectile(0,0,0,16,255,0,255,1);
                             if(index!=-1) {
                                 bullets[index].x=i*scratchValues[3]+offset;
                                 bullets[index].y=-6.0;

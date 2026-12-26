@@ -336,7 +336,7 @@ void moveAndSpawn(int index)
         bullets[index].x = bullets[index].x + bullets[index].moveX;
         if (bullets[index].count % scratchCounters[2] == bullets[index].counter[3])
         {
-            int child = allocateProjectile(0, 2, 128, 32, 0, 0, 255, 1, 41);
+            int child = allocateProjectile(0, 2, 128, 32, 0, 0, 255, 1);
             if (child != -1)
             {
                 bullets[child].x = bullets[index].x + nextSequenceValue(10.0) * 0.1 - 0.5;
@@ -702,7 +702,7 @@ void moveOrbitAndSpawn(int index)
         int child;
         for (int i = 0; i <= 4; i++)
         {
-            child = allocateProjectile(11,0,0,96,255,2,255,1,41);
+            child = allocateProjectile(11,0,0,96,255,2,255,1);
             if (child != -1)
             {
                 bullets[child].update = 35;
@@ -810,8 +810,8 @@ void moveBounceThenBurst(int index)
         for (int i = 0; i <= scratchCounters[0]; i++)
         {
             child = bullets[index].counter[0] != 0 ?
-                allocateProjectile(1,0,255,0,0,0,255,0,41) :
-                allocateProjectile(1,0,0,255,0,0,255,0,41);
+                allocateProjectile(1,0,255,0,0,0,255,0) :
+                allocateProjectile(1,0,0,255,0,0,255,0);
             if (child != -1)
             {
                 bullets[child].update = 38;
@@ -850,8 +850,8 @@ void moveBounceThenFan(int index)
         for (int i = 0; i <= scratchCounters[1]; i++)
         {
             child = bullets[index].counter[0] != 0 ?
-                allocateProjectile(0,0,255,0,0,0,255,0,41) :
-                allocateProjectile(0,0,0,255,0,0,255,0,41);
+                allocateProjectile(0,0,255,0,0,0,255,0) :
+                allocateProjectile(0,0,0,255,0,0,255,0);
             if (child != -1)
             {
                 bullets[child].update = 39;
@@ -974,7 +974,7 @@ void moveScaledAndEmitPair(int index)
     }
     if (bullets[index].count % scratchCounters[2] == 0)
         createProjectileSpread(12,2,128,128,128,0,255,bullets[index].x,bullets[index].y,
-                               2,3.1415926535898,scratchValues[0],bullets[index].value[2],1,2,1,41);
+                               2,3.1415926535898,scratchValues[0],bullets[index].value[2],1,2,1);
     if (bullets[index].y > 704.0 || bullets[index].x < -256.0 ||
         bullets[index].x > 640.0 || bullets[index].y < -256.0)
         bullets[index].active = 0;
@@ -986,7 +986,7 @@ void moveAndEmitPair(int index)
     bullets[index].y = bullets[index].y + bullets[index].moveY;
     if (bullets[index].count % scratchCounters[2] == 0)
         createProjectileSpread(12,2,128,128,128,0,255,bullets[index].x,bullets[index].y,
-                               2,3.1415926535898,scratchValues[0],bullets[index].value[2],1,2,1,41);
+                               2,3.1415926535898,scratchValues[0],bullets[index].value[2],1,2,1);
     if (bullets[index].x < -128.0 || bullets[index].x > 512.0)
         bullets[index].active = 0;
 }
@@ -998,7 +998,7 @@ void moveFallingAndEmitPair(int index)
     bullets[index].value[0] = bullets[index].value[0] * 0.97;
     if (bullets[index].count % scratchCounters[2] == 0)
         createProjectileSpread(12,2,128,128,128,0,255,bullets[index].x,bullets[index].y,
-                               2,3.1415926535898,scratchValues[0],1.5707963267949,1,2,1,41);
+                               2,3.1415926535898,scratchValues[0],1.5707963267949,1,2,1);
     if (bullets[index].y > 480.0)
         bullets[index].active = 0;
 }
@@ -1012,7 +1012,7 @@ void moveThenEmit(int index)
         createProjectileSpread(10,0,0,255,255,0,255,bullets[index].x,bullets[index].y,
                                1,0.0,scratchValues[2],
                                sin(scratchValues[0])*0.45+1.5707963267949-0.2+nextSequenceValue(400.0)*0.001,
-                               1,0,0,41);
+                               1,0,0);
         bullets[index].active = 0;
     }
 }
@@ -1107,7 +1107,7 @@ void moveBandThenEmit(int index)
         case 11: r=0;g=128;b=255;break;
         }
         createProjectileSpread(20,3,r,g,b,0,255,bullets[index].x,bullets[index].y,
-                               1,0.0,1.0 + nextSequenceValue(300.0)*0.001,0.0,0,0,1,41);
+                               1,0.0,1.0 + nextSequenceValue(300.0)*0.001,0.0,0,0,1);
         bullets[index].active = 0;
     }
 }
@@ -1227,7 +1227,7 @@ void moveOscillatingEmitter(int index)
         int child;
         if (difficulty <= 1)
         {
-            child = allocateProjectile(21,2,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1,41);
+            child = allocateProjectile(21,2,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1);
             if (child != -1)
             {
                 bullets[child].x = bullets[index].x + cos(bullets[index].value[0])*bullets[index].value[1];
@@ -1242,7 +1242,7 @@ void moveOscillatingEmitter(int index)
         }
         else
         {
-            child = allocateProjectile(21,2,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1,41);
+            child = allocateProjectile(21,2,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1);
             if (child != -1)
             {
                 bullets[child].x = 192.0 + cos(bullets[index].value[0])*bullets[index].value[1];
@@ -1305,7 +1305,7 @@ void moveReflectingTrailEmitter(int index)
 {
     if (bullets[index].count % scratchCounters[3] == 0)
     {
-        int child = allocateProjectile(21,3,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1,41);
+        int child = allocateProjectile(21,3,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1);
         if (child != -1)
         {
             bullets[child].x = bullets[index].x;
@@ -1402,14 +1402,14 @@ void moveApproachAndEmit(int index)
         if (bullets[index].count % scratchCounters[3] == 0)
         {
             if (bullets[index].counter[0] == 0)
-                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,2,nextSequenceValue(300.0)*0.01,scratchValues[1],0.0,0,60,0,41);
+                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,2,nextSequenceValue(300.0)*0.01,scratchValues[1],0.0,0,60,0);
             else if (bullets[index].counter[0] == 1)
             {
-                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,1.2566370614359201,scratchValues[1]+0.2,scratchValues[2],1,60,0,41);
+                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,1.2566370614359201,scratchValues[1]+0.2,scratchValues[2],1,60,0);
                 scratchValues[2] = scratchValues[2] + 0.111;
             }
             else
-                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,4,1.5707963267949,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,60,0,41);
+                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,4,1.5707963267949,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,60,0);
         }
     }
 }
@@ -1448,14 +1448,14 @@ void moveApproachAndEmitWide(int index)
         if (bullets[index].count % scratchCounters[3] == 0)
         {
             if (bullets[index].counter[0] == 0)
-                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,3,nextSequenceValue(300.0)*0.01,scratchValues[1],nextSequenceValue(240.0)*0.01 + -1.2,0,62,0,41);
+                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,3,nextSequenceValue(300.0)*0.01,scratchValues[1],nextSequenceValue(240.0)*0.01 + -1.2,0,62,0);
             else if (bullets[index].counter[0] == 1)
             {
-                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,6,1.0471975511966,scratchValues[1],scratchValues[2],1,62,0,41);
+                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,6,1.0471975511966,scratchValues[1],scratchValues[2],1,62,0);
                 scratchValues[2] = scratchValues[2] + 0.111;
             }
             else
-                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,1.2566370614359201,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,62,0,41);
+                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,1.2566370614359201,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,62,0);
         }
     }
 }
@@ -1529,7 +1529,7 @@ void moveEmitRadialPoints(int index)
                     bullets[index].x+cos(angle)*bullets[index].value[1],
                     bullets[index].y+sin(angle)*bullets[index].value[1],
                     1,0.0,scratchValues[0]+bullets[index].value[3],angle+bullets[index].value[2],
-                    1,53,1,41);
+                    1,53,1);
             }
             bullets[index].value[1] = bullets[index].value[1]+24.0;
             bullets[index].value[3] = bullets[index].value[3]+0.2;
@@ -1687,7 +1687,7 @@ void moveContractAndEmit(int index)
     {
         if (bullets[index].count % 900 == bullets[index].counter[0])
             createProjectileSpread(12,2,bullets[index].counter[1],bullets[index].counter[2],bullets[index].counter[3],0,255,
-                bullets[index].value[0],bullets[index].value[1],scratchCounters[0],scratchValues[1],1.4,bullets[index].value[5],1,0,1,41);
+                bullets[index].value[0],bullets[index].value[1],scratchCounters[0],scratchValues[1],1.4,bullets[index].value[5],1,0,1);
     }
     else if (difficulty == 0)
     {
@@ -1738,13 +1738,13 @@ void moveTopEmitter(int index)
     if (sceneFrame % 8 == 0)
     {
         double speed = 1.1+sin(scratchValues[2])*0.6+sin(scratchValues[3])*0.4;
-        createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1,41);
+        createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1);
         scratchValues[2] = scratchValues[2]+0.28;
         scratchValues[3] = scratchValues[3]+0.45;
     }
     if (difficulty == 1 && sceneFrame % 10 == 0)
     {
-        createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,0.0,1,0.0,bullets[index].value[1],1.5707963267949,1,1,1,41);
+        createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,0.0,1,0.0,bullets[index].value[1],1.5707963267949,1,1,1);
         bullets[index].value[1] = bullets[index].value[1]+0.037;
     }
     if (bullets[index].x <= -25.0 || bullets[index].x >= 409.0)
@@ -1758,15 +1758,15 @@ void moveAlternatingTopEmitter(int index)
     {
         double speed = 1.18+sin(scratchValues[2])*0.7+sin(scratchValues[3])*0.45;
         if (bullets[index].counter[1]++ % 2 == 0)
-            createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1,41);
+            createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1);
         else
-            createProjectileSpread(0,2,0,230,230,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1,41);
+            createProjectileSpread(0,2,0,230,230,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1);
         scratchValues[2] = scratchValues[2]+0.28;
         scratchValues[3] = scratchValues[3]+0.57;
     }
     if (sceneFrame % bullets[index].counter[2] == 0)
     {
-        createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,0.0,1,0.0,bullets[index].value[1],1.5707963267949,1,1,1,41);
+        createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,0.0,1,0.0,bullets[index].value[1],1.5707963267949,1,1,1);
         bullets[index].value[1] = bullets[index].value[1]+0.037;
     }
     if (bullets[index].x <= -25.0 || bullets[index].x >= 409.0)
@@ -1782,15 +1782,15 @@ void moveFourEdgeEmitter(int index)
         {
             double speed = 1.02+sin(scratchValues[2])*0.55+sin(scratchValues[3])*0.45;
             if (bullets[index].counter[1]++ % 2 == 0)
-                createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1,41);
+                createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1);
             else
-                createProjectileSpread(0,2,0,230,230,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1,41);
+                createProjectileSpread(0,2,0,230,230,0,255,bullets[index].x,0.0,1,0.0,speed,1.5707963267949,1,1,1);
             scratchValues[2] = scratchValues[2]+0.21;
             scratchValues[3] = scratchValues[3]+0.52;
         }
         if (sceneFrame % 8 == 0)
         {
-            createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,0.0,1,0.0,bullets[index].value[1],1.5707963267949,1,1,1,41);
+            createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,0.0,1,0.0,bullets[index].value[1],1.5707963267949,1,1,1);
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].x >= 409.0)
@@ -1803,15 +1803,15 @@ void moveFourEdgeEmitter(int index)
         {
             double speed = 1.02+sin(scratchValues[2])*0.55+sin(scratchValues[3])*0.45;
             if (bullets[index].counter[1]++ % 2 == 0)
-                createProjectileSpread(1,1,0,255,255,0,255,384.0,bullets[index].y,1,0.0,speed,3.1415926535898,1,1,1,41);
+                createProjectileSpread(1,1,0,255,255,0,255,384.0,bullets[index].y,1,0.0,speed,3.1415926535898,1,1,1);
             else
-                createProjectileSpread(0,2,0,230,230,0,255,384.0,bullets[index].y,1,0.0,speed,3.1415926535898,1,1,1,41);
+                createProjectileSpread(0,2,0,230,230,0,255,384.0,bullets[index].y,1,0.0,speed,3.1415926535898,1,1,1);
             scratchValues[2] = scratchValues[2]+0.21;
             scratchValues[3] = scratchValues[3]+0.52;
         }
         if (sceneFrame % 7 == 0)
         {
-            createProjectileSpread(4,3,255,190,64,0,255,384.0,bullets[index].y,1,0.0,bullets[index].value[1],3.1415926535898,1,1,1,41);
+            createProjectileSpread(4,3,255,190,64,0,255,384.0,bullets[index].y,1,0.0,bullets[index].value[1],3.1415926535898,1,1,1);
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].y >= 473.0)
@@ -1824,15 +1824,15 @@ void moveFourEdgeEmitter(int index)
         {
             double speed = 1.02+sin(scratchValues[2])*0.55+sin(scratchValues[3])*0.45;
             if (bullets[index].counter[1]++ % 2 == 0)
-                createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,448.0,1,0.0,speed,-1.5707963267949,1,1,1,41);
+                createProjectileSpread(1,1,0,255,255,0,255,bullets[index].x,448.0,1,0.0,speed,-1.5707963267949,1,1,1);
             else
-                createProjectileSpread(0,2,0,230,230,0,255,bullets[index].x,448.0,1,0.0,speed,-1.5707963267949,1,1,1,41);
+                createProjectileSpread(0,2,0,230,230,0,255,bullets[index].x,448.0,1,0.0,speed,-1.5707963267949,1,1,1);
             scratchValues[2] = scratchValues[2]+0.21;
             scratchValues[3] = scratchValues[3]+0.52;
         }
         if (sceneFrame % 8 == 0)
         {
-            createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,448.0,1,0.0,bullets[index].value[1],-1.5707963267949,1,1,1,41);
+            createProjectileSpread(4,3,255,190,64,0,255,bullets[index].x,448.0,1,0.0,bullets[index].value[1],-1.5707963267949,1,1,1);
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].x <= -25.0)
@@ -1845,15 +1845,15 @@ void moveFourEdgeEmitter(int index)
         {
             double speed = 1.02+sin(scratchValues[2])*0.55+sin(scratchValues[3])*0.45;
             if (bullets[index].counter[1]++ % 2 == 0)
-                createProjectileSpread(1,1,0,255,255,0,255,0.0,bullets[index].y,1,0.0,speed,0.0,1,1,1,41);
+                createProjectileSpread(1,1,0,255,255,0,255,0.0,bullets[index].y,1,0.0,speed,0.0,1,1,1);
             else
-                createProjectileSpread(0,2,0,230,230,0,255,0.0,bullets[index].y,1,0.0,speed,0.0,1,1,1,41);
+                createProjectileSpread(0,2,0,230,230,0,255,0.0,bullets[index].y,1,0.0,speed,0.0,1,1,1);
             scratchValues[2] = scratchValues[2]+0.21;
             scratchValues[3] = scratchValues[3]+0.52;
         }
         if (sceneFrame % 7 == 0)
         {
-            createProjectileSpread(4,3,255,190,64,0,255,0.0,bullets[index].y,1,0.0,bullets[index].value[1],0.0,1,1,1,41);
+            createProjectileSpread(4,3,255,190,64,0,255,0.0,bullets[index].y,1,0.0,bullets[index].value[1],0.0,1,1,1);
             bullets[index].value[1] = bullets[index].value[1]+0.037;
         }
         if (bullets[index].y <= -25.0)
@@ -1936,13 +1936,13 @@ void updateBubbleCycleEmit(int index)
             for (int i = 0; i <= count; i++)
             {
                 if (difficulty == 0)
-                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,9,0.6981317007977333,speed,0.0,0,0,0,41);
+                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,9,0.6981317007977333,speed,0.0,0,0,0);
                 else if (difficulty == 1)
-                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,11,0.5711986642890546,speed,0.0,0,0,0,41);
+                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,11,0.5711986642890546,speed,0.0,0,0,0);
                 else if (difficulty == 2)
-                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,15,0.41887902047864,speed,0.0,0,0,0,41);
+                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,15,0.41887902047864,speed,0.0,0,0,0);
                 else
-                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,19,0.33069396353576846,speed,0.0,0,0,0,41);
+                    createProjectileSpread(0,0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),0,255,bubbles[index].x,bubbles[index].y,19,0.33069396353576846,speed,0.0,0,0,0);
                 speed = speed+0.25;
             }
             bubbles[index].y = 698.0;
@@ -1980,7 +1980,7 @@ void updateBubbleBurst(int index)
             double speed = 0.6;
             for (int i = 0; i <= 2; i++)
             {
-                createProjectileSpread(0,0,255,255,255,0,255,bubbles[index].x,bubbles[index].y,21,0.29919930034188574,speed,0.0,0,0,0,41);
+                createProjectileSpread(0,0,255,255,255,0,255,bubbles[index].x,bubbles[index].y,21,0.29919930034188574,speed,0.0,0,0,0);
                 speed = speed+0.25;
             }
             bubbles[index].active = 0;
@@ -2076,8 +2076,8 @@ void updateBubbleDoubleBurst(int index)
         bubbles[index].radius = bubbles[index].radius*0.91;
         if (bubbles[index].radius <= 1.2)
         {
-            createProjectileSpread(selectDifficulty(1,1,2,2),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(14,16,16,18),6.2831853071796/selectDifficulty(14,16,16,18),2.0,0.0,0,0,0,41);
-            createProjectileSpread(selectDifficulty(1,1,2,2),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(15,17,17,19),6.2831853071796/selectDifficulty(15,17,17,19),2.6,0.0,0,0,0,41);
+            createProjectileSpread(selectDifficulty(1,1,2,2),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(14,16,16,18),6.2831853071796/selectDifficulty(14,16,16,18),2.0,0.0,0,0,0);
+            createProjectileSpread(selectDifficulty(1,1,2,2),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(15,17,17,19),6.2831853071796/selectDifficulty(15,17,17,19),2.6,0.0,0,0,0);
             bubbles[index].active = 0;
         }
     }
@@ -2138,9 +2138,9 @@ void moveSpiralEmit(int index)
         shotAngle = nextSequenceValue(6283.0)*0.001;
         radius = nextSequenceValue(4000.0)*0.01;
         if (bullets[index].counter[0] == 1)
-            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
         else
-            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
     if (bullets[index].count%scratchCounters[4] == 0)
     {
@@ -2149,9 +2149,9 @@ void moveSpiralEmit(int index)
         shotAngle = nextSequenceValue(6283.0)*0.001;
         radius = nextSequenceValue(4000.0)*0.01;
         if (bullets[index].counter[0] == 1)
-            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
         else
-            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
     if (bullets[index].x < -80.0 || bullets[index].x > 464.0 || bullets[index].y < -80.0 || bullets[index].y > 528.0)
         bullets[index].active = 0;
@@ -2179,9 +2179,9 @@ void moveOrbitEmit(int index)
         shotAngle = nextSequenceValue(6283.0)*0.001;
         radius = nextSequenceValue(4000.0)*0.01;
         if (bullets[index].counter[0] == 1)
-            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
         else
-            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
     if (bullets[index].count%scratchCounters[3] == 0)
     {
@@ -2190,9 +2190,9 @@ void moveOrbitEmit(int index)
         shotAngle = nextSequenceValue(6283.0)*0.001;
         radius = nextSequenceValue(4000.0)*0.01;
         if (bullets[index].counter[0] == 1)
-            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
         else
-            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
 }
 
@@ -2208,9 +2208,9 @@ void approachThenBurst(int index)
         if (bullets[index].count%scratchCounters[2] == 0 || bullets[index].count%scratchCounters[3] == 0)
         {
             if (bullets[index].counter[0] == 0)
-                createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x,bullets[index].y,1,0.0,bullets[index].value[4],bullets[index].value[2],1,96,1,41);
+                createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x,bullets[index].y,1,0.0,bullets[index].value[4],bullets[index].value[2],1,96,1);
             else
-                createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x,bullets[index].y,1,0.0,bullets[index].value[4],bullets[index].value[2],1,96,1,41);
+                createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x,bullets[index].y,1,0.0,bullets[index].value[4],bullets[index].value[2],1,96,1);
         }
         bullets[index].value[2] = bullets[index].value[2]+bullets[index].value[3];
         if (bullets[index].count == 200)
@@ -2221,23 +2221,23 @@ void approachThenBurst(int index)
                 double angle = nextSequenceValue(6283.0)*0.001;
                 double radius = 40.0;
                 if (bullets[index].counter[0] == 0)
-                    createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0)*scratchValues[0],angle+offset,1,2,1,41);
+                    createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0)*scratchValues[0],angle+offset,1,2,1);
                 else
-                    createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0)*scratchValues[0],angle+offset,1,2,1,41);
+                    createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0)*scratchValues[0],angle+offset,1,2,1);
             }
             if (difficulty == 2)
             {
                 if (bullets[index].counter[0] == 0)
-                    createProjectileSpread(1,0,0,0,255,2,255,bullets[index].x,bullets[index].y,5,0.6981317007977333,1.0,0.0,0,2,1,41);
+                    createProjectileSpread(1,0,0,0,255,2,255,bullets[index].x,bullets[index].y,5,0.6981317007977333,1.0,0.0,0,2,1);
                 else
-                    createProjectileSpread(1,0,255,0,0,2,255,bullets[index].x,bullets[index].y,5,0.6981317007977333,1.0,0.0,0,2,1,41);
+                    createProjectileSpread(1,0,255,0,0,2,255,bullets[index].x,bullets[index].y,5,0.6981317007977333,1.0,0.0,0,2,1);
             }
             else if (difficulty == 3)
             {
                 if (bullets[index].counter[0] == 0)
-                    createProjectileSpread(1,0,0,0,255,2,255,bullets[index].x,bullets[index].y,13,0.4833219467061231,1.0,0.0,0,2,1,41);
+                    createProjectileSpread(1,0,0,0,255,2,255,bullets[index].x,bullets[index].y,13,0.4833219467061231,1.0,0.0,0,2,1);
                 else
-                    createProjectileSpread(1,0,255,0,0,2,255,bullets[index].x,bullets[index].y,13,0.4833219467061231,1.0,0.0,0,2,1,41);
+                    createProjectileSpread(1,0,255,0,0,2,255,bullets[index].x,bullets[index].y,13,0.4833219467061231,1.0,0.0,0,2,1);
             }
             clearProjectile(index,100);
         }
@@ -2283,9 +2283,9 @@ void moveFigureEightEmit(int index)
         shotAngle = nextSequenceValue(6283.0)*0.001;
         radius = nextSequenceValue(4000.0)*0.01;
         if (bullets[index].counter[0] == 1)
-            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
         else
-            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
     if (bullets[index].count%scratchCounters[3] == 0)
     {
@@ -2294,9 +2294,9 @@ void moveFigureEightEmit(int index)
         shotAngle = nextSequenceValue(6283.0)*0.001;
         radius = nextSequenceValue(4000.0)*0.01;
         if (bullets[index].counter[0] == 1)
-            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
         else
-            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1,41);
+            createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],shotAngle,1,2,1);
     }
 }
 
@@ -2315,14 +2315,14 @@ void moveTowardPlayerEmit(int index)
             double angle = nextSequenceValue(6283.0)*0.001;
             double theta = nextSequenceValue(6283.0)*0.001;
             double radius = nextSequenceValue(4000.0)*0.01;
-            createProjectileSpread(9,0,32,255,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],theta,1,2,1,41);
+            createProjectileSpread(9,0,32,255,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],theta,1,2,1);
         }
         if (bullets[index].count%scratchCounters[3] == 0)
         {
             double angle = nextSequenceValue(6283.0)*0.001;
             double theta = nextSequenceValue(6283.0)*0.001;
             double radius = nextSequenceValue(4000.0)*0.01;
-            createProjectileSpread(9,0,32,255,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],theta,1,2,1,41);
+            createProjectileSpread(9,0,32,255,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,scratchValues[0],theta,1,2,1);
         }
     }
 }
@@ -2355,7 +2355,7 @@ void emitRotatingShot(int index)
 {
     if (bullets[index].count%bullets[index].counter[0] == 0)
     {
-        createProjectileSpread(9,0,255,0,0,2,255,bullets[index].x,bullets[index].y,1,0.0,bullets[index].value[0],bullets[index].value[1],1,2,1,41);
+        createProjectileSpread(9,0,255,0,0,2,255,bullets[index].x,bullets[index].y,1,0.0,bullets[index].value[0],bullets[index].value[1],1,2,1);
         bullets[index].value[1] = bullets[index].value[1]+0.111;
     }
 }
@@ -2386,7 +2386,7 @@ void moveAndConvertAtContact(int index)
         {
             if (fabs(bullets[index].x-bullets[i].x) <= 8.0 && fabs(bullets[index].y-bullets[i].y) <= 8.0)
             {
-                createProjectileSpread(9,2,0,255,0,2,255,bullets[index].x,bullets[index].y,1,0.0,scratchValues[0]+0.1,0.0,0,0,1,41);
+                createProjectileSpread(9,2,0,255,0,2,255,bullets[index].x,bullets[index].y,1,0.0,scratchValues[0]+0.1,0.0,0,0,1);
                 clearProjectile(index,100);
             }
         }
@@ -2455,7 +2455,7 @@ void moveAcrossAndScatter(int index)
             for (int i=0; i<=25; i++)
             {
                 shade = nextSequenceValue(100);
-                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0,41);
+                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0);
                 if (child != -1)
                 {
                     angle = nextSequenceValue(6283.0)*0.001;
@@ -2497,7 +2497,7 @@ void moveAcrossAndScatter(int index)
             for (int i=0; i<=25; i++)
             {
                 shade = nextSequenceValue(100);
-                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0,41);
+                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0);
                 if (child != -1)
                 {
                     angle = nextSequenceValue(6283.0)*0.001;
@@ -2559,7 +2559,7 @@ void moveAcrossAndScatterDense(int index)
             for (int i=0; i<=31; i++)
             {
                 shade = nextSequenceValue(100);
-                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0,41);
+                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0);
                 if (child != -1)
                 {
                     angle = nextSequenceValue(6283.0)*0.001;
@@ -2602,7 +2602,7 @@ void moveAcrossAndScatterDense(int index)
             for (int i=0; i<=31; i++)
             {
                 shade = nextSequenceValue(100);
-                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0,41);
+                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0);
                 if (child != -1)
                 {
                     angle = nextSequenceValue(6283.0)*0.001;
@@ -2734,7 +2734,7 @@ void moveOrbitAndSpawnEnemy(int index)
                 enemies[slot].value[1] = sin(theta)*3.5;
                 enemies[slot].value[2] = 1.0;
             }
-            createProjectileSpread(12,0,bullets[index].counter[1],bullets[index].counter[2],bullets[index].counter[3],0,255,bullets[index].x,bullets[index].y,2,3.1415926535898,2.8,0.0,1,0,1,41);
+            createProjectileSpread(12,0,bullets[index].counter[1],bullets[index].counter[2],bullets[index].counter[3],0,255,bullets[index].x,bullets[index].y,2,3.1415926535898,2.8,0.0,1,0,1);
         }
     }
 }
@@ -2859,8 +2859,8 @@ void convergeAndScatter(int index)
         createEffect(14,DxLib::GetColor(255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4]),192.0,224.0);
         for (int i=0; i<=29; i++)
         {
-            createProjectileSpread(11,1,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,192.0,224.0,1,0.0,nextSequenceValue(100.0)*0.01+2.0,nextSequenceValue(6283.0)*0.001,1,0,0,41);
-            createProjectileSpread(11,1,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,192.0,224.0,1,0.0,1.0+nextSequenceValue(100.0)*0.01,nextSequenceValue(6283.0)*0.001,1,0,0,41);
+            createProjectileSpread(11,1,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,192.0,224.0,1,0.0,nextSequenceValue(100.0)*0.01+2.0,nextSequenceValue(6283.0)*0.001,1,0,0);
+            createProjectileSpread(11,1,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,192.0,224.0,1,0.0,1.0+nextSequenceValue(100.0)*0.01,nextSequenceValue(6283.0)*0.001,1,0,0);
         }
     }
     else if (bullets[index].count == 101)
@@ -3034,7 +3034,7 @@ void approachEdgeAndEmitArcs(int index)
             double radius = nextSequenceValue(380.0)+80.0;
             for (int i=0; i<=5; i++)
             {
-                child = allocateProjectile(10,0,0,255,255,0,255,0,41);
+                child = allocateProjectile(10,0,0,255,255,0,255,0);
                 if (child != -1)
                 {
                     bullets[child].update = 141;
@@ -3054,7 +3054,7 @@ void approachEdgeAndEmitArcs(int index)
                 radius = nextSequenceValue(380.0)+80.0;
             for (int i=0; i<=5; i++)
             {
-                child = allocateProjectile(10,0,255,0,0,0,255,0,41);
+                child = allocateProjectile(10,0,255,0,0,0,255,0);
                 if (child != -1)
                 {
                     bullets[child].update = 141;
@@ -3089,22 +3089,22 @@ void moveRotatedEllipseEmit(int index)
         double direction = atan2(bullets[index].y-enemies[bossState.enemyIndex].y,bullets[index].x-enemies[bossState.enemyIndex].x);
         if (bullets[index].count%4 == 0)
         {
-            createProjectileSpread(11,0,0,0,255,0,255,bullets[index].x,bullets[index].y,1,0.0,2.4,direction,1,0,1,41);
-            createProjectileSpread(11,0,32,32,255,0,255,bullets[index].x,bullets[index].y,1,0.0,3.0,direction,1,0,1,41);
-            createProjectileSpread(11,0,64,64,255,0,255,bullets[index].x,bullets[index].y,1,0.0,3.6,direction,1,0,1,41);
-            createProjectileSpread(11,0,96,96,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.2,direction,1,0,1,41);
-            createProjectileSpread(11,0,128,128,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.8,direction,1,0,1,41);
+            createProjectileSpread(11,0,0,0,255,0,255,bullets[index].x,bullets[index].y,1,0.0,2.4,direction,1,0,1);
+            createProjectileSpread(11,0,32,32,255,0,255,bullets[index].x,bullets[index].y,1,0.0,3.0,direction,1,0,1);
+            createProjectileSpread(11,0,64,64,255,0,255,bullets[index].x,bullets[index].y,1,0.0,3.6,direction,1,0,1);
+            createProjectileSpread(11,0,96,96,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.2,direction,1,0,1);
+            createProjectileSpread(11,0,128,128,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.8,direction,1,0,1);
         }
         else if (bullets[index].count%4 == 2)
         {
-            createProjectileSpread(11,0,0,0,255,0,255,bullets[index].x,bullets[index].y,1,0.0,3.4,direction,1,0,1,41);
-            createProjectileSpread(11,0,32,32,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.1,direction,1,0,1,41);
-            createProjectileSpread(11,0,64,64,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.8,direction,1,0,1,41);
-            createProjectileSpread(11,0,96,96,255,0,255,bullets[index].x,bullets[index].y,1,0.0,5.5,direction,1,0,1,41);
-            createProjectileSpread(11,0,128,128,255,0,255,bullets[index].x,bullets[index].y,1,0.0,6.2,direction,1,0,1,41);
+            createProjectileSpread(11,0,0,0,255,0,255,bullets[index].x,bullets[index].y,1,0.0,3.4,direction,1,0,1);
+            createProjectileSpread(11,0,32,32,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.1,direction,1,0,1);
+            createProjectileSpread(11,0,64,64,255,0,255,bullets[index].x,bullets[index].y,1,0.0,4.8,direction,1,0,1);
+            createProjectileSpread(11,0,96,96,255,0,255,bullets[index].x,bullets[index].y,1,0.0,5.5,direction,1,0,1);
+            createProjectileSpread(11,0,128,128,255,0,255,bullets[index].x,bullets[index].y,1,0.0,6.2,direction,1,0,1);
         }
         if (bullets[index].count%3 == 0)
-            createProjectileSpread(4,0,0,255,0,0,255,bullets[index].x,bullets[index].y,1,0.0,2.0,direction+3.1415926535898,1,0,1,41);
+            createProjectileSpread(4,0,0,255,0,0,255,bullets[index].x,bullets[index].y,1,0.0,2.0,direction+3.1415926535898,1,0,1);
         if (bullets[index].count == 200)
         {
             bullets[index].value[2] = bullets[index].x;
@@ -3173,7 +3173,7 @@ void fadeAndScatterOnContact(int index)
         {
             for (int i=0; i<=4; i++)
             {
-                int slot = allocateProjectile(11,0,0,255,0,0,255,1,41);
+                int slot = allocateProjectile(11,0,0,255,0,0,255,1);
                 if (slot != -1)
                 {
                     bullets[slot].counter[0] = 0;
@@ -3265,12 +3265,12 @@ void moveBubbleOrbitBurst(int index)
             if (bullets[index].counter[1] == 0)
             {
                 for (int i=0; i<=5; i++)
-                    createProjectileSpread(10,2,255,255,0,0,255,cos(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].x,sin(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].y,8,0.4,1.5,scratchValues[0]+bullets[index].value[0]+3.1415926535898,1,0,1,41);
+                    createProjectileSpread(10,2,255,255,0,0,255,cos(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].x,sin(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].y,8,0.4,1.5,scratchValues[0]+bullets[index].value[0]+3.1415926535898,1,0,1);
             }
             else
             {
                 for (int i=0; i<=5; i++)
-                    createProjectileSpread(10,2,255,0,0,0,255,cos(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].x,sin(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].y,7,0.4,1.1,scratchValues[0]+bullets[index].value[0]+3.1415926535898,1,0,1,41);
+                    createProjectileSpread(10,2,255,0,0,0,255,cos(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].x,sin(scratchValues[0]+bullets[index].value[0])*120.0+bubbles[0].y,7,0.4,1.1,scratchValues[0]+bullets[index].value[0]+3.1415926535898,1,0,1);
                 bullets[index].counter[1] = 0;
             }
         }
@@ -4301,7 +4301,7 @@ void moveOrbitAndEmitSegment(int index)
         bullets[index].value[0] += 0.009;
         if ((scratchCounters[2]+bullets[index].counter[2])%120 <= 39 && scratchCounters[2]%2 == 0)
         {
-            int slot = allocateProjectile(9,0,255,0,0,2,255,1,41);
+            int slot = allocateProjectile(9,0,255,0,0,2,255,1);
             if (slot != -1)
             {
                 bullets[slot].counter[0] = index;
@@ -4318,7 +4318,7 @@ void moveOrbitAndEmitSegment(int index)
         bullets[index].value[0] += 0.012;
         if ((scratchCounters[2]+bullets[index].counter[2])%45 <= 9 && scratchCounters[2]%2 == 0)
         {
-            int slot = allocateProjectile(9,0,255,0,0,2,255,1,41);
+            int slot = allocateProjectile(9,0,255,0,0,2,255,1);
             if (slot != -1)
             {
                 bullets[slot].counter[0] = index;
@@ -4335,7 +4335,7 @@ void moveOrbitAndEmitSegment(int index)
         bullets[index].value[0] += 0.015;
         if (scratchCounters[2]%80 <= 44 && scratchCounters[2]%2 == 0)
         {
-            int slot = allocateProjectile(9,0,255,0,0,2,255,1,41);
+            int slot = allocateProjectile(9,0,255,0,0,2,255,1);
             if (slot != -1)
             {
                 bullets[slot].counter[0] = index;
@@ -4382,7 +4382,7 @@ void moveThenReverseTrail(int index)
     {
         if (bullets[index].count%2 == 0)
         {
-            int slot = allocateProjectile(9,0,0,0,255,2,255,1,41);
+            int slot = allocateProjectile(9,0,0,0,255,2,255,1);
             if (slot != -1)
             {
                 bullets[slot].x = bullets[index].x;
@@ -4394,17 +4394,17 @@ void moveThenReverseTrail(int index)
             if (bullets[index].count == 38)
             {
                 if (bullets[index].counter[1] == 2)
-                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,19,0.33069396353576846,1.8,0.0,0,0,1,41);
+                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,19,0.33069396353576846,1.8,0.0,0,0,1);
                 else if (bullets[index].counter[1] == 1)
                 {
-                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,11,0.5711986642890546,1.7,0.5235987755983,0,0,1,41);
-                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,9,0.6981317007977333,1.3,nextSequenceValue(6283.0)*0.001,1,0,1,41);
+                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,11,0.5711986642890546,1.7,0.5235987755983,0,0,1);
+                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,9,0.6981317007977333,1.3,nextSequenceValue(6283.0)*0.001,1,0,1);
                 }
                 else
                 {
-                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,11,0.5711986642890546,2.5,0.0,0,0,1,41);
-                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,8,0.78539816339745,2.0,nextSequenceValue(6283.0)*0.001,1,0,1,41);
-                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,7,0.8975979010256572,1.5,nextSequenceValue(6283.0)*0.001,1,0,1,41);
+                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,11,0.5711986642890546,2.5,0.0,0,0,1);
+                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,8,0.78539816339745,2.0,nextSequenceValue(6283.0)*0.001,1,0,1);
+                    createProjectileSpread(16,0,0,0,255,0,255,bullets[index].x,bullets[index].y,7,0.8975979010256572,1.5,nextSequenceValue(6283.0)*0.001,1,0,1);
                 }
                 bullets[index].active = 0;
             }
@@ -4438,7 +4438,7 @@ void moveArcAndEmitDelayed(int index)
     {
         if (bullets[index].counter[0] == 1 && bullets[index].count%8 == 0)
         {
-            int slot = allocateProjectile(9,0,0,255,0,2,255,1,41);
+            int slot = allocateProjectile(9,0,0,255,0,2,255,1);
             if (slot != -1)
             {
                 bullets[slot].value[0] = direction;
@@ -4535,7 +4535,7 @@ void moveRandomTargetAndEmit(int index)
         double angle = nextSequenceValue(6283.0)*0.001;
         for (int i=0; i<=15; i++)
         {
-            child = allocateProjectile(20,3,0,0,0,0,255,0,41);
+            child = allocateProjectile(20,3,0,0,0,0,255,0);
             if (child != -1)
             {
                 bullets[child].x = bullets[index].x;
@@ -4590,7 +4590,7 @@ void approachAndAimTrail(int index)
         approachValue(&bullets[index].value[2],6.0,20.0);
         if (bullets[index].count%4 == bullets[index].counter[0])
         {
-            int slot = allocateProjectile(9,0,0,0,255,2,255,1,41);
+            int slot = allocateProjectile(9,0,0,0,255,2,255,1);
             if (slot != -1)
             {
                 bullets[slot].x = bullets[index].x;
@@ -4664,7 +4664,7 @@ void approachScatterThenDrift(int index)
             double radius = 1.0+nextSequenceValue(3000.0)*0.01;
             double theta = nextSequenceValue(600.0)*0.001+(-1.8707963267949002);
             double moveSpeed = bullets[index].value[2]+nextSequenceValue(149.0)*0.001;
-            int child = allocateProjectile(10,0,bullets[index].red,bullets[index].green,bullets[index].blue,0,255,1,41);
+            int child = allocateProjectile(10,0,bullets[index].red,bullets[index].green,bullets[index].blue,0,255,1);
             if (child != -1)
             {
                 bullets[child].x = bullets[index].x+cos(angle)*radius;
@@ -4715,7 +4715,7 @@ void moveOrbitAndTrailOffset(int index)
         bullets[index].angle = bullets[index].angle-bullets[index].value[2]*3.1*bullets[index].counter[0];
         bullets[index].value[0] = bullets[index].value[0]-bullets[index].value[2]*bullets[index].counter[0];
         approachValue(&bullets[index].value[2],bullets[index].value[4],100.0);
-        int slot = allocateProjectile(9,0,0,255,0,2,255,1,41);
+        int slot = allocateProjectile(9,0,0,255,0,2,255,1);
         if (slot != -1)
         {
             bullets[slot].x = bullets[index].x+cos(bullets[index].angle)*48.0;
@@ -4737,7 +4737,7 @@ void moveNestedOrbitAndTrail(int index)
         bullets[index].angle = bullets[index].angle+bullets[index].value[2]*2.5*bullets[index].counter[0];
         bullets[index].value[0] = bullets[index].value[0]+bullets[index].value[2]*bullets[index].counter[0];
         approachValue(&bullets[index].value[2],0.013,100.0);
-        int slot = allocateProjectile(9,0,0,0,255,2,255,1,41);
+        int slot = allocateProjectile(9,0,0,0,255,2,255,1);
         if (slot != -1)
         {
             bullets[slot].x = bullets[index].x+cos(bullets[index].angle)*48.0;
@@ -4759,7 +4759,7 @@ void moveHorizontalOrbitAndTrail(int index)
         bullets[index].angle = bullets[index].angle+bullets[index].value[2]*2.85*bullets[index].counter[0];
         bullets[index].value[0] = bullets[index].value[0]+bullets[index].value[2]*bullets[index].counter[0];
         approachValue(&bullets[index].value[2],0.022,100.0);
-        int slot = allocateProjectile(9,0,255,0,0,2,255,1,41);
+        int slot = allocateProjectile(9,0,255,0,0,2,255,1);
         if (slot != -1)
         {
             bullets[slot].x = bullets[index].x+cos(bullets[index].angle)*48.0;
@@ -4907,7 +4907,7 @@ void moveWaveringWrapAndEmit(int index)
     if (sceneFrame%216 == bullets[index].counter[0])
     {
         double angle = atan2(player.y-bullets[index].y,player.x-bullets[index].x);
-        int child = allocateProjectile(1,0,200,0,0,0,255,1,41);
+        int child = allocateProjectile(1,0,200,0,0,0,255,1);
         if (child != -1)
         {
             bullets[child].x = bullets[index].x;
@@ -4990,7 +4990,7 @@ void moveAcrossAndScatterRising(int index)
             for (int i=0; i<=25; i++)
             {
                 shade = nextSequenceValue(100);
-                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0,41);
+                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0);
                 if (child != -1)
                 {
                     angle = nextSequenceValue(6283.0)*0.001;
@@ -5033,7 +5033,7 @@ void moveAcrossAndScatterRising(int index)
             for (int i=0; i<=25; i++)
             {
                 shade = nextSequenceValue(100);
-                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0,41);
+                child = allocateProjectile(0,0,shade,shade+nextSequenceValue(90)+30,shade+nextSequenceValue(35)+120,0,255,0);
                 if (child != -1)
                 {
                     angle = nextSequenceValue(6283.0)*0.001;
@@ -5091,7 +5091,7 @@ void approachAndEmitFan(int index)
         {
             for (int j=0; j<=7; j++)
             {
-                child = allocateProjectile(9,0,255,nextSequenceValue(127),0,2,255,0,41);
+                child = allocateProjectile(9,0,255,nextSequenceValue(127),0,2,255,0);
                 if (child != -1)
                 {
                     bullets[child].x = bullets[index].x+cos(angle)*40.0;
@@ -5155,7 +5155,7 @@ void updateMultiPhaseRingEmitter(int index)
             double radius = 40.0-bullets[index].count%40*1.3;
             for (int i=0; i<=15; i++)
             {
-                bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0,41);
+                bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].x = bullets[index].x+cos(angle)*radius;
@@ -5193,7 +5193,7 @@ void updateMultiPhaseRingEmitter(int index)
             double radius = 24.0;
             for (int i=0; i<=13; i++)
             {
-                bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0,41);
+                bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].x = bullets[index].x+cos(angle)*radius;
@@ -5215,7 +5215,7 @@ void updateMultiPhaseRingEmitter(int index)
                     bullets[index].value[0] = 0.0+nextSequenceValue(100.0)*0.001;
                     bullets[index].value[1] = nextSequenceValue(100.0)*0.00001;
                 }
-                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0,41);
+                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].value[0];
@@ -5235,7 +5235,7 @@ void updateMultiPhaseRingEmitter(int index)
                     bullets[index].value[0] = -0.2-nextSequenceValue(100.0)*0.001;
                     bullets[index].value[1] = nextSequenceValue(100.0)*0.00001;
                 }
-                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0,41);
+                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].value[0];
@@ -5255,7 +5255,7 @@ void updateMultiPhaseRingEmitter(int index)
                     bullets[index].value[0] = 3.1415926535898-nextSequenceValue(100.0)*0.001;
                     bullets[index].value[1] = nextSequenceValue(100.0)*0.00001;
                 }
-                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0,41);
+                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].value[0];
@@ -5275,7 +5275,7 @@ void updateMultiPhaseRingEmitter(int index)
                     bullets[index].value[0] = 3.1415926535898+0.2+nextSequenceValue(100.0)*0.001;
                     bullets[index].value[1] = nextSequenceValue(100.0)*0.00001;
                 }
-                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0,41);
+                int bulletIndex = allocateProjectile(0,0,240,240,240,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].value[0];
@@ -5340,7 +5340,7 @@ void updateMultiPhaseRingEmitter(int index)
             {
                 for (int j=0; j<=7; j++)
                 {
-                    bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0,41);
+                    bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
                     if (bulletIndex != -1)
                     {
                         bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5375,7 +5375,7 @@ void updateMultiPhaseRingEmitter(int index)
             {
                 for (int j=0; j<=10; j++)
                 {
-                    bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0,41);
+                    bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
                     if (bulletIndex != -1)
                     {
                         bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5413,7 +5413,7 @@ void updateMultiPhaseRingEmitter(int index)
                 {
                     for (int j=0; j<=9; j++)
                     {
-                        bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0,41);
+                        bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5439,7 +5439,7 @@ void updateMultiPhaseRingEmitter(int index)
                 {
                     for (int j=0; j<=10; j++)
                     {
-                        bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0,41);
+                        bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5480,7 +5480,7 @@ void updateMultiPhaseRingEmitter(int index)
             double angle = 3.1415926535898/2.0;
             for (int i=0; i<=35; i++)
             {
-                bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0,41);
+                bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5574,7 +5574,7 @@ void emitColoredEnemyRing(int index)
         {
             if (i%10 >= 3)
             {
-                bulletIndex = allocateProjectile(1,1,r,g,b,2,255,0,41);
+                bulletIndex = allocateProjectile(1,1,r,g,b,2,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].x;

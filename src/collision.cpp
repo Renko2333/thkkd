@@ -68,7 +68,7 @@ void checkEnemyDeath(int index)
                 enemies[scratchCounters[4]].bossMotion = 0;
                 finishBossPhase(0);
             } else {
-                int n = allocateProjectile(18,1,0,0,0,0,255,0,41);
+                int n = allocateProjectile(18,1,0,0,0,0,255,0);
                 if (n != -1) {
                     bullets[n].x = enemies[index].x;
                     bullets[n].y = enemies[index].y;
@@ -95,7 +95,7 @@ void checkEnemyDeath(int index)
             for (int i=0;i<=9;i++) {
                 angle = nextSequenceValue(6283.0) * 0.001;
                 radius = nextSequenceValue(1) ? nextSequenceValue(500.0) * 0.1 : nextSequenceValue(300.0) * 0.1 + 20.0;
-                n = allocateProjectile(35 + (i > 4),3,255,255,255,0,255,0,41);
+                n = allocateProjectile(35 + (i > 4),3,255,255,255,0,255,0);
                 if (n != -1) {
                     bullets[n].x = enemies[index].x + cos(angle) * radius;
                     bullets[n].y = enemies[index].y + sin(angle) * radius;
@@ -133,12 +133,12 @@ void checkEnemyDeath(int index)
         }
         if (sceneMode == 5 && subMode == 3 && sceneProgress == 11 && enemies[index].dropCount != 0) {
             switch (enemies[index].kind) {
-            case 0: createProjectileSpread(4,0,255,0,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.02,scratchValues[0],0,0,0,1,41);break;
-            case 1: createProjectileSpread(4,0,0,0,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.07,scratchValues[0],0,0,0,1,41);break;
-            case 2: createProjectileSpread(4,0,0,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.12,scratchValues[0],0,0,0,1,41);break;
-            case 3: createProjectileSpread(0,0,0,255,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[3],0.05,scratchValues[0],0,0,0,1,41);break;
-            case 4: createProjectileSpread(1,0,255,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[4],0.05,scratchValues[0],0,0,0,1,41);break;
-            case 5: createProjectileSpread(2,0,255,0,255,2,255,enemies[index].x,enemies[index].y,scratchCounters[5],0.75,scratchValues[0],0,0,0,1,41);break;
+            case 0: createProjectileSpread(4,0,255,0,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.02,scratchValues[0],0,0,0,1);break;
+            case 1: createProjectileSpread(4,0,0,0,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.07,scratchValues[0],0,0,0,1);break;
+            case 2: createProjectileSpread(4,0,0,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[2],0.12,scratchValues[0],0,0,0,1);break;
+            case 3: createProjectileSpread(0,0,0,255,255,0,255,enemies[index].x,enemies[index].y,scratchCounters[3],0.05,scratchValues[0],0,0,0,1);break;
+            case 4: createProjectileSpread(1,0,255,255,0,0,255,enemies[index].x,enemies[index].y,scratchCounters[4],0.05,scratchValues[0],0,0,0,1);break;
+            case 5: createProjectileSpread(2,0,255,0,255,2,255,enemies[index].x,enemies[index].y,scratchCounters[5],0.75,scratchValues[0],0,0,0,1);break;
             }
             if (player.bombTimer == 0)
                 createEnemyDrops(index);

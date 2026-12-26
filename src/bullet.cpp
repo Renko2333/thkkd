@@ -134,7 +134,7 @@ void clearAllProjectiles(int command)
 }
 
 int allocateProjectile(int kind, int pool, int red, int green, int blue,
-                       int blendMode, int blendParam, int animated, int effect)
+                       int blendMode, int blendParam, int animated, int sound)
 {
     int i;
     if (pool >= 1)
@@ -159,7 +159,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 if (nextBulletSlot[pool] == end)
                     nextBulletSlot[0] = end - 1000;
                 setBulletColor(i, red, green, blue);
-                soundRequests[effect] = 1;
+                soundRequests[sound] = 1;
                 return i;
             }
         }
@@ -182,7 +182,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 if (nextBulletSlot[pool] == end)
                     nextBulletSlot[0] = end - 1000;
                 setBulletColor(i, red, green, blue);
-                soundRequests[effect] = 1;
+                soundRequests[sound] = 1;
                 return i;
             }
         }
@@ -208,7 +208,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 if (nextBulletSlot[0] == 3000)
                     nextBulletSlot[0] = 0;
                 setBulletColor(i, red, green, blue);
-                soundRequests[effect] = 1;
+                soundRequests[sound] = 1;
                 return i;
             }
         }
@@ -231,7 +231,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
                 if (nextBulletSlot[0] == 3000)
                     nextBulletSlot[0] = 0;
                 setBulletColor(i, red, green, blue);
-                soundRequests[effect] = 1;
+                soundRequests[sound] = 1;
                 return i;
             }
         }
@@ -242,7 +242,7 @@ int allocateProjectile(int kind, int pool, int red, int green, int blue,
 void createProjectileSpread(int kind, int pool, int red, int green, int blue,
                             int blendMode, int blendParam, double x, double y,
                             int count, double spacing, double speed, double angle,
-                            int useAbsoluteAngle, int movement, int animated, int effect)
+                            int useAbsoluteAngle, int movement, int animated, int sound)
 {
     double centerAngle;
     if (useAbsoluteAngle != 0)
@@ -256,7 +256,7 @@ void createProjectileSpread(int kind, int pool, int red, int green, int blue,
     {
         for (i = -halfCount; i <= halfCount; i++)
         {
-            index = allocateProjectile(kind, pool, red, green, blue, blendMode, blendParam, animated, effect);
+            index = allocateProjectile(kind, pool, red, green, blue, blendMode, blendParam, animated, sound);
             if (index != -1)
             {
                 bullets[index].x = x;
@@ -274,7 +274,7 @@ void createProjectileSpread(int kind, int pool, int red, int green, int blue,
     {
         for (i = -halfCount + 1; i <= halfCount; i++)
         {
-            index = allocateProjectile(kind, pool, red, green, blue, blendMode, blendParam, animated, effect);
+            index = allocateProjectile(kind, pool, red, green, blue, blendMode, blendParam, animated, sound);
             if (index != -1)
             {
                 bullets[index].x = x;
