@@ -1,5 +1,7 @@
 #include "../include/GV.h"
 
+int mainShotX[2]={-12,12};
+
 int findMainShotSlot() {
     for (int i = 0; i < MAIN_SHOT_MAX; i++) {
         if (mainShots[i].active == 0) {
@@ -575,5 +577,3 @@ void updatePlayerAttacks()
     updatePlayerShots();
     firePlayerShots();
 }
-
-int mainShotX[2]={-12,12};

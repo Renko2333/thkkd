@@ -1,5 +1,7 @@
 #include "../include/GV.h"
 
+int bombDuration[9]={320,280,280,280,280,300,360,340,340};
+
 void activateBomb()
 {
     player.bombs--;
@@ -549,5 +551,3 @@ void drawBombEffect()
         }
     }
 }
-
-int bombDuration[9]={320,280,280,280,280,300,360,340,340};

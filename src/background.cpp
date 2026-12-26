@@ -1,5 +1,7 @@
 #include "../include/GV.h"
 
+float quad[6][4]={{-1,1,0,0},{1,1,1,0},{-1,-1,0,1},{1,-1,1,1},{-1,-1,0,1},{1,1,1,0}};
+
 void addBackgroundPanel(int graph,int textureSize,int left,int top,int right,int bottom,float halfWidth,float halfHeight,int mode,float front,float frontLimit,float backLimit,float back,float x,float y,int slices)
 {
     int i;
@@ -131,5 +133,3 @@ void drawBackgroundPanels()
             DrawPolygon3D(backgroundPanels[i].slices[j].vertices,2,backgroundPanels[i].graph,1);
     SetDrawArea(0,0,640,480);
 }
-
-float quad[6][4]={{-1,1,0,0},{1,1,1,0},{-1,-1,0,1},{1,-1,1,1},{-1,-1,0,1},{1,1,1,0}};

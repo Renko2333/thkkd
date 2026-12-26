@@ -1,5 +1,7 @@
 #include "../include/GV.h"
 
+double itemRadiusOffset[ITEM_KIND_COUNT]={6,8,8,6,6,12,10,22};
+
 void startStageTitle()
 {
     stageTitle.active = 1;
@@ -159,5 +161,3 @@ void awardStageClearBonus()
         saveSettingsAndScores();
     }
 }
-
-double itemRadiusOffset[ITEM_KIND_COUNT]={6,8,8,6,6,12,10,22};

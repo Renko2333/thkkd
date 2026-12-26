@@ -100,9 +100,5 @@ extern ShotChoice shotChoice[3];
 extern VECTOR stageVectors[12];
 extern VECTOR spherePoints[100];
 
-extern float quad[6][4];
-extern int bombDuration[9];
 extern EnemyUpdateHandler enemyUpdateHandlers[170];
 extern UpdateHandler updateHandlers[250];
-extern double itemRadiusOffset[ITEM_KIND_COUNT];
-extern int mainShotX[2];
