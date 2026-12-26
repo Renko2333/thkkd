@@ -7,10 +7,10 @@ void stageOneFinalEncounter()
     case 0:
         if(sceneFrame==1) {
             initializeDialogue(TALK_NARUKO_BEFORE);
-            backgroundCounters[0]=1;
+            backgroundCounters[0]=NARUKO_FADE_IN;
             backgroundCounters[1]=255;
-            SeekMovieToGraph(sceneGraphs[3],0);
-            PlayMovieToGraph(sceneGraphs[3]);
+            SeekMovieToGraph(sceneGraphs[NARUKO_MOVIE_A],0);
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
         }
         break;
     case 1:

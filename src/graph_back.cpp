@@ -46,27 +46,28 @@ void startSceneMovies(int rewind)
         break;
     case 1:
         if (rewind)
-            SeekMovieToGraph(sceneGraphs[2], 0);
+            SeekMovieToGraph(sceneGraphs[NARUKO_STAGE_MOVIE], 0);
         switch (backgroundCounters[0]) {
-        case 0:
-            PlayMovieToGraph(sceneGraphs[2]);
+        case NARUKO_APPROACH:
+            PlayMovieToGraph(sceneGraphs[NARUKO_STAGE_MOVIE]);
             break;
-        case 1:
-            PlayMovieToGraph(sceneGraphs[2]);
-            PlayMovieToGraph(sceneGraphs[3]);
+        case NARUKO_FADE_IN:
+            PlayMovieToGraph(sceneGraphs[NARUKO_STAGE_MOVIE]);
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
             break;
-        case 2:
-            PlayMovieToGraph(sceneGraphs[3]);
+        case NARUKO_PLAY_A:
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
             break;
-        case 3:
-            PlayMovieToGraph(sceneGraphs[3]);
-            PlayMovieToGraph(sceneGraphs[4]);
+        case NARUKO_FADE_TO_B:
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_B]);
             break;
-        case 4:
-            PlayMovieToGraph(sceneGraphs[4]);
+        case NARUKO_PLAY_B:
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_B]);
             break;
-        case 5:
-            PlayMovieToGraph(sceneGraphs[4]);
+        case NARUKO_FADE_TO_A:
+            PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_B]);
+            // Slot 5 is not loaded with the two copies of back201.wmv.
             PlayMovieToGraph(sceneGraphs[5]);
             break;
         }
@@ -82,9 +83,9 @@ void pauseSceneMovies()
         PauseMovieToGraph(sceneGraphs[0]);
         break;
     case 1:
-        PauseMovieToGraph(sceneGraphs[2]);
-        PauseMovieToGraph(sceneGraphs[3]);
-        PauseMovieToGraph(sceneGraphs[4]);
+        PauseMovieToGraph(sceneGraphs[NARUKO_STAGE_MOVIE]);
+        PauseMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
+        PauseMovieToGraph(sceneGraphs[NARUKO_MOVIE_B]);
         break;
     }
 }
@@ -97,41 +98,41 @@ void drawStageBackground0()
 void drawStageBackground1()
 {
     switch(backgroundCounters[0]) {
-    case 0:
-        DrawGraphFd(0,0,sceneGraphs[2],0);
+    case NARUKO_APPROACH:
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_STAGE_MOVIE],0);
         break;
-    case 1:
+    case NARUKO_FADE_IN:
         setScaledDrawBright(0.1,0.7,1.0);
-        DrawGraphFd(0,0,sceneGraphs[3],1);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_A],1);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
-        SetDrawBlendMode(1,backgroundCounters[1]);
-        DrawGraphFd(0,0,sceneGraphs[2],0);
-        SetDrawBlendMode(0,255);
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,backgroundCounters[1]);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_STAGE_MOVIE],0);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         break;
-    case 2:
+    case NARUKO_PLAY_A:
         setScaledDrawBright(0.1,0.7,1.0);
-        DrawGraphFd(0,0,sceneGraphs[3],1);
-        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
-        break;
-    case 3:
-        setScaledDrawBright(0.1,0.7,1.0);
-        DrawGraphFd(0,0,sceneGraphs[4],0);
-        SetDrawBlendMode(1,backgroundCounters[1]);
-        DrawGraphFd(0,0,sceneGraphs[3],1);
-        SetDrawBlendMode(0,255);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_A],1);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
-    case 4:
+    case NARUKO_FADE_TO_B:
         setScaledDrawBright(0.1,0.7,1.0);
-        DrawGraphFd(0,0,sceneGraphs[4],0);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_B],0);
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,backgroundCounters[1]);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_A],1);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
-    case 5:
+    case NARUKO_PLAY_B:
         setScaledDrawBright(0.1,0.7,1.0);
-        DrawGraphFd(0,0,sceneGraphs[3],1);
-        SetDrawBlendMode(1,backgroundCounters[1]);
-        DrawGraphFd(0,0,sceneGraphs[4],0);
-        SetDrawBlendMode(0,255);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_B],0);
+        SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
+        break;
+    case NARUKO_FADE_TO_A:
+        setScaledDrawBright(0.1,0.7,1.0);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_A],1);
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,backgroundCounters[1]);
+        DrawGraphFd(0,0,sceneGraphs[NARUKO_MOVIE_B],0);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     }
@@ -179,9 +180,9 @@ void drawBossBackground5Default()
 
 void drawBossBackground7Sub6()
 {
-    SetDrawBlendMode(2,76);
+    SetDrawBlendMode(DX_BLENDMODE_ADD,76);
     DrawGraphFd(-160,-80,sceneGraphs[3],0);
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
 
 void drawBossBackground6Variant()
@@ -193,12 +194,14 @@ void drawBossBackground6Variant()
 
 void drawBossBackground7Sub7()
 {
-    SetDrawBlendMode(2,255);
+    SetDrawBlendMode(DX_BLENDMODE_ADD,255);
     setScaledDrawBright(backgroundValues[7],backgroundValues[8],backgroundValues[9]);
     DrawGraphFd((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
     setScaledDrawBright(1.0,1.0,1.0);
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
+
+const int NARUKO_HOLD_FRAMES = 1920;
 
 void updateScenery()
 {
@@ -212,36 +215,36 @@ void updateScenery()
     case 1:
         backgroundValues[0]+=0.02;
         switch(backgroundCounters[0]) {
-        case 1:
+        case NARUKO_FADE_IN:
             if(--backgroundCounters[1]==0) {
-                backgroundCounters[0]=2; backgroundCounters[1]=1920;
-                DeleteGraph(sceneGraphs[2]);
+                backgroundCounters[0]=NARUKO_PLAY_A; backgroundCounters[1]=NARUKO_HOLD_FRAMES;
+                DeleteGraph(sceneGraphs[NARUKO_STAGE_MOVIE]);
             }
             break;
-        case 2:
+        case NARUKO_PLAY_A:
             if(--backgroundCounters[1]==0) {
-                backgroundCounters[0]=3; backgroundCounters[1]=255;
-                SeekMovieToGraph(sceneGraphs[4],0);
-                PlayMovieToGraph(sceneGraphs[4]);
+                backgroundCounters[0]=NARUKO_FADE_TO_B; backgroundCounters[1]=255;
+                SeekMovieToGraph(sceneGraphs[NARUKO_MOVIE_B],0);
+                PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_B]);
             }
             break;
-        case 3:
+        case NARUKO_FADE_TO_B:
             if(--backgroundCounters[1]==0) {
-                backgroundCounters[0]=4; backgroundCounters[1]=1920;
-                PauseMovieToGraph(sceneGraphs[3]);
+                backgroundCounters[0]=NARUKO_PLAY_B; backgroundCounters[1]=NARUKO_HOLD_FRAMES;
+                PauseMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
             }
             break;
-        case 4:
+        case NARUKO_PLAY_B:
             if(--backgroundCounters[1]==0) {
-                backgroundCounters[0]=5; backgroundCounters[1]=255;
-                SeekMovieToGraph(sceneGraphs[3],0);
-                PlayMovieToGraph(sceneGraphs[3]);
+                backgroundCounters[0]=NARUKO_FADE_TO_A; backgroundCounters[1]=255;
+                SeekMovieToGraph(sceneGraphs[NARUKO_MOVIE_A],0);
+                PlayMovieToGraph(sceneGraphs[NARUKO_MOVIE_A]);
             }
             break;
-        case 5:
+        case NARUKO_FADE_TO_A:
             if(--backgroundCounters[1]==0) {
-                backgroundCounters[0]=2; backgroundCounters[1]=1920;
-                PauseMovieToGraph(sceneGraphs[4]);
+                backgroundCounters[0]=NARUKO_PLAY_A; backgroundCounters[1]=NARUKO_HOLD_FRAMES;
+                PauseMovieToGraph(sceneGraphs[NARUKO_MOVIE_B]);
             }
             break;
         }
@@ -351,9 +354,9 @@ void loadSceneGraphics(int stage)
     case 1:
         sceneGraphs[0] = LoadGraph("dat/img/back/back210.jpg");
         sceneGraphs[1] = LoadGraph("dat/img/back/back211.png");
-        sceneGraphs[2] = LoadGraph("dat/img/back/back200.wmv");
-        sceneGraphs[3] = LoadGraph("dat/img/back/back201.wmv");
-        sceneGraphs[4] = LoadGraph("dat/img/back/back201.wmv");
+        sceneGraphs[NARUKO_STAGE_MOVIE] = LoadGraph("dat/img/back/back200.wmv");
+        sceneGraphs[NARUKO_MOVIE_A] = LoadGraph("dat/img/back/back201.wmv");
+        sceneGraphs[NARUKO_MOVIE_B] = LoadGraph("dat/img/back/back201.wmv");
         break;
     case 2:
         sceneGraphs[0] = LoadGraph("dat/img/back/back300.wmv");
@@ -556,18 +559,18 @@ void drawBossBackground1()
     setScaledDrawBright(0.1,0.1,0.5);
     DrawGraphFd(0,0,sceneGraphs[0],1);
     setScaledDrawBright(1.0,1.0,1.0);
-    SetDrawBlendMode(2,255);
+    SetDrawBlendMode(DX_BLENDMODE_ADD,255);
     DrawRotaGraphFdF(192.0,224.0,1.2,backgroundValues[0],sceneGraphs[1],1);
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
     SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
 }
 
 void drawBossBackground3()
 {
-    SetDrawBlendMode(2,64);
+    SetDrawBlendMode(DX_BLENDMODE_ADD,64);
     DrawRotaGraphFdF(192.0+backgroundValues[2],224.0,1.024,0.0,sceneGraphs[1],0);
     DrawRotaGraphFdF(192.0-backgroundValues[2],224.0,1.024,0.0,sceneGraphs[2],0);
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
 
 void drawBossBackground4()
@@ -579,10 +582,10 @@ void drawBossBackground4()
 
 void drawBossBackground5First()
 {
-    SetDrawBlendMode(2,64);
+    SetDrawBlendMode(DX_BLENDMODE_ADD,64);
     DrawRotaGraphFdF(192.0+backgroundValues[6],224.0,1.024,0.0,sceneGraphs[5],0);
     DrawRotaGraphFdF(192.0-backgroundValues[6],224.0,1.024,0.0,sceneGraphs[6],0);
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
 
 void drawBossBackground5Later()
@@ -609,16 +612,16 @@ void drawBossBackground6Phase17()
 
 void drawBossBackground6Default()
 {
-    SetDrawBlendMode(1,32);
+    SetDrawBlendMode(DX_BLENDMODE_ALPHA,32);
     DrawGraphFd((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
     if(sceneProgress!=16)
         DrawRotaGraphFdF(157.0,174.0,1.0,0.0,bossPortraitGraphs[BOSS_OTOHIME][0],1);
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
 
 void drawBackgroundOverlay()
 {
-    SetDrawBlendMode(2,255);
+    SetDrawBlendMode(DX_BLENDMODE_ADD,255);
     if(bossState.effectMode!=0) {
         DrawRotaGraphFdF(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1);
         DrawRotaGraphFdF(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1);
@@ -645,7 +648,7 @@ void drawBackgroundOverlay()
     } else if(bossState.introMode==3) {
         DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
     }
-    SetDrawBlendMode(0,255);
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
 
 void drawStageBackground4()

@@ -6,7 +6,7 @@ void stageOneOpening()
     if (sceneFrame==1) {
         playMusic(BGM_STAGE2);
         startStageTitle();
-        backgroundCounters[0]=0;
+        backgroundCounters[0]=NARUKO_APPROACH;
         scratchCounters[0]=0;
     }
     else if(sceneFrame>=180 && sceneFrame<=189) {

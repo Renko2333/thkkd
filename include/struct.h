@@ -444,6 +444,21 @@ enum BossId {
 
 const int ILLUSION_GRAPH = BOSS_COUNT;
 
+enum NarukoMovie {
+    NARUKO_STAGE_MOVIE = 2,
+    NARUKO_MOVIE_A,
+    NARUKO_MOVIE_B
+};
+
+enum NarukoBackground {
+    NARUKO_APPROACH,
+    NARUKO_FADE_IN,
+    NARUKO_PLAY_A,
+    NARUKO_FADE_TO_B,
+    NARUKO_PLAY_B,
+    NARUKO_FADE_TO_A
+};
+
 enum BossPhase {
     BOSS_PHASE_NONE,
     BOSS_PHASE_NORMAL,
