@@ -834,7 +834,7 @@ void drawPlayerAttacks()
     switch(playerCharacter*10+playerShot)
     {
     case 0:
-        for(i=0;i<40;i++)
+        for(i=0;i<SHOT00_MAX;i++)
             if(weaponShots[i].active>=1)
                 DrawRotaGraphFdF(weaponShots[i].x,weaponShots[i].y,1.0,0.0,weaponShotGraphs[0][0],TRUE);
         for(i=0;i<optionCount;i++)
@@ -850,14 +850,14 @@ void drawPlayerAttacks()
             DrawRotaGraphFdF(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][1],TRUE);
         break;
     case 2:
-        for(i=0;i<40;i++)
+        for(i=0;i<SHOT02_MAX;i++)
             if(weaponShots[i].active>=1)
                 DrawRotaGraphFdF(weaponShots[i].x,weaponShots[i].y,1.0,weaponShots[i].angle,weaponShotGraphs[0][2],TRUE);
         for(i=0;i<optionCount;i++)
             DrawRotaGraphFdF(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][2],TRUE);
         break;
     case 10:
-        for(i=0;i<40;i++)
+        for(i=0;i<SHOT10_MAX;i++)
             if(weaponShots[i].active>=1)
                 DrawRotaGraphFdF(weaponShots[i].x,weaponShots[i].y,1.0,0.0,weaponShotGraphs[1][0],TRUE);
         for(i=0;i<optionCount;i++)
@@ -888,7 +888,7 @@ void drawPlayerAttacks()
             DrawRotaGraphFdF(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][1],TRUE);
         break;
     case 12:
-        for(i=0;i<40;i++)
+        for(i=0;i<SHOT12_MAX;i++)
             if(weaponShots[i].active>=1)
                 DrawRotaGraphFdF(weaponShots[i].x,weaponShots[i].y,1.0,weaponShots[i].angle,weaponShotGraphs[1][2],TRUE);
         for(i=0;i<optionCount;i++)
@@ -940,13 +940,13 @@ void drawPlayerAttacks()
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         break;
     case 22:
-        for(i=0;i<16;i++)
+        for(i=0;i<SHOT22_MAX;i++)
             if(weaponShots[i].active>=1)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,255);
                 DrawRotaGraphFdF(weaponShots[i].x,weaponShots[i].y,weaponShots[i].scale,player.animationFrame*0.1,weaponShotGraphs[2][1],TRUE);
             }
-        for(i=0;i<16;i++)
+        for(i=0;i<SHOT22_MAX;i++)
             if(weaponShots[i].active>=1)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ADD,255);

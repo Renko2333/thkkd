@@ -11,8 +11,8 @@ int findMainShotSlot() {
     return -1;
 }
 
-int findVertical56Slot() {
-    for (int i = 0; i < 40; i++) {
+int findInfraredSlot() {
+    for (int i = 0; i < SHOT00_MAX; i++) {
         if (weaponShots[i].active == 0) {
             return i;
         }
@@ -20,8 +20,8 @@ int findVertical56Slot() {
     return -1;
 }
 
-int findVertical40Slot() {
-    for (int i = 0; i < 40; i++) {
+int findScarletFlameSlot() {
+    for (int i = 0; i < SHOT02_MAX; i++) {
         if (weaponShots[i].active == 0) {
             return i;
         }
@@ -29,8 +29,8 @@ int findVertical40Slot() {
     return -1;
 }
 
-int findVertical32Slot() {
-    for (int i = 0; i < 40; i++) {
+int findStarSlot() {
+    for (int i = 0; i < SHOT10_MAX; i++) {
         if (weaponShots[i].active == 0) {
             return i;
         }
@@ -39,7 +39,7 @@ int findVertical32Slot() {
 }
 
 int findAngledSlot() {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < SHOT12_MAX; i++) {
         if (weaponShots[i].active == 0) {
             return i;
         }
@@ -57,7 +57,7 @@ int findDriftingSlot() {
 }
 
 int findRisingSlot() {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < SHOT22_MAX; i++) {
         if (weaponShots[i].active == 0) {
             return i;
         }
@@ -76,8 +76,8 @@ void updateMainShots() {
     }
 }
 
-void updateVertical56() {
-    for (int i = 0; i < 40; i++) {
+void updateInfraredShots() {
+    for (int i = 0; i < SHOT00_MAX; i++) {
         if (weaponShots[i].active == 1) {
             weaponShots[i].y -= 24.0;
             if (weaponShots[i].y < -56.0) {
@@ -87,8 +87,8 @@ void updateVertical56() {
     }
 }
 
-void updateVertical40() {
-    for (int i = 0; i < 40; i++) {
+void updateScarletFlameShots() {
+    for (int i = 0; i < SHOT02_MAX; i++) {
         if (weaponShots[i].active == 1) {
             weaponShots[i].y -= 24.0;
             if (weaponShots[i].y < -40.0) {
@@ -98,8 +98,8 @@ void updateVertical40() {
     }
 }
 
-void updateVertical32() {
-    for (int i = 0; i < 40; i++) {
+void updateStarShots() {
+    for (int i = 0; i < SHOT10_MAX; i++) {
         if (weaponShots[i].active == 1) {
             weaponShots[i].y -= 24.0;
             if (weaponShots[i].y < -32.0) {
@@ -110,7 +110,7 @@ void updateVertical32() {
 }
 
 void updateAngled() {
-    for (int i = 0; i < 40; i++) {
+    for (int i = 0; i < SHOT12_MAX; i++) {
         if (weaponShots[i].active == 1) {
             weaponShots[i].x += cos(weaponShots[i].angle) * 24.0;
             weaponShots[i].y += sin(weaponShots[i].angle) * 24.0;
@@ -134,7 +134,7 @@ void updateDrifting() {
 }
 
 void updateRising() {
-    for (int i = 0; i < 16; i++) {
+    for (int i = 0; i < SHOT22_MAX; i++) {
         if (weaponShots[i].active == 1) {
             weaponShots[i].y -= weaponShots[i].move;
             if (weaponShots[i].count++ <= 7) {
@@ -167,13 +167,13 @@ void fireMainShots()
     soundRequests[10]=1;
 }
 
-void fireVertical56Shots()
+void fireInfraredShots()
 {
     if(player.shotFrame%3!=1) return;
     int powerLevel=(int)floor(player.power*0.01);
     int index;
     for(int i=0;i<powerLevel;i++) {
-        index=findVertical56Slot();
+        index=findInfraredSlot();
         if(index!=-1) {
             weaponShots[index].active=1;
             weaponShots[index].x=options[i].x;
@@ -184,13 +184,13 @@ void fireVertical56Shots()
     soundRequests[10]=1;
 }
 
-void fireVertical40Shots()
+void fireScarletFlameShots()
 {
     if(player.shotFrame%5!=1) return;
     int powerLevel=(int)floor(player.power*0.01);
     int index;
     for(int i=0;i<powerLevel;i++) {
-        index=findVertical40Slot();
+        index=findScarletFlameSlot();
         if(index!=-1) {
             weaponShots[index].active=1;
             weaponShots[index].angle=player.animationFrame*0.08;
@@ -202,13 +202,13 @@ void fireVertical40Shots()
     soundRequests[10]=1;
 }
 
-void fireVertical32Shots()
+void fireStarShots()
 {
     if(player.shotFrame%3!=1) return;
     int powerLevel=(int)floor(player.power*0.01);
     int index;
     for(int i=0;i<powerLevel;i++) {
-        index=findVertical32Slot();
+        index=findStarSlot();
         if(index!=-1) {
             weaponShots[index].active=1;
             weaponShots[index].x=options[i].x;
@@ -541,10 +541,10 @@ void updatePlayerShots()
 {
     updateMainShots();
     switch(playerCharacter*10+playerShot) {
-    case 0: updateVertical56(); break;
+    case 0: updateInfraredShots(); break;
     case 1: updateHomingShots(); break;
-    case 2: updateVertical40(); break;
-    case 10: updateVertical32(); break;
+    case 2: updateScarletFlameShots(); break;
+    case 10: updateStarShots(); break;
     case 12: updateAngled(); break;
     case 20: updateDrifting(); break;
     case 22: updateRising(); break;
@@ -558,10 +558,10 @@ void firePlayerShots()
     } else {
         fireMainShots();
         switch(playerCharacter*10+playerShot) {
-        case 0: fireVertical56Shots(); break;
+        case 0: fireInfraredShots(); break;
         case 1: fireHomingShots(); break;
-        case 2: fireVertical40Shots(); break;
-        case 10: fireVertical32Shots(); break;
+        case 2: fireScarletFlameShots(); break;
+        case 10: fireStarShots(); break;
         case 11: break;
         case 12: fireAngledShots(); break;
         case 20: fireDriftingShots(); break;

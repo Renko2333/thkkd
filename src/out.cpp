@@ -670,7 +670,7 @@ void checkPlayerAttackHits()
     }
     switch(playerCharacter*10+playerShot) {
     case 0:
-        for(i=0;i<40;i++) {
+        for(i=0;i<SHOT00_MAX;i++) {
             if(weaponShots[i].active==1) {
                 for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,4,4,32,32)) {
@@ -698,7 +698,7 @@ void checkPlayerAttackHits()
         }
         break;
     case 2:
-        for(i=0;i<40;i++) {
+        for(i=0;i<SHOT02_MAX;i++) {
             if(weaponShots[i].active==1) {
                 for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,16,16,16,16)) {
@@ -711,7 +711,7 @@ void checkPlayerAttackHits()
         }
         break;
     case 10:
-        for(i=0;i<40;i++) {
+        for(i=0;i<SHOT10_MAX;i++) {
             if(weaponShots[i].active==1) {
                 for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,8,8,8,8)) {
@@ -741,7 +741,7 @@ void checkPlayerAttackHits()
         }
         break;
     case 12:
-        for(i=0;i<40;i++) {
+        for(i=0;i<SHOT12_MAX;i++) {
             if(weaponShots[i].active==1) {
                 for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j) && attackOverlapsEnemy(i,j,8,8,8,8)) {
@@ -803,7 +803,7 @@ void checkPlayerAttackHits()
         }
         break;
     case 22:
-        for(i=0;i<16;i++) {
+        for(i=0;i<SHOT22_MAX;i++) {
             if(weaponShots[i].active==1) {
                 for(j=0;j<ENEMY_MAX;j++) {
                     if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
