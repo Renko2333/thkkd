@@ -78,7 +78,7 @@ void drawDialogue();
 // enemy.cpp
 int enemyInsidePlayfield(int index);
 int allocateBasicEnemy();
-int allocateSpecialEnemy(int kind);
+int allocateSpecialEnemy(BossId kind);
 int countEnemiesInsidePlayfield();
 void beginBossIntro();
 void finishBossPhase(BossPhaseEnd outcome);

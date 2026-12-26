@@ -8,7 +8,7 @@ void stageTwoFinalEncounter()
     case 0:
         if(sceneFrame==1)
         {
-            boss=allocateSpecialEnemy(3);
+            boss=allocateSpecialEnemy(BOSS_TUBAME);
             enemies[boss].update=55;
             enemies[boss].x=414.0;
             enemies[boss].y=90.0;

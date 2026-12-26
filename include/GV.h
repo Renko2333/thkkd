@@ -15,7 +15,7 @@ const bool selectPracticePart = false;
 
 extern BombEffect bombEffects[30];
 extern int playerGraphs[3][12];
-extern int portraitGraphs[3][8];
+extern int portraitGraphs[PLAYER_COUNT][8];
 extern DialogueState dialogue;
 extern TitleLetter titleLetters[5];
 extern int soundRequests[SE_MAX];
@@ -31,7 +31,7 @@ extern int sequenceIndex;
 extern int playerCharacter;
 extern BulletRadius bulletRadius[40];
 extern int stage_title_count[STAGE_NUM];
-extern int bossPortraitGraphs[8][5];
+extern int bossPortraitGraphs[BOSS_COUNT][5];
 extern int focusGraphs[10];
 extern Option options[OPTION_MAX];
 extern int backgroundCounters[10];

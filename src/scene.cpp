@@ -612,7 +612,7 @@ void drawBossBackground6Default()
     SetDrawBlendMode(1,32);
     DrawGraphFd((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
     if(sceneProgress!=16)
-        DrawRotaGraphFdF(157.0,174.0,1.0,0.0,bossPortraitGraphs[7][0],1);
+        DrawRotaGraphFdF(157.0,174.0,1.0,0.0,bossPortraitGraphs[BOSS_OTOHIME][0],1);
     SetDrawBlendMode(0,255);
 }
 

@@ -15,7 +15,7 @@ void stageThreeMiddleEncounter()
             scratchCounters[20]=selectCharacter(64,255,64);
             scratchCounters[21]=selectCharacter(255,64,64);
             scratchCounters[22]=selectCharacter(64,64,255);
-            enemy=allocateSpecialEnemy(4);
+            enemy=allocateSpecialEnemy(BOSS_KASUMI);
             enemies[enemy].update=17;
             enemies[enemy].x=192.0;
             enemies[enemy].y=488.0;

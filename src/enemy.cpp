@@ -30,7 +30,7 @@ int allocateBasicEnemy()
     return -1;
 }
 
-int allocateSpecialEnemy(int kind)
+int allocateSpecialEnemy(BossId kind)
 {
     for (int i=0; i<ENEMY_MAX; i++)
     {

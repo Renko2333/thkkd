@@ -8,7 +8,7 @@ void stageTwoMiddleEncounter()
     case 0:
         if(sceneFrame==1)
         {
-            boss=allocateSpecialEnemy(2);
+            boss=allocateSpecialEnemy(BOSS_MIYO);
             enemies[boss].update=14;
             enemies[boss].x=414.0;
             enemies[boss].y=83.0;

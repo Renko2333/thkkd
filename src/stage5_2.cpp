@@ -11,7 +11,7 @@ void stageFiveMiddleEncounter()
                 sceneFrame=0;
                 break;
             } else {
-                enemy=allocateSpecialEnemy(4);
+                enemy=allocateSpecialEnemy(BOSS_KASUMI);
                 enemies[enemy].update=14;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-20.0;
@@ -124,7 +124,7 @@ void stageFiveMiddleEncounter()
         break;
     case 3:
         if(sceneFrame==1) {
-            enemy=allocateSpecialEnemy(5);
+            enemy=allocateSpecialEnemy(BOSS_MEGUMI);
             enemies[enemy].update=17;
             enemies[enemy].x=40.0;
             enemies[enemy].y=-20.0;

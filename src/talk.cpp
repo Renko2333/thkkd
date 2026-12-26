@@ -7,20 +7,20 @@ void initializeDialogue(int event)
     dialogue.frame=0;
     dialogue.waitFrames=0;
     dialogue.mode=DIALOGUE_NONE;
-    dialogue.playerIds[0]=-1;
+    dialogue.playerIds[0]=NO_PORTRAIT;
     dialogue.playerExpressions[0]=0;
     dialogue.playerPosition[0].x=0.0;
     dialogue.playerPosition[0].y=348.0;
     dialogue.playerOffset=999.0;
-    dialogue.playerIds[1]=-1;
-    dialogue.playerIds[2]=-1;
-    dialogue.enemyIds[0]=-1;
+    dialogue.playerIds[1]=NO_PORTRAIT;
+    dialogue.playerIds[2]=NO_PORTRAIT;
+    dialogue.enemyIds[0]=NO_PORTRAIT;
     dialogue.enemyExpressions[0]=0;
     dialogue.enemyPosition[0].x=384.0;
     dialogue.enemyPosition[0].y=408.0;
     dialogue.enemyOffset=999.0;
-    dialogue.enemyIds[1]=-1;
-    dialogue.enemyIds[2]=-1;
+    dialogue.enemyIds[1]=NO_PORTRAIT;
+    dialogue.enemyIds[2]=NO_PORTRAIT;
     dialogue.scale=1.0;
     dialogueTitleTimer=0;
     dialogueTitleAlpha=0;
@@ -34,7 +34,7 @@ void drawDialogue()
     color=GetColor(0,0,0);
     if(dialogue.mode==DIALOGUE_PLAYER)
     {
-        if(dialogue.playerIds[0]==3)
+        if(dialogue.playerIds[0]==ALL_PLAYERS)
         {
             switch(dialogue.speakingCharacter)
             {
@@ -52,46 +52,46 @@ void drawDialogue()
             case 2: color=GetColor(0,170,0);break;
             }
         }
-        if(dialogue.enemyIds[0]!=-1)
+        if(dialogue.enemyIds[0]!=NO_PORTRAIT)
         {
             SetDrawBright(128,128,128);
-            if(dialogue.enemyIds[0]==4)
+            if(dialogue.enemyIds[0]==BOSS_KASUMI)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==5)
+            else if(dialogue.enemyIds[0]==BOSS_MEGUMI)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==6)
+            else if(dialogue.enemyIds[0]==BOSS_MIKOTO)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==7)
+            else if(dialogue.enemyIds[0]==BOSS_OTOHIME)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==8)
+            else if(dialogue.enemyIds[0]==BOSS_TRIO)
             {
-                if(dialogue.enemyIds[2]!=-1)
+                if(dialogue.enemyIds[2]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[2]],TRUE);
                     if(dialogue.enemyPosition[2].x<344.0){dialogue.enemyPosition[2].x+=5.0;dialogue.enemyPosition[2].y+=4.0;}
                 }
-                if(dialogue.enemyIds[1]!=-1)
+                if(dialogue.enemyIds[1]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[1]],TRUE);
                     if(dialogue.enemyPosition[1].x<344.0){dialogue.enemyPosition[1].x+=5.0;dialogue.enemyPosition[1].y+=4.0;}
                 }
-                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[0]],TRUE);
             }
             else
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             if(dialogue.enemyPosition[0].x<344.0){dialogue.enemyPosition[0].x+=5.0;dialogue.enemyPosition[0].y+=4.0;}
         }
-        if(dialogue.playerIds[0]!=-1)
+        if(dialogue.playerIds[0]!=NO_PORTRAIT)
         {
-            if(dialogue.playerIds[0]==3)
+            if(dialogue.playerIds[0]==ALL_PLAYERS)
             {
-                if(dialogue.playerIds[2]!=-1)
+                if(dialogue.playerIds[2]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     if(dialogue.playerPosition[2].x<80.0){dialogue.playerPosition[2].x+=5.0;dialogue.playerPosition[2].y-=4.0;}
                 }
-                if(dialogue.playerIds[1]!=-1)
+                if(dialogue.playerIds[1]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     if(dialogue.playerPosition[1].x<80.0){dialogue.playerPosition[1].x+=5.0;dialogue.playerPosition[1].y-=4.0;}
@@ -106,17 +106,17 @@ void drawDialogue()
     else if(dialogue.mode==DIALOGUE_ENEMY)
     {
         color=GetColor(128,128,0);
-        if(dialogue.playerIds[0]!=-1)
+        if(dialogue.playerIds[0]!=NO_PORTRAIT)
         {
             SetDrawBright(128,128,128);
-            if(dialogue.playerIds[0]==3)
+            if(dialogue.playerIds[0]==ALL_PLAYERS)
             {
-                if(dialogue.playerIds[2]!=-1)
+                if(dialogue.playerIds[2]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     if(dialogue.playerPosition[2].x>40.0){dialogue.playerPosition[2].x-=5.0;dialogue.playerPosition[2].y+=4.0;}
                 }
-                if(dialogue.playerIds[1]!=-1)
+                if(dialogue.playerIds[1]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     if(dialogue.playerPosition[1].x>40.0){dialogue.playerPosition[1].x-=5.0;dialogue.playerPosition[1].y+=4.0;}
@@ -128,29 +128,29 @@ void drawDialogue()
             SetDrawBright(254,254,254);
             if(dialogue.playerPosition[0].x>40.0){dialogue.playerPosition[0].x-=5.0;dialogue.playerPosition[0].y+=4.0;}
         }
-        if(dialogue.enemyIds[0]!=-1)
+        if(dialogue.enemyIds[0]!=NO_PORTRAIT)
         {
-            if(dialogue.enemyIds[0]==4)
+            if(dialogue.enemyIds[0]==BOSS_KASUMI)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==5)
+            else if(dialogue.enemyIds[0]==BOSS_MEGUMI)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==6)
+            else if(dialogue.enemyIds[0]==BOSS_MIKOTO)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==7)
+            else if(dialogue.enemyIds[0]==BOSS_OTOHIME)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==8)
+            else if(dialogue.enemyIds[0]==BOSS_TRIO)
             {
-                if(dialogue.enemyIds[2]!=-1)
+                if(dialogue.enemyIds[2]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[2]],TRUE);
                     if(dialogue.enemyPosition[2].x>304.0){dialogue.enemyPosition[2].x-=5.0;dialogue.enemyPosition[2].y-=4.0;}
                 }
-                if(dialogue.enemyIds[1]!=-1)
+                if(dialogue.enemyIds[1]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[1]],TRUE);
                     if(dialogue.enemyPosition[1].x>304.0){dialogue.enemyPosition[1].x-=5.0;dialogue.enemyPosition[1].y-=4.0;}
                 }
-                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[0]],TRUE);
             }
             else
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
@@ -159,17 +159,17 @@ void drawDialogue()
     }
     else if(dialogue.mode==DIALOGUE_END)
     {
-        if(dialogue.playerIds[0]!=-1)
+        if(dialogue.playerIds[0]!=NO_PORTRAIT)
         {
             SetDrawBright(128,128,128);
-            if(dialogue.playerIds[0]==3)
+            if(dialogue.playerIds[0]==ALL_PLAYERS)
             {
-                if(dialogue.playerIds[2]!=-1)
+                if(dialogue.playerIds[2]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     dialogue.playerPosition[2].x-=15.0;dialogue.playerPosition[2].y+=12.0;
                 }
-                if(dialogue.playerIds[1]!=-1)
+                if(dialogue.playerIds[1]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     dialogue.playerPosition[1].x-=15.0;dialogue.playerPosition[1].y+=12.0;
@@ -181,37 +181,37 @@ void drawDialogue()
             SetDrawBright(254,254,254);
             dialogue.playerPosition[0].x-=15.0;dialogue.playerPosition[0].y+=12.0;
         }
-        if(dialogue.enemyIds[0]!=-1)
+        if(dialogue.enemyIds[0]!=NO_PORTRAIT)
         {
             SetDrawBright(128,128,128);
-            if(dialogue.enemyIds[0]==4)
+            if(dialogue.enemyIds[0]==BOSS_KASUMI)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==5)
+            else if(dialogue.enemyIds[0]==BOSS_MEGUMI)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==6)
+            else if(dialogue.enemyIds[0]==BOSS_MIKOTO)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==7)
+            else if(dialogue.enemyIds[0]==BOSS_OTOHIME)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
-            else if(dialogue.enemyIds[0]==8)
+            else if(dialogue.enemyIds[0]==BOSS_TRIO)
             {
-                if(dialogue.enemyIds[2]!=-1)
+                if(dialogue.enemyIds[2]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[2]],TRUE);
                     dialogue.enemyPosition[2].x+=15.0;dialogue.enemyPosition[2].y+=12.0;
                 }
-                if(dialogue.enemyIds[1]!=-1)
+                if(dialogue.enemyIds[1]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[1]],TRUE);
                     dialogue.enemyPosition[1].x+=15.0;dialogue.enemyPosition[1].y+=12.0;
                 }
-                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[0]],TRUE);
             }
             else
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             dialogue.enemyPosition[0].x+=15.0;dialogue.enemyPosition[0].y+=12.0;
         }
-        if((dialogue.playerIds[0]!=-1 && dialogue.playerPosition[0].x<-200.0) || (dialogue.enemyIds[0]!=-1 && dialogue.enemyPosition[0].x>584.0))
+        if((dialogue.playerIds[0]!=NO_PORTRAIT && dialogue.playerPosition[0].x<-200.0) || (dialogue.enemyIds[0]!=NO_PORTRAIT && dialogue.enemyPosition[0].x>584.0))
         {
             dialogue.lineStep=0;
             sceneProgress++;
@@ -221,17 +221,17 @@ void drawDialogue()
     }
     else if(dialogue.mode==DIALOGUE_HIDE)
     {
-        if(dialogue.playerIds[0]!=-1)
+        if(dialogue.playerIds[0]!=NO_PORTRAIT)
         {
             SetDrawBright(128,128,128);
-            if(dialogue.playerIds[0]==3)
+            if(dialogue.playerIds[0]==ALL_PLAYERS)
             {
-                if(dialogue.playerIds[2]!=-1)
+                if(dialogue.playerIds[2]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     if(dialogue.playerPosition[2].x>-70.0){dialogue.playerPosition[2].x-=5.0;dialogue.playerPosition[2].y+=4.0;}
                 }
-                if(dialogue.playerIds[1]!=-1)
+                if(dialogue.playerIds[1]!=NO_PORTRAIT)
                 {
                     DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     if(dialogue.playerPosition[1].x>-70.0){dialogue.playerPosition[1].x-=5.0;dialogue.playerPosition[1].y+=4.0;}
@@ -243,24 +243,24 @@ void drawDialogue()
             SetDrawBright(254,254,254);
             if(dialogue.playerPosition[0].x>-70.0){dialogue.playerPosition[0].x-=5.0;dialogue.playerPosition[0].y+=4.0;}
         }
-        if(dialogue.enemyIds[0]!=-1)
+        if(dialogue.enemyIds[0]!=NO_PORTRAIT)
         {
             SetDrawBright(128,128,128);
-            if(dialogue.enemyIds[0]==7)
+            if(dialogue.enemyIds[0]==BOSS_OTOHIME)
                 DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else
             {
-                if(dialogue.enemyIds[2]!=-1)
+                if(dialogue.enemyIds[2]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[2]],TRUE);
                     if(dialogue.enemyPosition[2].x<454.0){dialogue.enemyPosition[2].x+=5.0;dialogue.enemyPosition[2].y+=4.0;}
                 }
-                if(dialogue.enemyIds[1]!=-1)
+                if(dialogue.enemyIds[1]!=NO_PORTRAIT)
                 {
-                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[1]],TRUE);
                     if(dialogue.enemyPosition[1].x<454.0){dialogue.enemyPosition[1].x+=5.0;dialogue.enemyPosition[1].y+=4.0;}
                 }
-                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[BOSS_OTOHIME][dialogue.enemyExpressions[0]],TRUE);
             }
             SetDrawBright(254,254,254);
             if(dialogue.enemyPosition[0].x<454.0){dialogue.enemyPosition[0].x+=5.0;dialogue.enemyPosition[0].y+=4.0;}
@@ -307,7 +307,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"あー、蒸し暑いわね");
@@ -317,7 +317,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=85;
-                    enemyIndex=allocateSpecialEnemy(0);
+                    enemyIndex=allocateSpecialEnemy(BOSS_KONOHA);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=172.0;
                     enemies[enemyIndex].y=-40.0;
@@ -326,7 +326,7 @@ void drawDialogue()
                 }
                 break;
             case 3:
-                dialogue.enemyIds[0]=0;
+                dialogue.enemyIds[0]=BOSS_KONOHA;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"ちょっと");
@@ -399,7 +399,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"こんな川あったっけな");
@@ -409,7 +409,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=85;
-                    enemyIndex=allocateSpecialEnemy(0);
+                    enemyIndex=allocateSpecialEnemy(BOSS_KONOHA);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=172.0;
                     enemies[enemyIndex].y=-40.0;
@@ -418,7 +418,7 @@ void drawDialogue()
                 }
                 break;
             case 3:
-                dialogue.enemyIds[0]=0;
+                dialogue.enemyIds[0]=BOSS_KONOHA;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"そこの人間");
@@ -483,7 +483,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"神奈子様は海の中へ行けと仰っていましたが…");
@@ -497,7 +497,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=85;
-                    enemyIndex=allocateSpecialEnemy(0);
+                    enemyIndex=allocateSpecialEnemy(BOSS_KONOHA);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=172.0;
                     enemies[enemyIndex].y=-40.0;
@@ -506,7 +506,7 @@ void drawDialogue()
                 }
                 break;
             case 4:
-                dialogue.enemyIds[0]=0;
+                dialogue.enemyIds[0]=BOSS_KONOHA;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"ちょっと");
@@ -584,7 +584,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=7;
                 strcpy(line1,"やっぱり緑は未熟ね");
@@ -599,7 +599,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=1;
                 strcpy(line1,"勝つ覚悟をしておいて良かったぜ");
@@ -613,7 +613,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"風が出てきましたね");
@@ -635,7 +635,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"これが海なのね");
@@ -645,7 +645,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
-                    enemyIndex=allocateSpecialEnemy(1);
+                    enemyIndex=allocateSpecialEnemy(BOSS_NARUKO);
                     enemies[enemyIndex].update=36;
                     enemies[enemyIndex].x=172.0;
                     enemies[enemyIndex].y=-40.0;
@@ -655,7 +655,7 @@ void drawDialogue()
                 }
                 break;
             case 3:
-                dialogue.enemyIds[0]=1;
+                dialogue.enemyIds[0]=BOSS_NARUKO;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"あら、赤い魚は久々ねえ");
@@ -734,7 +734,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"穏やかな海…");
@@ -744,7 +744,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
-                    enemyIndex=allocateSpecialEnemy(1);
+                    enemyIndex=allocateSpecialEnemy(BOSS_NARUKO);
                     enemies[enemyIndex].update=36;
                     enemies[enemyIndex].x=172.0;
                     enemies[enemyIndex].y=-40.0;
@@ -754,7 +754,7 @@ void drawDialogue()
                 }
                 break;
             case 3:
-                dialogue.enemyIds[0]=1;
+                dialogue.enemyIds[0]=BOSS_NARUKO;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あなた、碧い海に青い服って見難いねえ");
@@ -825,7 +825,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"いよいよ海です");
@@ -835,7 +835,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
-                    enemyIndex=allocateSpecialEnemy(1);
+                    enemyIndex=allocateSpecialEnemy(BOSS_NARUKO);
                     enemies[enemyIndex].update=36;
                     enemies[enemyIndex].x=172.0;
                     enemies[enemyIndex].y=-40.0;
@@ -845,7 +845,7 @@ void drawDialogue()
                 }
                 break;
             case 3:
-                dialogue.enemyIds[0]=1;
+                dialogue.enemyIds[0]=BOSS_NARUKO;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=2;
                 strcpy(line1,"こんな妖怪だよー");
@@ -916,7 +916,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"渦に巻き込まれた方が楽だったかな");
@@ -930,7 +930,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"海に凄い奴っていないもんなのかな");
@@ -945,7 +945,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"さて、もっと沖へ出てみましょう");
@@ -963,7 +963,7 @@ void drawDialogue()
         switch(dialogue.lineStep)
         {
         case 1:
-            dialogue.enemyIds[0]=2;
+            dialogue.enemyIds[0]=BOSS_MIYO;
             dialogue.mode=DIALOGUE_ENEMY;
             dialogue.enemyExpressions[0]=0;
             strcpy(line1,"ん…");
@@ -985,13 +985,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"そろそろ海に潜らなきゃ…って、誰よあんた");
                 break;
             case 2:
-                dialogue.enemyIds[0]=3;
+                dialogue.enemyIds[0]=BOSS_TUBAME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"そこのお前、早く引き返せ");
@@ -1061,14 +1061,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"うひょー");
                 strcpy(line2,"海で泳ぐなんて初めてだぜ");
                 break;
             case 2:
-                dialogue.enemyIds[0]=3;
+                dialogue.enemyIds[0]=BOSS_TUBAME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=1;
                 strcpy(line1,"やめろ");
@@ -1136,13 +1136,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"そういえば水着で来れば良かったですね");
                 break;
             case 2:
-                dialogue.enemyIds[0]=3;
+                dialogue.enemyIds[0]=BOSS_TUBAME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=1;
                 strcpy(line1,"海を泳いではいけない");
@@ -1217,7 +1217,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"あれ、晴れてきたわね");
@@ -1232,7 +1232,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"おお、確かに波は甘くないな");
@@ -1247,7 +1247,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"海をなめると塩辛いです");
@@ -1280,7 +1280,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"えっと、ここはどこ？");
@@ -1289,7 +1289,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(4);
+                    enemyIndex=allocateSpecialEnemy(BOSS_KASUMI);
                     enemies[enemyIndex].update=73;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=488.0;
@@ -1301,7 +1301,7 @@ void drawDialogue()
                 }
                 break;
             case 3:
-                dialogue.enemyIds[0]=4;
+                dialogue.enemyIds[0]=BOSS_KASUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"ここはそこ");
@@ -1423,7 +1423,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"ついに海底にたどり着いたわけだが");
@@ -1437,7 +1437,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(4);
+                    enemyIndex=allocateSpecialEnemy(BOSS_KASUMI);
                     enemies[enemyIndex].update=73;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=488.0;
@@ -1449,7 +1449,7 @@ void drawDialogue()
                 }
                 break;
             case 4:
-                dialogue.enemyIds[0]=4;
+                dialogue.enemyIds[0]=BOSS_KASUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"何も見えないのなら何も無い");
@@ -1560,7 +1560,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"深海です。暗いです。怖いです。");
@@ -1580,7 +1580,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(4);
+                    enemyIndex=allocateSpecialEnemy(BOSS_KASUMI);
                     enemies[enemyIndex].update=73;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=488.0;
@@ -1592,7 +1592,7 @@ void drawDialogue()
                 }
                 break;
             case 5:
-                dialogue.enemyIds[0]=4;
+                dialogue.enemyIds[0]=BOSS_KASUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"こんな処に人間か");
@@ -1698,14 +1698,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=4;
                 strcpy(line1,"魔理沙に早苗？それに私？");
                 strcpy(line2,"夢でも見ていたのかしら");
                 break;
             case 2:
-                dialogue.enemyIds[0]=4;
+                dialogue.enemyIds[0]=BOSS_KASUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"私の創りだした幻の弾幕をあなたの夢の中に放");
@@ -1742,13 +1742,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=4;
                 strcpy(line1,"霊夢と早苗が襲ってきたな");
                 break;
             case 2:
-                dialogue.enemyIds[0]=4;
+                dialogue.enemyIds[0]=BOSS_KASUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"あなたのアストラル体を通して幻を見せたのよ");
@@ -1779,14 +1779,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"第二、第三の私が目の前に！");
                 strcpy(line2,"ついに分霊を習得しました！");
                 break;
             case 2:
-                dialogue.enemyIds[0]=4;
+                dialogue.enemyIds[0]=BOSS_KASUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"幻想を鏡に映せば現実が見えました");
@@ -1842,13 +1842,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あら、あなたはだーれ？");
                 break;
             case 2:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=7;
                 strcpy(line1,"あんた達を倒しに来た巫女よ");
@@ -1867,13 +1867,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あら、あなたはだーれ？");
                 break;
             case 2:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=7;
                 strcpy(line1,"ただの魔法使い、霧雨魔理沙だぜ！");
@@ -1892,13 +1892,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あら、あなたはだーれ？");
                 break;
             case 2:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=7;
                 strcpy(line1,"私は山の神！東風谷早苗よ！");
@@ -1922,13 +1922,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"住居侵入罪");
                 break;
             case 2:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"あ、ここって家だったの");
@@ -2059,13 +2059,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"他人の家で暴れないでよ");
                 break;
             case 2:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"妖精が水と空気を落とすから面白いんだ");
@@ -2185,14 +2185,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あなた、さっきから妖精を倒しまくってるけど");
                 strcpy(line2,"それでも自称神様なの？");
                 break;
             case 2:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"酸素ボンベ代わりに良いですね");
@@ -2470,14 +2470,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"さあさあ、あんたの「お母様」とやらを見せて");
                 strcpy(line2,"よね");
                 break;
             case 2:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"うう、やり直し！やり直しよ！");
@@ -2517,13 +2517,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"さあ、海の造り方を教えてくれ");
                 break;
             case 2:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"なんでこんな人間に負けなきゃいけないの？");
@@ -2558,14 +2558,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=1;
                 strcpy(line1,"泡に包まれていると、なんだか元気になってき");
                 strcpy(line2,"ました");
                 break;
             case 2:
-                dialogue.enemyIds[0]=5;
+                dialogue.enemyIds[0]=BOSS_MEGUMI;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"こんな人間に負けるなんて…");
@@ -2607,7 +2607,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"ここ、なのかな");
@@ -2621,7 +2621,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(6);
+                    enemyIndex=allocateSpecialEnemy(BOSS_MIKOTO);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -2637,7 +2637,7 @@ void drawDialogue()
                 dialogueTitleAlpha=0;
                 break;
             case 5:
-                dialogue.enemyIds[0]=6;
+                dialogue.enemyIds[0]=BOSS_MIKOTO;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"この星は、青から生まれ、緑を経て、ようやく");
@@ -2774,7 +2774,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"「お母様」って奴はどこにいるんだ");
@@ -2788,7 +2788,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(6);
+                    enemyIndex=allocateSpecialEnemy(BOSS_MIKOTO);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -2804,7 +2804,7 @@ void drawDialogue()
                 dialogueTitleAlpha=0;
                 break;
             case 5:
-                dialogue.enemyIds[0]=6;
+                dialogue.enemyIds[0]=BOSS_MIKOTO;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"この星は、青から生まれ、緑を経て、ようやく");
@@ -2940,7 +2940,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"ついについに？");
@@ -2954,7 +2954,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(6);
+                    enemyIndex=allocateSpecialEnemy(BOSS_MIKOTO);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -2970,7 +2970,7 @@ void drawDialogue()
                 dialogueTitleAlpha=0;
                 break;
             case 5:
-                dialogue.enemyIds[0]=6;
+                dialogue.enemyIds[0]=BOSS_MIKOTO;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"この星は、青から生まれ、緑を経て、赤を目指");
@@ -3114,7 +3114,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=4;
                 strcpy(line1,"海底に行くはずだったのに、空を飛んでる？");
@@ -3138,7 +3138,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -3147,7 +3147,7 @@ void drawDialogue()
                 }
                 break;
             case 6:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あなたのおうちはどこですか");
@@ -3278,7 +3278,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"相変わらず深海は真っ暗だな");
@@ -3293,7 +3293,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -3302,7 +3302,7 @@ void drawDialogue()
                 }
                 break;
             case 4:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"石臼がどうしたの？");
@@ -3439,7 +3439,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=5;
                 strcpy(line1,"今も地上では見知らぬ者によって雨が降らされ");
@@ -3469,7 +3469,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -3478,7 +3478,7 @@ void drawDialogue()
                 }
                 break;
             case 7:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"雨を降らせたのは私だよ");
@@ -3627,13 +3627,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"まだ続けるつもり？");
                 break;
             case 2:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"あんたボロボロじゃない");
@@ -3657,7 +3657,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=232.0;
                     enemies[enemyIndex].y=-30.0;
@@ -3665,7 +3665,7 @@ void drawDialogue()
                     enemies[enemyIndex].value[1]=50.0;
                     enemies[enemyIndex].counter[0]=1;
                     scratchCounters[3]=enemyIndex;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=152.0;
                     enemies[enemyIndex].y=-30.0;
@@ -3673,7 +3673,7 @@ void drawDialogue()
                     enemies[enemyIndex].value[1]=50.0;
                     enemies[enemyIndex].counter[0]=2;
                     scratchCounters[4]=enemyIndex;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -3703,7 +3703,7 @@ void drawDialogue()
             case 8:
                 if(pauseState == PAUSE_NONE)
                 {
-                    dialogue.enemyIds[0]=8;
+                    dialogue.enemyIds[0]=BOSS_TRIO;
                     dialogue.waitFrames=52;
                     dialogue.enemyOffset=-100.0;
                 }
@@ -3713,7 +3713,7 @@ void drawDialogue()
                 {
                     dialogue.waitFrames=1;
                     dialogue.mode=DIALOGUE_ENEMY;
-                    dialogue.enemyIds[1]=7;
+                    dialogue.enemyIds[1]=BOSS_OTOHIME;
                     dialogue.enemyExpressions[1]=0;
                     dialogue.enemyPosition[1].x=384.0;
                     dialogue.enemyPosition[1].y=408.0;
@@ -3722,7 +3722,7 @@ void drawDialogue()
                 break;
             case 10:
                 dialogue.mode=DIALOGUE_ENEMY;
-                dialogue.enemyIds[1]=7;
+                dialogue.enemyIds[1]=BOSS_OTOHIME;
                 dialogue.enemyExpressions[1]=0;
                 strcpy(line1,"どうも");
                 break;
@@ -3731,7 +3731,7 @@ void drawDialogue()
                 {
                     dialogue.waitFrames=1;
                     dialogue.mode=DIALOGUE_ENEMY;
-                    dialogue.enemyIds[2]=7;
+                    dialogue.enemyIds[2]=BOSS_OTOHIME;
                     dialogue.enemyExpressions[2]=0;
                     dialogue.enemyPosition[2].x=384.0;
                     dialogue.enemyPosition[2].y=408.0;
@@ -3740,7 +3740,7 @@ void drawDialogue()
                 break;
             case 12:
                 dialogue.mode=DIALOGUE_ENEMY;
-                dialogue.enemyIds[2]=7;
+                dialogue.enemyIds[2]=BOSS_OTOHIME;
                 dialogue.enemyExpressions[2]=0;
                 strcpy(line1,"これまたどうも");
                 break;
@@ -3764,9 +3764,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
-                    dialogue.playerIds[0]=3;
+                    dialogue.playerIds[0]=ALL_PLAYERS;
                     dialogue.mode=DIALOGUE_HIDE;
-                    dialogue.speakingCharacter=1;
+                    dialogue.speakingCharacter=PLAYER_MARISA;
                     dialogue.playerExpressions[0]=4;
                     strcpy(line1,"ちょっと待て待て！");
                     dialogue.playerOffset=0.0;
@@ -3812,9 +3812,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
-                    dialogue.playerIds[1]=1;
+                    dialogue.playerIds[1]=PLAYER_MARISA;
                     dialogue.mode=DIALOGUE_PLAYER;
-                    dialogue.speakingCharacter=1;
+                    dialogue.speakingCharacter=PLAYER_MARISA;
                     dialogue.playerExpressions[1]=0;
                     dialogue.playerPosition[1].x=0.0;
                     dialogue.playerPosition[1].y=408.0;
@@ -3822,9 +3822,9 @@ void drawDialogue()
                 }
                 break;
             case 19:
-                dialogue.playerIds[1]=1;
+                dialogue.playerIds[1]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[1]=0;
                 strcpy(line1,"間に合ったぜ！");
                 break;
@@ -3832,9 +3832,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
-                    dialogue.playerIds[2]=2;
+                    dialogue.playerIds[2]=PLAYER_SANAE;
                     dialogue.mode=DIALOGUE_PLAYER;
-                    dialogue.speakingCharacter=2;
+                    dialogue.speakingCharacter=PLAYER_SANAE;
                     dialogue.playerExpressions[2]=0;
                     dialogue.playerPosition[2].x=0.0;
                     dialogue.playerPosition[2].y=408.0;
@@ -3842,29 +3842,29 @@ void drawDialogue()
                 }
                 break;
             case 21:
-                dialogue.playerIds[2]=2;
+                dialogue.playerIds[2]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[2]=0;
                 strcpy(line1,"敵機を３機確認！");
                 break;
             case 22:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[0]=5;
                 strcpy(line1,"ああ、また魔理沙と早苗の夢を見てる…");
                 strcpy(line2,"早く起きないと…");
                 break;
             case 23:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[1]=7;
                 strcpy(line1,"霊夢、私は本物だ！");
                 strcpy(line2,"ありったけのパワーをやるから目を醒ませ！");
                 break;
             case 24:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[2]=7;
                 strcpy(line1,"霊夢さん、酸素と水で溺れ死んでください！");
                 break;
@@ -3971,21 +3971,21 @@ void drawDialogue()
                 break;
             case 26:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"パワーを回復した私にはもう敵わない");
                 strcpy(line2,"魔理沙、早苗、私に協力して！");
                 break;
             case 27:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[1]=3;
                 strcpy(line1,"当たり前だぜ！");
                 strcpy(line2,"もう攻撃はできないけど");
                 break;
             case 28:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[2]=3;
                 strcpy(line1,"頑張ります！");
                 strcpy(line2,"攻撃する元気は無いけど");
@@ -4013,13 +4013,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"逃げ出すなら今の内だけど、どうする？");
                 break;
             case 2:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"逃げるべきなのはお前の方じゃないか？");
@@ -4042,7 +4042,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=232.0;
                     enemies[enemyIndex].y=-30.0;
@@ -4050,7 +4050,7 @@ void drawDialogue()
                     enemies[enemyIndex].value[1]=50.0;
                     enemies[enemyIndex].counter[0]=2;
                     scratchCounters[3]=enemyIndex;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=152.0;
                     enemies[enemyIndex].y=-30.0;
@@ -4058,7 +4058,7 @@ void drawDialogue()
                     enemies[enemyIndex].value[1]=50.0;
                     enemies[enemyIndex].counter[0]=0;
                     scratchCounters[4]=enemyIndex;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -4088,7 +4088,7 @@ void drawDialogue()
             case 8:
                 if(pauseState == PAUSE_NONE)
                 {
-                    dialogue.enemyIds[0]=8;
+                    dialogue.enemyIds[0]=BOSS_TRIO;
                     dialogue.waitFrames=52;
                     dialogue.enemyOffset=-100.0;
                 }
@@ -4098,7 +4098,7 @@ void drawDialogue()
                 {
                     dialogue.waitFrames=1;
                     dialogue.mode=DIALOGUE_ENEMY;
-                    dialogue.enemyIds[1]=7;
+                    dialogue.enemyIds[1]=BOSS_OTOHIME;
                     dialogue.enemyExpressions[1]=0;
                     dialogue.enemyPosition[1].x=384.0;
                     dialogue.enemyPosition[1].y=408.0;
@@ -4107,7 +4107,7 @@ void drawDialogue()
                 break;
             case 10:
                 dialogue.mode=DIALOGUE_ENEMY;
-                dialogue.enemyIds[1]=7;
+                dialogue.enemyIds[1]=BOSS_OTOHIME;
                 dialogue.enemyExpressions[1]=0;
                 strcpy(line1,"お世話になります");
                 break;
@@ -4116,7 +4116,7 @@ void drawDialogue()
                 {
                     dialogue.waitFrames=1;
                     dialogue.mode=DIALOGUE_ENEMY;
-                    dialogue.enemyIds[2]=7;
+                    dialogue.enemyIds[2]=BOSS_OTOHIME;
                     dialogue.enemyExpressions[2]=0;
                     dialogue.enemyPosition[2].x=384.0;
                     dialogue.enemyPosition[2].y=408.0;
@@ -4125,7 +4125,7 @@ void drawDialogue()
                 break;
             case 12:
                 dialogue.mode=DIALOGUE_ENEMY;
-                dialogue.enemyIds[2]=7;
+                dialogue.enemyIds[2]=BOSS_OTOHIME;
                 dialogue.enemyExpressions[2]=0;
                 strcpy(line1,"よろしくねー");
                 break;
@@ -4149,9 +4149,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
-                    dialogue.playerIds[0]=3;
+                    dialogue.playerIds[0]=ALL_PLAYERS;
                     dialogue.mode=DIALOGUE_HIDE;
-                    dialogue.speakingCharacter=2;
+                    dialogue.speakingCharacter=PLAYER_SANAE;
                     dialogue.playerExpressions[0]=4;
                     strcpy(line1,"やっと見つけました！");
                     dialogue.playerOffset=0.0;
@@ -4197,9 +4197,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
-                    dialogue.playerIds[1]=2;
+                    dialogue.playerIds[1]=PLAYER_SANAE;
                     dialogue.mode=DIALOGUE_PLAYER;
-                    dialogue.speakingCharacter=2;
+                    dialogue.speakingCharacter=PLAYER_SANAE;
                     dialogue.playerExpressions[1]=0;
                     dialogue.playerPosition[1].x=0.0;
                     dialogue.playerPosition[1].y=408.0;
@@ -4207,9 +4207,9 @@ void drawDialogue()
                 }
                 break;
             case 19:
-                dialogue.playerIds[1]=2;
+                dialogue.playerIds[1]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[1]=0;
                 strcpy(line1,"いきなり消えたと思ったら、こんなとこに");
                 break;
@@ -4217,9 +4217,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
-                    dialogue.playerIds[2]=0;
+                    dialogue.playerIds[2]=PLAYER_REIMU;
                     dialogue.mode=DIALOGUE_PLAYER;
-                    dialogue.speakingCharacter=0;
+                    dialogue.speakingCharacter=PLAYER_REIMU;
                     dialogue.playerExpressions[2]=0;
                     dialogue.playerPosition[2].x=0.0;
                     dialogue.playerPosition[2].y=408.0;
@@ -4227,29 +4227,29 @@ void drawDialogue()
                 }
                 break;
             case 21:
-                dialogue.playerIds[2]=0;
+                dialogue.playerIds[2]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[2]=0;
                 strcpy(line1,"仲間のところに逃げていたのね");
                 break;
             case 22:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[0]=5;
                 strcpy(line1,"なんで霊夢と早苗がいるんだ？");
                 strcpy(line2,"臼は渡さないぜ？");
                 break;
             case 23:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[1]=7;
                 strcpy(line1,"そんなもの要りません！");
                 strcpy(line2,"パワーをあげるのであいつらを倒して下さい！");
                 break;
             case 24:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[2]=7;
                 strcpy(line1,"私はもう疲れたから、魔理沙、後はよろしく");
                 break;
@@ -4356,21 +4356,21 @@ void drawDialogue()
                 break;
             case 26:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"霧雨魔理沙、フルパワー！");
                 strcpy(line2,"さっさと勝負再開しようぜ！");
                 break;
             case 27:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[1]=3;
                 strcpy(line1,"応援してます");
                 strcpy(line2,"がんばれー");
                 break;
             case 28:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[2]=3;
                 strcpy(line1,"じゃあ、私は休むから");
                 strcpy(line2,"がんばれー");
@@ -4398,13 +4398,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"なかなかの強さね！");
                 break;
             case 2:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=2;
                 strcpy(line1,"だから言ったでしょう？");
@@ -4428,7 +4428,7 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=232.0;
                     enemies[enemyIndex].y=-30.0;
@@ -4436,7 +4436,7 @@ void drawDialogue()
                     enemies[enemyIndex].value[1]=50.0;
                     enemies[enemyIndex].counter[0]=0;
                     scratchCounters[3]=enemyIndex;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=152.0;
                     enemies[enemyIndex].y=-30.0;
@@ -4444,7 +4444,7 @@ void drawDialogue()
                     enemies[enemyIndex].value[1]=50.0;
                     enemies[enemyIndex].counter[0]=1;
                     scratchCounters[4]=enemyIndex;
-                    enemyIndex=allocateSpecialEnemy(7);
+                    enemyIndex=allocateSpecialEnemy(BOSS_OTOHIME);
                     enemies[enemyIndex].update=14;
                     enemies[enemyIndex].x=192.0;
                     enemies[enemyIndex].y=-30.0;
@@ -4474,7 +4474,7 @@ void drawDialogue()
             case 8:
                 if(pauseState == PAUSE_NONE)
                 {
-                    dialogue.enemyIds[0]=8;
+                    dialogue.enemyIds[0]=BOSS_TRIO;
                     dialogue.waitFrames=52;
                     dialogue.enemyOffset=-100.0;
                 }
@@ -4484,7 +4484,7 @@ void drawDialogue()
                 {
                     dialogue.waitFrames=1;
                     dialogue.mode=DIALOGUE_ENEMY;
-                    dialogue.enemyIds[1]=7;
+                    dialogue.enemyIds[1]=BOSS_OTOHIME;
                     dialogue.enemyExpressions[1]=0;
                     dialogue.enemyPosition[1].x=384.0;
                     dialogue.enemyPosition[1].y=408.0;
@@ -4493,7 +4493,7 @@ void drawDialogue()
                 break;
             case 10:
                 dialogue.mode=DIALOGUE_ENEMY;
-                dialogue.enemyIds[1]=7;
+                dialogue.enemyIds[1]=BOSS_OTOHIME;
                 dialogue.enemyExpressions[1]=0;
                 strcpy(line1,"元気だったー？");
                 break;
@@ -4502,7 +4502,7 @@ void drawDialogue()
                 {
                     dialogue.waitFrames=1;
                     dialogue.mode=DIALOGUE_ENEMY;
-                    dialogue.enemyIds[2]=7;
+                    dialogue.enemyIds[2]=BOSS_OTOHIME;
                     dialogue.enemyExpressions[2]=0;
                     dialogue.enemyPosition[2].x=384.0;
                     dialogue.enemyPosition[2].y=408.0;
@@ -4511,7 +4511,7 @@ void drawDialogue()
                 break;
             case 12:
                 dialogue.mode=DIALOGUE_ENEMY;
-                dialogue.enemyIds[2]=7;
+                dialogue.enemyIds[2]=BOSS_OTOHIME;
                 dialogue.enemyExpressions[2]=0;
                 strcpy(line1,"私は大丈夫");
                 break;
@@ -4535,9 +4535,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
-                    dialogue.playerIds[0]=3;
+                    dialogue.playerIds[0]=ALL_PLAYERS;
                     dialogue.mode=DIALOGUE_HIDE;
-                    dialogue.speakingCharacter=0;
+                    dialogue.speakingCharacter=PLAYER_REIMU;
                     dialogue.playerExpressions[0]=4;
                     strcpy(line1,"待ちなさいよ犯人！");
                     dialogue.playerOffset=0.0;
@@ -4583,9 +4583,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
-                    dialogue.playerIds[1]=0;
+                    dialogue.playerIds[1]=PLAYER_REIMU;
                     dialogue.mode=DIALOGUE_PLAYER;
-                    dialogue.speakingCharacter=0;
+                    dialogue.speakingCharacter=PLAYER_REIMU;
                     dialogue.playerExpressions[1]=0;
                     dialogue.playerPosition[1].x=0.0;
                     dialogue.playerPosition[1].y=408.0;
@@ -4593,9 +4593,9 @@ void drawDialogue()
                 }
                 break;
             case 19:
-                dialogue.playerIds[1]=0;
+                dialogue.playerIds[1]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[1]=0;
                 strcpy(line1,"逃げたって無駄なんだから");
                 break;
@@ -4603,9 +4603,9 @@ void drawDialogue()
                 if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
-                    dialogue.playerIds[2]=1;
+                    dialogue.playerIds[2]=PLAYER_MARISA;
                     dialogue.mode=DIALOGUE_PLAYER;
-                    dialogue.speakingCharacter=1;
+                    dialogue.speakingCharacter=PLAYER_MARISA;
                     dialogue.playerExpressions[2]=0;
                     dialogue.playerPosition[2].x=0.0;
                     dialogue.playerPosition[2].y=408.0;
@@ -4613,29 +4613,29 @@ void drawDialogue()
                 }
                 break;
             case 21:
-                dialogue.playerIds[2]=1;
+                dialogue.playerIds[2]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[2]=0;
                 strcpy(line1,"やっと追い詰めたぜ");
                 break;
             case 22:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[0]=7;
                 strcpy(line1,"霊夢さんと魔理沙さん？");
                 strcpy(line2,"私と一緒に闘ってくれるんですか？");
                 break;
             case 23:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[1]=7;
                 strcpy(line1,"面倒臭いからあんたが倒してくれると助かるわ");
                 strcpy(line2,"これはプレゼントよ");
                 break;
             case 24:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[2]=7;
                 strcpy(line1,"つまらない物だが私からも贈り物だぜ");
                 break;
@@ -4742,20 +4742,20 @@ void drawDialogue()
                 break;
             case 26:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=2;
+                dialogue.speakingCharacter=PLAYER_SANAE;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"酸素満タン、水満タン");
                 strcpy(line2,"心も満ちるプレゼント、ありがたいです");
                 break;
             case 27:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=0;
+                dialogue.speakingCharacter=PLAYER_REIMU;
                 dialogue.playerExpressions[1]=3;
                 strcpy(line1,"早苗が初めて活躍する時が来たわね");
                 break;
             case 28:
                 dialogue.mode=DIALOGUE_PLAYER;
-                dialogue.speakingCharacter=1;
+                dialogue.speakingCharacter=PLAYER_MARISA;
                 dialogue.playerExpressions[2]=3;
                 strcpy(line1,"やっとだな");
                 break;
@@ -4787,13 +4787,13 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=0;
+                dialogue.playerIds[0]=PLAYER_REIMU;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=7;
                 strcpy(line1,"勝ちましたー");
                 break;
             case 2:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"負けました…");
@@ -4876,14 +4876,14 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=1;
+                dialogue.playerIds[0]=PLAYER_MARISA;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=0;
                 strcpy(line1,"で、臼は使ったのか？");
                 strcpy(line2,"霊夢と早苗が消えたけど、もしかして…");
                 break;
             case 2:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"使ったよ…弾幕として");
@@ -4974,7 +4974,7 @@ void drawDialogue()
             switch(dialogue.lineStep)
             {
             case 1:
-                dialogue.playerIds[0]=2;
+                dialogue.playerIds[0]=PLAYER_SANAE;
                 dialogue.mode=DIALOGUE_PLAYER;
                 dialogue.playerExpressions[0]=3;
                 strcpy(line1,"黒幕を倒しました！");
@@ -4986,7 +4986,7 @@ void drawDialogue()
                 strcpy(line1,"って、あれ？２人がいない？");
                 break;
             case 3:
-                dialogue.enemyIds[0]=7;
+                dialogue.enemyIds[0]=BOSS_OTOHIME;
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"赤と青の方には元の世界に帰って頂きました…");

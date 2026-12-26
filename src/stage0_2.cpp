@@ -9,7 +9,7 @@ void stageZeroMiddleEncounter()
     case 0:
         if(sceneFrame==1)
         {
-            boss=allocateSpecialEnemy(0);
+            boss=allocateSpecialEnemy(BOSS_KONOHA);
             enemies[boss].update=14;
             enemies[boss].x=192.0;
             enemies[boss].y=-30.0;

@@ -12,7 +12,7 @@ void stageFourFinalEncounter()
         backgroundValues[5]=cos(backgroundValues[0])*backgroundValues[4]+192.0;
         backgroundValues[6]=sin(backgroundValues[0])*backgroundValues[4]+224.0;
         if(sceneFrame==1) {
-            boss=allocateSpecialEnemy(5);
+            boss=allocateSpecialEnemy(BOSS_MEGUMI);
             enemies[boss].update=85;
             enemies[boss].x=backgroundValues[5];
             enemies[boss].y=backgroundValues[6];

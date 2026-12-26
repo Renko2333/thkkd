@@ -129,6 +129,13 @@ struct CharacterPortrait {
 
 struct ShotChoice { double position,targetPosition,alpha,targetAlpha; };
 
+enum PlayerId {
+    PLAYER_REIMU,
+    PLAYER_MARISA,
+    PLAYER_SANAE,
+    PLAYER_COUNT
+};
+
 enum PlayerState {
     PLAYER_NORMAL,
     PLAYER_HIT,
@@ -318,6 +325,18 @@ struct dn_t {
     double x, y;
 };
 
+enum BossId {
+    BOSS_KONOHA,
+    BOSS_NARUKO,
+    BOSS_MIYO,
+    BOSS_TUBAME,
+    BOSS_KASUMI,
+    BOSS_MEGUMI,
+    BOSS_MIKOTO,
+    BOSS_OTOHIME,
+    BOSS_COUNT
+};
+
 enum BossPhase {
     BOSS_PHASE_NONE,
     BOSS_PHASE_NORMAL,
@@ -339,7 +358,7 @@ struct BossPhaseState {
     int portraitGraph;
     int active;
     unsigned char unrecovered12[4];
-    int kind;
+    BossId kind;
     unsigned char unrecovered20[4];
     int showMarker;
     int alpha;
@@ -415,6 +434,10 @@ struct MusicBanner
 
 struct DialoguePosition { double x,y; };
 
+const int NO_PORTRAIT = -1;
+const int ALL_PLAYERS = PLAYER_COUNT;
+const int BOSS_TRIO = BOSS_COUNT;
+
 enum DialogueMode {
     DIALOGUE_NONE,
     DIALOGUE_PLAYER,
@@ -429,7 +452,7 @@ struct DialogueState
     DialogueMode mode;
     int playerIds[3], enemyIds[3];
     int playerExpressions[3], enemyExpressions[3];
-    int speakingCharacter;
+    PlayerId speakingCharacter;
     DialoguePosition playerPosition[3];
     double playerOffset;
     DialoguePosition enemyPosition[3];

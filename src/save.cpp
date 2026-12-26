@@ -333,14 +333,14 @@ const char *bossName(int index)
 {
     switch (index)
     {
-    case 0: return "{²”TX ‚±‚Ì‚Í";
-    case 1: return "‰Q“‡ –Âq";
-    case 2: return "‰J’Ã ƒ~ƒˆ";
-    case 3: return "…–³Œ ‚Â‚Î‚ß";
-    case 4: return "[“° Ÿ";
-    case 5: return "”ª•S”ä Œb";
-    case 6: return "”ª•S”ä ŠC‹Õ";
-    case 7: return "ŠÏ•Ÿ‹{ ()70]-[!|v|’";
+    case BOSS_KONOHA: return "{²”TX ‚±‚Ì‚Í";
+    case BOSS_NARUKO: return "‰Q“‡ –Âq";
+    case BOSS_MIYO: return "‰J’Ã ƒ~ƒˆ";
+    case BOSS_TUBAME: return "…–³Œ ‚Â‚Î‚ß";
+    case BOSS_KASUMI: return "[“° Ÿ";
+    case BOSS_MEGUMI: return "”ª•S”ä Œb";
+    case BOSS_MIKOTO: return "”ª•S”ä ŠC‹Õ";
+    case BOSS_OTOHIME: return "ŠÏ•Ÿ‹{ ()70]-[!|v|’";
     default: return "error";
     }
 }

@@ -1493,11 +1493,11 @@ void drawBossHud()
         if(bossState.phaseTitleActive!=0)
         {
             SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)bossState.titleOpacity);
-            if(bossState.kind==4)
+            if(bossState.kind==BOSS_KASUMI)
                 DrawRotaGraphFdF(bossState.titleSlide-70.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE);
-            else if(bossState.kind==5)
+            else if(bossState.kind==BOSS_MEGUMI)
                 DrawRotaGraphFdF(bossState.titleSlide-100.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE);
-            else if(bossState.kind==7)
+            else if(bossState.kind==BOSS_OTOHIME)
                 DrawRotaGraphFdF(bossState.titleSlide-35.0,174.0,1.0,0.0,bossState.portraitGraph,TRUE);
             else
                 DrawRotaGraphFdF(bossState.titleSlide,224.0,1.0,0.0,bossState.portraitGraph,TRUE);

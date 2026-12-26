@@ -51,7 +51,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_BOSS1);
-                boss=allocateSpecialEnemy(0);
+                boss=allocateSpecialEnemy(BOSS_KONOHA);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=-30.0;
@@ -82,7 +82,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_BOSS2);
-                boss=allocateSpecialEnemy(1);
+                boss=allocateSpecialEnemy(BOSS_NARUKO);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=-30.0;
@@ -174,7 +174,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_STAGE3);
-                boss=allocateSpecialEnemy(2);
+                boss=allocateSpecialEnemy(BOSS_MIYO);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=-30.0;
@@ -204,7 +204,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_BOSS3);
-                boss=allocateSpecialEnemy(3);
+                boss=allocateSpecialEnemy(BOSS_TUBAME);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=-30.0;
@@ -340,7 +340,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_BOSS4);
-                boss=allocateSpecialEnemy(4);
+                boss=allocateSpecialEnemy(BOSS_KASUMI);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=-30.0;
@@ -477,7 +477,7 @@ void updateSpecialChallenge()
             if(playerCharacter==0) {
                 if(sceneFrame==1) {
                     if(player.continueCount==0) playMusic(BGM_BOSS5);
-                    boss=allocateSpecialEnemy(5);
+                    boss=allocateSpecialEnemy(BOSS_MEGUMI);
                     enemies[boss].update=14;
                     enemies[boss].x=192.0;
                     enemies[boss].y=-30.0;
@@ -512,7 +512,7 @@ void updateSpecialChallenge()
             else if(playerCharacter==1) {
                 if(sceneFrame==1) {
                     if(player.continueCount==0) playMusic(BGM_BOSS5);
-                    boss=allocateSpecialEnemy(5);
+                    boss=allocateSpecialEnemy(BOSS_MEGUMI);
                     enemies[boss].update=14;
                     enemies[boss].x=192.0;
                     enemies[boss].y=-30.0;
@@ -545,7 +545,7 @@ void updateSpecialChallenge()
             }
             else if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_BOSS5);
-                boss=allocateSpecialEnemy(5);
+                boss=allocateSpecialEnemy(BOSS_MEGUMI);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=-30.0;
@@ -963,7 +963,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_BOSS6);
-                boss=allocateSpecialEnemy(6);
+                boss=allocateSpecialEnemy(BOSS_MIKOTO);
                 enemies[boss].update=14;
                 enemies[boss].x=192.0;
                 enemies[boss].y=selectCharacter(-30,-30,478);
@@ -1614,7 +1614,7 @@ void updateSpecialChallenge()
         case 0:
             if(sceneFrame==1) {
                 if(player.continueCount==0) playMusic(BGM_EXTRA_BOSS);
-                boss=allocateSpecialEnemy(7);
+                boss=allocateSpecialEnemy(BOSS_OTOHIME);
                 enemies[boss].x=selectCharacter(192,999999,192);
                 enemies[boss].y=selectCharacter(-30,-999999,-30);
                 if(playerCharacter==1) enemies[boss].update=0;
@@ -1689,7 +1689,7 @@ void updateSpecialChallenge()
                     if(scratchCounters[2]==40) createEffect(10,GetColor(0,0,0),192.0,140.0);
                     else if(scratchCounters[2]==0) {
                         createEffect(14,GetColor(0,0,0),192.0,140.0);
-                        int n=allocateSpecialEnemy(7);
+                        int n=allocateSpecialEnemy(BOSS_OTOHIME);
                         enemies[n].update=144;
                         enemies[n].x=192.0;
                         enemies[n].y=140.0;

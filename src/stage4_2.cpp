@@ -11,7 +11,7 @@ void stageFourMiddleEncounter()
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
-            boss=allocateSpecialEnemy(5);
+            boss=allocateSpecialEnemy(BOSS_MEGUMI);
             enemies[boss].update=85;
             enemies[boss].x=backgroundValues[5];
             enemies[boss].y=backgroundValues[6];

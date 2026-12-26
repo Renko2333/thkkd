@@ -2,7 +2,7 @@
 
 BombEffect bombEffects[30] = {0};
 int playerGraphs[3][12] = {0};
-int portraitGraphs[3][8] = {0};
+int portraitGraphs[PLAYER_COUNT][8] = {0};
 DialogueState dialogue = {0};
 TitleLetter titleLetters[5] = {0};
 int soundRequests[SE_MAX] = {0};
@@ -18,7 +18,7 @@ int sequenceIndex = 0;
 int playerCharacter = 0;
 BulletRadius bulletRadius[40] = {0};
 int stage_title_count[STAGE_NUM] = {0};
-int bossPortraitGraphs[8][5] = {0};
+int bossPortraitGraphs[BOSS_COUNT][5] = {0};
 int focusGraphs[10] = {0};
 Option options[OPTION_MAX] = {0};
 int backgroundCounters[10] = {0};

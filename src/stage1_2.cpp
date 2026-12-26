@@ -6,7 +6,7 @@ void stageOneMiddleEncounter()
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
-            enemy=allocateSpecialEnemy(1);
+            enemy=allocateSpecialEnemy(BOSS_NARUKO);
             enemies[enemy].x=192.0;
             enemies[enemy].y=-30.0;
             enemies[enemy].update=29;
