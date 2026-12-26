@@ -8,7 +8,7 @@ void stageZeroFinalEncounter()
     switch(sceneProgress)
     {
     case 0:
-        if(sceneFrame==1)initializeDialogue(0);
+        if(sceneFrame==1)initializeDialogue(TALK_KONOHA_BEFORE);
         break;
     case 1:
     {
@@ -510,7 +510,7 @@ void stageZeroFinalEncounter()
         break;
     case 5:
         if(sceneFrame==32)removeBoss(BOSS_DEFEAT_COLLECT);
-        else if(sceneFrame==196)initializeDialogue(1);
+        else if(sceneFrame==196)initializeDialogue(TALK_KONOHA_AFTER);
         break;
     case 6:
         if(sceneFrame==1)awardStageClearBonus();

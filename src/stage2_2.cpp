@@ -15,7 +15,7 @@ void stageTwoMiddleEncounter()
             enemies[boss].value[0]=192.0;
             enemies[boss].value[1]=140.0;
         }
-        else if(sceneFrame==60)initializeDialogue(4);
+        else if(sceneFrame==60)initializeDialogue(TALK_MIYO);
         break;
     case 1:
         if(sceneFrame==1)beginBossIntro();

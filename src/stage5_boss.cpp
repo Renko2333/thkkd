@@ -24,7 +24,7 @@ void stageFiveFinalEncounter()
     switch(sceneProgress) {
     case 0:
         approachValue(&backgroundValues[4],150.0,60.0);
-        if(sceneFrame==300) initializeDialogue(12);
+        if(sceneFrame==300) initializeDialogue(TALK_MIKOTO);
         nextSequenceValue(0.0);
         break;
     case 1:

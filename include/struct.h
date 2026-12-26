@@ -518,6 +518,29 @@ const int NO_PORTRAIT = -1;
 const int ALL_PLAYERS = PLAYER_COUNT;
 const int BOSS_TRIO = BOSS_COUNT;
 
+enum DialogueEvent {
+    TALK_KONOHA_BEFORE,
+    TALK_KONOHA_AFTER,
+    TALK_NARUKO_BEFORE,
+    TALK_NARUKO_AFTER,
+    TALK_MIYO,
+    TALK_TUBAME_BATTLE,
+    TALK_TUBAME_AFTER,
+    TALK_KASUMI_BEFORE,
+    TALK_KASUMI_AFTER,
+    TALK_MEGUMI_MID,
+    TALK_MEGUMI_BEFORE,
+    TALK_MEGUMI_AFTER,
+    TALK_MIKOTO,
+    TALK_OTOHIME_BEFORE,
+    TALK_OTOHIME_BATTLE,
+    TALK_OTOHIME_AFTER,
+    TALK_BUBBLE_1 = 20,
+    TALK_BUBBLE_2,
+    TALK_BUBBLE_3,
+    TALK_BUBBLE_4
+};
+
 enum DialogueMode {
     DIALOGUE_NONE,
     DIALOGUE_PLAYER,
@@ -528,7 +551,8 @@ enum DialogueMode {
 
 struct DialogueState
 {
-    int event, frame, lineStep, waitFrames;
+    DialogueEvent event;
+    int frame, lineStep, waitFrames;
     DialogueMode mode;
     int playerIds[3], enemyIds[3];
     int playerExpressions[3], enemyExpressions[3];

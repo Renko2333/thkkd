@@ -18,7 +18,7 @@ void stageFourMiddleEncounter()
             enemies[boss].counter[0]=0;
             bossState.alpha=0;
         }
-        else if(sceneFrame==200) initializeDialogue(9);
+        else if(sceneFrame==200) initializeDialogue(TALK_MEGUMI_MID);
         if(bossState.alpha<=254) bossState.alpha++;
         break;
     case 1:

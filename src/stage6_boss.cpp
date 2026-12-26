@@ -94,7 +94,7 @@ void updateSpecialStageScript()
     {
     case 0:
         if (sceneFrame == 1)
-            initializeDialogue(13);
+            initializeDialogue(TALK_OTOHIME_BEFORE);
         if (CheckStatePadOrKey(configpad.left) > 0)
             nextSequenceValue(1.0);
         if (CheckStatePadOrKey(configpad.right) > 0)
@@ -5822,7 +5822,7 @@ void updateSpecialStageScript()
         if (sceneFrame == 32)
             removeBoss(BOSS_DEFEAT_COLLECT);
         else if (sceneFrame == 128)
-            initializeDialogue(14);
+            initializeDialogue(TALK_OTOHIME_BATTLE);
         if (CheckStatePadOrKey(configpad.left) > 0)
             nextSequenceValue(1.0);
         if (CheckStatePadOrKey(configpad.right) > 0)
@@ -5935,7 +5935,7 @@ void updateSpecialStageScript()
         break;
     case 24:
         if (sceneFrame == 128)
-            initializeDialogue(15);
+            initializeDialogue(TALK_OTOHIME_AFTER);
         break;
     case 25:
         if (sceneFrame == 1)

@@ -72,7 +72,7 @@ void stopMusic();
 void playMusic(int index, int fromStart = TRUE);
 
 // talk.cpp
-void initializeDialogue(int event);
+void initializeDialogue(DialogueEvent event);
 void drawDialogue();
 
 // enemy.cpp

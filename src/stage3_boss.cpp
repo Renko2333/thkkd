@@ -15,7 +15,7 @@ void stageThreeFinalEncounter()
             scratchCounters[20]=selectCharacter(64,255,64);
             scratchCounters[21]=selectCharacter(255,64,64);
             scratchCounters[22]=selectCharacter(64,64,255);
-            initializeDialogue(7);
+            initializeDialogue(TALK_KASUMI_BEFORE);
         }
         break;
     case 1:
@@ -784,7 +784,7 @@ void stageThreeFinalEncounter()
         break;
     case 9:
         if(sceneFrame==32) removeBoss(BOSS_DEFEAT_COLLECT);
-        else if(sceneFrame==196) initializeDialogue(8);
+        else if(sceneFrame==196) initializeDialogue(TALK_KASUMI_AFTER);
         break;
     case 10:
         if(sceneFrame==1) awardStageClearBonus();

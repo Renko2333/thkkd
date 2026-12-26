@@ -19,7 +19,7 @@ void stageFourFinalEncounter()
             enemies[boss].counter[0]=0;
             bossState.alpha=0;
         }
-        else if(sceneFrame==200) initializeDialogue(10);
+        else if(sceneFrame==200) initializeDialogue(TALK_MEGUMI_BEFORE);
         if(bossState.alpha<=254) bossState.alpha++;
         break;
     case 1:
@@ -180,7 +180,7 @@ void stageFourFinalEncounter()
                 bubbles[0].counter[0]=BUBBLE_NORMAL;
                 bubbles[0].radius=bubbles[0].targetRadius;
             }
-            else if(sceneFrame==400) initializeDialogue(20);
+            else if(sceneFrame==400) initializeDialogue(TALK_BUBBLE_1);
         }
         break;
     case 3:
@@ -431,7 +431,7 @@ void stageFourFinalEncounter()
                 bubbles[0].counter[0]=BUBBLE_NORMAL;
                 bubbles[0].radius=bubbles[0].targetRadius;
             }
-            else if(sceneFrame==400) initializeDialogue(21);
+            else if(sceneFrame==400) initializeDialogue(TALK_BUBBLE_2);
         }
         break;
     case 6:
@@ -693,7 +693,7 @@ void stageFourFinalEncounter()
                     bubbles[i].radius=bubbles[0].targetRadius;
                 }
             }
-            else if(sceneFrame==400) initializeDialogue(22);
+            else if(sceneFrame==400) initializeDialogue(TALK_BUBBLE_3);
         }
         break;
     case 9:
@@ -762,7 +762,7 @@ void stageFourFinalEncounter()
                         bubbles[i].radius=bubbles[0].targetRadius;
                     }
                 }
-                else if(sceneFrame==500) initializeDialogue(23);
+                else if(sceneFrame==500) initializeDialogue(TALK_BUBBLE_4);
             }
         }
         break;
@@ -1034,7 +1034,7 @@ void stageFourFinalEncounter()
         break;
     case 12:
         if(sceneFrame==32) removeBoss(BOSS_DEFEAT_COLLECT);
-        else if(sceneFrame==196) initializeDialogue(11);
+        else if(sceneFrame==196) initializeDialogue(TALK_MEGUMI_AFTER);
         break;
     case 13:
         if(sceneFrame==1) awardStageClearBonus();

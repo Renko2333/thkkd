@@ -6,7 +6,7 @@ void stageOneFinalEncounter()
     switch(sceneProgress) {
     case 0:
         if(sceneFrame==1) {
-            initializeDialogue(2);
+            initializeDialogue(TALK_NARUKO_BEFORE);
             backgroundCounters[0]=1;
             backgroundCounters[1]=255;
             SeekMovieToGraph(sceneGraphs[3],0);
@@ -151,7 +151,7 @@ void stageOneFinalEncounter()
         break;
     case 6:
         if(sceneFrame==32) removeBoss(BOSS_DEFEAT_COLLECT);
-        else if(sceneFrame==196) initializeDialogue(3);
+        else if(sceneFrame==196) initializeDialogue(TALK_NARUKO_AFTER);
         break;
     case 7:
         if(sceneFrame==1) awardStageClearBonus();

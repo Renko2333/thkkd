@@ -41,7 +41,7 @@ void stageTwoFinalEncounter()
             createEffect(12,GetColor(128,128,128),enemies[boss].x,enemies[boss].y);
         break;
     case 2:
-        if(sceneFrame==1)initializeDialogue(5);
+        if(sceneFrame==1)initializeDialogue(TALK_TUBAME_BATTLE);
         break;
     case 3:
         if(sceneFrame==1)
@@ -361,7 +361,7 @@ void stageTwoFinalEncounter()
         break;
     case 8:
         if(sceneFrame==32)removeBoss(BOSS_DEFEAT_COLLECT);
-        else if(sceneFrame==196)initializeDialogue(6);
+        else if(sceneFrame==196)initializeDialogue(TALK_TUBAME_AFTER);
         break;
     case 9:
         if(sceneFrame==1)awardStageClearBonus();

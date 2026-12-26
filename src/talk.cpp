@@ -1,6 +1,6 @@
 #include "../include/GV.h"
 
-void initializeDialogue(int event)
+void initializeDialogue(DialogueEvent event)
 {
     dialogue.event=event;
     dialogue.lineStep=1;
@@ -300,7 +300,7 @@ void drawDialogue()
     switch(dialogue.event)
     {
     // Stage 1
-    case 0:
+    case TALK_KONOHA_BEFORE:
         switch(playerCharacter)
         {
         case 0:
@@ -577,7 +577,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 1:
+    case TALK_KONOHA_AFTER:
         switch(playerCharacter)
         {
         case 0:
@@ -628,7 +628,7 @@ void drawDialogue()
         break;
 
     // Stage 2
-    case 2:
+    case TALK_NARUKO_BEFORE:
         switch(playerCharacter)
         {
         case 0:
@@ -909,7 +909,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 3:
+    case TALK_NARUKO_AFTER:
         switch(playerCharacter)
         {
         case 0:
@@ -959,7 +959,7 @@ void drawDialogue()
         break;
 
     // Stage 3
-    case 4:
+    case TALK_MIYO:
         switch(dialogue.lineStep)
         {
         case 1:
@@ -978,7 +978,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 5:
+    case TALK_TUBAME_BATTLE:
         switch(playerCharacter)
         {
         case 0:
@@ -1210,7 +1210,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 6:
+    case TALK_TUBAME_AFTER:
         switch(playerCharacter)
         {
         case 0:
@@ -1273,7 +1273,7 @@ void drawDialogue()
         break;
 
     // Stage 4
-    case 7:
+    case TALK_KASUMI_BEFORE:
         switch(playerCharacter)
         {
         case 0:
@@ -1691,7 +1691,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 8:
+    case TALK_KASUMI_AFTER:
         switch(playerCharacter)
         {
         case 0:
@@ -1835,7 +1835,7 @@ void drawDialogue()
         break;
 
     // Stage 5
-    case 9:
+    case TALK_MEGUMI_MID:
         switch(playerCharacter)
         {
         case 0:
@@ -1915,7 +1915,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 10:
+    case TALK_MEGUMI_BEFORE:
         switch(playerCharacter)
         {
         case 0:
@@ -2319,7 +2319,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 20:
+    case TALK_BUBBLE_1:
         switch(dialogue.lineStep)
         {
         case 1:
@@ -2355,7 +2355,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 21:
+    case TALK_BUBBLE_2:
         switch(dialogue.lineStep)
         {
         case 1:
@@ -2391,7 +2391,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 22:
+    case TALK_BUBBLE_3:
         switch(dialogue.lineStep)
         {
         case 1:
@@ -2427,7 +2427,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 23:
+    case TALK_BUBBLE_4:
         switch(dialogue.lineStep)
         {
         case 1:
@@ -2463,7 +2463,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 11:
+    case TALK_MEGUMI_AFTER:
         switch(playerCharacter)
         {
         case 0:
@@ -2600,7 +2600,7 @@ void drawDialogue()
         break;
 
     // Stage 6
-    case 12:
+    case TALK_MIKOTO:
         switch(playerCharacter)
         {
         case 0:
@@ -3107,7 +3107,7 @@ void drawDialogue()
         break;
 
     // Stage Extra
-    case 13:
+    case TALK_OTOHIME_BEFORE:
         switch(playerCharacter)
         {
         case 0:
@@ -3620,7 +3620,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 14:
+    case TALK_OTOHIME_BATTLE:
         switch(playerCharacter)
         {
         case 0:
@@ -4780,7 +4780,7 @@ void drawDialogue()
             break;
         }
         break;
-    case 15:
+    case TALK_OTOHIME_AFTER:
         switch(playerCharacter)
         {
         case 0:
