@@ -33,8 +33,8 @@ void stageFourMiddleEncounter()
         else if(sceneFrame==81) {
             beginBossPhase(0,30,sceneMultiplier*12000,-10);
             enemies[boss].counter[0]=1;
-            enemies[boss].counter[1]=selectDifficulty(22,22,14,12,0,0);
-            enemies[boss].counter[2]=selectDifficulty(28,28,20,14,0,0);
+            enemies[boss].counter[1]=selectDifficulty(22,22,14,12);
+            enemies[boss].counter[2]=selectDifficulty(28,28,20,14);
             enemies[boss].value[0]=-3.1415926535898/2;
             enemies[boss].value[1]=-3.1415926535898/2;
         }
@@ -47,14 +47,14 @@ void stageFourMiddleEncounter()
             case 2: strcpy(bossState.phaseDisplayName,"呪歌「呪言の合唱」"); break;
             case 3: strcpy(bossState.phaseDisplayName,"呪歌「呪言の合唱」"); break;
             }
-            beginBossPhase(1,48,selectDifficulty(16000,18000,18000,18000,0,0),67);
+            beginBossPhase(1,48,selectDifficulty(16000,18000,18000,18000),67);
             enemies[boss].update=86;
-            enemies[boss].counter[0]=selectDifficulty(220,190,160,150,0,0);
+            enemies[boss].counter[0]=selectDifficulty(220,190,160,150);
             enemies[boss].value[0]=192.0;
             enemies[boss].value[1]=90.0;
-            enemies[boss].value[2]=selectDifficulty(-0.016,-0.017,-0.018,-0.019,0.0,0.0);
-            scratchCounters[0]=selectDifficulty(1,1,1,3,0,0);
-            scratchValues[0]=selectDifficulty(0.6,0.8,1.0,1.0,0.0,0.0);
+            enemies[boss].value[2]=selectDifficulty(-0.016,-0.017,-0.018,-0.019);
+            scratchCounters[0]=selectDifficulty(1,1,1,3);
+            scratchValues[0]=selectDifficulty(0.6,0.8,1.0,1.0);
             scratchValues[1]=3.1415926535898*2/scratchCounters[0];
             backgroundValues[10]=1.0;
             backgroundValues[11]=0.2;
@@ -90,11 +90,11 @@ void stageFourLaterWaves()
     backgroundValues[6]=sin(backgroundValues[0])*backgroundValues[4]+224.0;
     if(sceneFrame==1) {
         scratchValues[0]=-3.1415926535898/2;
-        scratchValues[1]=selectDifficulty(2.0,2.3,2.6,3.0,0.0,0.0);
+        scratchValues[1]=selectDifficulty(2.0,2.3,2.6,3.0);
         scratchValues[2]=-0.3;
         scratchCounters[0]=100;
         scratchCounters[1]=220;
-        scratchCounters[2]=selectDifficulty(50,45,40,35,0,0);
+        scratchCounters[2]=selectDifficulty(50,45,40,35);
         scratchCounters[3]=80;
     }
     else if(sceneFrame>=100 && sceneFrame<=800) {

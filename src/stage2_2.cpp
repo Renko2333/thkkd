@@ -32,9 +32,9 @@ void stageTwoMiddleEncounter()
             beginBossPhase(0,30,sceneMultiplier*13000,-10);
             enemies[boss].update=51;
             enemies[boss].counter[0]=0;
-            scratchCounters[0]=selectDifficulty(3,4,5,6,0,0);
-            scratchCounters[1]=selectDifficulty(3,3,4,5,0,0);
-            scratchCounters[2]=selectDifficulty(160,140,120,120,0,0);
+            scratchCounters[0]=selectDifficulty(3,4,5,6);
+            scratchCounters[1]=selectDifficulty(3,3,4,5);
+            scratchCounters[2]=selectDifficulty(160,140,120,120);
         }
         break;
     case 3:
@@ -59,7 +59,7 @@ void stageTwoMiddleEncounter()
             enemies[boss].x=enemies[boss].counter[0]*120+192;
             enemies[boss].y=120.0;
             enemies[boss].update=52;
-            enemies[boss].counter[1]=selectDifficulty(230,220,210,210,0,0);
+            enemies[boss].counter[1]=selectDifficulty(230,220,210,210);
         }
         break;
     case 4:
@@ -120,7 +120,7 @@ void stageTwoLaterWaves()
     else if(sceneFrame==900)
     {
         int count=16;
-        int interval=selectDifficulty(52,39,30,25,0,0);
+        int interval=selectDifficulty(52,39,30,25);
         for(int i=0;i<count;i++)
         {
             enemy=allocateBasicEnemy();
@@ -144,7 +144,7 @@ void stageTwoLaterWaves()
     else if(sceneFrame==1650 || sceneFrame==1840)
     {
         int count=18;
-        int interval=selectDifficulty(64,47,36,25,0,0);
+        int interval=selectDifficulty(64,47,36,25);
         for(int i=0;i<count;i++)
         {
             enemy=allocateBasicEnemy();

@@ -12,7 +12,7 @@ void stageZeroFinalEncounter()
         break;
     case 1:
     {
-        patternFrame=sceneFrame%selectDifficulty(250,200,100,80,0,0);
+        patternFrame=sceneFrame%selectDifficulty(250,200,100,80);
         if(sceneFrame<=33)
         {
             if(sceneFrame==1)beginBossIntro();
@@ -25,7 +25,7 @@ void stageZeroFinalEncounter()
             }
             else if(sceneFrame==33)
             {
-                sceneFrame=selectDifficulty(229,179,79,51,0,0);
+                sceneFrame=selectDifficulty(229,179,79,51);
                 scratchCounters[0]=0;
                 beginBossPhase(0,30,sceneMultiplier*11000,-10);
                 enemies[bossSlot].update=14;
@@ -93,7 +93,7 @@ void stageZeroFinalEncounter()
                 }
             }
         }
-        if(patternFrame==selectDifficulty(148,112,26,8,0,0))
+        if(patternFrame==selectDifficulty(148,112,26,8))
         {
             scratchCounters[0]++;
             if(scratchCounters[0]==2)
@@ -134,10 +134,10 @@ void stageZeroFinalEncounter()
             enemies[bossSlot].value[1]=90.0;
             enemies[bossSlot].update=22;
             scratchCounters[4]=10;
-            scratchCounters[5]=selectDifficulty(20,20,32,32,0,0)+1;
-            scratchCounters[6]=selectDifficulty(40,30,19,16,0,0);
-            scratchCounters[7]=selectDifficulty(8,8,8,8,0,0);
-            scratchValues[4]=selectDifficulty(2.0,2.0,2.5,2.5,0.0,0.0);
+            scratchCounters[5]=selectDifficulty(20,20,32,32)+1;
+            scratchCounters[6]=selectDifficulty(40,30,19,16);
+            scratchCounters[7]=selectDifficulty(8,8,8,8);
+            scratchValues[4]=selectDifficulty(2.0,2.0,2.5,2.5);
             for(i=10;i<=19;i++)scratchCounters[i]=0;
         }
         else if(sceneFrame==80)
@@ -172,7 +172,7 @@ void stageZeroFinalEncounter()
                     }
                 }
             }
-            int patternFrame=(sceneFrame-138)%selectDifficulty(350,300,228,210,0,0);
+            int patternFrame=(sceneFrame-138)%selectDifficulty(350,300,228,210);
             if(sceneFrame==138)
             {
                 enemies[bossSlot].count=0;
@@ -201,7 +201,7 @@ void stageZeroFinalEncounter()
                 double shotX,angle;
                 if(enemies[bossSlot].x<192.0){shotX=-16.0;angle=0.0;}
                 else{shotX=400.0;angle=3.1415926535898;}
-                scratchCounters[2]=selectDifficulty(78,60,24,24,0,0);
+                scratchCounters[2]=selectDifficulty(78,60,24,24);
                 for(i=0;i<=5;i++)
                 {
                     scratchCounters[0]=i*5;
@@ -233,7 +233,7 @@ void stageZeroFinalEncounter()
         break;
     case 3:
     {
-        patternFrame=(sceneFrame-40)%selectDifficulty(195,155,87,64,0,0);
+        patternFrame=(sceneFrame-40)%selectDifficulty(195,155,87,64);
         if(sceneFrame<=100)
         {
             if(sceneFrame==1)
@@ -251,7 +251,7 @@ void stageZeroFinalEncounter()
             }
             else if(sceneFrame==100)
             {
-                sceneFrame=selectDifficulty(194,154,86,63,0,0)+40;
+                sceneFrame=selectDifficulty(194,154,86,63)+40;
                 scratchCounters[4]=0;
                 scratchCounters[3]=-30;
                 beginBossPhase(0,30,sceneMultiplier*11000,-10);
@@ -295,7 +295,7 @@ void stageZeroFinalEncounter()
             if(patternFrame==0)
             {
                 scratchValues[0]=radiansToDegrees(atan2(player.y-enemies[bossSlot].y,player.x-enemies[bossSlot].x))+180.0+
-                    scratchCounters[3]*selectDifficulty(1.0,0.7,1.1,1.0,0.0,0.0);
+                    scratchCounters[3]*selectDifficulty(1.0,0.7,1.1,1.0);
                 scratchCounters[3]+=(difficulty<=1?60:30);
                 if(scratchCounters[3]>=60)scratchCounters[3]=-30;
             }
@@ -323,7 +323,7 @@ void stageZeroFinalEncounter()
                 }
             }
         }
-        if(patternFrame==selectDifficulty(118,102,26,8,0,0))
+        if(patternFrame==selectDifficulty(118,102,26,8))
         {
             scratchCounters[4]++;
             if(scratchCounters[4]==2)
@@ -337,7 +337,7 @@ void stageZeroFinalEncounter()
         break;
     }
     case 4:
-        if(sceneFrame==1)scratchCounters[0]=selectDifficulty(502,452,268,208,0,0);
+        if(sceneFrame==1)scratchCounters[0]=selectDifficulty(502,452,268,208);
         if(sceneFrame==32)
         {
             switch(difficulty)
@@ -347,12 +347,12 @@ void stageZeroFinalEncounter()
             case 2:strcpy(bossState.phaseDisplayName,"çáêÌÅuïΩê¨íKçáêÌÅv");break;
             case 3:strcpy(bossState.phaseDisplayName,"êÌëàÅuéOåıïPíKÅv");break;
             }
-            beginBossPhase(1,41,selectDifficulty(25000,19500,19500,24000,0,0),7);
+            beginBossPhase(1,41,selectDifficulty(25000,19500,19500,24000),7);
             enemies[bossSlot].count=0;
             enemies[bossSlot].value[0]=192.0;
             enemies[bossSlot].value[1]=60.0;
             enemies[bossSlot].update=difficulty==3?14:23;
-            scratchCounters[1]=selectDifficulty(660,660,380,380,0,0);
+            scratchCounters[1]=selectDifficulty(660,660,380,380);
         }
         if(difficulty==0)
         {
@@ -455,18 +455,18 @@ void stageZeroFinalEncounter()
                     }
                     bullets[index].x=-32.0;
                     bullets[index].y=i*34;
-                    bullets[index].moveX=selectDifficulty(1.3,1.5,2.5,2.5,0.0,0.0);
+                    bullets[index].moveX=selectDifficulty(1.3,1.5,2.5,2.5);
                     bullets[index].clearProtection=1;
                     bullets[index].update=25;
                     bullets[pairIndex].x=416.0;
                     bullets[pairIndex].y=bullets[index].y;
-                    bullets[pairIndex].moveX=selectDifficulty(-1.3,-1.5,-2.5,-2.5,0.0,0.0);
+                    bullets[pairIndex].moveX=selectDifficulty(-1.3,-1.5,-2.5,-2.5);
                     bullets[pairIndex].clearProtection=1;
                     bullets[pairIndex].counter[0]=index;
                     bullets[pairIndex].value[0]=bullets[index].moveX;
                     bullets[pairIndex].counter[1]=0;
                     bullets[pairIndex].value[1]=0.0;
-                    bullets[pairIndex].value[2]=selectDifficulty(180,190,210,210,0,0);
+                    bullets[pairIndex].value[2]=selectDifficulty(180,190,210,210);
                     bullets[pairIndex].value[3]=0.2;
                     bullets[pairIndex].update=21;
                 }

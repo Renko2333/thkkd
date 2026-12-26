@@ -185,8 +185,8 @@ void approachValue(double *value, double target, double divisor);
 
 // select.cpp
 int pauseGate();
-double selectDifficulty(double a, double b, double c, double d, double e, double f);
-int selectDifficulty(int a, int b, int c, int d, int e, int f);
+double selectDifficulty(double easy, double normal, double hard, double lunatic, double extra = 0.0, double omniverse = 0.0);
+int selectDifficulty(int easy, int normal, int hard, int lunatic, int extra = 0, int omniverse = 0);
 double selectCharacter(double a, double b, double c);
 int selectCharacter(int a, int b, int c);
 int nextSequenceValue(int maximum);

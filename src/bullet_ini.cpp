@@ -78,7 +78,7 @@ void initializeProjectileMotion(int index, int movement)
         bullets[index].value[0] = bullets[index].angle;
         bullets[index].value[1] = 0.0;
         bullets[index].value[2] = 0.14;
-        bullets[index].value[3] = selectDifficulty(0.91, 0.915, 0.93, 0.94, 0.0, 0.0);
+        bullets[index].value[3] = selectDifficulty(0.91, 0.915, 0.93, 0.94);
         bullets[index].count = scratchCounters[0];
         bullets[index].update = 24;
         break;

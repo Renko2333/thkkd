@@ -44,8 +44,8 @@ void stageFourFinalEncounter()
             scratchValues[2]=-3.1415926535898;
             scratchValues[0]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+scratchValues[2];
             scratchValues[1]=1.6;
-            enemies[boss].counter[0]=selectDifficulty(48,40,32,32,0,0);
-            enemies[boss].counter[1]=selectDifficulty(6,7,9,11,0,0);
+            enemies[boss].counter[0]=selectDifficulty(48,40,32,32);
+            enemies[boss].counter[1]=selectDifficulty(6,7,9,11);
             int n=allocateProjectile(11,1,255,0,0,0,255,0,41);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
@@ -159,7 +159,7 @@ void stageFourFinalEncounter()
             bubbles[0].x=192.0;
             bubbles[0].y=284.0;
             bubbles[0].radius=800.0;
-            bubbles[0].targetRadius=selectDifficulty(128,128,96,96,0,0);
+            bubbles[0].targetRadius=selectDifficulty(128,128,96,96);
             bubbles[0].red=0.5;
             bubbles[0].green=1.0;
             bubbles[0].blue=1.0;
@@ -191,7 +191,7 @@ void stageFourFinalEncounter()
             case 2:strcpy(bossState.phaseDisplayName,"åãèªÅuó‹ÇÃêîéÏåqÇ¨Åv");break;
             case 3:strcpy(bossState.phaseDisplayName,"åãèªÅuó‹ÇÃî™ïSñúï’ëÂîOéÏÅv");break;
             }
-            beginBossPhase(1,50,selectDifficulty(11000,11000,9000,7500,0,0)*sceneMultiplier,71);
+            beginBossPhase(1,50,selectDifficulty(11000,11000,9000,7500)*sceneMultiplier,71);
         }
         else if(sceneFrame==61) {
             createEffect(12,GetColor(0,255,255),enemies[boss].x,enemies[boss].y);
@@ -211,7 +211,7 @@ void stageFourFinalEncounter()
             enemies[boss].counter[0]=0;
             enemies[boss].value[2]=40.0;
             enemies[boss].value[3]=40.0;
-            scratchValues[0]=selectDifficulty(2.7,2.7,2.0,1.6,0.0,0.0);
+            scratchValues[0]=selectDifficulty(2.7,2.7,2.0,1.6);
             scratchValues[1]=0.96;
             scratchValues[2]=nextSequenceValue(6283.0)*0.001;
             scratchValues[3]=nextSequenceValue(6283.0)*0.001;
@@ -239,8 +239,8 @@ void stageFourFinalEncounter()
             scratchValues[2]=3.1415926535898;
             scratchValues[0]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+scratchValues[2];
             scratchValues[1]=1.5;
-            enemies[boss].counter[0]=selectDifficulty(32,28,24,24,0,0);
-            enemies[boss].counter[1]=selectDifficulty(6,8,10,12,0,0);
+            enemies[boss].counter[0]=selectDifficulty(32,28,24,24);
+            enemies[boss].counter[1]=selectDifficulty(6,8,10,12);
             int n=allocateProjectile(11,1,0,255,0,0,255,0,41);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
@@ -338,8 +338,8 @@ void stageFourFinalEncounter()
         nextSequenceValue(0.0);
         if(sceneFrame==1) {
             enemies[boss].update=90;
-            enemies[boss].value[0]=selectDifficulty(192.0,192.0,cos(-3.1415926535898/2)*56.0+192.0-cos(-3.6651914291881007)*(-32.0),192.0,0.0,0.0);
-            enemies[boss].value[1]=selectDifficulty(100.0,44.0,sin(-3.1415926535898/2)*56.0+112.0-sin(-3.6651914291881007)*(-32.0),100.0,0.0,0.0);
+            enemies[boss].value[0]=selectDifficulty(192.0,192.0,cos(-3.1415926535898/2)*56.0+192.0-cos(-3.6651914291881007)*(-32.0),192.0);
+            enemies[boss].value[1]=selectDifficulty(100.0,44.0,sin(-3.1415926535898/2)*56.0+112.0-sin(-3.6651914291881007)*(-32.0),100.0);
             enemies[boss].value[2]=210.0;
             bossState.damageMode=2;
         }
@@ -442,7 +442,7 @@ void stageFourFinalEncounter()
             case 2:strcpy(bossState.phaseDisplayName,"î™ïSî‰ó¨éOëÂïëóxÅuâ‘ÇÃïëÅv");break;
             case 3:strcpy(bossState.phaseDisplayName,"î™ïSî‰ó¨ì¡ï åˆââÅuêØÇÃïëÅv");break;
             }
-            beginBossPhase(1,selectDifficulty(50,50,50,53,0,0),selectDifficulty(10000,7000,24000,12000,0,0)*sceneMultiplier,75);
+            beginBossPhase(1,selectDifficulty(50,50,50,53),selectDifficulty(10000,7000,24000,12000)*sceneMultiplier,75);
         }
         if(difficulty==0) {
             if(sceneFrame==61) {
@@ -535,8 +535,8 @@ void stageFourFinalEncounter()
             scratchValues[2]=-3.1415926535898;
             scratchValues[0]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+scratchValues[2];
             scratchValues[1]=1.6;
-            enemies[boss].counter[0]=selectDifficulty(70,50,40,30,0,0);
-            enemies[boss].counter[1]=selectDifficulty(6,8,9,10,0,0);
+            enemies[boss].counter[0]=selectDifficulty(70,50,40,30);
+            enemies[boss].counter[1]=selectDifficulty(6,8,9,10);
             int n=allocateProjectile(11,1,0,0,255,0,255,0,41);
             if(n!=-1) {
                 bullets[n].value[0]=49.4;
@@ -654,9 +654,9 @@ void stageFourFinalEncounter()
                     bubbles[index].rangeMarker=0;
                     bubbles[index].counter[0]=0;
                     bubbles[index].value[0]=i*82+64;
-                    bubbles[index].red=(i%2)?selectDifficulty(0.7,1.0,1.0,0.8,0.0,0.0):1.0;
-                    bubbles[index].green=(i%2)?selectDifficulty(1.0,0.7,0.7,0.6,0.0,0.0):1.0;
-                    bubbles[index].blue=(i%2)?selectDifficulty(0.5,0.5,0.5,1.0,0.0,0.0):0.5;
+                    bubbles[index].red=(i%2)?selectDifficulty(0.7,1.0,1.0,0.8):1.0;
+                    bubbles[index].green=(i%2)?selectDifficulty(1.0,0.7,0.7,0.6):1.0;
+                    bubbles[index].blue=(i%2)?selectDifficulty(0.5,0.5,0.5,1.0):0.5;
                 }
             }
             soundRequests[18]=1;
@@ -774,7 +774,7 @@ void stageFourFinalEncounter()
             case 2:strcpy(bossState.phaseDisplayName,"ÅuèŒÇ¢ì]Ç∞ÇÈî™ïSñúÇÃê_ÅXÅv");break;
             case 3:strcpy(bossState.phaseDisplayName,"ÅuèŒÇ¢ì]Ç∞ÇÈî™ïSñúÇÃê_ÅXÅv");break;
             }
-            beginBossPhase(1,selectDifficulty(60,44,57,60,0,0),selectDifficulty(20000,0,0,0,0,0),83);
+            beginBossPhase(1,selectDifficulty(60,44,57,60),selectDifficulty(20000,0,0,0),83);
             enemies[boss].update=0;
         }
         if(difficulty==0) {
@@ -920,8 +920,8 @@ void stageFourFinalEncounter()
                     scratchCounters[0]=0;
                     scratchValues[0]=0.0;
                     scratchValues[1]=0.0;
-                    scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0,0.0,0.0)*3.1415926535898;
-                    scratchValues[3]=selectDifficulty(0.025,0.031,0.034,0.037,0.0,0.0);
+                    scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0)*3.1415926535898;
+                    scratchValues[3]=selectDifficulty(0.025,0.031,0.034,0.037);
                     scratchValues[10]=0.99;
                 }
             }
@@ -933,8 +933,8 @@ void stageFourFinalEncounter()
                         scratchCounters[0]=1;
                         scratchValues[0]=0.0;
                         scratchValues[1]=0.0;
-                        scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0,0.0,0.0)*3.1415926535898;
-                        scratchValues[3]=selectDifficulty(0.025,0.031,0.034,0.041,0.0,0.0);
+                        scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0)*3.1415926535898;
+                        scratchValues[3]=selectDifficulty(0.025,0.031,0.034,0.041);
                         scratchValues[10]=0.99;
                     }
                     else if(scratchValues[2]-3.1415926535898/2<=scratchValues[0]) {
@@ -950,12 +950,12 @@ void stageFourFinalEncounter()
                         scratchCounters[0]=2;
                         scratchValues[0]=0.0;
                         scratchValues[1]=0.0;
-                        scratchValues[2]=selectDifficulty(2.0,4.0,8.0,8.0,0.0,0.0)*3.1415926535898;
-                        scratchValues[3]=selectDifficulty(0.025,0.029,0.032,0.036,0.0,0.0);
+                        scratchValues[2]=selectDifficulty(2.0,4.0,8.0,8.0)*3.1415926535898;
+                        scratchValues[3]=selectDifficulty(0.025,0.029,0.032,0.036);
                         scratchValues[4]=150.0;
                         scratchValues[5]=48.0;
-                        scratchValues[6]=selectDifficulty(0.021,0.021,0.015,0.024,0.0,0.0);
-                        scratchValues[7]=selectDifficulty(0.14,0.14,0.08,0.11,0.0,0.0);
+                        scratchValues[6]=selectDifficulty(0.021,0.021,0.015,0.024);
+                        scratchValues[7]=selectDifficulty(0.14,0.14,0.08,0.11);
                         scratchValues[10]=0.99;
                         backgroundValues[10]=0.0;
                         backgroundValues[11]=1.0;
@@ -977,7 +977,7 @@ void stageFourFinalEncounter()
                         scratchCounters[0]=3;
                         scratchValues[0]=0.0;
                         scratchValues[1]=0.0;
-                        scratchValues[3]=selectDifficulty(0.025,0.025,0.027,0.031,0.0,0.0);
+                        scratchValues[3]=selectDifficulty(0.025,0.025,0.027,0.031);
                         backgroundValues[10]=1.0;
                         backgroundValues[11]=0.0;
                         backgroundValues[12]=0.0;

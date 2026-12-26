@@ -35,13 +35,13 @@ void stageZeroMiddleEncounter()
             enemies[boss].count=0;
             scratchValues[0]=192.0;
             scratchValues[1]=80.0;
-            scratchCounters[0]=selectDifficulty(40,40,40,40,0,0);
-            scratchCounters[1]=selectDifficulty(130,100,70,60,0,0);
-            scratchCounters[2]=selectDifficulty(220,160,100,80,0,0);
-            scratchCounters[3]=selectDifficulty(310,220,130,100,0,0);
-            scratchCounters[4]=selectDifficulty(4,6,12,16,0,0);
+            scratchCounters[0]=selectDifficulty(40,40,40,40);
+            scratchCounters[1]=selectDifficulty(130,100,70,60);
+            scratchCounters[2]=selectDifficulty(220,160,100,80);
+            scratchCounters[3]=selectDifficulty(310,220,130,100);
+            scratchCounters[4]=selectDifficulty(4,6,12,16);
             scratchValues[2]=360.0/(scratchCounters[4]+1.0);
-            scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0,0.0,0.0);
+            scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0);
         }
         else if(sceneFrame==40)enemies[boss].bossMotion=0;
         break;
@@ -66,10 +66,10 @@ void stageZeroMiddleEncounter()
                 beginBossPhase(0,32,9500,-10);
                 enemies[boss].update=16;
                 enemies[boss].count=150;
-                scratchCounters[0]=selectDifficulty(4,6,8,8,0,0);
+                scratchCounters[0]=selectDifficulty(4,6,8,8);
                 scratchValues[0]=192.0;
                 scratchValues[1]=80.0;
-                scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0,0.0,0.0);
+                scratchValues[3]=selectDifficulty(1.1,1.4,1.9,2.0);
                 enemies[boss].bossMotion=0;
             }
         }
@@ -91,7 +91,7 @@ void stageZeroMiddleEncounter()
                 case 2:strcpy(bossState.phaseDisplayName,"賭符「半丁大博打」");break;
                 case 3:strcpy(bossState.phaseDisplayName,"危険「ハイリスクハイリターン」");break;
                 }
-                beginBossPhase(1,40,selectDifficulty(0,0,14000,9000,0,0),-1);
+                beginBossPhase(1,40,selectDifficulty(0,0,14000,9000),-1);
                 enemies[boss].count=0;
                 scratchCounters[0]=0;
             }
@@ -301,7 +301,7 @@ void stageZeroLaterWaves()
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-30.0;
                 enemies[enemy].count=0;
-                scratchCounters[0]=selectDifficulty(65,50,22,18,0,0);
+                scratchCounters[0]=selectDifficulty(65,50,22,18);
                 scratchValues[0]=3.0;
                 scratchValues[1]=0.92;
                 scratchCounters[1]=enemy;

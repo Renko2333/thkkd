@@ -284,7 +284,7 @@ void moveChangeDirectionAt40(int index)
         {
             setBulletColor(index, 0, 136, 102);
             direction = degreesToRadians(bullets[index].value[2]);
-            speed = selectDifficulty(1.2, 1.4, 1.8, 1.8, 0.0, 0.0) * 0.8;
+            speed = selectDifficulty(1.2, 1.4, 1.8, 1.8) * 0.8;
             bullets[index].moveX = -cos(direction) * speed;
             bullets[index].moveY = -sin(direction) * speed;
         }
@@ -294,7 +294,7 @@ void moveChangeDirectionAt40(int index)
             direction = difficulty <= 1 ?
                 degreesToRadians(nextSequenceValue(120.0) + 30.0) :
                 degreesToRadians(nextSequenceValue(60.0) + 60.0);
-            speed = selectDifficulty(1.2, 1.4, 1.8, 1.8, 0.0, 0.0);
+            speed = selectDifficulty(1.2, 1.4, 1.8, 1.8);
             bullets[index].moveX = cos(direction) * speed;
             bullets[index].moveY = sin(direction) * speed;
             bullets[index].angle = direction;
@@ -303,7 +303,7 @@ void moveChangeDirectionAt40(int index)
         {
             setBulletColor(index, 221, 204, 0);
             direction = atan2(player.y - bullets[index].y, player.x - bullets[index].x);
-            speed = selectDifficulty(0.9, 1.1, 1.8, 1.8, 0.0, 0.0) * 1.6;
+            speed = selectDifficulty(0.9, 1.1, 1.8, 1.8) * 1.6;
             bullets[index].moveX = cos(direction) * speed;
             bullets[index].moveY = sin(direction) * speed;
             bullets[index].angle = direction;
@@ -1931,7 +1931,7 @@ void updateBubbleCycleEmit(int index)
         bubbles[index].radius = bubbles[index].radius*0.9;
         if (bubbles[index].radius <= 0.8)
         {
-            int count = selectDifficulty(2,3,3,4,0,0);
+            int count = selectDifficulty(2,3,3,4);
             double speed = 0.6;
             for (int i = 0; i <= count; i++)
             {
@@ -2076,8 +2076,8 @@ void updateBubbleDoubleBurst(int index)
         bubbles[index].radius = bubbles[index].radius*0.91;
         if (bubbles[index].radius <= 1.2)
         {
-            createProjectileSpread(selectDifficulty(1,1,2,2,0,0),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(14,16,16,18,0,0),6.2831853071796/selectDifficulty(14,16,16,18,0,0),2.0,0.0,0,0,0,41);
-            createProjectileSpread(selectDifficulty(1,1,2,2,0,0),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(15,17,17,19,0,0),6.2831853071796/selectDifficulty(15,17,17,19,0,0),2.6,0.0,0,0,0,41);
+            createProjectileSpread(selectDifficulty(1,1,2,2),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(14,16,16,18),6.2831853071796/selectDifficulty(14,16,16,18),2.0,0.0,0,0,0,41);
+            createProjectileSpread(selectDifficulty(1,1,2,2),0,(int)(bubbles[index].red*255.0),(int)(bubbles[index].green*255.0),(int)(bubbles[index].blue*255.0),2,255,bubbles[index].x,bubbles[index].y,selectDifficulty(15,17,17,19),6.2831853071796/selectDifficulty(15,17,17,19),2.6,0.0,0,0,0,41);
             bubbles[index].active = 0;
         }
     }
@@ -2221,9 +2221,9 @@ void approachThenBurst(int index)
                 double angle = nextSequenceValue(6283.0)*0.001;
                 double radius = 40.0;
                 if (bullets[index].counter[0] == 0)
-                    createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0,0.0,0.0)*scratchValues[0],angle+offset,1,2,1,41);
+                    createProjectileSpread(9,0,32,32,255,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0)*scratchValues[0],angle+offset,1,2,1,41);
                 else
-                    createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0,0.0,0.0)*scratchValues[0],angle+offset,1,2,1,41);
+                    createProjectileSpread(9,0,255,32,32,2,255,bullets[index].x+cos(angle)*radius,bullets[index].y+sin(angle)*radius,1,0.0,selectDifficulty(0.7,0.8,0.9,1.0)*scratchValues[0],angle+offset,1,2,1,41);
             }
             if (difficulty == 2)
             {
@@ -2255,8 +2255,8 @@ void moveEaseTransition(int index)
     {
         if (bullets[index].count == bullets[index].counter[0])
         {
-            bullets[index].moveX = bullets[index].moveX*selectDifficulty(0.7,0.8,0.9,1.0,0.0,0.0);
-            bullets[index].moveY = bullets[index].moveY*selectDifficulty(0.7,0.8,0.9,1.0,0.0,0.0);
+            bullets[index].moveX = bullets[index].moveX*selectDifficulty(0.7,0.8,0.9,1.0);
+            bullets[index].moveY = bullets[index].moveY*selectDifficulty(0.7,0.8,0.9,1.0);
         }
         double ratio = (double)(bullets[index].count-bullets[index].counter[0])/(double)(bullets[index].counter[1]-bullets[index].counter[0]);
         bullets[index].x = bullets[index].x+bullets[index].moveX*ratio;

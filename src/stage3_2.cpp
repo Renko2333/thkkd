@@ -51,9 +51,9 @@ void stageThreeMiddleEncounter()
             enemies[enemy].update=68;
             enemies[enemy].value[0]=0.0;
             enemies[enemy].value[1]=0.0;
-            enemies[enemy].counter[0]=selectDifficulty(59,69,74,79,0,0);
-            enemies[enemy].counter[1]=selectDifficulty(5,5,4,3,0,0);
-            enemies[enemy].counter[2]=selectDifficulty(3,2,2,2,0,0);
+            enemies[enemy].counter[0]=selectDifficulty(59,69,74,79);
+            enemies[enemy].counter[1]=selectDifficulty(5,5,4,3);
+            enemies[enemy].counter[2]=selectDifficulty(3,2,2,2);
             scratchCounters[3]=0;
         }
         if(bossState.alpha<=254) bossState.alpha++;
@@ -98,8 +98,8 @@ void stageThreeLaterWaves()
                 enemies[enemy].x=i*185+192;
                 enemies[enemy].y=-30.0;
                 enemies[enemy].value[0]=i*1.5707963267949+1.5707963267949;
-                enemies[enemy].counter[0]=selectDifficulty(150,130,110,90,0,0);
-                enemies[enemy].count=(i==-1?0:selectDifficulty(75,65,55,45,0,0));
+                enemies[enemy].counter[0]=selectDifficulty(150,130,110,90);
+                enemies[enemy].count=(i==-1?0:selectDifficulty(75,65,55,45));
             }
         }
     }
@@ -117,8 +117,8 @@ void stageThreeLaterWaves()
                 enemies[enemy].value[0]=i*0.13+0.8;
                 enemies[enemy].value[1]=i*0.06+0.07;
                 enemies[enemy].value[2]=i*0.2+0.5;
-                enemies[enemy].counter[0]=selectDifficulty(150,130,110,90,0,0);
-                enemies[enemy].counter[1]=selectDifficulty(1-i%2,1,1,1,0,0);
+                enemies[enemy].counter[0]=selectDifficulty(150,130,110,90);
+                enemies[enemy].counter[1]=selectDifficulty(1-i%2,1,1,1);
             }
         }
     }
@@ -136,8 +136,8 @@ void stageThreeLaterWaves()
                 enemies[enemy].value[0]=-0.8-i*0.13;
                 enemies[enemy].value[1]=i*0.06+0.07;
                 enemies[enemy].value[2]=i*0.11+0.5;
-                enemies[enemy].counter[0]=selectDifficulty(150,130,110,90,0,0);
-                enemies[enemy].counter[1]=selectDifficulty(1-i%2,1,1,1,0,0);
+                enemies[enemy].counter[0]=selectDifficulty(150,130,110,90);
+                enemies[enemy].counter[1]=selectDifficulty(1-i%2,1,1,1);
             }
         }
     }
@@ -157,7 +157,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].x=scratchValues[1];
                 enemies[enemy].y=-20.0;
                 enemies[enemy].value[0]=5.0;
-                enemies[enemy].counter[0]=selectDifficulty(90,85,70,60,0,0);
+                enemies[enemy].counter[0]=selectDifficulty(90,85,70,60);
             }
             scratchValues[1]+=64.0;
             if(scratchValues[1]>352.0) scratchValues[1]-=320.0;
@@ -178,7 +178,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].y=-30.0;
                 enemies[enemy].value[0]=-1.5707963267949;
                 enemies[enemy].value[1]=i*0.02;
-                enemies[enemy].counter[0]=selectDifficulty(44,36,28,24,0,0);
+                enemies[enemy].counter[0]=selectDifficulty(44,36,28,24);
                 enemies[enemy].counter[1]=i;
             }
         }

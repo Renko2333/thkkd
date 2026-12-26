@@ -359,8 +359,8 @@ void stageZeroOpening()
             enemies[enemy].update=13;
             enemies[enemy].dropCount=1;
             enemies[enemy].x=192.0;
-            enemies[enemy].y=-33-selectDifficulty(0,0,10,0,0,0);
-            enemies[enemy].moveY=selectDifficulty(3.5,4.0,4.5,5.05,0.0,0.0);
+            enemies[enemy].y=-33-selectDifficulty(0,0,10,0);
+            enemies[enemy].moveY=selectDifficulty(3.5,4.0,4.5,5.05);
         }
     }
     else if(sceneFrame==3300)

@@ -34,8 +34,8 @@ void stageThreeFinalEncounter()
             enemies[enemy].update=74;
             enemies[enemy].value[0]=0.0;
             enemies[enemy].value[1]=0.0;
-            enemies[enemy].counter[0]=selectDifficulty(90,80,70,60,0,0);
-            enemies[enemy].value[2]=selectDifficulty(16,12,15,13,0,0);
+            enemies[enemy].counter[0]=selectDifficulty(90,80,70,60);
+            enemies[enemy].value[2]=selectDifficulty(16,12,15,13);
             scratchCounters[3]=0;
         }
         break;
@@ -115,11 +115,11 @@ void stageThreeFinalEncounter()
                     bullets[index].counter[9]=0;
                 }
             }
-            scratchCounters[3]=selectDifficulty(9,6,4,3,0,0);
+            scratchCounters[3]=selectDifficulty(9,6,4,3);
             scratchValues[0]=-1.5707963267949;
             scratchValues[1]=0.0;
-            scratchValues[2]=selectDifficulty(1.6,2.0,2.5,2.8,0.0,0.0);
-            scratchValues[3]=selectDifficulty(0.35,0.35,0.56,0.56,0.0,0.0);
+            scratchValues[2]=selectDifficulty(1.6,2.0,2.5,2.8);
+            scratchValues[3]=selectDifficulty(0.35,0.35,0.56,0.56);
         }
         else if(sceneFrame==61) {
             switch(difficulty) {
@@ -159,11 +159,11 @@ void stageThreeFinalEncounter()
             enemies[enemy].update=75;
             enemies[enemy].value[0]=0.0;
             enemies[enemy].value[1]=0.0;
-            enemies[enemy].value[2]=selectDifficulty(1.7,2.6,2.9,3.2,0.0,0.0);
-            enemies[enemy].value[3]=selectDifficulty(1.2,1.6,1.7,1.8,0.0,0.0);
-            enemies[enemy].counter[0]=selectDifficulty(5,4,3,3,0,0);
-            enemies[enemy].counter[1]=selectDifficulty(9,7,5,4,0,0);
-            enemies[enemy].counter[2]=selectDifficulty(7,4,3,3,0,0);
+            enemies[enemy].value[2]=selectDifficulty(1.7,2.6,2.9,3.2);
+            enemies[enemy].value[3]=selectDifficulty(1.2,1.6,1.7,1.8);
+            enemies[enemy].counter[0]=selectDifficulty(5,4,3,3);
+            enemies[enemy].counter[1]=selectDifficulty(9,7,5,4);
+            enemies[enemy].counter[2]=selectDifficulty(7,4,3,3);
             scratchCounters[3]=0;
         }
         else if(sceneFrame==161) {
@@ -235,12 +235,12 @@ void stageThreeFinalEncounter()
                     bullets[index].moveY=0.0;
                 }
             }
-            scratchCounters[3]=selectDifficulty(18,15,10,9,0,0);
+            scratchCounters[3]=selectDifficulty(18,15,10,9);
             scratchValues[2]=0.0;
             scratchValues[3]=3.1415926535898;
-            scratchValues[4]=selectDifficulty(-0.0038,-0.0055,0.004,0.0045,0.0,0.0);
-            scratchValues[5]=selectDifficulty(-0.0038,-0.0055,-0.004,-0.0045,0.0,0.0);
-            scratchValues[6]=selectDifficulty(1.2,1.4,2.3,2.5,0.0,0.0);
+            scratchValues[4]=selectDifficulty(-0.0038,-0.0055,0.004,0.0045);
+            scratchValues[5]=selectDifficulty(-0.0038,-0.0055,-0.004,-0.0045);
+            scratchValues[6]=selectDifficulty(1.2,1.4,2.3,2.5);
             scratchValues[0]=sin(scratchValues[2])*scratchValues[4]+scratchValues[4];
             scratchValues[1]=sin(scratchValues[3])*scratchValues[5]+scratchValues[5];
         }
@@ -310,15 +310,15 @@ void stageThreeFinalEncounter()
             enemies[enemy].update=76;
             enemies[enemy].value[0]=0.0;
             enemies[enemy].value[1]=3.1415926535898;
-            enemies[enemy].counter[0]=selectDifficulty(15,14,13,12,0,0);
-            enemies[enemy].counter[1]=selectDifficulty(2,4,5,6,0,0);
+            enemies[enemy].counter[0]=selectDifficulty(15,14,13,12);
+            enemies[enemy].counter[1]=selectDifficulty(2,4,5,6);
             enemies[enemy].value[2]=6.2831853071796/(enemies[enemy].counter[1]+1);
             enemies[enemy].value[3]=0.23;
             enemies[enemy].value[4]=-0.21;
             scratchCounters[3]=0;
-            scratchValues[0]=selectDifficulty(0.6,0.7,0.8,0.85,0.0,0.0)*0.012;
-            scratchValues[1]=selectDifficulty(0.6,0.7,0.8,0.85,0.0,0.0)*(-0.0138);
-            scratchValues[2]=selectDifficulty(0.7,0.8,0.9,1.0,0.0,0.0)*0.8;
+            scratchValues[0]=selectDifficulty(0.6,0.7,0.8,0.85)*0.012;
+            scratchValues[1]=selectDifficulty(0.6,0.7,0.8,0.85)*(-0.0138);
+            scratchValues[2]=selectDifficulty(0.7,0.8,0.9,1.0)*0.8;
         }
         break;
     case 6:
@@ -326,10 +326,10 @@ void stageThreeFinalEncounter()
             enemies[enemy].update=14;
             enemies[enemy].value[0]=192.0;
             enemies[enemy].value[1]=60.0;
-            scratchCounters[3]=selectDifficulty(7,6,5,4,0,0);
+            scratchCounters[3]=selectDifficulty(7,6,5,4);
             scratchCounters[4]=0;
             scratchValues[0]=1.0;
-            scratchValues[1]=selectDifficulty(1.0,1.1,1.2,1.3,0.0,0.0);
+            scratchValues[1]=selectDifficulty(1.0,1.1,1.2,1.3);
             scratchValues[2]=0.0;
         }
         else if(sceneFrame==61)
@@ -424,10 +424,10 @@ void stageThreeFinalEncounter()
                 int index;
                 scratchCounters[3]=60;
                 scratchCounters[4]=120;
-                scratchCounters[5]=selectDifficulty(1,2,2,7,0,0);
-                scratchCounters[8]=selectDifficulty(1,1,2,7,0,0);
-                scratchCounters[6]=selectDifficulty(16,12,12,33,0,0);
-                scratchCounters[7]=selectDifficulty(17,17,21,41,0,0);
+                scratchCounters[5]=selectDifficulty(1,2,2,7);
+                scratchCounters[8]=selectDifficulty(1,1,2,7);
+                scratchCounters[6]=selectDifficulty(16,12,12,33);
+                scratchCounters[7]=selectDifficulty(17,17,21,41);
                 for(int i=0;i<=scratchCounters[5];i++) {
                     index=allocateProjectile(22,1,scratchCounters[0],scratchCounters[1],scratchCounters[2],0,255,1,41);
                     if(index!=-1) {
@@ -564,7 +564,7 @@ void stageThreeFinalEncounter()
                         bullets[index].noCollision=1;
                     }
                 }
-                scratchCounters[4]=selectDifficulty(52,40,30,22,0,0);
+                scratchCounters[4]=selectDifficulty(52,40,30,22);
             }
             if(sceneFrame>=121) {
                 int controller=scratchCounters[3];
@@ -714,9 +714,9 @@ void stageThreeFinalEncounter()
                 enemies[enemy].y=100.0;
                 scratchCounters[3]=40;
                 scratchCounters[4]=scratchCounters[3]+150;
-                scratchCounters[5]=selectDifficulty(16,24,15,17,0,0);
-                scratchCounters[6]=-selectDifficulty(120,120,200,200,0,0);
-                scratchValues[0]=selectDifficulty(1.5,1.8,1.8,1.8,0.0,0.0);
+                scratchCounters[5]=selectDifficulty(16,24,15,17);
+                scratchCounters[6]=-selectDifficulty(120,120,200,200);
+                scratchValues[0]=selectDifficulty(1.5,1.8,1.8,1.8);
             }
             if(difficulty<=1) {
                 if(sceneFrame==100) {

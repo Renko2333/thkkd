@@ -192,11 +192,11 @@ void stageFiveMiddleEncounter()
             enemies[enemy].value[0]=192.0;
             enemies[enemy].value[1]=180.0;
             enemies[enemy].value[2]=1.9;
-            enemies[enemy].value[3]=selectDifficulty(1.4,1.4,-1.4,-1.4,0.0,0.0);
-            enemies[enemy].value[4]=selectDifficulty(64,64,64,64,0,0);
+            enemies[enemy].value[3]=selectDifficulty(1.4,1.4,-1.4,-1.4);
+            enemies[enemy].value[4]=selectDifficulty(64,64,64,64);
             enemies[enemy].noContact=1;
-            scratchCounters[0]=selectDifficulty(0,0,0,5,0,0);
-            scratchCounters[1]=selectDifficulty(22,16,16,15,0,0);
+            scratchCounters[0]=selectDifficulty(0,0,0,5);
+            scratchCounters[1]=selectDifficulty(22,16,16,15);
             scratchValues[0]=selectCharacter(1.0,0.5,0.5);
             scratchValues[1]=selectCharacter(0.5,0.5,1.0);
             scratchValues[2]=selectCharacter(0.5,1.0,0.5);

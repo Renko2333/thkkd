@@ -352,29 +352,29 @@ int pauseGate()
     return 0;
 }
 
-double selectDifficulty(double a, double b, double c, double d, double e, double f)
+double selectDifficulty(double easy, double normal, double hard, double lunatic, double extra, double omniverse)
 {
     switch (difficulty) {
-    case 0: return a;
-    case 1: return b;
-    case 2: return c;
-    case 3: return d;
-    case 4: return e;
-    case 5: return f;
-    default: return d;
+    case 0: return easy;
+    case 1: return normal;
+    case 2: return hard;
+    case 3: return lunatic;
+    case 4: return extra;
+    case 5: return omniverse;
+    default: return lunatic;
     }
 }
 
-int selectDifficulty(int a, int b, int c, int d, int e, int f)
+int selectDifficulty(int easy, int normal, int hard, int lunatic, int extra, int omniverse)
 {
     switch (difficulty) {
-    case 0: return a;
-    case 1: return b;
-    case 2: return c;
-    case 3: return d;
-    case 4: return e;
-    case 5: return f;
-    default: return d;
+    case 0: return easy;
+    case 1: return normal;
+    case 2: return hard;
+    case 3: return lunatic;
+    case 4: return extra;
+    case 5: return omniverse;
+    default: return lunatic;
     }
 }
 

@@ -28,14 +28,14 @@ void stageTwoFinalEncounter()
         {
             beginBossPhase(0,30,sceneMultiplier*12000,-10);
             enemies[boss].update=56;
-            enemies[boss].counter[0]=selectDifficulty(200,170,200,180,0,0);
+            enemies[boss].counter[0]=selectDifficulty(200,170,200,180);
             enemies[boss].value[0]=0.0;
             enemies[boss].value[1]=0.0;
-            enemies[boss].value[2]=selectDifficulty(0.009,0.009,0.018,0.018,0.0,0.0);
+            enemies[boss].value[2]=selectDifficulty(0.009,0.009,0.018,0.018);
             scratchCounters[0]=10;
             scratchCounters[1]=60;
-            scratchCounters[2]=selectDifficulty(20,16,12,10,0,0);
-            scratchValues[0]=selectDifficulty(1.5,1.6,1.7,1.7,0.0,0.0);
+            scratchCounters[2]=selectDifficulty(20,16,12,10);
+            scratchValues[0]=selectDifficulty(1.5,1.6,1.7,1.7);
         }
         else if(sceneFrame==26)
             createEffect(12,GetColor(128,128,128),enemies[boss].x,enemies[boss].y);
@@ -63,11 +63,11 @@ void stageTwoFinalEncounter()
             beginBossPhase(1,40,sceneMultiplier*12000,31);
             enemies[boss].update=59;
             enemies[boss].count=70;
-            enemies[boss].counter[0]=selectDifficulty(300,280,250,250,0,0);
-            enemies[boss].counter[1]=selectDifficulty(14,11,7,5,0,0);
+            enemies[boss].counter[0]=selectDifficulty(300,280,250,250);
+            enemies[boss].counter[1]=selectDifficulty(14,11,7,5);
             scratchValues[0]=0.0;
             scratchValues[1]=384.0;
-            scratchValues[2]=selectDifficulty(1.1,1.4,1.5,1.6,0.0,0.0);
+            scratchValues[2]=selectDifficulty(1.1,1.4,1.5,1.6);
             scratchCounters[0]=0;
         }
         break;
@@ -85,8 +85,8 @@ void stageTwoFinalEncounter()
             enemies[boss].count=40;
             scratchCounters[0]=10;
             scratchCounters[1]=60;
-            scratchCounters[2]=selectDifficulty(60,38,14,10,0,0);
-            scratchValues[0]=selectDifficulty(1.1,1.2,1.3,1.4,0.0,0.0);
+            scratchCounters[2]=selectDifficulty(60,38,14,10);
+            scratchValues[0]=selectDifficulty(1.1,1.2,1.3,1.4);
             createEffect(10,GetColor(128,128,128),-16.0,150.0);
         }
         else if(sceneFrame==20)
@@ -135,7 +135,7 @@ void stageTwoFinalEncounter()
             case 2:strcpy(bossState.phaseDisplayName,"“]•¢u‘D•Ô‚µ‚Ì‘åŠCŒ´v");break;
             case 3:strcpy(bossState.phaseDisplayName,"’¾–vu–Ê‘Çˆê”tŠCã‰ÎÐv");break;
             }
-            beginBossPhase(1,50,selectDifficulty(23000,23000,17000,17000,0,0)*sceneMultiplier,35);
+            beginBossPhase(1,50,selectDifficulty(23000,23000,17000,17000)*sceneMultiplier,35);
             enemies[boss].update=0;
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[boss].x,enemies[boss].y);
         }
@@ -264,7 +264,7 @@ void stageTwoFinalEncounter()
             enemies[boss].update=58;
             scratchCounters[0]=10;
             scratchCounters[1]=60;
-            scratchCounters[2]=selectDifficulty(17,15,13,12,0,0);
+            scratchCounters[2]=selectDifficulty(17,15,13,12);
             scratchValues[0]=1.1;
             createEffect(12,GetColor(128,128,128),enemies[boss].x,enemies[boss].y);
         }
@@ -278,7 +278,7 @@ void stageTwoFinalEncounter()
         }
         else if(sceneFrame==90)
         {
-            scratchValues[1]=selectDifficulty(160,150,140,130,0,0);
+            scratchValues[1]=selectDifficulty(160,150,140,130);
             createEffect(10,GetColor(255,255,255),192.0-scratchValues[1],0.0);
             createEffect(10,GetColor(255,255,255),192.0+scratchValues[1],0.0);
             enemies[boss].bossMotion=3;
@@ -298,8 +298,8 @@ void stageTwoFinalEncounter()
             enemies[boss].update=0;
             enemies[boss].x=192.0;
             enemies[boss].y=140.0;
-            scratchCounters[0]=selectDifficulty(160,100,80,65,0,0);
-            scratchCounters[1]=selectDifficulty(8,10,13,13,0,0);
+            scratchCounters[0]=selectDifficulty(160,100,80,65);
+            scratchCounters[1]=selectDifficulty(8,10,13,13);
             scratchCounters[3]=0;
         }
         else if(sceneFrame>=130)
@@ -325,8 +325,8 @@ void stageTwoFinalEncounter()
                     bullets[index].value[1]=0.01;
                     bullets[index].value[2]=-1.5707963267949;
                     bullets[index].value[3]=0.022;
-                    bullets[index].value[4]=selectDifficulty(144,184,224,224,0,0);
-                    bullets[index].value[5]=selectDifficulty(80,90,100,100,0,0);
+                    bullets[index].value[4]=selectDifficulty(144,184,224,224);
+                    bullets[index].value[5]=selectDifficulty(80,90,100,100);
                     bullets[index].x=192.0-scratchValues[1];
                     bullets[index].y=(bullets[index].value[4]+sin(bullets[index].value[0])*bullets[index].value[5])+sin(bullets[index].value[2])*bullets[index].value[5]+scratchValues[0];
                     bullets[index].clearProtection=1;
@@ -339,8 +339,8 @@ void stageTwoFinalEncounter()
                     bullets[index].value[1]=0.0143;
                     bullets[index].value[2]=-1.5707963267949;
                     bullets[index].value[3]=0.019;
-                    bullets[index].value[4]=selectDifficulty(144,184,224,224,0,0);
-                    bullets[index].value[5]=selectDifficulty(80,90,100,100,0,0);
+                    bullets[index].value[4]=selectDifficulty(144,184,224,224);
+                    bullets[index].value[5]=selectDifficulty(80,90,100,100);
                     bullets[index].x=192.0+scratchValues[1];
                     bullets[index].y=(bullets[index].value[4]+sin(bullets[index].value[0])*bullets[index].value[5])+sin(bullets[index].value[2])*bullets[index].value[5]+scratchValues[0];
                     bullets[index].clearProtection=1;

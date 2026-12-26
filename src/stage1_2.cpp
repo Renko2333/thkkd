@@ -26,11 +26,11 @@ void stageOneMiddleEncounter()
             enemies[enemy].value[1]=-1.5707963267949;
             enemies[enemy].counter[1]=0;
             enemies[enemy].counter[2]=0;
-            scratchCounters[1]=selectDifficulty(50,30,25,20,0,0);
+            scratchCounters[1]=selectDifficulty(50,30,25,20);
             scratchValues[0]=3.0;
             scratchValues[1]=0.7;
-            scratchValues[2]=selectDifficulty(16.0,14.0,4.0,2.7,0.0,0.0)/scratchCounters[1]+1.0471975511966;
-            scratchValues[3]=selectDifficulty(2.1,2.4,2.7,3.0,0.0,0.0);
+            scratchValues[2]=selectDifficulty(16.0,14.0,4.0,2.7)/scratchCounters[1]+1.0471975511966;
+            scratchValues[3]=selectDifficulty(2.1,2.4,2.7,3.0);
         }
         break;
     case 2:
@@ -41,16 +41,16 @@ void stageOneMiddleEncounter()
             case 2: strcpy(bossState.phaseDisplayName,"磁怪「オレゴンヴォーテックス」");break;
             case 3: strcpy(bossState.phaseDisplayName,"磁怪「オレゴンヴォーテックス」");break;
             }
-            beginBossPhase(1,40,selectDifficulty(12000,12000,11500,11500,0,0),11);
+            beginBossPhase(1,40,selectDifficulty(12000,12000,11500,11500),11);
             enemies[enemy].update=14;
             enemies[enemy].value[0]=192.0;
             enemies[enemy].value[1]=92.0;
             scratchCounters[0]=0;
-            scratchCounters[1]=selectDifficulty(100,80,60,50,0,0);
-            scratchCounters[2]=selectDifficulty(9,10,11,12,0,0);
-            scratchValues[0]=selectDifficulty(75.0,65.0,60.0,55.0,0.0,0.0);
-            scratchValues[1]=selectDifficulty(1.3,1.5,1.8,2.0,0.0,0.0);
-            scratchValues[2]=selectDifficulty(0.0013,0.0018,0.00185,0.0022,0.0,0.0);
+            scratchCounters[1]=selectDifficulty(100,80,60,50);
+            scratchCounters[2]=selectDifficulty(9,10,11,12);
+            scratchValues[0]=selectDifficulty(75.0,65.0,60.0,55.0);
+            scratchValues[1]=selectDifficulty(1.3,1.5,1.8,2.0);
+            scratchValues[2]=selectDifficulty(0.0013,0.0018,0.00185,0.0022);
             scratchCounters[3]=difficulty==3?10:8;
             scratchValues[3]=difficulty==3?60:80;
         }
@@ -216,7 +216,7 @@ void stageOneLaterWaves()
             enemies[enemy].y=-20.0;
             enemies[enemy].counter[0]=0;
             enemies[enemy].value[0]=25.0;
-            enemies[enemy].value[2]=selectDifficulty(1.7,1.9,2.1,2.3,0.0,0.0);
+            enemies[enemy].value[2]=selectDifficulty(1.7,1.9,2.1,2.3);
         }
     }
     else if(sceneFrame==1700) {
@@ -229,10 +229,10 @@ void stageOneLaterWaves()
             enemies[enemy].dropCount=1;
             enemies[enemy].x=192.0;
             enemies[enemy].y=-20.0;
-            enemies[enemy].counter[0]=selectDifficulty(50,30,25,20,0,0);
+            enemies[enemy].counter[0]=selectDifficulty(50,30,25,20);
             enemies[enemy].counter[1]=0;
             enemies[enemy].value[0]=12.0;
-            enemies[enemy].value[1]=selectDifficulty(1.5,1.7,1.9,2.1,0.0,0.0);
+            enemies[enemy].value[1]=selectDifficulty(1.5,1.7,1.9,2.1);
         }
     }
     else if(sceneFrame==2200) clearAllProjectiles(100);
