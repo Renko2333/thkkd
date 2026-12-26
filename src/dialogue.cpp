@@ -3885,10 +3885,10 @@ void drawDialogue()
                                 if(itemSlot!=-1)
                                 {
                                     items[itemSlot].active=1;
-                                    items[itemSlot].collectState=0;
-                                    items[itemSlot].kind=0;
+                                    items[itemSlot].collectState=ITEM_NORMAL;
+                                    items[itemSlot].kind=ITEM_POWER;
                                     items[itemSlot].count=0;
-                                    items[itemSlot].moveState=0;
+                                    items[itemSlot].moveState=ITEM_FALLING;
                                     items[itemSlot].x=bullets[scratchCounters[0]].x;
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -3906,10 +3906,10 @@ void drawDialogue()
                             if(itemSlot!=-1)
                             {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=0;
-                                items[itemSlot].kind=2;
+                                items[itemSlot].collectState=ITEM_NORMAL;
+                                items[itemSlot].kind=ITEM_FULL_POWER;
                                 items[itemSlot].count=0;
-                                items[itemSlot].moveState=0;
+                                items[itemSlot].moveState=ITEM_FALLING;
                                 items[itemSlot].x=bullets[scratchCounters[0]].x;
                                 if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                 else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -3930,10 +3930,10 @@ void drawDialogue()
                                 if(itemSlot!=-1)
                                 {
                                     items[itemSlot].active=1;
-                                    items[itemSlot].collectState=0;
-                                    items[itemSlot].kind=4;
+                                    items[itemSlot].collectState=ITEM_NORMAL;
+                                    items[itemSlot].kind=ITEM_HYDROGEN;
                                     items[itemSlot].count=0;
-                                    items[itemSlot].moveState=0;
+                                    items[itemSlot].moveState=ITEM_FALLING;
                                     items[itemSlot].x=bullets[scratchCounters[1]].x;
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -3951,10 +3951,10 @@ void drawDialogue()
                             if(itemSlot!=-1)
                             {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=0;
-                                items[itemSlot].kind=7;
+                                items[itemSlot].collectState=ITEM_NORMAL;
+                                items[itemSlot].kind=ITEM_LARGE_OXYGEN;
                                 items[itemSlot].count=0;
-                                items[itemSlot].moveState=0;
+                                items[itemSlot].moveState=ITEM_FALLING;
                                 items[itemSlot].x=bullets[scratchCounters[1]].x;
                                 if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                 else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4270,10 +4270,10 @@ void drawDialogue()
                                 if(itemSlot!=-1)
                                 {
                                     items[itemSlot].active=1;
-                                    items[itemSlot].collectState=0;
-                                    items[itemSlot].kind=0;
+                                    items[itemSlot].collectState=ITEM_NORMAL;
+                                    items[itemSlot].kind=ITEM_POWER;
                                     items[itemSlot].count=0;
-                                    items[itemSlot].moveState=0;
+                                    items[itemSlot].moveState=ITEM_FALLING;
                                     items[itemSlot].x=bullets[scratchCounters[0]].x;
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4291,10 +4291,10 @@ void drawDialogue()
                             if(itemSlot!=-1)
                             {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=0;
-                                items[itemSlot].kind=2;
+                                items[itemSlot].collectState=ITEM_NORMAL;
+                                items[itemSlot].kind=ITEM_FULL_POWER;
                                 items[itemSlot].count=0;
-                                items[itemSlot].moveState=0;
+                                items[itemSlot].moveState=ITEM_FALLING;
                                 items[itemSlot].x=bullets[scratchCounters[0]].x;
                                 if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                 else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4315,10 +4315,10 @@ void drawDialogue()
                                 if(itemSlot!=-1)
                                 {
                                     items[itemSlot].active=1;
-                                    items[itemSlot].collectState=0;
-                                    items[itemSlot].kind=4;
+                                    items[itemSlot].collectState=ITEM_NORMAL;
+                                    items[itemSlot].kind=ITEM_HYDROGEN;
                                     items[itemSlot].count=0;
-                                    items[itemSlot].moveState=0;
+                                    items[itemSlot].moveState=ITEM_FALLING;
                                     items[itemSlot].x=bullets[scratchCounters[1]].x;
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4336,10 +4336,10 @@ void drawDialogue()
                             if(itemSlot!=-1)
                             {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=0;
-                                items[itemSlot].kind=7;
+                                items[itemSlot].collectState=ITEM_NORMAL;
+                                items[itemSlot].kind=ITEM_LARGE_OXYGEN;
                                 items[itemSlot].count=0;
-                                items[itemSlot].moveState=0;
+                                items[itemSlot].moveState=ITEM_FALLING;
                                 items[itemSlot].x=bullets[scratchCounters[1]].x;
                                 if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                 else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4656,10 +4656,10 @@ void drawDialogue()
                                 if(itemSlot!=-1)
                                 {
                                     items[itemSlot].active=1;
-                                    items[itemSlot].collectState=0;
-                                    items[itemSlot].kind=0;
+                                    items[itemSlot].collectState=ITEM_NORMAL;
+                                    items[itemSlot].kind=ITEM_POWER;
                                     items[itemSlot].count=0;
-                                    items[itemSlot].moveState=0;
+                                    items[itemSlot].moveState=ITEM_FALLING;
                                     items[itemSlot].x=bullets[scratchCounters[0]].x;
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4677,10 +4677,10 @@ void drawDialogue()
                             if(itemSlot!=-1)
                             {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=0;
-                                items[itemSlot].kind=2;
+                                items[itemSlot].collectState=ITEM_NORMAL;
+                                items[itemSlot].kind=ITEM_FULL_POWER;
                                 items[itemSlot].count=0;
-                                items[itemSlot].moveState=0;
+                                items[itemSlot].moveState=ITEM_FALLING;
                                 items[itemSlot].x=bullets[scratchCounters[0]].x;
                                 if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                 else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4701,10 +4701,10 @@ void drawDialogue()
                                 if(itemSlot!=-1)
                                 {
                                     items[itemSlot].active=1;
-                                    items[itemSlot].collectState=0;
-                                    items[itemSlot].kind=4;
+                                    items[itemSlot].collectState=ITEM_NORMAL;
+                                    items[itemSlot].kind=ITEM_HYDROGEN;
                                     items[itemSlot].count=0;
-                                    items[itemSlot].moveState=0;
+                                    items[itemSlot].moveState=ITEM_FALLING;
                                     items[itemSlot].x=bullets[scratchCounters[1]].x;
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
@@ -4722,10 +4722,10 @@ void drawDialogue()
                             if(itemSlot!=-1)
                             {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=0;
-                                items[itemSlot].kind=7;
+                                items[itemSlot].collectState=ITEM_NORMAL;
+                                items[itemSlot].kind=ITEM_LARGE_OXYGEN;
                                 items[itemSlot].count=0;
-                                items[itemSlot].moveState=0;
+                                items[itemSlot].moveState=ITEM_FALLING;
                                 items[itemSlot].x=bullets[scratchCounters[1]].x;
                                 if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                 else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;

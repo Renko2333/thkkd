@@ -70,8 +70,8 @@ void resetStage(int keepStage)
     player.itemDistance = selectCharacter(48, 96, 48);
     player.hitRadius = selectCharacter(0.1, 0.2, 0.2);
     player.grazeInterval = selectDifficulty(6, 8, 10, 12, 10, 12);
-    player.initialMeterLength = selectDifficulty(32, 0, -32, -64, -32, -64) + 128;
-    player.fieldMeterLength = player.initialMeterLength;
+    player.initialHydrogen = selectDifficulty(32, 0, -32, -64, -32, -64) + 128;
+    player.hydrogen = player.initialHydrogen;
     if (practiceMode != 0) {
         player.lives = 8;
         player.bombs = 8;

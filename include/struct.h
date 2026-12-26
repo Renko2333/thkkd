@@ -64,7 +64,7 @@ struct ShotChoice { double position,targetPosition,alpha,targetAlpha; };
 struct Player {
     int state, stateFrame, power, unknown12;
     int score, lives, bombs;
-    int fieldMeterPosition, fieldMeterLength;
+    int oxygen, hydrogen;
     int continueCount, invulnerabilityTimer, bombTimer;
     double bombNameX, bombNameY;
     char bombName[72];
@@ -74,7 +74,7 @@ struct Player {
     int graze;
     double fastSpeed, fastDiagonalSpeed, slowSpeed, slowDiagonalSpeed;
     double itemDistance, hitRadius;
-    int grazeInterval, initialMeterLength, clearBonusFrame, clearBonus;
+    int grazeInterval, initialHydrogen, clearBonusFrame, clearBonus;
 };
 
 struct Option {
@@ -174,13 +174,38 @@ struct Bubble
     double value[10];
 };
 
+enum ItemKind {
+    ITEM_POWER,
+    ITEM_LARGE_POWER,
+    ITEM_FULL_POWER,
+    ITEM_POINT,
+    ITEM_HYDROGEN,
+    ITEM_LARGE_HYDROGEN,
+    ITEM_OXYGEN,
+    ITEM_LARGE_OXYGEN,
+    ITEM_KIND_COUNT
+};
+
+enum ItemMovement {
+    ITEM_FALLING,
+    ITEM_AUTO_COLLECT,
+    ITEM_ATTRACTED
+};
+
+enum ItemCollection {
+    ITEM_NORMAL,
+    ITEM_BUBBLE,
+    ITEM_BUBBLE_POWER,
+    ITEM_OMNIVERSE
+};
+
 struct Item
 {
     int active;
     int count;
-    int kind;
-    int moveState;
-    int collectState;
+    ItemKind kind;
+    ItemMovement moveState;
+    ItemCollection collectState;
     double x;
     double y;
     double moveX;

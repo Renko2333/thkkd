@@ -162,7 +162,8 @@ int attackOverlapsEnemy(int attack,int enemy,int left,int right,int top,int bott
 void createEnemyDrops(int index)
 {
     double angle,speed;
-    int slot, type;
+    int slot;
+    ItemKind type;
     if (enemies[index].kind >= 10) {
         double x,y;
         if (sceneMode == 6 && subMode == 3 && (sceneProgress == 17 || sceneProgress == 18)) {
@@ -187,15 +188,15 @@ void createEnemyDrops(int index)
             slot = findItemSlot();
             if (slot != -1) {
                 items[slot].active = 1;
-                items[slot].collectState = 0;
+                items[slot].collectState = ITEM_NORMAL;
                 items[slot].count = 0;
-                items[slot].moveState = 0;
+                items[slot].moveState = ITEM_FALLING;
                 if (i >= 1) {
-                    items[slot].kind = 5;
+                    items[slot].kind = ITEM_LARGE_HYDROGEN;
                     items[slot].x = i * 48 + x - 72.0;
                     items[slot].y = y + 20.0;
                 } else {
-                    items[slot].kind = 7;
+                    items[slot].kind = ITEM_LARGE_OXYGEN;
                     items[slot].x = x;
                     items[slot].y = y - 4.0;
                 }
@@ -208,10 +209,10 @@ void createEnemyDrops(int index)
             slot = findItemSlot();
             if (slot != -1) {
                 items[slot].active = 1;
-                items[slot].collectState = 0;
-                items[slot].kind = 3;
+                items[slot].collectState = ITEM_NORMAL;
+                items[slot].kind = ITEM_POINT;
                 items[slot].count = 0;
-                items[slot].moveState = 0;
+                items[slot].moveState = ITEM_FALLING;
                 items[slot].x = x;
                 if (items[slot].x < 0.0)
                     items[slot].x = 0.0;
@@ -229,10 +230,10 @@ void createEnemyDrops(int index)
             slot = findItemSlot();
             if (slot != -1) {
                 items[slot].active = 1;
-                items[slot].collectState = 0;
-                items[slot].kind = 0;
+                items[slot].collectState = ITEM_NORMAL;
+                items[slot].kind = ITEM_POWER;
                 items[slot].count = 0;
-                items[slot].moveState = 0;
+                items[slot].moveState = ITEM_FALLING;
                 items[slot].x = x;
                 if (items[slot].x < 0.0)
                     items[slot].x = 0.0;
@@ -254,17 +255,17 @@ void createEnemyDrops(int index)
                 if (slot != -1) {
                     items[slot].active = 1;
                     if (sceneMode == 5 && subMode == 3 && sceneProgress == 11)
-                        items[slot].collectState = 1;
+                        items[slot].collectState = ITEM_BUBBLE;
                     else
-                        items[slot].collectState = 0;
+                        items[slot].collectState = ITEM_NORMAL;
                     items[slot].count = 0;
-                    items[slot].moveState = 0;
+                    items[slot].moveState = ITEM_FALLING;
                     if (i >= 1) {
-                        items[slot].kind = 5;
+                        items[slot].kind = ITEM_LARGE_HYDROGEN;
                         items[slot].x = enemies[index].x + i * 48 - 72.0;
                         items[slot].y = enemies[index].y + 20.0;
                     } else {
-                        items[slot].kind = 7;
+                        items[slot].kind = ITEM_LARGE_OXYGEN;
                         items[slot].x = enemies[index].x;
                         items[slot].y = enemies[index].y - 4.0;
                     }
@@ -277,12 +278,12 @@ void createEnemyDrops(int index)
     } else {
         switch (enemies[index].kind) {
         case 0:
-            type = sceneMode == 5 && subMode == 3 && sceneProgress == 11 ? 0 : (player.power < 400 ? 0 : 4);
+            type = sceneMode == 5 && subMode == 3 && sceneProgress == 11 ? ITEM_POWER : (player.power < 400 ? ITEM_POWER : ITEM_HYDROGEN);
             break;
-        case 1: type = 3; break;
-        case 2: type = 4; break;
-        case 3: type = 5; break;
-        case 4: type = 7; break;
+        case 1: type = ITEM_POINT; break;
+        case 2: type = ITEM_HYDROGEN; break;
+        case 3: type = ITEM_LARGE_HYDROGEN; break;
+        case 4: type = ITEM_LARGE_OXYGEN; break;
         default: return;
         }
         for (int i=0;i<enemies[index].dropCount;i++) {
@@ -290,12 +291,12 @@ void createEnemyDrops(int index)
             if (slot != -1) {
                 items[slot].active = 1;
                 if (sceneMode == 5 && subMode == 3 && sceneProgress == 11)
-                    items[slot].collectState = 1;
+                    items[slot].collectState = ITEM_BUBBLE;
                 else
-                    items[slot].collectState = 0;
+                    items[slot].collectState = ITEM_NORMAL;
                 items[slot].kind = type;
                 items[slot].count = 0;
-                items[slot].moveState = 0;
+                items[slot].moveState = ITEM_FALLING;
                 items[slot].x = enemies[index].x;
                 if (items[slot].x < 0.0)
                     items[slot].x = 0.0;
@@ -320,37 +321,38 @@ void createEnemyDrops(int index)
 void scatterPlayerPowerItems()
 {
     double direction = radiansToDegrees(atan2(-128.0,192.0-player.x));
-    int type, slot;
+    ItemKind type;
+    int slot;
     double angle;
     for (int i=0;i<=6;i++) {
         if (playerCharacter == 2) {
             if (player.power >= 400)
-                type = i==3 ? 2 : (i==1 || i==5 ? 1 : 0);
+                type = i==3 ? ITEM_FULL_POWER : (i==1 || i==5 ? ITEM_LARGE_POWER : ITEM_POWER);
             else if (player.power >= 320)
-                type = i==1 || i==3 || i==5 ? 1 : 0;
+                type = i==1 || i==3 || i==5 ? ITEM_LARGE_POWER : ITEM_POWER;
             else if (player.power >= 225)
-                type = i==2 || i==4 ? 1 : 0;
+                type = i==2 || i==4 ? ITEM_LARGE_POWER : ITEM_POWER;
             else if (player.power >= 130)
-                type = i==3;
+                type = i==3 ? ITEM_LARGE_POWER : ITEM_POWER;
             else
-                type = 0;
+                type = ITEM_POWER;
         } else {
             if (player.power >= 400)
-                type = i==1 || i==3 || i==5 ? 1 : 0;
+                type = i==1 || i==3 || i==5 ? ITEM_LARGE_POWER : ITEM_POWER;
             else if (player.power >= 300)
-                type = i==2 || i==4 ? 1 : 0;
+                type = i==2 || i==4 ? ITEM_LARGE_POWER : ITEM_POWER;
             else if (player.power >= 200)
-                type = i==3;
+                type = i==3 ? ITEM_LARGE_POWER : ITEM_POWER;
             else
-                type = 0;
+                type = ITEM_POWER;
         }
         slot = findItemSlot();
         if (slot != -1) {
             items[slot].active = 1;
-            items[slot].collectState = 0;
+            items[slot].collectState = ITEM_NORMAL;
             items[slot].kind = type;
             items[slot].count = 0;
-            items[slot].moveState = 0;
+            items[slot].moveState = ITEM_FALLING;
             items[slot].x = player.x;
             items[slot].y = player.y;
             angle = degreesToRadians((i-3)*12 + direction);
@@ -394,7 +396,7 @@ void processPlayerHits()
                     player.graze++;
                     player.score += 10;
                     soundRequests[14] = 1;
-                    if (player.fieldMeterPosition-- <= 0)
+                    if (player.oxygen-- <= 0)
                     {
                         if (player.lives-- <= 0)
                         {
@@ -403,7 +405,7 @@ void processPlayerHits()
                             menuValues[MENU_PAUSE_SELECTION] = 0;
                         }
                         else
-                            player.fieldMeterPosition += 64;
+                            player.oxygen += 64;
                     }
                 }
             }
@@ -416,7 +418,7 @@ void processPlayerHits()
                     player.score += 10;
                     soundRequests[14] = 1;
                     if (player.graze % player.grazeInterval == 0)
-                        player.fieldMeterPosition++;
+                        player.oxygen++;
                 }
             }
             if (true)
@@ -834,13 +836,13 @@ void collectItems()
             double dy = items[i].y - player.y;
             if (dx*dx + dy*dy < 256.0) {
                 switch (items[i].kind) {
-                case 0:
-                    if (items[i].collectState != 0) {
-                        if (items[i].collectState == 3) {
+                case ITEM_POWER:
+                    if (items[i].collectState != ITEM_NORMAL) {
+                        if (items[i].collectState == ITEM_OMNIVERSE) {
                             player.score += 10;
                             bubbles[0].targetRadius += 1.15;
                             scratchCounters[1]++;
-                        } else if (items[i].collectState == 2) {
+                        } else if (items[i].collectState == ITEM_BUBBLE_POWER) {
                             player.power += 5;
                             bubbles[0].targetRadius += 1.0;
                             if (bubbles[0].targetRadius > 140.0)
@@ -855,13 +857,13 @@ void collectItems()
                         player.power += 5;
                     }
                     break;
-                case 1:
-                    if (items[i].collectState != 0) {
-                        if (items[i].collectState == 3) {
+                case ITEM_LARGE_POWER:
+                    if (items[i].collectState != ITEM_NORMAL) {
+                        if (items[i].collectState == ITEM_OMNIVERSE) {
                             player.score += 10;
                             bubbles[0].targetRadius += 3.0;
                             scratchCounters[1] += 3;
-                        } else if (items[i].collectState == 2) {
+                        } else if (items[i].collectState == ITEM_BUBBLE_POWER) {
                             player.power += 100;
                             bubbles[0].targetRadius += 6.0;
                             if (bubbles[0].targetRadius > 140.0)
@@ -876,8 +878,8 @@ void collectItems()
                         player.power += 100;
                     }
                     break;
-                case 2:
-                    if (items[i].collectState != 0) {
+                case ITEM_FULL_POWER:
+                    if (items[i].collectState != ITEM_NORMAL) {
                         player.score += 10;
                         bubbles[0].targetRadius += 12.0;
                         if (bubbles[0].targetRadius > 140.0)
@@ -886,9 +888,9 @@ void collectItems()
                         player.power += 400;
                     }
                     break;
-                case 3:
-                    if (items[i].collectState != 0) {
-                        if (items[i].collectState == 3) {
+                case ITEM_POINT:
+                    if (items[i].collectState != ITEM_NORMAL) {
+                        if (items[i].collectState == ITEM_OMNIVERSE) {
                             player.score += 10;
                             bubbles[0].targetRadius += 1.15;
                             scratchCounters[1]++;
@@ -899,12 +901,12 @@ void collectItems()
                                 bubbles[0].targetRadius = 140.0;
                         }
                     } else {
-                        player.score += player.fieldMeterPosition * 10 + 100;
+                        player.score += player.oxygen * 10 + 100;
                     }
                     break;
-                case 4:
-                    if (items[i].collectState != 0) {
-                        if (items[i].collectState == 3) {
+                case ITEM_HYDROGEN:
+                    if (items[i].collectState != ITEM_NORMAL) {
+                        if (items[i].collectState == ITEM_OMNIVERSE) {
                             player.score += 10;
                             bubbles[0].targetRadius += 1.15;
                             scratchCounters[1]++;
@@ -915,13 +917,13 @@ void collectItems()
                                 bubbles[0].targetRadius = 140.0;
                         }
                     } else {
-                        player.fieldMeterLength += selectCharacter(1,2,1);
+                        player.hydrogen += selectCharacter(1,2,1);
                         player.score += 10;
                     }
                     break;
-                case 5:
-                    if (items[i].collectState != 0) {
-                        if (items[i].collectState == 3) {
+                case ITEM_LARGE_HYDROGEN:
+                    if (items[i].collectState != ITEM_NORMAL) {
+                        if (items[i].collectState == ITEM_OMNIVERSE) {
                             player.score += 10;
                             bubbles[0].targetRadius += 6.0;
                             scratchCounters[3] += 3;
@@ -932,24 +934,24 @@ void collectItems()
                                 bubbles[0].targetRadius = 140.0;
                         }
                     } else {
-                        player.fieldMeterLength += selectCharacter(12,24,12);
+                        player.hydrogen += selectCharacter(12,24,12);
                         player.score += 100;
                     }
                     break;
-                case 6:
-                    if (items[i].collectState != 0) {
+                case ITEM_OXYGEN:
+                    if (items[i].collectState != ITEM_NORMAL) {
                         player.score += 10;
                         bubbles[0].targetRadius += 4.0;
                         if (bubbles[0].targetRadius > 140.0)
                             bubbles[0].targetRadius = 140.0;
                     } else {
-                        player.fieldMeterPosition += selectCharacter(2,1,1);
+                        player.oxygen += selectCharacter(2,1,1);
                         player.score += 100;
                     }
                     break;
-                case 7:
-                    if (items[i].collectState != 0) {
-                        if (items[i].collectState == 3) {
+                case ITEM_LARGE_OXYGEN:
+                    if (items[i].collectState != ITEM_NORMAL) {
+                        if (items[i].collectState == ITEM_OMNIVERSE) {
                             player.score += 10;
                             bubbles[0].targetRadius += 6.0;
                             scratchCounters[3] += 3;
@@ -960,7 +962,7 @@ void collectItems()
                                 bubbles[0].targetRadius = 140.0;
                         }
                     } else {
-                        player.fieldMeterPosition += selectCharacter(4,2,2);
+                        player.oxygen += selectCharacter(4,2,2);
                         player.score += 1000;
                     }
                     break;
@@ -976,15 +978,15 @@ void collectItems()
         initializeOptions(level1,level2);
         soundRequests[15] = 1;
     }
-    if (player.fieldMeterLength >= 384) {
-        player.fieldMeterLength -= 384 - player.initialMeterLength;
+    if (player.hydrogen >= 384) {
+        player.hydrogen -= 384 - player.initialHydrogen;
         if (player.bombs <= 7) {
             player.bombs++;
             soundRequests[17] = 1;
         }
     }
-    if (player.fieldMeterPosition >= 64) {
-        player.fieldMeterPosition -= 64;
+    if (player.oxygen >= 64) {
+        player.oxygen -= 64;
         if (player.lives <= 7) {
             player.lives++;
             soundRequests[16] = 1;

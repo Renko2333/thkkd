@@ -126,14 +126,14 @@ void loadResources(int loadSound)
             portraitGraphs[i][j] = DxLib::LoadGraph(filename);
         }
     }
-    itemGraphs[0] = DxLib::LoadGraph("dat/img/item/item00.png");
-    itemGraphs[1] = DxLib::LoadGraph("dat/img/item/item01.png");
-    itemGraphs[2] = DxLib::LoadGraph("dat/img/item/item02.png");
-    itemGraphs[3] = DxLib::LoadGraph("dat/img/item/item10.png");
-    itemGraphs[4] = DxLib::LoadGraph("dat/img/item/item20.png");
-    itemGraphs[5] = DxLib::LoadGraph("dat/img/item/item21.png");
-    itemGraphs[6] = DxLib::LoadGraph("dat/img/item/item30.png");
-    itemGraphs[7] = DxLib::LoadGraph("dat/img/item/item31.png");
+    itemGraphs[ITEM_POWER] = DxLib::LoadGraph("dat/img/item/item00.png");
+    itemGraphs[ITEM_LARGE_POWER] = DxLib::LoadGraph("dat/img/item/item01.png");
+    itemGraphs[ITEM_FULL_POWER] = DxLib::LoadGraph("dat/img/item/item02.png");
+    itemGraphs[ITEM_POINT] = DxLib::LoadGraph("dat/img/item/item10.png");
+    itemGraphs[ITEM_HYDROGEN] = DxLib::LoadGraph("dat/img/item/item20.png");
+    itemGraphs[ITEM_LARGE_HYDROGEN] = DxLib::LoadGraph("dat/img/item/item21.png");
+    itemGraphs[ITEM_OXYGEN] = DxLib::LoadGraph("dat/img/item/item30.png");
+    itemGraphs[ITEM_LARGE_OXYGEN] = DxLib::LoadGraph("dat/img/item/item31.png");
     endingGraphs[0][0] = DxLib::LoadGraph("dat/img/ending/reimu good 1.png");
     endingGraphs[0][1] = DxLib::LoadGraph("dat/img/ending/reimu good 2.png");
     endingGraphs[0][2] = DxLib::LoadGraph("dat/img/ending/reimu good 3.png");

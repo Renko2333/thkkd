@@ -629,12 +629,12 @@ void updateSpecialChallenge()
                             itemSlot=findItemSlot();
                             if(itemSlot!=-1) {
                                 items[itemSlot].active=1;
-                                items[itemSlot].collectState=3;
+                                items[itemSlot].collectState=ITEM_OMNIVERSE;
                                 items[itemSlot].count=50;
-                                items[itemSlot].moveState=0;
-                                if(i==0 || i==4) items[itemSlot].kind=3;
-                                else if(i==1 || i==3) items[itemSlot].kind=0;
-                                else items[itemSlot].kind=4;
+                                items[itemSlot].moveState=ITEM_FALLING;
+                                if(i==0 || i==4) items[itemSlot].kind=ITEM_POINT;
+                                else if(i==1 || i==3) items[itemSlot].kind=ITEM_POWER;
+                                else items[itemSlot].kind=ITEM_HYDROGEN;
                                 items[itemSlot].x=i*10+172;
                                 items[itemSlot].y=-20-j*10;
                                 items[itemSlot].moveX=0.0;
@@ -682,12 +682,12 @@ void updateSpecialChallenge()
                         int n=findItemSlot();
                         if(n!=-1) {
                             items[n].active=1;
-                            items[n].collectState=3;
+                            items[n].collectState=ITEM_OMNIVERSE;
                             items[n].count=50;
-                            items[n].moveState=0;
-                            if(scratchCounters[0]==0) items[n].kind=0;
-                            else if(scratchCounters[0]==1) items[n].kind=3;
-                            else items[n].kind=4;
+                            items[n].moveState=ITEM_FALLING;
+                            if(scratchCounters[0]==0) items[n].kind=ITEM_POWER;
+                            else if(scratchCounters[0]==1) items[n].kind=ITEM_POINT;
+                            else items[n].kind=ITEM_HYDROGEN;
                             items[n].x=player.x;
                             items[n].y=-20.0;
                             items[n].moveX=0.0;
@@ -703,15 +703,15 @@ void updateSpecialChallenge()
                         int n=findItemSlot();
                         if(n!=-1) {
                             items[n].active=1;
-                            items[n].collectState=3;
+                            items[n].collectState=ITEM_OMNIVERSE;
                             items[n].count=50;
-                            items[n].moveState=0;
+                            items[n].moveState=ITEM_FALLING;
                             if(scratchCounters[2]==0) {
-                                items[n].kind=5;
+                                items[n].kind=ITEM_LARGE_HYDROGEN;
                                 items[n].x=100.0;
                             }
                             else {
-                                items[n].kind=7;
+                                items[n].kind=ITEM_LARGE_OXYGEN;
                                 items[n].x=284.0;
                             }
                             items[n].y=-100.0;

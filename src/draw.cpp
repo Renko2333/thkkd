@@ -1164,7 +1164,7 @@ void drawLiveBullet(int i)
         else
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,itemGraphs[6],TRUE,FALSE);
+            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,itemGraphs[ITEM_OXYGEN],TRUE,FALSE);
         }
         break;
     case 35:
@@ -1657,10 +1657,10 @@ void drawHud()
         strcpy(difficultyText,"OMNIVERSE");
         DrawStringToHandle(470,13,difficultyText,GetColor(240,240,240),difficultyFont,GetColor(32,32,32),FALSE);break;
     }
-    DrawGraph(1,player.fieldMeterPosition+10,overlayGraphs[10],TRUE);
-    DrawGraph(1,player.fieldMeterPosition+10+player.fieldMeterLength,overlayGraphs[12],TRUE);
+    DrawGraph(1,player.oxygen+10,overlayGraphs[10],TRUE);
+    DrawGraph(1,player.oxygen+10+player.hydrogen,overlayGraphs[12],TRUE);
     DrawGraph(1,74,overlayGraphs[11],TRUE);
-    DrawGraph(1,player.fieldMeterPosition+394,overlayGraphs[13],TRUE);
+    DrawGraph(1,player.oxygen+394,overlayGraphs[13],TRUE);
 }
 
 // Observed post-HUD decimal format. Its original consumer is unknown.

@@ -5324,10 +5324,10 @@ void updateSpecialStageScript()
                     if (itemSlot != -1)
                     {
                         items[itemSlot].active = 1;
-                        items[itemSlot].collectState = 0;
-                        items[itemSlot].kind = 0;
+                        items[itemSlot].collectState = ITEM_NORMAL;
+                        items[itemSlot].kind = ITEM_POWER;
                         items[itemSlot].count = 0;
-                        items[itemSlot].moveState = 0;
+                        items[itemSlot].moveState = ITEM_FALLING;
                         items[itemSlot].x = enemies[boss].x;
                         if (items[itemSlot].x < 0.0)
                             items[itemSlot].x = 0.0;
@@ -5346,10 +5346,10 @@ void updateSpecialStageScript()
             if (itemSlot != -1)
             {
                 items[itemSlot].active = 1;
-                items[itemSlot].collectState = 0;
-                items[itemSlot].kind = 1;
+                items[itemSlot].collectState = ITEM_NORMAL;
+                items[itemSlot].kind = ITEM_LARGE_POWER;
                 items[itemSlot].count = 0;
-                items[itemSlot].moveState = 0;
+                items[itemSlot].moveState = ITEM_FALLING;
                 items[itemSlot].x = enemies[boss].x;
                 if (items[itemSlot].x < 0.0)
                     items[itemSlot].x = 0.0;

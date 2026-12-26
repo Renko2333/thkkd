@@ -269,8 +269,8 @@ void removeBoss(int mode)
         for(j=0;j<100;j++) {
             if (items[j].active == 0)
                 continue;
-            if (items[j].moveState == 0)
-                items[j].moveState = 1;
+            if (items[j].moveState == ITEM_FALLING)
+                items[j].moveState = ITEM_AUTO_COLLECT;
         }
         // Original fallthrough.
     case 1:

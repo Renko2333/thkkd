@@ -72,11 +72,11 @@ void updateItems()
         for (int i=0;i<100;i++) {
             if (items[i].active == 0)
                 continue;
-            if (items[i].moveState == 2) {
+            if (items[i].moveState == ITEM_ATTRACTED) {
                 double angle = atan2(player.y-items[i].y,player.x-items[i].x);
                 items[i].x += cos(angle) * 5.1;
                 items[i].y += sin(angle) * 5.1;
-            } else if (items[i].moveState == 1) {
+            } else if (items[i].moveState == ITEM_AUTO_COLLECT) {
                 double angle = atan2(player.y-items[i].y,player.x-items[i].x);
                 items[i].x += cos(angle) * 8.0;
                 items[i].y += sin(angle) * 8.0;
@@ -101,28 +101,28 @@ void updateItems()
         for (int i=0;i<100;i++) {
             if (items[i].active == 0)
                 continue;
-            if (items[i].moveState == 0) {
+            if (items[i].moveState == ITEM_FALLING) {
                 double dx,dy;
-                if (player.fieldMeterPosition + player.fieldMeterLength >= player.y) {
+                if (player.oxygen + player.hydrogen >= player.y) {
                     if (items[i].y > 0.0)
-                        items[i].moveState = 1;
+                        items[i].moveState = ITEM_AUTO_COLLECT;
                 } else {
                     dx = player.x - items[i].x;
                     dy = player.y - items[i].y;
                     double radius = player.itemDistance + itemRadiusOffset[items[i].kind];
                     if (CheckStatePadOrKey(configpad.slow) >= 1) {
                         if (dx*dx + dy*dy <= radius*radius)
-                            items[i].moveState = 2;
+                            items[i].moveState = ITEM_ATTRACTED;
                     } else if (dx*dx + dy*dy <= radius*radius*0.3) {
-                        items[i].moveState = 2;
+                        items[i].moveState = ITEM_ATTRACTED;
                     }
                 }
             }
-            if (items[i].moveState == 2) {
+            if (items[i].moveState == ITEM_ATTRACTED) {
                 double angle = atan2(player.y-items[i].y,player.x-items[i].x);
                 items[i].x += cos(angle) * 5.1;
                 items[i].y += sin(angle) * 5.1;
-            } else if (items[i].moveState == 1) {
+            } else if (items[i].moveState == ITEM_AUTO_COLLECT) {
                 double angle = atan2(player.y-items[i].y,player.x-items[i].x);
                 items[i].x += cos(angle) * 8.0;
                 items[i].y += sin(angle) * 8.0;
@@ -159,4 +159,4 @@ void awardStageClearBonus()
     }
 }
 
-double itemRadiusOffset[8]={6,8,8,6,6,12,10,22};
+double itemRadiusOffset[ITEM_KIND_COUNT]={6,8,8,6,6,12,10,22};
