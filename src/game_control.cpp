@@ -57,7 +57,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -71,7 +71,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -151,7 +151,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -165,7 +165,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -231,7 +231,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -245,7 +245,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -313,7 +313,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -326,7 +326,7 @@ int pauseGate()
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==20)
             {
-                if(bossState.phase==2)
+                if(bossState.phase==BOSS_PHASE_SPELL)
                 {
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;

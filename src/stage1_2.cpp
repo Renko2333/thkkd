@@ -22,7 +22,7 @@ void stageOneMiddleEncounter()
     case 1:
         if(sceneFrame==1) {
             enemies[enemy].counter[0]=1;
-            beginBossPhase(0,30,9000,-10);
+            beginBossPhase(0,30,9000);
             enemies[enemy].value[1]=-PI/2;
             enemies[enemy].counter[1]=0;
             enemies[enemy].counter[2]=0;

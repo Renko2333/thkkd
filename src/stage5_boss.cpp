@@ -43,7 +43,7 @@ void stageFiveFinalEncounter()
             scratchCounters[4]=selectDifficulty(13,11,11,11);
             scratchCounters[3]=selectDifficulty(220,210,200,190);
             scratchValues[0]=selectDifficulty(2.0,2.3,2.5,2.6);
-            beginBossPhase(0,40,sceneMultiplier*15000,-10);
+            beginBossPhase(0,40,sceneMultiplier*15000);
             enemies[enemy].update=109+(difficulty>1);
             enemies[enemy].counter[0]=1;
         }
@@ -143,7 +143,7 @@ void stageFiveFinalEncounter()
             scratchCounters[2]=selectDifficulty(15,13,7,7);
             scratchCounters[3]=selectDifficulty(19,15,13,13);
             scratchValues[0]=selectDifficulty(2.0,2.3,2.7,2.7);
-            beginBossPhase(0,45,sceneMultiplier*15000,-10);
+            beginBossPhase(0,45,sceneMultiplier*15000);
         }
         else if(sceneFrame==100) {
             createEffect(12,GetColor(0,0,255),enemies[enemy].x,enemies[enemy].y);
@@ -344,7 +344,7 @@ void stageFiveFinalEncounter()
             scratchCounters[5]=selectDifficulty(23,25,27,29);
             scratchValues[0]=2.8;
             scratchValues[1]=selectDifficulty(0.942,0.942,0.942,0.942);
-            beginBossPhase(0,60,sceneMultiplier*18000,-10);
+            beginBossPhase(0,60,sceneMultiplier*18000);
         }
         if(sceneFrame>=90) {
             if(sceneFrame%300==90) {
@@ -655,7 +655,7 @@ void stageFiveFinalEncounter()
             scratchValues[1]=PI*3/2;
             scratchValues[2]=0.0;
             scratchValues[3]=0.0;
-            beginBossPhase(0,60,sceneMultiplier*13000,-10);
+            beginBossPhase(0,60,sceneMultiplier*13000);
         }
         else if(sceneFrame==90) {
             createEffect(12,GetColor(0,0,255),enemies[enemy].x,enemies[enemy].y);

@@ -31,7 +31,7 @@ void stageFourMiddleEncounter()
             enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==81) {
-            beginBossPhase(0,30,sceneMultiplier*12000,-10);
+            beginBossPhase(0,30,sceneMultiplier*12000);
             enemies[boss].counter[0]=1;
             enemies[boss].counter[1]=selectDifficulty(22,22,14,12);
             enemies[boss].counter[2]=selectDifficulty(28,28,20,14);

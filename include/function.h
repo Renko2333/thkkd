@@ -84,8 +84,8 @@ int allocateBasicEnemy();
 int allocateSpecialEnemy(int kind);
 int countEnemiesInsidePlayfield();
 void beginBossIntro();
-void finishBossPhase(int outcome);
-void beginBossPhase(int spell, int duration, int hp, int record);
+void finishBossPhase(BossPhaseEnd outcome);
+void beginBossPhase(int spell, int duration, int hp, int record = -10);
 void removeBoss(int mode);
 void updateEnemies();
 

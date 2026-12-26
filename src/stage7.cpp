@@ -1698,7 +1698,7 @@ void updateSpecialChallenge()
                         enemies[n].counter[0]=38;
                         enemies[n].counter[1]=0;
                         scratchCounters[0]=n;
-                        bossState.phase=2;
+                        bossState.phase=BOSS_PHASE_SPELL;
                         bossState.enemyIndex=0;
                     }
                 }
@@ -1962,7 +1962,7 @@ void updateSpecialChallenge()
     }
     if(sceneProgress==2) {
         if(sceneFrame==1) {
-            if(bossState.phaseResult==0) sceneProgress=3;
+            if(bossState.phaseResult==SPELL_FAILED) sceneProgress=3;
             bossState.alpha=255;
             bossState.damageMode=0;
             if(enemies[boss].kind-10==7 && playerCharacter==1) {

@@ -70,7 +70,7 @@ void checkEnemyDeath(int index)
                 enemies[scratchCounters[2]].bossMotion = 0;
                 enemies[scratchCounters[3]].bossMotion = 0;
                 enemies[scratchCounters[4]].bossMotion = 0;
-                finishBossPhase(0);
+                finishBossPhase(BOSS_HP_DEPLETED);
             } else {
                 int n = allocateProjectile(18,1,0,0,0,0,255,0);
                 if (n != -1) {
@@ -122,8 +122,8 @@ void checkEnemyDeath(int index)
             startScreenShake(10,8);
             createEffect(1,GetColor(0,0,0),enemies[index].x,enemies[index].y);
             enemies[index].active = 0;
-        } else if (bossState.phase != 0 && enemies[index].maxHealth != 0) {
-            finishBossPhase(0);
+        } else if (bossState.phase != BOSS_PHASE_NONE && enemies[index].maxHealth != 0) {
+            finishBossPhase(BOSS_HP_DEPLETED);
         }
     } else {
         enemies[index].active = 0;
@@ -466,7 +466,7 @@ void processPlayerHits()
          (sceneMode == 5 && subMode == 3 && sceneProgress == 11) ||
          (sceneMode == 6 && subMode == 3 && (sceneProgress == 9 || sceneProgress == 14)) ||
          (sceneMode == 7 && subMode == 5 && sceneProgress == 1 && playerCharacter != 2)) &&
-        bossState.phase == 2 && markBubblesContainingPlayer() == 0)
+        bossState.phase == BOSS_PHASE_SPELL && markBubblesContainingPlayer() == 0)
     {
         player.state = 1;
         player.stateFrame = 0;
@@ -792,7 +792,7 @@ void checkPlayerAttackHits()
             number=(int)floor(player.power*0.01);
             for(i=0;i<number;i++) {
                 int attackDamage;
-                if(bossState.phase!=0)
+                if(bossState.phase!=BOSS_PHASE_NONE)
                     attackDamage=(int)ceil(options[i].historyX[1]/(countEnemiesInsidePlayfield()*0.2+1.0)+0.1);
                 else
                     attackDamage=(int)ceil(options[i].historyX[0]/(countEnemiesInsidePlayfield()*0.1+1.0)+1.0);

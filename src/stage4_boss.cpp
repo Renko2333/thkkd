@@ -33,7 +33,7 @@ void stageFourFinalEncounter()
             beginBossIntro();
         }
         else if(sceneFrame==81) {
-            beginBossPhase(0,40,sceneMultiplier*13000,-10);
+            beginBossPhase(0,40,sceneMultiplier*13000);
             createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
             bossState.alpha=255;
             enemies[boss].bossMotion=3;
@@ -227,7 +227,7 @@ void stageFourFinalEncounter()
             enemies[boss].value[2]=60.0;
         }
         else if(sceneFrame==101) {
-            beginBossPhase(0,40,sceneMultiplier*8000,-10);
+            beginBossPhase(0,40,sceneMultiplier*8000);
             createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
             enemies[boss].bossMotion=3;
             enemies[boss].bossFrameTime=0;
@@ -521,7 +521,7 @@ void stageFourFinalEncounter()
             enemies[boss].value[2]=60.0;
         }
         else if(sceneFrame==101) {
-            beginBossPhase(0,50,sceneMultiplier*6500,-10);
+            beginBossPhase(0,50,sceneMultiplier*6500);
             createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
             enemies[boss].bossMotion=3;
             enemies[boss].bossFrameTime=0;

@@ -247,7 +247,7 @@ void updateScenery()
         }
         break;
     case 3:
-        if(bossState.phase==2) {
+        if(bossState.phase==BOSS_PHASE_SPELL) {
             backgroundValues[1]+=0.0065;
             backgroundValues[2]=sin(backgroundValues[1])*192.0;
         } else if(subMode==0 && sceneFrame>=450 && sceneFrame<=949) {
@@ -260,7 +260,7 @@ void updateScenery()
         setFieldViewport(backgroundValues[5],backgroundValues[6]);
         break;
     case 5:
-        if(bossState.phase==2) {
+        if(bossState.phase==BOSS_PHASE_SPELL) {
             if(sceneProgress==1) {
                 backgroundValues[5]+=0.0065;
                 backgroundValues[6]=sin(backgroundValues[5])*192.0;
@@ -274,7 +274,7 @@ void updateScenery()
         }
         break;
     case 6:
-        if(bossState.phase==2) {
+        if(bossState.phase==BOSS_PHASE_SPELL) {
             backgroundValues[4]-=0.002;
             backgroundValues[2]=cos(backgroundValues[4])*500.0+192.0-1075.0;
             backgroundValues[3]=sin(backgroundValues[4])*500.0+224.0-1075.0;
@@ -680,7 +680,7 @@ void drawScenery()
     if(saveData.showBackground!=0)
     {
         SetDrawArea((int)shakeState.screenOffsetX+32,(int)shakeState.screenOffsetY+16,(int)shakeState.screenOffsetX+416,(int)shakeState.screenOffsetY+464);
-        if(bossState.phase==2 || sceneMode==7)
+        if(bossState.phase==BOSS_PHASE_SPELL || sceneMode==7)
         {
             switch(sceneMode)
             {

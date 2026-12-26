@@ -26,7 +26,7 @@ void stageTwoFinalEncounter()
     case 1:
         if(sceneFrame==10)
         {
-            beginBossPhase(0,30,sceneMultiplier*12000,-10);
+            beginBossPhase(0,30,sceneMultiplier*12000);
             enemies[boss].update=56;
             enemies[boss].counter[0]=selectDifficulty(200,170,200,180);
             enemies[boss].value[0]=0.0;
@@ -80,7 +80,7 @@ void stageTwoFinalEncounter()
         }
         else if(sceneFrame==51)
         {
-            beginBossPhase(0,30,sceneMultiplier*12000,-10);
+            beginBossPhase(0,30,sceneMultiplier*12000);
             enemies[boss].update=57;
             enemies[boss].count=40;
             scratchCounters[0]=10;
@@ -260,7 +260,7 @@ void stageTwoFinalEncounter()
         }
         else if(sceneFrame==51)
         {
-            beginBossPhase(0,30,sceneMultiplier*12000,-10);
+            beginBossPhase(0,30,sceneMultiplier*12000);
             enemies[boss].update=58;
             scratchCounters[0]=10;
             scratchCounters[1]=60;

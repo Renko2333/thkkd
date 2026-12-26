@@ -18,7 +18,7 @@ void stageOneFinalEncounter()
         else if(sceneFrame==10) createEffect(12,GetColor(0,255,255),enemies[enemy].x,enemies[enemy].y);
         else if(sceneFrame==50) {
             enemies[enemy].counter[0]=1;
-            beginBossPhase(0,30,sceneMultiplier*8500,-10);
+            beginBossPhase(0,30,sceneMultiplier*8500);
             enemies[enemy].value[1]=-PI/2;
             enemies[enemy].counter[1]=0;
             enemies[enemy].counter[2]=0;
@@ -68,7 +68,7 @@ void stageOneFinalEncounter()
         }
         else if(sceneFrame==120) createEffect(12,GetColor(0,255,255),enemies[enemy].x,enemies[enemy].y);
         else if(sceneFrame==160) {
-            beginBossPhase(0,30,sceneMultiplier*9000,-10);
+            beginBossPhase(0,30,sceneMultiplier*9000);
             enemies[enemy].x=142.0;
             enemies[enemy].y=140.0;
             enemies[enemy].update=38;

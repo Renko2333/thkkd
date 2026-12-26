@@ -27,7 +27,7 @@ void stageZeroFinalEncounter()
             {
                 sceneFrame=selectDifficulty(229,179,79,51);
                 scratchCounters[0]=0;
-                beginBossPhase(0,30,sceneMultiplier*11000,-10);
+                beginBossPhase(0,30,sceneMultiplier*11000);
                 enemies[bossSlot].update=14;
                 enemies[bossSlot].count=40;
                 enemies[bossSlot].bossMotion=0;
@@ -254,7 +254,7 @@ void stageZeroFinalEncounter()
                 sceneFrame=selectDifficulty(194,154,86,63)+40;
                 scratchCounters[4]=0;
                 scratchCounters[3]=-30;
-                beginBossPhase(0,30,sceneMultiplier*11000,-10);
+                beginBossPhase(0,30,sceneMultiplier*11000);
                 enemies[bossSlot].count=40;
                 enemies[bossSlot].update=14;
                 enemies[bossSlot].value[0]=enemies[bossSlot].x;

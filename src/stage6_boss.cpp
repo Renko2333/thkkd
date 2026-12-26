@@ -126,7 +126,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,40,sceneMultiplier*17000,-10);
+                beginBossPhase(0,40,sceneMultiplier*17000);
                 createEffect(12,GetColor(0,0,255),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 enemies[boss].bossMotion = 3;
@@ -595,7 +595,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,40,sceneMultiplier*16000,-10);
+                beginBossPhase(0,40,sceneMultiplier*16000);
                 createEffect(12,GetColor(0,255,255),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchCounters[1] = nextSequenceValue(3);
@@ -1023,7 +1023,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,40,sceneMultiplier*15000,-10);
+                beginBossPhase(0,40,sceneMultiplier*15000);
                 createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 enemies[boss].bossMotion = 3;
@@ -1343,7 +1343,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,40,sceneMultiplier*16000,-10);
+                beginBossPhase(0,40,sceneMultiplier*16000);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchValues[0] = nextSequenceValue(6283.0)*0.001;
                 createEffect(10,GetColor(255,255,0),scratchCounters[0]==1 ? 20 : 364,20.0);
@@ -1874,7 +1874,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,40,sceneMultiplier*17000,-10);
+                beginBossPhase(0,40,sceneMultiplier*17000);
                 createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 enemies[boss].bossMotion = 3;
@@ -2689,7 +2689,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 80.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,60,sceneMultiplier*12000,-10);
+                beginBossPhase(0,60,sceneMultiplier*12000);
                 scratchCounters[0] = nextSequenceValue(1)*2-1;
                 scratchValues[0] = nextSequenceValue(6283.0)*0.001;
                 createEffect(10,GetColor(255,0,255),scratchCounters[0]*90+192,20.0);
@@ -3343,7 +3343,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 190.0;
                 enemies[boss].value[2] = 40.0;
                 enemies[boss].value[3] = 40.0;
-                beginBossPhase(0,60,sceneMultiplier*18000,-10);
+                beginBossPhase(0,60,sceneMultiplier*18000);
                 createEffect(10,GetColor(64,64,64),50.0,90.0);
                 createEffect(10,GetColor(64,64,64),334.0,90.0);
                 enemies[boss].bossMotion = 3;
@@ -5050,7 +5050,7 @@ void updateSpecialStageScript()
                 enemies[boss].value[1] = 224.0;
                 enemies[boss].value[2] = 20.0;
                 enemies[boss].value[3] = 20.0;
-                beginBossPhase(0,70,sceneMultiplier*23000,-10);
+                beginBossPhase(0,70,sceneMultiplier*23000);
                 scratchValues[0] = 0.0045;
                 scratchValues[3] = -0.009;
                 scratchValues[10] = 210.0;

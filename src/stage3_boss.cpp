@@ -30,7 +30,7 @@ void stageThreeFinalEncounter()
         }
         else if(sceneFrame==101) {
             bossState.alpha=255;
-            beginBossPhase(0,40,sceneMultiplier*12000,-10);
+            beginBossPhase(0,40,sceneMultiplier*12000);
             enemies[enemy].update=74;
             enemies[enemy].value[0]=0.0;
             enemies[enemy].value[1]=0.0;
@@ -153,7 +153,7 @@ void stageThreeFinalEncounter()
             enemies[enemy].bossFrame=0;
         }
         else if(sceneFrame==101) {
-            beginBossPhase(0,40,sceneMultiplier*9000,-10);
+            beginBossPhase(0,40,sceneMultiplier*9000);
             enemies[enemy].x=192.0;
             enemies[enemy].y=100.0;
             enemies[enemy].update=75;
@@ -304,7 +304,7 @@ void stageThreeFinalEncounter()
             enemies[enemy].bossFrame=0;
         }
         else if(sceneFrame==101) {
-            beginBossPhase(0,40,sceneMultiplier*8000,-10);
+            beginBossPhase(0,40,sceneMultiplier*8000);
             enemies[enemy].x=192.0;
             enemies[enemy].y=224.0;
             enemies[enemy].update=76;

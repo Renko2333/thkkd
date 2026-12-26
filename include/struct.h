@@ -287,6 +287,22 @@ struct ScreenShakeState {
     double screenOffsetY;
 };
 
+enum BossPhase {
+    BOSS_PHASE_NONE,
+    BOSS_PHASE_NORMAL,
+    BOSS_PHASE_SPELL
+};
+
+enum BossPhaseEnd {
+    BOSS_HP_DEPLETED,
+    BOSS_TIME_UP
+};
+
+enum SpellResult {
+    SPELL_FAILED,
+    SPELL_CAPTURED
+};
+
 struct BossPhaseState {
     int enemyIndex;
     int portraitGraph;
@@ -298,7 +314,7 @@ struct BossPhaseState {
     int alpha;
     int damageMode;
     unsigned char unrecovered36[52];
-    int phase;
+    BossPhase phase;
     int phaseMiss;
     int phaseBomb;
     int phaseSeconds;
@@ -324,7 +340,7 @@ struct BossPhaseState {
     double effectY;
     double effectScale;
     double effectDecay;
-    int phaseResult;
+    SpellResult phaseResult;
     int phaseResultTimer;
     int bonus;
     int bonusDecay;

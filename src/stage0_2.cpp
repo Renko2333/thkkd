@@ -30,7 +30,7 @@ void stageZeroMiddleEncounter()
     case 1:
         if(sceneFrame==1)
         {
-            beginBossPhase(0,30,11000,-10);
+            beginBossPhase(0,30,11000);
             enemies[boss].update=15;
             enemies[boss].count=0;
             scratchValues[0]=192.0;
@@ -63,7 +63,7 @@ void stageZeroMiddleEncounter()
             }
             else if(sceneFrame==80)
             {
-                beginBossPhase(0,32,9500,-10);
+                beginBossPhase(0,32,9500);
                 enemies[boss].update=16;
                 enemies[boss].count=150;
                 scratchCounters[0]=selectDifficulty(4,6,8,8);

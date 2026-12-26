@@ -44,7 +44,7 @@ int allocateSpecialEnemy(int kind)
             bossState.portraitGraph=bossPortraitGraphs[kind][0];
             bossState.showMarker=1;
             bossState.alpha=255;
-            bossState.phase=0;
+            bossState.phase=BOSS_PHASE_NONE;
             bossState.damageMode=0;
             bossState.kind=kind;
             enemies[i].serial=1000;
@@ -115,29 +115,29 @@ void beginBossIntro()
     bossState.introVariant = 0;
 }
 
-void finishBossPhase(int outcome)
+void finishBossPhase(BossPhaseEnd outcome)
 {
-    if (bossState.phase == 2)
+    if (bossState.phase == BOSS_PHASE_SPELL)
         startSceneMovies(0);
     sceneProgress++;
     sceneFrame = 0;
     enemies[bossState.enemyIndex].update = 0;
     enemies[bossState.enemyIndex].noContact = 1;
     enemies[bossState.enemyIndex].bossMotion = 0;
-    if (bossState.phase == 2)
+    if (bossState.phase == BOSS_PHASE_SPELL)
         bossState.spellsLeft--;
     switch (outcome) {
-    case 0:
-        if (bossState.phase == 2) {
+    case BOSS_HP_DEPLETED:
+        if (bossState.phase == BOSS_PHASE_SPELL) {
             if (difficulty == 5)
                 saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
             else
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
             bossState.phaseResultTimer = 160;
             if (bossState.phaseMiss != 0 || bossState.phaseBomb != 0)
-                bossState.phaseResult = 0;
+                bossState.phaseResult = SPELL_FAILED;
             else {
-                bossState.phaseResult = 1;
+                bossState.phaseResult = SPELL_CAPTURED;
                 if (difficulty == 5)
                     saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES]++;
                 else
@@ -161,21 +161,21 @@ void finishBossPhase(int outcome)
             clearAllProjectiles(101);
         }
         break;
-    case 1:
-        if (bossState.phase == 2) {
+    case BOSS_TIME_UP:
+        if (bossState.phase == BOSS_PHASE_SPELL) {
             if (difficulty == 5)
                 saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
             else
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
             if (enemies[bossState.enemyIndex].maxHealth != 0) {
                 bossState.phaseResultTimer = 160;
-                bossState.phaseResult = 0;
+                bossState.phaseResult = SPELL_FAILED;
             } else {
                 bossState.phaseResultTimer = 160;
                 if (bossState.phaseMiss != 0 || bossState.phaseBomb != 0)
-                    bossState.phaseResult = 0;
+                    bossState.phaseResult = SPELL_FAILED;
                 else {
-                    bossState.phaseResult = 1;
+                    bossState.phaseResult = SPELL_CAPTURED;
                     player.score += bossState.bonus;
                     if (difficulty == 5)
                         saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES]++;
@@ -200,7 +200,7 @@ void finishBossPhase(int outcome)
         }
         break;
     }
-    bossState.phase = 0;
+    bossState.phase = BOSS_PHASE_NONE;
     bossState.effectMode = 0;
     for (int k=0;k<ENEMY_MAX;k++)
         if (enemies[k].active == 1)
@@ -227,10 +227,10 @@ void beginBossPhase(int spell,int duration,int hp,int record)
     bossState.damageDelay = 2;
     bossState.damageMode = 0;
     if (spell == 0) {
-        bossState.phase = 1;
+        bossState.phase = BOSS_PHASE_NORMAL;
     } else {
         pauseSceneMovies();
-        bossState.phase = 2;
+        bossState.phase = BOSS_PHASE_SPELL;
         bossState.phaseTitleActive = 1;
         bossState.titleSlide = 512.0;
         bossState.titleOpacity = 255.0;

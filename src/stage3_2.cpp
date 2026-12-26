@@ -47,7 +47,7 @@ void stageThreeMiddleEncounter()
             enemies[enemy].bossFrame=0;
         }
         else if(sceneFrame==61) {
-            beginBossPhase(0,40,12000,-10);
+            beginBossPhase(0,40,12000);
             enemies[enemy].update=68;
             enemies[enemy].value[0]=0.0;
             enemies[enemy].value[1]=0.0;

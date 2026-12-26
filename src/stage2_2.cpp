@@ -29,7 +29,7 @@ void stageTwoMiddleEncounter()
     case 2:
         if(sceneFrame==1)
         {
-            beginBossPhase(0,30,sceneMultiplier*13000,-10);
+            beginBossPhase(0,30,sceneMultiplier*13000);
             enemies[boss].update=51;
             enemies[boss].counter[0]=0;
             scratchCounters[0]=selectDifficulty(3,4,5,6);

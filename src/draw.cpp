@@ -1455,7 +1455,7 @@ void drawBossHud()
         {
             SetDrawBlendMode(DX_BLENDMODE_ALPHA,(160-bossState.phaseResultTimer)*10);
             drawFieldModiGraph(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
-            if(bossState.phaseResult!=0)
+            if(bossState.phaseResult!=SPELL_FAILED)
             {
                 char text[12];
                 sprintf(text,"%d",bossState.bonus);
@@ -1467,7 +1467,7 @@ void drawBossHud()
         {
             double width=bossState.phaseResultTimer/3.0;
             drawFieldModiGraph(0.0,128.0-width,384.0,128.0-width,384.0,128.0+width,0.0,128.0+width,overlayGraphs[bossState.phaseResult],TRUE);
-            if(bossState.phaseResult!=0)
+            if(bossState.phaseResult!=SPELL_FAILED)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.phaseResultTimer*10);
                 char text[12];
@@ -1479,7 +1479,7 @@ void drawBossHud()
         else
         {
             drawFieldModiGraph(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
-            if(bossState.phaseResult!=0)
+            if(bossState.phaseResult!=SPELL_FAILED)
             {
                 char text[12];
                 sprintf(text,"%d",bossState.bonus);
@@ -1487,8 +1487,8 @@ void drawBossHud()
             }
         }
     }
-    if(bossState.phase==0)return;
-    if(bossState.phase==2)
+    if(bossState.phase==BOSS_PHASE_NONE)return;
+    if(bossState.phase==BOSS_PHASE_SPELL)
     {
         if(bossState.phaseTitleActive!=0)
         {
@@ -1792,9 +1792,9 @@ void updateBossPhaseTimer()
 {
     if (bossState.phaseResultTimer != 0)
         bossState.phaseResultTimer--;
-    if (bossState.phase == 0)
+    if (bossState.phase == BOSS_PHASE_NONE)
         return;
-    if (bossState.phase == 2) {
+    if (bossState.phase == BOSS_PHASE_SPELL) {
         if (bossState.phaseTitleActive != 0) {
             if (184.0 <= bossState.titleSlide && bossState.titleSlide <= 216.0) {
                 bossState.titleSlide -= 0.6;
@@ -1820,7 +1820,7 @@ void updateBossPhaseTimer()
     if (bossState.phaseFrame++ == 59) {
         bossState.phaseFrame = 0;
         if (bossState.phaseSeconds-- == 0)
-            finishBossPhase(1);
+            finishBossPhase(BOSS_TIME_UP);
     }
 }
 
