@@ -4,6 +4,13 @@ __pycache__/
 *.py[cod]
 /.venv/
 /.vs/
+/proj/Release/
+/proj/Debug/
+*.ncb
+*.suo
+*.vcproj.*.user
+*.vcproj.user
+*.aps
 *.exe
 *.dll
 *.obj

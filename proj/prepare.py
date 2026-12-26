@@ -11,7 +11,8 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from project import (BUILD, TOOLS, TOOL_SHA, check, project, read, safe, save, toolchain, write)
+from project import (BUILD, BUILDER, TOOLS, TOOL_SHA, builder_files, check, project,
+                     read, safe, save, toolchain, write)
 
 VS = ('https://download.microsoft.com/download/e/8/e/e8eeb394-7f42-4963-a2d8-29559b738298/'
       'VS2008ExpressWithSP1ENUX1504728.iso', 784902144,
@@ -111,23 +112,35 @@ def extract_dxlib(archive, staging, dest):
 def prepare():
     check(os.name == 'nt' and sys.maxsize > 2**32, 'Use 64-bit Python on Windows')
     project()
-    if safe(TOOLS).exists():
+    cached = safe(TOOLS).exists()
+    if cached:
         toolchain()
-        print('Verified existing toolchain', TOOL_SHA, flush=True)
-        return
+        if safe(BUILDER).exists():
+            builder_files()
+            print('Verified existing toolchain', TOOL_SHA, flush=True)
+            return
 
     import vc9
     image = download(VS)
-    dxlib = download(DX)
+    if not cached:
+        dxlib = download(DX)
     with tempfile.TemporaryDirectory(dir=safe(BUILD), prefix='prepare-') as folder:
         work = safe(Path(folder))
         candidate = work/'inputs'
-        vc9.install(image, work, candidate/'native')
+        # Older caches already contain the compiler, SDK and DX Library.
+        # Add only the project builder in that case.
+        native = (TOOLS if cached else candidate)/'native'
+        vc9.install(image, work, native, candidate/'builder', builder_only=cached)
+        builder = builder_files(candidate/'builder')
+        if cached:
+            (candidate/'builder').rename(BUILDER)
+            print('Added and verified VCBuild 9.0', flush=True)
+            return
         extract_dxlib(dxlib, work/'dx', candidate/'native'/'dxlib')
         ids = toolchain(candidate)
-        save(candidate/'inputs.json', dict(packages=[VS, DX], files=ids, inventory=TOOL_SHA))
+        save(candidate/'inputs.json', dict(packages=[VS, DX], files=ids, builder=builder, inventory=TOOL_SHA))
         candidate.rename(TOOLS)
-    print('Installed and verified', len(ids), 'toolchain files', TOOL_SHA, flush=True)
+    print('Installed and verified', len(ids), 'toolchain files and', len(builder), 'VCBuild files', flush=True)
 
 
 if __name__ == '__main__':

@@ -39,12 +39,18 @@
 
 首次构建时，脚本会从微软和 DX Library 官网下载约 799 MB 的文件，校验 SHA-256 后自动准备以下依赖。
 
-- Microsoft Visual C++ 2008 Express SP1（x86）
+- Microsoft Visual C++ 2008 Express SP1（x86，含 VCBuild 9.0）
 - Windows SDK 6.0A
 - Visual C++ 9.0 静态运行库
 - DX Library 3.09
 
 无需安装 Visual Studio，也无需原版游戏。再次构建时可直接使用本地缓存。
+
+## Visual Studio 工程
+
+已安装 Visual C++ 2008 SP1 并配置好 DX Library 3.09 的头文件和库目录时，可打开 [th_kaikeidou.sln](th_kaikeidou.sln)，选择 `Release | Win32` 构建。程序和调试符号位于 `proj/Release/`，使用本机的 PDB 路径。
+
+下方脚本使用 VCBuild 构建同一个 [C++ 工程](proj/th_kaikeidou.vcproj)。[构建属性表](proj/build.vsprops)单独设置并行编译、输出目录、映射文件以及写入 EXE 的原版 PDB 路径。源码文件列表和链接输入顺序由工程文件统一管理。
 
 ## 构建与验证
 

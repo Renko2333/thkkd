@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VisualStudioProject
+	ProjectType="Visual C++"
+	Version="9.00"
+	Name="th_kaikeidou"
+	ProjectGUID="{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}"
+	RootNamespace="th_kaikeidou"
+	Keyword="Win32Proj"
+	TargetFrameworkVersion="196613"
+	>
+	<Platforms>
+		<Platform Name="Win32" />
+	</Platforms>
+	<ToolFiles />
+	<Configurations>
+		<Configuration
+			Name="Release|Win32"
+			OutputDirectory="$(ConfigurationName)"
+			IntermediateDirectory="$(ConfigurationName)"
+			ConfigurationType="1"
+			CharacterSet="2"
+			WholeProgramOptimization="1"
+			>
+			<Tool Name="VCCLCompilerTool"
+				Optimization="0"
+				InlineFunctionExpansion="0"
+				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS"
+				RuntimeLibrary="0"
+				UsePrecompiledHeader="0"
+				WarningLevel="1"
+				DebugInformationFormat="3"
+			/>
+			<Tool Name="VCResourceCompilerTool" />
+			<Tool Name="VCLinkerTool"
+				LinkIncremental="1"
+				GenerateDebugInformation="true"
+				SubSystem="2"
+				OptimizeReferences="2"
+				EnableCOMDATFolding="2"
+				RandomizedBaseAddress="1"
+				DataExecutionPrevention="0"
+				TargetMachine="1"
+			/>
+			<Tool Name="VCManifestTool" />
+		</Configuration>
+	</Configurations>
+	<References />
+	<Files>
+		<Filter Name="Source Files" Filter="cpp;c;cxx">
+			<File RelativePath="..\src\background.cpp" />
+			<File RelativePath="..\src\viewport.cpp" />
+			<File RelativePath="..\src\bomb.cpp" />
+			<File RelativePath="..\src\check_time.cpp" />
+			<File RelativePath="..\src\shake.cpp" />
+			<File RelativePath="..\src\effect.cpp" />
+			<File RelativePath="..\src\ending.cpp" />
+			<File RelativePath="..\src\fps.cpp" />
+			<File RelativePath="..\src\collision.cpp" />
+			<File RelativePath="..\src\point.cpp" />
+			<File RelativePath="..\src\ini.cpp" />
+			<File RelativePath="..\src\key.cpp" />
+			<File RelativePath="..\src\load.cpp" />
+			<File RelativePath="..\src\sequence.cpp" />
+			<File RelativePath="..\src\main.cpp" />
+			<File RelativePath="..\src\music.cpp" />
+			<File RelativePath="..\src\dialogue.cpp" />
+			<File RelativePath="..\src\enemy.cpp" />
+			<File RelativePath="..\src\enemy_move.cpp" />
+			<File RelativePath="..\src\draw.cpp" />
+			<File RelativePath="..\src\scene.cpp" />
+			<File RelativePath="..\src\bullet.cpp" />
+			<File RelativePath="..\src\bullet_move.cpp" />
+			<File RelativePath="..\src\bullet_ini.cpp" />
+			<File RelativePath="..\src\menu.cpp" />
+			<File RelativePath="..\src\save.cpp" />
+			<File RelativePath="..\src\approach.cpp" />
+			<File RelativePath="..\src\select.cpp" />
+			<File RelativePath="..\src\math.cpp" />
+			<File RelativePath="..\src\stage.cpp" />
+			<File RelativePath="..\src\stage0_1.cpp" />
+			<File RelativePath="..\src\stage0_2.cpp" />
+			<File RelativePath="..\src\stage0_boss.cpp" />
+			<File RelativePath="..\src\stage1_1.cpp" />
+			<File RelativePath="..\src\stage1_2.cpp" />
+			<File RelativePath="..\src\stage1_boss.cpp" />
+			<File RelativePath="..\src\stage2_1.cpp" />
+			<File RelativePath="..\src\stage2_2.cpp" />
+			<File RelativePath="..\src\stage2_boss.cpp" />
+			<File RelativePath="..\src\stage3_1.cpp" />
+			<File RelativePath="..\src\stage3_2.cpp" />
+			<File RelativePath="..\src\stage3_boss.cpp" />
+			<File RelativePath="..\src\stage4_1.cpp" />
+			<File RelativePath="..\src\stage4_2.cpp" />
+			<File RelativePath="..\src\stage4_boss.cpp" />
+			<File RelativePath="..\src\stage5_1.cpp" />
+			<File RelativePath="..\src\stage5_2.cpp" />
+			<File RelativePath="..\src\stage5_boss.cpp" />
+			<File RelativePath="..\src\player.cpp" />
+			<File RelativePath="..\src\stage6_1.cpp" />
+			<File RelativePath="..\src\stage6_2.cpp" />
+			<File RelativePath="..\src\stage6_3.cpp" />
+			<File RelativePath="..\src\stage6_boss.cpp" />
+			<File RelativePath="..\src\stage7.cpp" />
+			<File RelativePath="..\src\shot.cpp" />
+		</Filter>
+		<Filter Name="Header Files" Filter="h;hpp;hxx">
+			<File RelativePath="..\include\GV.h" />
+			<File RelativePath="..\include\function.h" />
+			<File RelativePath="..\include\struct.h" />
+		</Filter>
+		<Filter Name="Resource Files" Filter="rc;ico">
+			<File RelativePath=".\application.ico" />
+			<File RelativePath=".\application.rc" />
+		</Filter>
+	</Files>
+	<Globals />
+</VisualStudioProject>

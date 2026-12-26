@@ -12,8 +12,10 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from project import (CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TARGET_SHA, TARGET_SIZE, Image, check, checksum, output,
-                     project, read, save, sha, sources, toolchain, write)
+from project import (BUILDER_SHA, CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TOOLS, TARGET_SHA,
+                     TARGET_SIZE, Image, builder_files, check, checksum, command_log, output,
+                     project, read, save, sha, sources, toolchain, verify_build_log, write)
+
 
 UTC = datetime.datetime(2013, 8, 5, 14, 4, 55, tzinfo=datetime.timezone.utc)
 PDB = uuid.UUID('526ad9b6-54aa-4551-98cb-b1098c4bc7f0')
@@ -84,45 +86,34 @@ def validate(base, cfg):
     record = json.loads(read(base/'native.json'))
     work = base/'native'
     check(record['project'] == CONFIG_SHA and record['source'] == SOURCE_SHA
-          and record['native_tools'] == TOOL_SHA and record['game_executed'] is False,
-          'Unexpected build profile')
+          and record['native_tools'] == TOOL_SHA and record['builder'] == BUILDER_SHA
+          and record['game_executed'] is False, 'Unexpected build profile')
     check(sha(read(base/'inputs.json')) == record['inputs'] and
           sha(read(base/'compile.json')) == record['compile'], 'Build records changed')
     original = json.loads(read(base/'inputs.json'))
-    check(original['tools'] == toolchain() and original['sources'] == sources(base/'source', cfg),
-          'Source or tool inputs differ')
+    check(original['tools'] == toolchain() and original['builder'] == builder_files()
+          and project(base/'source/proj') == cfg
+          and original['sources'] == sources(base/'source', cfg), 'Build inputs differ')
+    verify_build_log(work, record['commands'], cfg, original['jobs'])
     compiled = json.loads(read(base/'compile.json'))
-    check([x['name'] for x in compiled] == record['objects'] ==
-          [x['object'] for x in cfg['translation_units']], 'Object inventory changed')
     for item, entry in zip(compiled, cfg['translation_units'], strict=True):
-        check(sha(read(work/item['name'])) == item['sha256'] and item['source'] == entry['source'],
-              'Object changed')
-        for failed in item.get('failed_attempts', []):
-            log = work/failed['log']
-            report = read(log)
-            check(failed['args'] == item['command']['args'] and failed['exit'] == 2
-                  and b'D8027' in report and b'c2.dll' in report.lower()
-                  and sha(report) == failed['log_sha256']
-                  and json.loads(read(log.with_suffix('.log.json'))) == failed,
-                  'Compiler retry receipt changed')
-    for attempt in record.get('manifest_retries', []):
-        failed = attempt['command']
-        report = read(work/failed['log'])
-        check(failed['exit'] == 31 and failed['error'] is None
-              and any(row['args'] == failed['args'] for row in record['commands'])
-              and (b'c101008d' in report.lower() or
-                   (not report.strip() and attempt['output'] == record['pre_manifest']))
-              and attempt['output'] in (record['pre_manifest'], record['pre_checksum'])
-              and sha(report) == failed['log_sha256']
-              and json.loads(read(work/(failed['log']+'.json'))) == failed,
-              'Manifest retry receipt changed')
-    for row in [q['command'] for q in compiled]+record['commands']:
-        check(row['exit'] == 0 and row['error'] is None and
-              sha(read(work/row['log'])) == row['log_sha256'] and
-              json.loads(read(work/(row['log']+'.json'))) == row, 'Command receipt changed')
+        check(item['name'] == entry['object'] and item['source'] == entry['source']
+              and sha(read(work/item['name'])) == item['sha256'], 'Object changed')
     check(all(sha(read(work/k)) == h for k, h in record['artifacts'].items()), 'Native outputs changed')
-    check(sha(read(base/'before-manifest.exe')) == record['pre_manifest'] and
-          sha(read(base/'before-checksum.exe')) == record['pre_checksum'], 'Link intermediates changed')
+    before = read(base/'before-checksum.exe')
+    check(sha(before) == record['pre_checksum'], 'Link output changed')
+    after = read(work/'game.exe')
+    if record['editor'] is None:
+        check(before == after, 'Unexpected change after VCBuild')
+    else:
+        editor = record['editor']
+        command_log(work, editor)
+        check(editor['exit'] == 0 and editor['args'] ==
+              [str(TOOLS/'native/vc/bin/link.exe'), '/edit', '/release', 'game.exe'],
+              'Unexpected checksum command')
+        at = Image(before).opt+64
+        check(Image(before).u32(at) == 0 and before[:at] == after[:at]
+              and before[at+4:] == after[at+4:], 'Unexpected checksum edits')
     return record
 
 
@@ -134,7 +125,7 @@ def replay(tag):
     native = validate(base, cfg)
     work = base/'native'
     raw = read(work/'game.exe')
-    [alt] = [s.partition(':')[2] for s in cfg['link'] if s.lower().startswith('/pdbaltpath:')]
+    alt = cfg['pdb_path']
     src = describe(raw, alt)
     check(src['sha256'] == native['artifacts']['game.exe'], 'PE identity changed')
     check(pdb_identity(read(work/'game.pdb')) == (src['guid'], src['age']), 'Mismatched native PDB')

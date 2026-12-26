@@ -6,6 +6,7 @@ import os
 import re
 import struct
 import time
+import xml.etree.ElementTree as ET
 from ctypes import wintypes as wt
 from pathlib import Path, PurePosixPath
 
@@ -13,11 +14,16 @@ PROJECT = Path(__file__).absolute().parent
 ROOT = PROJECT.parent
 BUILD = ROOT / 'build'
 TOOLS = BUILD / 'vc9-inputs'
+BUILDER = TOOLS / 'builder'
+PROJECT_FILE = 'th_kaikeidou.vcproj'
+BUILD_SHEET = 'build.vsprops'
+PROJECT_INPUTS = (PROJECT_FILE, BUILD_SHEET, 'application.rc', 'application.ico')
 TARGET_SIZE = 3208192
 TARGET_SHA = '14547c3d93c24b90563c241dc257b3b17021fd6e3d8f48e4ab009a7b9154fd61'
-CONFIG_SHA = '81d53c3d3d3a8008801fcc00d1c6bd5184d156ff31c0bc6802896f1eb36ba9e3'
+CONFIG_SHA = 'f73de60477e362f24721c80a8888adae207c2b86ebc64d07fdde1b80a0e8c19e'
 SOURCE_SHA = '499b76fcbdfb31b82543146f78062cbaf3159539cfd45677373ec55ee3340979'
 TOOL_SHA = 'ead5086d5ed56281aa6861ad4bc674bb6969d0730c9c17aa8482b686eab64093'
+BUILDER_SHA = 'b13c2a4bbb06ba060cf9a0e6694afde6a3831fda848e03ced93f53b0762317f7'
 RC_SHA = '5b42dbfab91f6cd031ace84c0b7a188e569b2bda61feabbf28cfa48a5e2bd02f'
 ICON_SHA = 'bc81d88ceb2a2daa1452236dcf3ceb50d4570b3c8902fb86b5fefddebd8da57e'
 
@@ -81,16 +87,28 @@ def save(path, record):
     write(path, (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
 
 
-def project():
-    data = read(safe(PROJECT / 'th_kaikeidou.json'))
-    check(sha(data) == CONFIG_SHA, 'Project options changed')
-    check(sha(read(safe(PROJECT / 'application.rc'))) == RC_SHA, 'Resource source changed')
-    check(sha(read(safe(PROJECT / 'application.ico'))) == ICON_SHA, 'Application icon mismatch')
-    cfg = json.loads(data)
-    owners = cfg['translation_units']
-    check(len(owners) == len({item['object'].casefold() for item in owners}) ==
-          len({item['source'].casefold() for item in owners}) == 55, 'Invalid object order')
-    return cfg
+def project(folder=PROJECT):
+    files = {name: read(safe(folder/name)) for name in PROJECT_INPUTS}
+    check(digest({k: sha(files[k]) for k in (PROJECT_FILE, BUILD_SHEET)}) == CONFIG_SHA,
+          'Project options changed')
+    check(sha(files['application.rc']) == RC_SHA, 'Resource source changed')
+    check(sha(files['application.ico']) == ICON_SHA, 'Application icon mismatch')
+
+    # VCBuild takes its link inputs in project order. Keep one file list.
+    doc = ET.fromstring(files[PROJECT_FILE])
+    [config] = doc.findall('Configurations/Configuration')
+    units = []
+    for entry in doc.iter('File'):
+        path = entry.attrib['RelativePath'].replace('\\', '/')
+        if path.endswith('.cpp'):
+            check(path.startswith('../src/'), 'Source outside src')
+            src = relative(path[3:])
+            units.append(dict(source=src.as_posix(), object=src.stem+'.obj'))
+    check(len(units) == len({u['object'].casefold() for u in units}) == 55, 'Invalid object list')
+    sheet = ET.fromstring(files[BUILD_SHEET])
+    linker = sheet.find("Tool[@Name='VCLinkerTool']")
+    alt = linker.attrib['AdditionalOptions'].removeprefix('/PDBALTPATH:')
+    return dict(configuration=config.attrib['Name'], translation_units=units, pdb_path=alt)
 
 
 def inventory(root):
@@ -126,6 +144,48 @@ def toolchain(root=TOOLS):
     records = inventory(root / 'native')
     check(len(records) == 2279 and digest(records) == TOOL_SHA, 'Unverified VC9 installation')
     return records
+
+
+def builder_files(root=BUILDER):
+    records = inventory(root)
+    check(digest(records) == BUILDER_SHA, 'Unverified VCBuild installation')
+    return records
+
+
+def vcbuild_args(cfg):
+    return [str(BUILDER/'vc/vcpackages/vcbuild.exe'), '/useenv', '/logcommands', '/nocolor',
+            '/override:'+BUILD_SHEET, PROJECT_FILE, cfg['configuration']]
+
+
+def command_log(work, row):
+    log = read(work/row['log'])
+    check(row['error'] is None and sha(log) == row['log_sha256'] and
+          json.loads(read(work/(row['log']+'.json'))) == row, 'Command receipt changed')
+    return log
+
+
+def verify_build_log(work, commands, cfg, jobs):
+    # /logcommands records the native compiler and linker response files
+    # even though VCBuild removes the temporary .rsp files afterwards.
+    check(1 <= len(commands) <= 5 and commands[-1]['exit'] == 0, 'VCBuild did not succeed')
+    reports = []
+    for i, row in enumerate(commands):
+        check(row['args'] == vcbuild_args(cfg), 'Unexpected project command')
+        report = command_log(work, row).lower()
+        if i != len(commands)-1:
+            check(row['exit'] != 0 and (b'c101008d' in report or
+                  (b'd8027' in report and b'c2.dll' in report)), 'Unexpected retry')
+        reports.append(report)
+    log = b'\n'.join(reports)
+    for tool in (b'cl.exe @', b'link.exe @', b'rc.exe ', b'mt.exe @'):
+        check(tool in log, 'Incomplete VCBuild log')
+    units = cfg['translation_units']
+    files = re.findall(rb'"\.\.\\(src\\[^"]+\.cpp)"', log)
+    check({f.decode('ascii').replace('\\', '/') for f in files} ==
+          {u['source'].lower() for u in units}, 'Compile inputs differ')
+    objects = re.findall(rb'"\.\.\\\.\.\\native\\([^"\\]+\.obj)"', log)
+    check(objects == [u['object'].lower().encode('ascii') for u in units], 'Link inputs differ')
+    check(f'/mp{jobs}'.encode('ascii') in log, 'Unexpected compiler parallelism')
 
 
 def checksum(data):

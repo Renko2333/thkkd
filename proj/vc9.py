@@ -9,7 +9,7 @@ import struct
 from contextlib import contextmanager
 from ctypes import wintypes as wt
 
-from project import check, relative, sha, write
+from project import check, read, relative, sha, write
 
 
 def read_table(path, query, count):
@@ -169,6 +169,19 @@ VC_TOOLS = {
 }
 SDK_DIRS = {'Include': 'include', 'gl': 'include/gl', 'Lib': 'lib'}
 
+# VCBuild uses the Win32 project engine, its language resources and the
+# property sheets selected by the project. Keep its ATL and CRT app-local.
+PROJECT_FILES = {
+    'vcpackages': ('vc/vcpackages', {
+        'vcbuild.exe', 'vcbuild.dll', 'VCBuildHelper.exe', 'VCProjectEngine.dll',
+        'VCProjectEngine.dll.config', 'VCProjectEngine.Dll.Express.Config',
+    }),
+    'vcpackages_1033': ('vc/vcpackages/1033', {'vcbuildui.dll', 'VCProjectUI.dll'}),
+    'VCProjectDefaults': ('vc/VCProjectDefaults', {
+        'CoreWin.vsprops', 'MultiByteCharSupport.vsprops', 'WholeProgOptimize.vsprops',
+    }),
+}
+
 
 def destination(tag, folder, name):
     if tag == 'vc':
@@ -183,11 +196,13 @@ def destination(tag, folder, name):
     return None
 
 
-def install(iso, work, root):
+def install(iso, work, root, builder, *, builder_only=False):
     cabinets(iso, work)
     query = ('SELECT `File`.`File`, `File`.`FileName`, `Component`.`Directory_` '
              'FROM `File`, `Component` WHERE `File`.`Component_` = `Component`.`Component`')
     for tag, (_, _, database, archives) in PACKAGES.items():
+        if builder_only and tag != 'vc':
+            continue
         print('Extracting', database, flush=True)
         files = {name: work/tag/name for name in [database, *archives]}
         check(not unpack_cabinet(work/(tag+'.cab'), files), 'Incomplete installer')
@@ -196,10 +211,22 @@ def install(iso, work, root):
             name = filename.split('|')[-1]
             subdir = folder.split('.')[0]
             dest = destination(tag, subdir, name)
-            if dest:
+            if dest and not builder_only:
                 targets[key] = root/relative(dest)
-        check(len(targets) == {'vc': 291, 'sdk': 1963, 'tools': 3}[tag],
+            if tag == 'vc':
+                if subdir in PROJECT_FILES:
+                    directory, names = PROJECT_FILES[subdir]
+                    if name in names:
+                        targets[key] = builder/directory/relative(name)
+                elif subdir == 'payload_ul':
+                    if name == 'atl90.dll':
+                        targets[key] = builder/'vc/vcpackages/atl90.dll'
+                    elif name.startswith('x86_Microsoft.VC90.ATL_') and name.endswith('.manifest'):
+                        targets[key] = builder/'vc/vcpackages/Microsoft.VC90.ATL.manifest'
+        check(len(targets) == {'vc': 13 if builder_only else 304, 'sdk': 1963, 'tools': 3}[tag],
               'Unexpected MSI file count for ' + tag)
         for name in archives:
             targets = unpack_cabinet(files[name], targets)
         check(not targets, 'Cabinet did not contain all files for ' + tag)
+    for name in VC_TOOLS['DR_54954']:
+        write(builder/'vc/vcpackages'/name, read(root/'vc/bin'/name))

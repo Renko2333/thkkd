@@ -1,3 +1,6 @@
 # Keep CP932 strings and original line endings intact on every checkout.
 * -text
 *.ico binary
+*.sln whitespace=cr-at-eol
+*.vcproj whitespace=cr-at-eol
+*.vsprops whitespace=cr-at-eol

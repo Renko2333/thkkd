@@ -39,12 +39,18 @@ The build has been verified on Windows 11 x64 with [64-bit Python 3.14](https://
 
 On the first build, the script downloads about 799 MB from the official Microsoft and DX Library sites, verifies the SHA-256 hashes, and sets up the following dependencies automatically.
 
-- Microsoft Visual C++ 2008 Express SP1 (x86)
+- Microsoft Visual C++ 2008 Express SP1 (x86, including VCBuild 9.0)
 - Windows SDK 6.0A
 - Visual C++ 9.0 static runtime library
 - DX Library 3.09
 
 You don't need to install Visual Studio or have a copy of the original game. Subsequent builds can use the local cache.
+
+## Visual Studio project
+
+If you have Visual C++ 2008 SP1 installed and the DX Library 3.09 include and library directories configured, open [th_kaikeidou.sln](th_kaikeidou.sln) and build `Release | Win32`. The executable and debug symbols go to `proj/Release/`, with the local PDB path in the executable.
+
+The script below builds the same [C++ project](proj/th_kaikeidou.vcproj) with VCBuild. A separate [property sheet](proj/build.vsprops) sets compiler parallelism, the output directory, the map file, and the original PDB path recorded in the executable. The project file controls the source list and link order.
 
 ## Building and verifying
 

@@ -1,0 +1,16 @@
+﻿Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual C++ Express 2008
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "th_kaikeidou", "proj\th_kaikeidou.vcproj", "{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}.Release|Win32.ActiveCfg = Release|Win32
+		{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
