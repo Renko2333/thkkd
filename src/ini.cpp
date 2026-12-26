@@ -28,8 +28,8 @@ void resetStage(int keepStage)
         sceneProgress = 0;
         sceneFrame = 0;
         sceneMultiplier = 1;
-    } else if (0) {
-        subMode = alternateSubMode;
+    } else if (selectPracticePart) {
+        subMode = practiceStartPart;
         sceneProgress = 0;
         sceneFrame = 0;
         sceneMultiplier = 1;

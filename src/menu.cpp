@@ -1,5 +1,8 @@
 #include "../include/GV.h"
 
+const bool unlockAllExtraShots = false;
+const bool unlockAllPracticeStages = false;
+
 void initializeTitle()
 {
     int i;
@@ -61,7 +64,7 @@ int updateTitleMenu()
             if(menuValues[MENU_TITLE]==0) menuValues[MENU_TITLE]=7;
             else if(menuValues[MENU_TITLE]==3){
                 if(omniverseUnlocked()) menuValues[MENU_TITLE]=2;
-                else if(extraUnlocked(-1,-1)||0) menuValues[MENU_TITLE]=1;
+                else if(extraUnlocked(-1,-1) || unlockAllExtraShots) menuValues[MENU_TITLE]=1;
                 else menuValues[MENU_TITLE]=0;
             } else menuValues[MENU_TITLE]--;
             soundRequests[2]=1;
@@ -69,7 +72,7 @@ int updateTitleMenu()
         if(CheckStatePadOrKey(configpad.down)==1){
             if(menuValues[MENU_TITLE]==7) menuValues[MENU_TITLE]=0;
             else if(menuValues[MENU_TITLE]==0){
-                if(extraUnlocked(-1,-1)||0) menuValues[MENU_TITLE]=1;
+                if(extraUnlocked(-1,-1) || unlockAllExtraShots) menuValues[MENU_TITLE]=1;
                 else menuValues[MENU_TITLE]=3;
             } else if(menuValues[MENU_TITLE]==1){
                 if(omniverseUnlocked()) menuValues[MENU_TITLE]=2;
@@ -286,8 +289,7 @@ void updateCharacterSelect()
     approachValue(&rankTitle[difficulty].position,rankTitle[difficulty].targetPosition,10.0);
     DrawRotaGraphF(512.0f,(float)rankTitle[difficulty].position,0.2,0.0,rankGraphs[difficulty],0,0);
     SetDrawBlendMode(0,255);
-    // Constant conditions are visible in the original at 5e73ad/5e75ab.
-    if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],-1) && 1){
+    if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],-1) && !unlockAllExtraShots){
         drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(127,103,0),nameFont);
         DrawStringToHandle(192,98,characterDescription(menuValues[MENU_CHARACTER],4,0),GetColor(127,127,111),descriptionFont);
         DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(127,127,111),descriptionFont);
@@ -297,7 +299,7 @@ void updateCharacterSelect()
         DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(255,255,223),descriptionFont);
     }
     approachValue(&shotPanelAlpha,shotPanelTargetAlpha,4.0);
-    if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) && 1){
+    if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) && !unlockAllExtraShots){
         for(i=0;i<=2;i++){
             approachValue(&shotChoice[i].position,shotChoice[i].targetPosition,4.0);
             approachValue(&shotChoice[i].alpha,shotChoice[i].targetAlpha,4.0);
@@ -431,8 +433,7 @@ void updateCharacterSelect()
                 for(int i=0;i<=2;i++) if(i!=menuValues[MENU_SHOT]) shotChoice[i].targetPosition=640.0;
                 soundRequests[0]=1;
             } else if(difficulty==4){
-                // Original short-circuit OR 0 at 5e8481 (disabled unlock override).
-                if(extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) || 0){
+                if(extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) || unlockAllExtraShots){
                     menuValues[MENU_STATE]=11; menuValues[MENU_TIME]=0;
                     for(int i=0;i<=2;i++) if(i!=menuValues[MENU_SHOT]) shotChoice[i].targetPosition=640.0;
                     soundRequests[0]=1;
@@ -471,7 +472,7 @@ void updateCharacterSelect()
         DrawBox(240,144,400,456,GetColor(80,80,80),1);
         SetDrawBlendMode(0,255);
         for(i=0;i<=5;i++){
-            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][i]!=0 || 0)
+            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][i]!=0 || unlockAllPracticeStages)
                 drawCenterText(320.0,i*44+176,stageName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
             else
                 drawCenterText(320.0,i*44+176,"------",i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),stageFont);
@@ -485,12 +486,11 @@ void updateCharacterSelect()
             soundRequests[2]=1;
         }
         if(CheckStatePadOrKey(configpad.shot)==1){
-            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][menuValues[MENU_STAGE]]!=0 || 0){
-                // Original disabled alternate mode input, unreachable but emitted code 5e8954..5e899f.
-                if(0){
-                    if(CheckStatePadOrKey(configpad.left)) alternateSubMode=1;
-                    else if(CheckStatePadOrKey(configpad.right)) alternateSubMode=3;
-                    else alternateSubMode=0;
+            if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][menuValues[MENU_STAGE]]!=0 || unlockAllPracticeStages){
+                if(selectPracticePart){
+                    if(CheckStatePadOrKey(configpad.left)) practiceStartPart=1;
+                    else if(CheckStatePadOrKey(configpad.right)) practiceStartPart=3;
+                    else practiceStartPart=0;
                 }
                 menuValues[MENU_STATE]=21; menuValues[MENU_TIME]=0; soundRequests[0]=1;
             } else soundRequests[1]=1;

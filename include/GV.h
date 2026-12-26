@@ -10,6 +10,8 @@
 #include "struct.h"
 #include "function.h"
 
+const bool selectPracticePart = false;
+
 extern BombEffect bombEffects[30];
 extern int playerGraphs[3][12];
 extern int portraitGraphs[3][8];
@@ -56,7 +58,7 @@ extern int subMode;
 extern int itemGraphs[ITEM_KIND_COUNT];
 extern configpad_t editPad;
 extern int backgroundPanelCount;
-extern int alternateSubMode;
+extern int practiceStartPart;
 extern MenuLight menuLights[5];
 extern CharacterPortrait characterPortrait[3];
 extern int whiteFlashActive;
