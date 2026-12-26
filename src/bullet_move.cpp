@@ -3358,22 +3358,22 @@ void moveWrapLeftAndMark(int index)
     bullets[index].noCollision = scratchCounters[3] != bullets[index].counter[0];
 }
 
-void positionGridMarker(int index)
+void positionBlackStone(int index)
 {
-    if (bullets[index].counter[9] == -1)
-        bullets[index].x = bullets[index].counter[0]*48+24;
+    if (bullets[index].counter[9] == STONE_BLACK)
+        bullets[index].x = bullets[index].counter[0]*REVERSI_CELL+REVERSI_CELL/2;
     else
-        bullets[index].x = bullets[index].counter[0]*48-2976;
-    bullets[index].y = bullets[1000].value[9]+24.0+(double)(bullets[index].counter[1]*48);
+        bullets[index].x = bullets[index].counter[0]*REVERSI_CELL+REVERSI_CELL/2-3000;
+    bullets[index].y = bullets[BULLET_GROUP_SIZE].value[9]+REVERSI_CELL/2.0+bullets[index].counter[1]*REVERSI_CELL;
 }
 
-void positionPairedGridMarker(int index)
+void positionWhiteStone(int index)
 {
-    if (bullets[index-200].counter[9] == 1)
-        bullets[index].x = bullets[index].counter[0]*48+24;
+    if (bullets[index-WHITE_STONE_BASE].counter[9] == STONE_WHITE)
+        bullets[index].x = bullets[index].counter[0]*REVERSI_CELL+REVERSI_CELL/2;
     else
-        bullets[index].x = bullets[index].counter[0]*48-2976;
-    bullets[index].y = bullets[1000].value[9]+24.0+(double)(bullets[index].counter[1]*48);
+        bullets[index].x = bullets[index].counter[0]*REVERSI_CELL+REVERSI_CELL/2-3000;
+    bullets[index].y = bullets[BULLET_GROUP_SIZE].value[9]+REVERSI_CELL/2.0+bullets[index].counter[1]*REVERSI_CELL;
 }
 
 void moveSpecialEnemyRotatingOrbit(int index)
@@ -5800,8 +5800,8 @@ void (*shot_bullet[SHOT_KND_MAX])(int) = {
     updateBubbleSharedAcceleration,
     moveWrapRightAndMark,
     moveWrapLeftAndMark,
-    positionGridMarker,
-    positionPairedGridMarker,
+    positionBlackStone,
+    positionWhiteStone,
     moveSpecialEnemyRotatingOrbit,
     moveSharedDirectionTimed,
     updateBubbleOrbitRamp,

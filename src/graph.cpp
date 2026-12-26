@@ -1101,7 +1101,7 @@ void drawLiveBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 27:
+    case BULLET_BLACK_STONE:
         SetDrawBright(96,96,96);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
@@ -1109,7 +1109,7 @@ void drawLiveBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 28:
+    case BULLET_WHITE_STONE:
         SetDrawBright(254,254,254);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
@@ -1276,7 +1276,7 @@ void drawAppearingBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 27:
+    case BULLET_BLACK_STONE:
         scale=bullets[i].lifecycleCount*0.05;
         SetDrawBright(96,96,96);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
@@ -1285,7 +1285,7 @@ void drawAppearingBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 28:
+    case BULLET_WHITE_STONE:
         scale=bullets[i].lifecycleCount*0.05;
         SetDrawBright(254,254,254);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
@@ -1405,7 +1405,7 @@ void drawDisappearingBullet(int i)
         DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(255,255,255),TRUE);
         break;
     }
-    case 27:
+    case BULLET_BLACK_STONE:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(96,96,96);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE);
@@ -1414,7 +1414,7 @@ void drawDisappearingBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0*scale,0.0,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 28:
+    case BULLET_WHITE_STONE:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(254,254,254);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE);

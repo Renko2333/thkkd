@@ -1,74 +1,75 @@
 #include "../include/GV.h"
 
-void turnAdjacentBoardCells(int x, int y)
+// Eight columns, twelve rows. Slots 8 and 9 of each row are unused.
+void placeWhiteStone(int x, int y)
 {
     int scan_column, scan_row, fill_column, fill_row;
-    if (bullets[y * 10 + x].counter[9] != 0)
+    if (bullets[y * 10 + x].counter[9] != STONE_EMPTY)
         return;
-    bullets[y * 10 + x].counter[9] = 1;
+    bullets[y * 10 + x].counter[9] = STONE_WHITE;
 
     for (scan_column = x - 1; scan_column >= 0; scan_column--) {
-        if (bullets[y * 10 + scan_column].counter[9] == 1) {
+        if (bullets[y * 10 + scan_column].counter[9] == STONE_WHITE) {
             for (fill_column = x - 1; fill_column > scan_column; fill_column--)
-                bullets[y * 10 + fill_column].counter[9] = 1;
+                bullets[y * 10 + fill_column].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[y * 10 + scan_column].counter[9] == 0)
+        } else if (bullets[y * 10 + scan_column].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_column = x + 1; scan_column <= 7; scan_column++) {
-        if (bullets[y * 10 + scan_column].counter[9] == 1) {
+        if (bullets[y * 10 + scan_column].counter[9] == STONE_WHITE) {
             for (fill_column = x + 1; fill_column < scan_column; fill_column++)
-                bullets[y * 10 + fill_column].counter[9] = 1;
+                bullets[y * 10 + fill_column].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[y * 10 + scan_column].counter[9] == 0)
+        } else if (bullets[y * 10 + scan_column].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_row = y - 1; scan_row >= 0; scan_row--) {
-        if (bullets[scan_row * 10 + x].counter[9] == 1) {
+        if (bullets[scan_row * 10 + x].counter[9] == STONE_WHITE) {
             for (fill_row = y - 1; fill_row > scan_row; fill_row--)
-                bullets[fill_row * 10 + x].counter[9] = 1;
+                bullets[fill_row * 10 + x].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[scan_row * 10 + x].counter[9] == 0)
+        } else if (bullets[scan_row * 10 + x].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_row = y + 1; scan_row <= 11; scan_row++) {
-        if (bullets[scan_row * 10 + x].counter[9] == 1) {
+        if (bullets[scan_row * 10 + x].counter[9] == STONE_WHITE) {
             for (fill_row = y + 1; fill_row < scan_row; fill_row++)
-                bullets[fill_row * 10 + x].counter[9] = 1;
+                bullets[fill_row * 10 + x].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[scan_row * 10 + x].counter[9] == 0)
+        } else if (bullets[scan_row * 10 + x].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_column = x - 1, scan_row = y - 1; scan_column >= 0 && scan_row >= 0; scan_column--, scan_row--) {
-        if (bullets[scan_row * 10 + scan_column].counter[9] == 1) {
+        if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_WHITE) {
             for (fill_column = x - 1, fill_row = y - 1; fill_column > scan_column; fill_column--, fill_row--)
-                bullets[fill_row * 10 + fill_column].counter[9] = 1;
+                bullets[fill_row * 10 + fill_column].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[scan_row * 10 + scan_column].counter[9] == 0)
+        } else if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_column = x - 1, scan_row = y + 1; scan_column >= 0 && scan_row <= 11; scan_column--, scan_row++) {
-        if (bullets[scan_row * 10 + scan_column].counter[9] == 1) {
+        if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_WHITE) {
             for (fill_column = x - 1, fill_row = y + 1; fill_column > scan_column; fill_column--, fill_row++)
-                bullets[fill_row * 10 + fill_column].counter[9] = 1;
+                bullets[fill_row * 10 + fill_column].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[scan_row * 10 + scan_column].counter[9] == 0)
+        } else if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_column = x + 1, scan_row = y - 1; scan_column <= 7 && scan_row >= 0; scan_column++, scan_row--) {
-        if (bullets[scan_row * 10 + scan_column].counter[9] == 1) {
+        if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_WHITE) {
             for (fill_column = x + 1, fill_row = y - 1; fill_column < scan_column; fill_column++, fill_row--)
-                bullets[fill_row * 10 + fill_column].counter[9] = 1;
+                bullets[fill_row * 10 + fill_column].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[scan_row * 10 + scan_column].counter[9] == 0)
+        } else if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_EMPTY)
             break;
     }
     for (scan_column = x + 1, scan_row = y + 1; scan_column <= 7 && scan_row <= 11; scan_column++, scan_row++) {
-        if (bullets[scan_row * 10 + scan_column].counter[9] == 1) {
+        if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_WHITE) {
             for (fill_column = x + 1, fill_row = y + 1; fill_column < scan_column; fill_column++, fill_row++)
-                bullets[fill_row * 10 + fill_column].counter[9] = 1;
+                bullets[fill_row * 10 + fill_column].counter[9] = STONE_WHITE;
             break;
-        } else if (bullets[scan_row * 10 + scan_column].counter[9] == 0)
+        } else if (bullets[scan_row * 10 + scan_column].counter[9] == STONE_EMPTY)
             break;
     }
 }
@@ -2189,18 +2190,19 @@ void updateSpecialStageScript()
                     scratchCounters[0] = 0;
                     scratchCounters[1] = 0;
                     scratchCounters[2] = 0;
-                    bullets[1000].value[9] = -48.0;
+                    // The first shot in group 2 keeps the board's vertical offset in value[9].
+                    bullets[BULLET_GROUP_SIZE].value[9] = -REVERSI_CELL;
                     int bulletIndex;
                     for (int i=0; i<=7; i++)
                     {
                         for (int j=0; j<=11; j++)
                         {
-                            bulletIndex = j*10+200+i;
+                            bulletIndex = j*10+WHITE_STONE_BASE+i;
                             bullets[bulletIndex].state = BULLET_ACTIVE;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
-                            bullets[bulletIndex].kind = 28;
+                            bullets[bulletIndex].kind = BULLET_WHITE_STONE;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
@@ -2208,18 +2210,18 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].scale = 1.0;
                             bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,254,254,254);
-                            bullets[bulletIndex].counter[9] = 0;
+                            bullets[bulletIndex].counter[9] = STONE_EMPTY;
                             bullets[bulletIndex].counter[0] = i;
                             bullets[bulletIndex].counter[1] = j;
-                            bullets[bulletIndex].x = bullets[bulletIndex].counter[0]*48-2976;
-                            bullets[bulletIndex].y = bullets[1000].value[9]+24.0+bullets[bulletIndex].counter[1]*48;
+                            bullets[bulletIndex].x = bullets[bulletIndex].counter[0]*REVERSI_CELL+REVERSI_CELL/2-3000;
+                            bullets[bulletIndex].y = bullets[BULLET_GROUP_SIZE].value[9]+REVERSI_CELL/2.0+bullets[bulletIndex].counter[1]*REVERSI_CELL;
                             bullets[bulletIndex].update = 155;
                             bulletIndex = j*10+i;
                             bullets[bulletIndex].state = BULLET_ACTIVE;
                             bullets[bulletIndex].count = 0;
                             bullets[bulletIndex].lifecycleCount = 0;
                             bullets[bulletIndex].grazeTimer = 0;
-                            bullets[bulletIndex].kind = 27;
+                            bullets[bulletIndex].kind = BULLET_BLACK_STONE;
                             bullets[bulletIndex].blendMode = 0;
                             bullets[bulletIndex].blendParam = 255;
                             bullets[bulletIndex].clearProtection = 1;
@@ -2227,11 +2229,11 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].scale = 1.0;
                             bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,0,0,0);
-                            bullets[bulletIndex].counter[9] = 0;
+                            bullets[bulletIndex].counter[9] = STONE_EMPTY;
                             bullets[bulletIndex].counter[0] = i;
                             bullets[bulletIndex].counter[1] = j;
-                            bullets[bulletIndex].x = bullets[bulletIndex].counter[0]*48-2976;
-                            bullets[bulletIndex].y = bullets[1000].value[9]+24.0+bullets[bulletIndex].counter[1]*48;
+                            bullets[bulletIndex].x = bullets[bulletIndex].counter[0]*REVERSI_CELL+REVERSI_CELL/2-3000;
+                            bullets[bulletIndex].y = bullets[BULLET_GROUP_SIZE].value[9]+REVERSI_CELL/2.0+bullets[bulletIndex].counter[1]*REVERSI_CELL;
                             bullets[bulletIndex].update = 154;
                         }
                     }
@@ -2272,15 +2274,15 @@ void updateSpecialStageScript()
                                 createProjectileSpread(12,2,0,0,255,0,255,enemies[boss].x,enemies[boss].y+20.0,9,PI2/9.0,i*0.4+2.4,0.0,0,0,1);
                             }
                         }
-                        bullets[1000].value[9] += 0.8;
-                        if (bullets[1000].value[9] >= 0.0)
+                        bullets[BULLET_GROUP_SIZE].value[9] += 0.8;
+                        if (bullets[BULLET_GROUP_SIZE].value[9] >= 0.0)
                         {
-                            bullets[1000].value[9] -= 48.0;
+                            bullets[BULLET_GROUP_SIZE].value[9] -= REVERSI_CELL;
                             for (int i=0; i<=7; i++)
                             {
                                 for (int j=11; j>=1; j--)
                                     bullets[j*10+i].counter[9] = bullets[(j-1)*10+i].counter[9];
-                                bullets[i].counter[9] = 0;
+                                bullets[i].counter[9] = STONE_EMPTY;
                             }
                             scratchCounters[2]++;
                             if (scratchCounters[2]%6 <=2)
@@ -2290,33 +2292,33 @@ void updateSpecialStageScript()
                                 {
                                     for (int i=0; i<=2; i++)
                                     {
-                                        do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != 0);
-                                        bullets[slot].counter[9] = 1;
+                                        do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != STONE_EMPTY);
+                                        bullets[slot].counter[9] = STONE_WHITE;
                                     }
                                 }
                                 for (int i=0; i<=2; i++)
                                 {
-                                    do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != 0);
-                                    bullets[slot].counter[9] = -1;
+                                    do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != STONE_EMPTY);
+                                    bullets[slot].counter[9] = STONE_BLACK;
                                 }
                             }
                             else if (scratchCounters[2]%6 == 4)
                             {
                                 for (int i=0; i<=7; i++)
-                                    bullets[i].counter[9] = -1;
+                                    bullets[i].counter[9] = STONE_BLACK;
                             }
                             else if (scratchCounters[2]%6 == 5)
                             {
                                 int slot;
                                 for (int i=0; i<=2; i++)
                                 {
-                                    do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != 0);
-                                    bullets[slot].counter[9] = 1;
+                                    do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != STONE_EMPTY);
+                                    bullets[slot].counter[9] = STONE_WHITE;
                                 }
                                 for (int i=0; i<=2; i++)
                                 {
-                                    do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != 0);
-                                    bullets[slot].counter[9] = -1;
+                                    do { slot = nextSequenceValue(7); } while (bullets[slot].counter[9] != STONE_EMPTY);
+                                    bullets[slot].counter[9] = STONE_BLACK;
                                 }
                             }
                         }
@@ -2324,24 +2326,24 @@ void updateSpecialStageScript()
                             createEffect(13,GetColor(255,255,255),player.x,player.y);
                         if (sceneFrame%180 == 40)
                         {
-                            int column = (int)(player.x/48.0);
+                            int column = (int)(player.x/REVERSI_CELL);
                             if (column < 0)
                                 column = 0;
                             if (column > 7)
                                 column = 7;
-                            int row = (int)((player.y-bullets[1000].value[9])/48.0);
+                            int row = (int)((player.y-bullets[BULLET_GROUP_SIZE].value[9])/REVERSI_CELL);
                             if (row < 0)
                                 row = 0;
                             if (row > 11)
                                 row = 11;
-                            turnAdjacentBoardCells(column,row);
+                            placeWhiteStone(column,row);
                             soundRequests[44] = 1;
                         }
                     }
                     for (int i=1; i<=8; i++)
-                        DrawLine(i*48+FX,FY,i*48+FX,scratchCounters[0]+FY,0xffffff);
+                        DrawLine(i*REVERSI_CELL+FX,FY,i*REVERSI_CELL+FX,scratchCounters[0]+FY,0xffffff);
                     for (int i=1; i<=10; i++)
-                        DrawLine(FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),scratchCounters[1]+FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),0xffffff);
+                        DrawLine(FX,(int)(FY+bullets[BULLET_GROUP_SIZE].value[9]+0.0+i*REVERSI_CELL),scratchCounters[1]+FX,(int)(FY+bullets[BULLET_GROUP_SIZE].value[9]+0.0+i*REVERSI_CELL),0xffffff);
                     if (scratchCounters[0] <=448)
                         scratchCounters[0] += 4;
                     if (scratchCounters[1] <=384)

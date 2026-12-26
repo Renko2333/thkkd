@@ -277,6 +277,15 @@ enum IllusionCounter {
 const int ILLUSION_FRAMES = 4;
 const int ILLUSION_FADE = 90;
 
+enum ReversiCell {
+    STONE_BLACK = -1,
+    STONE_EMPTY,
+    STONE_WHITE
+};
+
+const int REVERSI_CELL = 48;
+const int WHITE_STONE_BASE = 200;
+
 enum BulletState {
     BULLET_FREE,
     BULLET_ACTIVE,
