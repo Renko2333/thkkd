@@ -1663,9 +1663,6 @@ void drawHud()
     DrawGraph(1,player.oxygen+394,overlayGraphs[13],TRUE);
 }
 
-// Observed post-HUD decimal format. Its original consumer is unknown.
-extern const char decimalFormat[] = "%d";
-
 void drawEffectsEarly()
 {
     for (int i = 0; i < EFFECT_MAX; i++) {
@@ -1835,6 +1832,11 @@ void drawFieldFrame()
         DrawRotaGraph((int)enemies[bossState.enemyIndex].x+FX,472,1.0,0.0,overlayGraphs[6],TRUE);
 }
 
+void graph_develop()
+{
+    DrawFormatString(0,0,GetColor(255,255,255),"%d",sceneFrame);
+}
+
 void drawScene()
 {
     if(bright_set.brt!=255) SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
@@ -1863,6 +1865,9 @@ void drawScene()
     drawStageBanners();
     drawFieldFrame();
     drawWhiteFlash();
+#ifndef NDEBUG
+    graph_develop();
+#endif
     drawFPS(572,465);
     if(ending.fade>=1)
     {
