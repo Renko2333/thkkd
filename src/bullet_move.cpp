@@ -3863,9 +3863,9 @@ void updateConcentricTrack(int unused)
     }
 }
 
-void updateGridPattern(int index)
+void updateDWeaponEmitter(int index)
 {
-    if (bullets[index].counter[0] == 1)
+    if (bullets[index].counter[0] == DW_COLUMN)
     {
         DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
         if (bullets[index].counter[8] < 448)
@@ -3947,9 +3947,9 @@ void updateGridPattern(int index)
             bullets[slot].update = 172;
         }
         if (bullets[index].count == bullets[index].counter[5]+190)
-            bullets[index].counter[0] = 0;
+            bullets[index].counter[0] = DW_IDLE;
     }
-    else if (bullets[index].counter[0] == 2)
+    else if (bullets[index].counter[0] == DW_MIX_COLUMNS)
     {
         DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
         if (bullets[index].counter[8] < 448)
@@ -3978,12 +3978,12 @@ void updateGridPattern(int index)
             bullets[slot].moveY = 0.0;
             bullets[slot].update = 173;
             if (bullets[index].count == bullets[index].counter[5]+190)
-                bullets[index].counter[0] = 0;
+                bullets[index].counter[0] = DW_IDLE;
             bullets[bullets[slot].counter[1]].noCollision = 0;
             bullets[bullets[slot].counter[2]].noCollision = 0;
         }
     }
-    else if (bullets[index].counter[0] == 3)
+    else if (bullets[index].counter[0] == DW_ROW)
     {
         if (bullets[index].counter[3] > 0)
         {
@@ -4058,9 +4058,9 @@ void updateGridPattern(int index)
             bullets[slot].update = 174;
         }
         if (bullets[index].count == bullets[index].counter[5]+40)
-            bullets[index].counter[0] = 0;
+            bullets[index].counter[0] = DW_IDLE;
     }
-    else if (bullets[index].counter[0] == 4)
+    else if (bullets[index].counter[0] == DW_MIX_ROWS)
     {
         if (bullets[index].counter[3] > 0)
         {
@@ -4103,11 +4103,12 @@ void updateGridPattern(int index)
             bullets[slot].moveY = 0.0;
             bullets[slot].update = 175;
             if (bullets[index].count == bullets[index].counter[5]+40)
-                bullets[index].counter[0] = 0;
+                bullets[index].counter[0] = DW_IDLE;
+            // Only the first row moves. The second supplies the other vertical offset.
             bullets[bullets[slot].counter[1]].noCollision = 0;
         }
     }
-    else if (bullets[index].counter[0] == 5)
+    else if (bullets[index].counter[0] == DW_SWING)
     {
         DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
         if (bullets[index].counter[8] < 448)
@@ -5815,7 +5816,7 @@ UpdateHandler updateHandlers[250] = {
     captureAndRelocateProjectiles,
     moveAndRestoreCapturedDirectional,
     updateConcentricTrack,
-    updateGridPattern,
+    updateDWeaponEmitter,
     moveEnabledHorizontal,
     moveVerticalAndEnablePair,
     moveEnabledVertical,

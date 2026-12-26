@@ -73,6 +73,20 @@ void turnAdjacentBoardCells(int x, int y)
     }
 }
 
+enum DWeaponEmitter {
+    DW_RED = 2*BULLET_GROUP_SIZE,
+    DW_GREEN,
+    DW_BLUE,
+    DW_CYAN,
+    DW_MAGENTA,
+    DW_YELLOW
+};
+
+const int DW_LINE_SIZE = 200;
+const int DW_RED_BASE = 0;
+const int DW_GREEN_BASE = DW_LINE_SIZE;
+const int DW_BLUE_BASE = 2*DW_LINE_SIZE;
+
 void updateSpecialStageScript()
 {
     int boss = bossState.enemyIndex;
@@ -4250,7 +4264,7 @@ void updateSpecialStageScript()
                     scratchCounters[1] = 0;
                     scratchCounters[3] = (int)(nextSequenceValue(6283.0)*0.001);
                     scratchCounters[4] = (int)(nextSequenceValue(6283.0)*0.001);
-                    for (int i=2000; i<=2005; i++)
+                    for (int i=DW_RED; i<=DW_YELLOW; i++)
                     {
                         bullets[i].active = 1;
                         bullets[i].count = 0;
@@ -4265,28 +4279,28 @@ void updateSpecialStageScript()
                         bullets[i].slot = i;
                         switch (i)
                         {
-                        case 2000: setBulletColor(i,255,0,0); break;
-                        case 2001: setBulletColor(i,0,255,0); break;
-                        case 2002: setBulletColor(i,0,0,255); break;
-                        case 2003:
+                        case DW_RED: setBulletColor(i,255,0,0); break;
+                        case DW_GREEN: setBulletColor(i,0,255,0); break;
+                        case DW_BLUE: setBulletColor(i,0,0,255); break;
+                        case DW_CYAN:
                             setBulletColor(i,0,255,255);
-                            bullets[i].counter[3] = 200;
-                            bullets[i].counter[4] = 400;
+                            bullets[i].counter[3] = DW_GREEN_BASE;
+                            bullets[i].counter[4] = DW_BLUE_BASE;
                             break;
-                        case 2004:
+                        case DW_MAGENTA:
                             setBulletColor(i,255,0,255);
-                            bullets[i].counter[3] = 400;
-                            bullets[i].counter[4] = 0;
+                            bullets[i].counter[3] = DW_BLUE_BASE;
+                            bullets[i].counter[4] = DW_RED_BASE;
                             break;
-                        case 2005:
+                        case DW_YELLOW:
                             setBulletColor(i,255,255,0);
-                            bullets[i].counter[3] = 0;
-                            bullets[i].counter[4] = 200;
+                            bullets[i].counter[3] = DW_RED_BASE;
+                            bullets[i].counter[4] = DW_GREEN_BASE;
                             break;
                         }
                         soundRequests[40] = 1;
-                        bullets[i].counter[0] = 0;
-                        bullets[i].counter[1] = (i-2000)*200;
+                        bullets[i].counter[0] = DW_IDLE;
+                        bullets[i].counter[1] = (i-DW_RED)*DW_LINE_SIZE;
                         bullets[i].update = 171;
                     }
                 }
@@ -4302,13 +4316,13 @@ void updateSpecialStageScript()
                                 scratchValues[2] = 30.0;
                                 scratchValues[3] = -16.0;
                                 scratchCounters[2] = 100;
-                                bullets[2000].value[0] = 0.0;
+                                bullets[DW_RED].value[0] = 0.0;
                                 break;
                             case 1:
                                 scratchValues[2] = 30.0;
                                 scratchValues[3] = -16.0;
                                 scratchCounters[2] = 100;
-                                bullets[2000].value[0] = 0.0;
+                                bullets[DW_RED].value[0] = 0.0;
                                 break;
                             case 2:
                                 scratchValues[2] = 80.0;
@@ -4331,41 +4345,41 @@ void updateSpecialStageScript()
                                 scratchCounters[2] = 67;
                                 break;
                             }
-                            bullets[2000].counter[0] = 1;
-                            bullets[2000].counter[2] = -1;
-                            bullets[2000].counter[3] = scratchCounters[1];
-                            bullets[2000].counter[5] = scratchCounters[2];
-                            bullets[2000].counter[9] = (int)scratchValues[2];
-                            bullets[2000].counter[8] = 0;
-                            bullets[2000].x = scratchValues[2];
-                            bullets[2000].y = scratchValues[3];
-                            bullets[2000].count = 0;
+                            bullets[DW_RED].counter[0] = DW_COLUMN;
+                            bullets[DW_RED].counter[2] = -1;
+                            bullets[DW_RED].counter[3] = scratchCounters[1];
+                            bullets[DW_RED].counter[5] = scratchCounters[2];
+                            bullets[DW_RED].counter[9] = (int)scratchValues[2];
+                            bullets[DW_RED].counter[8] = 0;
+                            bullets[DW_RED].x = scratchValues[2];
+                            bullets[DW_RED].y = scratchValues[3];
+                            bullets[DW_RED].count = 0;
                             switch (scratchCounters[1])
                             {
                             case 0:
                                 scratchValues[2] = 354.0;
                                 scratchValues[3] = -16.0;
-                                bullets[2002].value[0] = 0.0;
+                                bullets[DW_BLUE].value[0] = 0.0;
                                 break;
                             case 1:
                                 scratchValues[2] = 369.0;
                                 scratchValues[3] = -16.0;
-                                bullets[2002].value[0] = 0.0;
+                                bullets[DW_BLUE].value[0] = 0.0;
                                 break;
                             case 2: scratchValues[2] = 304.0; scratchValues[3] = -16.0; break;
                             case 3: scratchValues[2] = 192.0; scratchValues[3] = -16.0; break;
                             case 4: scratchValues[2] = 202.0; scratchValues[3] = -16.0; break;
                             case 5: scratchValues[2] = 80.0; scratchValues[3] = -16.0; break;
                             }
-                            bullets[2002].counter[0] = 1;
-                            bullets[2002].counter[2] = 1;
-                            bullets[2002].counter[3] = -scratchCounters[1];
-                            bullets[2002].counter[5] = scratchCounters[2];
-                            bullets[2002].counter[9] = (int)scratchValues[2];
-                            bullets[2002].counter[8] = 0;
-                            bullets[2002].x = scratchValues[2];
-                            bullets[2002].y = scratchValues[3];
-                            bullets[2002].count = 0;
+                            bullets[DW_BLUE].counter[0] = DW_COLUMN;
+                            bullets[DW_BLUE].counter[2] = 1;
+                            bullets[DW_BLUE].counter[3] = -scratchCounters[1];
+                            bullets[DW_BLUE].counter[5] = scratchCounters[2];
+                            bullets[DW_BLUE].counter[9] = (int)scratchValues[2];
+                            bullets[DW_BLUE].counter[8] = 0;
+                            bullets[DW_BLUE].x = scratchValues[2];
+                            bullets[DW_BLUE].y = scratchValues[3];
+                            bullets[DW_BLUE].count = 0;
                             switch (scratchCounters[1])
                             {
                             case 0: scratchValues[2] = 192.0; scratchValues[3] = -16.0; break;
@@ -4375,13 +4389,13 @@ void updateSpecialStageScript()
                             case 4: scratchValues[2] = 192.0; scratchValues[3] = -16.0; break;
                             case 5: scratchValues[2] = 192.0; scratchValues[3] = -16.0; break;
                             }
-                            bullets[2004].counter[0] = 2;
-                            bullets[2004].counter[5] = scratchCounters[2];
-                            bullets[2004].counter[9] = (int)scratchValues[2];
-                            bullets[2004].counter[8] = 0;
-                            bullets[2004].x = scratchValues[2];
-                            bullets[2004].y = scratchValues[3];
-                            bullets[2004].count = 0;
+                            bullets[DW_MAGENTA].counter[0] = DW_MIX_COLUMNS;
+                            bullets[DW_MAGENTA].counter[5] = scratchCounters[2];
+                            bullets[DW_MAGENTA].counter[9] = (int)scratchValues[2];
+                            bullets[DW_MAGENTA].counter[8] = 0;
+                            bullets[DW_MAGENTA].x = scratchValues[2];
+                            bullets[DW_MAGENTA].y = scratchValues[3];
+                            bullets[DW_MAGENTA].count = 0;
                             scratchCounters[1]++;
                         }
                     }
@@ -4389,11 +4403,11 @@ void updateSpecialStageScript()
                     {
                         if (sceneFrame == 3300)
                         {
-                            int slot = 2000;
+                            int slot = DW_RED;
                             scratchValues[2] = -16.0;
                             scratchValues[3] = 100.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 3;
+                            bullets[slot].counter[0] = DW_ROW;
                             bullets[slot].counter[2] = -1;
                             bullets[slot].counter[3] = scratchCounters[1];
                             bullets[slot].counter[5] = scratchCounters[2];
@@ -4405,11 +4419,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 3500)
                         {
-                            int slot = 2001;
+                            int slot = DW_GREEN;
                             scratchValues[2] = 400.0;
                             scratchValues[3] = 348.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 3;
+                            bullets[slot].counter[0] = DW_ROW;
                             bullets[slot].counter[2] = 1;
                             bullets[slot].counter[3] = -scratchCounters[1];
                             bullets[slot].counter[5] = scratchCounters[2];
@@ -4421,11 +4435,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 3600)
                         {
-                            int slot = 2005;
+                            int slot = DW_YELLOW;
                             scratchValues[2] = 400.0;
                             scratchValues[3] = 224.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 4;
+                            bullets[slot].counter[0] = DW_MIX_ROWS;
                             bullets[slot].counter[5] = scratchCounters[2];
                             bullets[slot].counter[6] = -scratchCounters[1];
                             bullets[slot].counter[7] = nextSequenceValue(7);
@@ -4438,11 +4452,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 3700)
                         {
-                            int slot = 2002;
+                            int slot = DW_BLUE;
                             scratchValues[2] = -16.0;
                             scratchValues[3] = 100.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 3;
+                            bullets[slot].counter[0] = DW_ROW;
                             bullets[slot].counter[2] = -1;
                             bullets[slot].counter[3] = scratchCounters[1];
                             bullets[slot].counter[5] = scratchCounters[2];
@@ -4455,11 +4469,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 3800)
                         {
-                            int slot = 2003;
+                            int slot = DW_CYAN;
                             scratchValues[2] = -16.0;
                             scratchValues[3] = 224.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 4;
+                            bullets[slot].counter[0] = DW_MIX_ROWS;
                             bullets[slot].counter[5] = scratchCounters[2];
                             bullets[slot].counter[6] = scratchCounters[1];
                             bullets[slot].counter[7] = nextSequenceValue(7);
@@ -4471,11 +4485,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 3900)
                         {
-                            int slot = 2000;
+                            int slot = DW_RED;
                             scratchValues[2] = 400.0;
                             scratchValues[3] = 348.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 3;
+                            bullets[slot].counter[0] = DW_ROW;
                             bullets[slot].counter[2] = 1;
                             bullets[slot].counter[3] = -scratchCounters[1];
                             bullets[slot].counter[5] = scratchCounters[2];
@@ -4488,11 +4502,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 4000)
                         {
-                            int slot = 2004;
+                            int slot = DW_MAGENTA;
                             scratchValues[2] = 400.0;
                             scratchValues[3] = 224.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 4;
+                            bullets[slot].counter[0] = DW_MIX_ROWS;
                             bullets[slot].counter[5] = scratchCounters[2];
                             bullets[slot].counter[6] = -scratchCounters[1];
                             bullets[slot].counter[7] = nextSequenceValue(7);
@@ -4505,11 +4519,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 4100)
                         {
-                            int slot = 2001;
+                            int slot = DW_GREEN;
                             scratchValues[2] = -16.0;
                             scratchValues[3] = 100.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 3;
+                            bullets[slot].counter[0] = DW_ROW;
                             bullets[slot].counter[2] = -1;
                             bullets[slot].counter[3] = scratchCounters[1];
                             bullets[slot].counter[5] = scratchCounters[2];
@@ -4524,11 +4538,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 4200)
                         {
-                            int slot = 2005;
+                            int slot = DW_YELLOW;
                             scratchValues[2] = -16.0;
                             scratchValues[3] = 224.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 4;
+                            bullets[slot].counter[0] = DW_MIX_ROWS;
                             bullets[slot].counter[5] = scratchCounters[2];
                             bullets[slot].counter[6] = scratchCounters[1];
                             bullets[slot].counter[7] = nextSequenceValue(7);
@@ -4540,11 +4554,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 4300)
                         {
-                            int slot = 2002;
+                            int slot = DW_BLUE;
                             scratchValues[2] = 400.0;
                             scratchValues[3] = 348.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 3;
+                            bullets[slot].counter[0] = DW_ROW;
                             bullets[slot].counter[2] = 1;
                             bullets[slot].counter[3] = -scratchCounters[1];
                             bullets[slot].counter[5] = scratchCounters[2];
@@ -4557,11 +4571,11 @@ void updateSpecialStageScript()
                         }
                         else if (sceneFrame == 4400)
                         {
-                            int slot = 2003;
+                            int slot = DW_CYAN;
                             scratchValues[2] = 400.0;
                             scratchValues[3] = 224.0;
                             scratchCounters[2] = 83;
-                            bullets[slot].counter[0] = 4;
+                            bullets[slot].counter[0] = DW_MIX_ROWS;
                             bullets[slot].counter[5] = scratchCounters[2];
                             bullets[slot].counter[6] = -scratchCounters[1];
                             bullets[slot].counter[7] = nextSequenceValue(7);

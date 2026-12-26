@@ -211,6 +211,15 @@ struct Enemy
     double value[10];
 };
 
+enum DWeaponMode {
+    DW_IDLE,
+    DW_COLUMN,
+    DW_MIX_COLUMNS,
+    DW_ROW,
+    DW_MIX_ROWS,
+    DW_SWING
+};
+
 struct BulletRadius {
     double graze, hit;
 };
