@@ -17,7 +17,7 @@ void updateBombState();
 void drawBombCaption();
 void drawBombEffect();
 
-// camera_shake.cpp
+// dn.cpp
 void startScreenShake(int strength, int frames);
 void updateScreenShake();
 
@@ -95,7 +95,7 @@ int DrawRotaGraphFdF(double x, double y, double scale, double angle, int graph, 
 void updateBossPhaseTimer();
 void drawScene();
 
-// scene.cpp
+// graph_back.cpp
 void startSceneMovies(int rewind);
 void pauseSceneMovies();
 void updateScenery();
@@ -162,7 +162,7 @@ double nextSequenceValue(double maximum);
 double radiansToDegrees(double angle);
 double degreesToRadians(double angle);
 
-// stage.cpp
+// calc.cpp
 void startStageTitle();
 void updateStageTitle();
 void updateWhiteFlash();
