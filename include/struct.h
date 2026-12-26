@@ -415,9 +415,18 @@ struct MusicBanner
 
 struct DialoguePosition { double x,y; };
 
+enum DialogueMode {
+    DIALOGUE_NONE,
+    DIALOGUE_PLAYER,
+    DIALOGUE_ENEMY,
+    DIALOGUE_END,
+    DIALOGUE_HIDE
+};
+
 struct DialogueState
 {
-    int event, frame, lineStep, waitFrames, speaker;
+    int event, frame, lineStep, waitFrames;
+    DialogueMode mode;
     int playerIds[3], enemyIds[3];
     int playerExpressions[3], enemyExpressions[3];
     int speakingCharacter;
