@@ -26,7 +26,7 @@ void initializeDialogue(int event)
     dialogueTitleAlpha=0;
 }
 
-void drawSpecialSceneVisuals()
+void drawDialogue()
 {
     unsigned int color;
     int enemyIndex;
@@ -299,6 +299,7 @@ void drawSpecialSceneVisuals()
 
     switch(dialogue.event)
     {
+    // Stage 1
     case 0:
         switch(playerCharacter)
         {
@@ -625,6 +626,8 @@ void drawSpecialSceneVisuals()
             break;
         }
         break;
+
+    // Stage 2
     case 2:
         switch(playerCharacter)
         {
@@ -954,6 +957,8 @@ void drawSpecialSceneVisuals()
             break;
         }
         break;
+
+    // Stage 3
     case 4:
         switch(dialogue.lineStep)
         {
@@ -1266,6 +1271,8 @@ void drawSpecialSceneVisuals()
             break;
         }
         break;
+
+    // Stage 4
     case 7:
         switch(playerCharacter)
         {
@@ -1826,6 +1833,8 @@ void drawSpecialSceneVisuals()
             break;
         }
         break;
+
+    // Stage 5
     case 9:
         switch(playerCharacter)
         {
@@ -2589,6 +2598,8 @@ void drawSpecialSceneVisuals()
             break;
         }
         break;
+
+    // Stage 6
     case 12:
         switch(playerCharacter)
         {
@@ -3094,6 +3105,8 @@ void drawSpecialSceneVisuals()
             break;
         }
         break;
+
+    // Stage Extra
     case 13:
         switch(playerCharacter)
         {

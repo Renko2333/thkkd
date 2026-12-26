@@ -16,6 +16,12 @@
   ],
   "compile": [
     "/c",
+    "/Zi",
+    "/DWIN32",
+    "/DNDEBUG",
+    "/D_WINDOWS",
+    "/D_MBCS",
+    "/EHsc",
     "/MT",
     "/GL",
     "/Od",

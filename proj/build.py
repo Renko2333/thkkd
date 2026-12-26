@@ -219,8 +219,8 @@ def build(tag, jobs, *, exact=True):
     check(toolchain() == tools and project() == cfg, 'Toolchain changed')
     check(sha(read(work/'application.res')) == res and sha(read(work/'application.ico')) == ICON_SHA
           and sha(read(work/'application.rc')) == RC_SHA, 'Resource inputs changed')
-    artifacts = {n: sha(read(work/n)) for n in ('game.exe', 'game.map', 'game.pdb', 'game.exe.manifest',
-                 'application.res')}
+    artifacts = {n: sha(read(work/n)) for n in ('game.exe', 'game.map', 'game.pdb', 'vc90.pdb',
+                 'game.exe.manifest', 'application.res')}
     rec = dict(project=CONFIG_SHA, source=digest(ids), native_tools=TOOL_SHA, objects=objects,
                commands=commands, inputs=sha(read(base/'inputs.json')), compile=sha(read(base/'compile.json')),
                pre_manifest=sha(pre), embedded_manifest=sha(xml), manifest_retries=retries,

@@ -1859,7 +1859,7 @@ void drawScene()
             drawFieldRotaGraph(player.x,player.y,1.0,0.0,focusGraphs[0],TRUE,FALSE);
     }
     if(drawBrightness!=255) SetDrawBright(254,254,254);
-    drawSpecialSceneVisuals();
+    drawDialogue();
     drawBossHud();
     drawBombCaption();
     drawStageBanners();

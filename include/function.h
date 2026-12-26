@@ -82,7 +82,7 @@ void playMusic(int index, int fromStart);
 
 // dialogue.cpp
 void initializeDialogue(int event);
-void drawSpecialSceneVisuals();
+void drawDialogue();
 
 // enemy.cpp
 int enemyInsidePlayfield(int index);

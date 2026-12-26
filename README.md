@@ -60,6 +60,8 @@ python -B proj/build.py first
 
 脚本先用 Visual C++ 2008 编译、链接游戏，在 `build/first/native/` 下生成 `game.exe` 和配套的调试符号文件 `game.pdb`。这份 EXE 保留了本次构建的时间戳和 PDB 的唯一标识（GUID），可用于调试。
 
+编译器使用 `/Zi` 生成类型和行号信息。调试时请使用同一次构建的 `game.exe`、`game.pdb` 和 `build/first/source/` 下的源码快照。含日文的游戏源码使用 CP932 编码。
+
 Windows SDK 6.0A 的 `mt.exe` 直接嵌入链接器生成的应用程序清单。遇到文件占用时，脚本会重试并保留每次的日志。如果清单已嵌入但 PE 校验和仍为零，脚本会调用 VC9 的 `link.exe /edit /release` 计算校验和。
 
 **`Release/` — 最终程序**
