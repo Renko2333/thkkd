@@ -3,7 +3,7 @@
 void activateBomb()
 {
     player.bombs--;
-    player.state=0;
+    player.state=PLAYER_NORMAL;
     player.bombTimer=bombDuration[playerCharacter*3+playerShot];
     player.bombNameX=-384.0;
     player.bombNameY=128.0;
@@ -80,7 +80,7 @@ void activateBomb()
 void updateBomb()
 {
     int i,j;
-    if(player.bombs!=0 && (player.state==0 || player.state==1 || (player.state==2 && player.stateFrame>=40)) &&
+    if(player.bombs!=0 && (player.state==PLAYER_NORMAL || player.state==PLAYER_HIT || (player.state==PLAYER_RESPAWN && player.stateFrame>=40)) &&
        player.bombTimer==0 && CheckStatePadOrKey(configpad.bomb)==1 && dialogue.lineStep==0)
         activateBomb();
     if(player.bombTimer==0) return;

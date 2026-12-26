@@ -431,9 +431,9 @@ void processPlayerHits()
                                    bulletRadius[bullets[i].kind].hit, player.hitRadius))
                 {
                     clearProjectile(i, 0);
-                    if (player.state == 0 && player.invulnerabilityTimer == 0)
+                    if (player.state == PLAYER_NORMAL && player.invulnerabilityTimer == 0)
                     {
-                        player.state = 1;
+                        player.state = PLAYER_HIT;
                         player.stateFrame = 0;
                         soundRequests[11] = 1;
                         return;
@@ -443,7 +443,7 @@ void processPlayerHits()
         }
     }
 
-    if (player.state != 0 || player.invulnerabilityTimer != 0)
+    if (player.state != PLAYER_NORMAL || player.invulnerabilityTimer != 0)
         return;
 
     for (int j = 0; j < ENEMY_MAX; j++)
@@ -453,7 +453,7 @@ void processPlayerHits()
             if (circlesOverlap(enemies[j].x, enemies[j].y, player.x, player.y,
                                enemyCollisionExtent(enemies[j].kind) - 8, player.hitRadius))
             {
-                player.state = 1;
+                player.state = PLAYER_HIT;
                 player.stateFrame = 0;
                 soundRequests[11] = 1;
                 return;
@@ -468,7 +468,7 @@ void processPlayerHits()
          (sceneMode == 7 && subMode == 5 && sceneProgress == 1 && playerCharacter != 2)) &&
         bossState.phase == BOSS_PHASE_SPELL && markBubblesContainingPlayer() == 0)
     {
-        player.state = 1;
+        player.state = PLAYER_HIT;
         player.stateFrame = 0;
         soundRequests[11] = 1;
     }

@@ -6,7 +6,7 @@ void movePlayer()
     int rightDuration=CheckStatePadOrKey(configpad.right);
     int upDuration=CheckStatePadOrKey(configpad.up);
     int downDuration=CheckStatePadOrKey(configpad.down);
-    if(player.state==1) return;
+    if(player.state==PLAYER_HIT) return;
     if(leftDuration && rightDuration) {
         leftDuration=0;
         rightDuration=0;
@@ -73,17 +73,17 @@ void movePlayer()
     if(player.x<8.0) player.x=8.0;
     else if(FMX-8.0<player.x) player.x=FMX-8.0;
     if(player.y<16.0) player.y=16.0;
-    else if(FMY-16.0<player.y && (player.state!=2 || player.stateFrame>39))
+    else if(FMY-16.0<player.y && (player.state!=PLAYER_RESPAWN || player.stateFrame>39))
         player.y=FMY-16.0;
 }
 
 void updatePlayerLife()
 {
-    if(player.state==1) {
+    if(player.state==PLAYER_HIT) {
         bright_set.brt=80;
         nextSequenceValue(1);
         if(player.stateFrame>selectCharacter(16,8,8)) {
-            player.state=2;
+            player.state=PLAYER_RESPAWN;
             player.stateFrame=0;
             player.invulnerabilityTimer=310;
             bossState.phaseMiss=1;
@@ -110,11 +110,11 @@ void updatePlayerLife()
             }
         }
     }
-    if(player.state==2) {
+    if(player.state==PLAYER_RESPAWN) {
         nextSequenceValue(1);
         if(player.stateFrame<=39) player.y-=1.5;
         else if(player.stateFrame>=280) {
-            player.state=0;
+            player.state=PLAYER_NORMAL;
             player.stateFrame=0;
         }
     }

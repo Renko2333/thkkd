@@ -105,8 +105,15 @@ struct CharacterPortrait {
 
 struct ShotChoice { double position,targetPosition,alpha,targetAlpha; };
 
+enum PlayerState {
+    PLAYER_NORMAL,
+    PLAYER_HIT,
+    PLAYER_RESPAWN
+};
+
 struct Player {
-    int state, stateFrame, power, unknown12;
+    PlayerState state;
+    int stateFrame, power, point;
     int score, lives, bombs;
     int oxygen, hydrogen;
     int continueCount, invulnerabilityTimer, bombTimer;
