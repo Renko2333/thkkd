@@ -62,7 +62,7 @@ int pauseGate()
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
-                scene=10;
+                func_state=SCENE_TITLE;
                 returnToTitle();
                 initializeTitle();
             }
@@ -156,7 +156,7 @@ int pauseGate()
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
-                scene=10;
+                func_state=SCENE_TITLE;
                 returnToTitle();
                 initializeTitle();
             }
@@ -236,7 +236,7 @@ int pauseGate()
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
-                scene=10;
+                func_state=SCENE_TITLE;
                 returnToTitle();
                 initializeTitle();
             }
@@ -331,7 +331,7 @@ int pauseGate()
                     if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
-                scene=10;
+                func_state=SCENE_TITLE;
                 returnToTitle();
                 initializeTitle();
             }

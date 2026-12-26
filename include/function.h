@@ -99,7 +99,7 @@ void drawScene();
 void startSceneMovies(int rewind);
 void pauseSceneMovies();
 void updateScenery();
-void loadSceneGraphics(int scene);
+void loadSceneGraphics(int stage);
 void drawScenery();
 
 // bullet.cpp

@@ -329,12 +329,12 @@ void updateScenery()
     }
 }
 
-void loadSceneGraphics(int scene)
+void loadSceneGraphics(int stage)
 {
     int graph;
     for (int i = 0; i <= 7; i++)
         DeleteGraph(sceneGraphs[i]);
-    switch (scene) {
+    switch (stage) {
     case -1:
         sceneGraphs[0] = LoadGraph("dat/img/back/back000.jpg");
         sceneGraphs[1] = LoadGraph("dat/img/back/back001.png");

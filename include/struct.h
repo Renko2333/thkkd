@@ -37,6 +37,22 @@ struct SaveData {
     int omniverseSpellRecord[3][3][OMNIVERSE_RECORDS][SPELL_STAT_COUNT];
 };
 
+enum Scene {
+    SCENE_LOAD,
+    SCENE_TITLE = 10,
+    SCENE_RANK_SELECT,
+    SCENE_CHARACTER_SELECT,
+    SCENE_EXTRA,
+    SCENE_MUSIC_ROOM,
+    SCENE_KEY_CONFIG,
+    SCENE_OPTIONS,
+    SCENE_OMNIVERSE,
+    SCENE_GAME_INIT = 99,
+    SCENE_GAME,
+    SCENE_ENDING,
+    SCENE_STAFF_ROLL
+};
+
 enum PauseState {
     PAUSE_NONE,
     PAUSE_MENU,

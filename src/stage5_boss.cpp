@@ -1565,7 +1565,7 @@ void stageFiveFinalEncounter()
         else if(sceneFrame==511) {
             pauseSceneMovies();
             playMusic(BGM_ENDING);
-            scene=101;
+            func_state=SCENE_ENDING;
             if(player.continueCount!=0) {
                 ending.storyKind=playerCharacter*2+1;
                 ending.picture=3;

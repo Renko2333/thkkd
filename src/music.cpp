@@ -33,7 +33,7 @@ void playMusic(int index, int fromStart)
         if (fromStart)
         {
             DxLib::DeleteSoundMem(musicHandle);
-            if (scene == 100 && pauseState == PAUSE_NONE)
+            if (func_state == SCENE_GAME && pauseState == PAUSE_NONE)
             {
                 musicBanner.frames = 420;
                 musicBanner.x = 800.0;

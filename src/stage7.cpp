@@ -1987,7 +1987,7 @@ void updateSpecialChallenge()
         else if(sceneFrame==511) {
             pauseSceneMovies();
             stopMusic();
-            scene=10;
+            func_state=SCENE_TITLE;
             returnToTitle();
             initializeTitle();
         }

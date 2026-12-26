@@ -89,7 +89,7 @@ extern int menuValues[16];
 extern double musicListX[MUSIC_ROOM_TRACKS];
 extern Enemy enemies[ENEMY_MAX];
 extern Player player;
-extern int scene;
+extern Scene func_state;
 extern int musicHandle;
 extern Bubble bubbles[BUBBLE_MAX];
 extern Bullet bullets[BULLET_MAX];

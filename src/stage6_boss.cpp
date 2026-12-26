@@ -5946,7 +5946,7 @@ void updateSpecialStageScript()
         {
             pauseSceneMovies();
             stopMusic();
-            scene = 10;
+            func_state = SCENE_TITLE;
             returnToTitle();
             initializeTitle();
         }

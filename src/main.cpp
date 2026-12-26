@@ -76,7 +76,7 @@ int menuValues[16] = {0};
 double musicListX[MUSIC_ROOM_TRACKS] = {0};
 Enemy enemies[ENEMY_MAX] = {0};
 Player player = {PLAYER_NORMAL};
-int scene = 0;
+Scene func_state = SCENE_LOAD;
 int musicHandle = 0;
 Bubble bubbles[BUBBLE_MAX] = {0};
 Bullet bullets[BULLET_MAX] = {BULLET_FREE};
@@ -143,7 +143,7 @@ void applyDisplayConfig()
     if (!useDirectDraw) DxLib::SetUseDirectDrawFlag(FALSE);
 }
 
-int prepareFrame()
+int ProcessLoop()
 {
     if (DxLib::ProcessMessage() != 0)
         return -1;
@@ -164,12 +164,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
         return -1;
     DxLib::SetDrawArea(0, 0, 640, 480);
     DxLib::SetDrawMode(DX_DRAWMODE_BILINEAR);
-    while (prepareFrame() == 0)
+    while (ProcessLoop() == 0)
     {
         clearSoundRequests();
-        switch (scene)
+        switch (func_state)
         {
-        case 0:
+        case SCENE_LOAD:
             DxLib::SetUseDXArchiveFlag(TRUE);
             loadSaveData();
             loadResources(1);
@@ -179,7 +179,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
             initializeTitle();
             drawProjectWebsite(2, 2);
             break;
-        case 10:
+        case SCENE_TITLE:
             if (drawTitleScene())
             {
                 DxLib::DxLib_End();
@@ -187,39 +187,39 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
             }
             drawProjectWebsite(2, 2);
             break;
-        case 11:
+        case SCENE_RANK_SELECT:
             drawRankSelectScene();
             drawProjectWebsite(2, 463);
             break;
-        case 12:
+        case SCENE_CHARACTER_SELECT:
             drawCharacterSelectScene();
             drawProjectWebsite(2, 463);
             break;
-        case 13:
+        case SCENE_EXTRA:
             drawExtraStartScene();
             drawProjectWebsite(2, 463);
             break;
-        case 17:
+        case SCENE_OMNIVERSE:
             drawOmniverseStartScene();
             drawProjectWebsite(2, 463);
             break;
-        case 14:
+        case SCENE_MUSIC_ROOM:
             drawMusicRoomScene();
             drawProjectWebsite(2, 463);
             break;
-        case 15:
+        case SCENE_KEY_CONFIG:
             drawKeyConfigScene();
             drawProjectWebsite(2, 463);
             break;
-        case 16:
+        case SCENE_OPTIONS:
             drawOptionsScene();
             drawProjectWebsite(2, 463);
             break;
-        case 99:
+        case SCENE_GAME_INIT:
             resetStage(0);
-            scene = 100;
+            func_state = SCENE_GAME;
             break;
-        case 100:
+        case SCENE_GAME:
             if (pauseGate())
                 break;
             updatePlayerLife();
@@ -238,10 +238,10 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
             drawScene();
             sceneFrame++;
             break;
-        case 101:
+        case SCENE_ENDING:
             drawEndingStory();
             break;
-        case 102:
+        case SCENE_STAFF_ROLL:
             drawStaffRoll();
             break;
         }

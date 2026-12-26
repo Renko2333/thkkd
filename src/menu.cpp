@@ -237,7 +237,7 @@ const char *titleMenuLabel(int index)
 
 void returnToTitle()
 {
-    scene = 10;
+    func_state = SCENE_TITLE;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
     loadSceneGraphics(-1);
@@ -489,7 +489,7 @@ void updateCharacterSelect()
             playerCharacter=menuValues[MENU_CHARACTER];
             playerShot=menuValues[MENU_SHOT];
             sceneMode=difficulty<=3?0:6;
-            scene=99;
+            func_state=SCENE_GAME_INIT;
         }
         break;
     case 20:
@@ -539,7 +539,7 @@ void updateCharacterSelect()
             playerCharacter=menuValues[MENU_CHARACTER];
             playerShot=menuValues[MENU_SHOT];
             sceneMode=menuValues[MENU_STAGE];
-            scene=99;
+            func_state=SCENE_GAME_INIT;
         }
         break;
     case 30:
@@ -579,7 +579,7 @@ void updateCharacterSelect()
             playerCharacter=menuValues[MENU_CHARACTER];
             playerShot=menuValues[MENU_SHOT];
             sceneMode=7;
-            scene=99;
+            func_state=SCENE_GAME_INIT;
         }
         break;
     }
@@ -607,7 +607,7 @@ void drawTitleLetters()
 
 void openRankSelect()
 {
-    scene=11;
+    func_state=SCENE_RANK_SELECT;
     menuValues[MENU_STATE]=0;
     menuValues[MENU_TIME]=0;
     for(int i=0;i<=3;i++){
@@ -622,7 +622,7 @@ void openRankSelect()
 
 void openCharacterSelect()
 {
-    scene=12;
+    func_state=SCENE_CHARACTER_SELECT;
     menuValues[MENU_STATE]=0;
     menuValues[MENU_TIME]=0;
     menuValues[MENU_CHARACTER_FLAG]=1;
@@ -1125,7 +1125,7 @@ void updateOptions()
 
 void openExtraStart()
 {
-    scene = 13;
+    func_state = SCENE_EXTRA;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
     rankTitle[4].position = 260.0;
@@ -1138,7 +1138,7 @@ void openExtraStart()
 
 void openOmniverseStart()
 {
-    scene = 17;
+    func_state = SCENE_OMNIVERSE;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
     rankTitle[5].position = 260.0;
@@ -1151,7 +1151,7 @@ void openOmniverseStart()
 
 void openMusicRoom()
 {
-    scene = 14;
+    func_state = SCENE_MUSIC_ROOM;
     menuValues[MENU_MUSIC] = BGM_TITLE;
     menuValues[MENU_MUSIC_TOP] = 0;
     menuValues[MENU_STATE] = 0;
@@ -1163,7 +1163,7 @@ void openMusicRoom()
 
 void openKeyConfig()
 {
-    scene = 15;
+    func_state = SCENE_KEY_CONFIG;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
     editPad.left = configpad.left;
@@ -1179,7 +1179,7 @@ void openKeyConfig()
 
 void openOptions()
 {
-    scene = 16;
+    func_state = SCENE_OPTIONS;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
     editData.musicVolume = saveData.musicVolume;

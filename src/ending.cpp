@@ -800,7 +800,7 @@ void drawEndingStory()
         ending.fade+=2;
         if(ending.fade>=255)
         {
-            scene=102;
+            func_state=SCENE_STAFF_ROLL;
             playMusic(BGM_STAFF_ROLL);
             ending.frame=0;
             sceneGraphs[0]=LoadGraph("dat/img/ending/staff00.png");
@@ -852,7 +852,7 @@ void drawStaffRoll()
     if(ending.frame++>=5000)
     {
         stopMusic();
-        scene=10;
+        func_state=SCENE_TITLE;
         returnToTitle();
         initializeTitle();
     }
