@@ -1512,7 +1512,7 @@ void updateSpecialStageScript()
                 bubbles[0].blue = 1.0;
                 bubbles[0].update = 146;
                 bubbles[0].rangeMarker = 0;
-                bubbles[0].counter[0] = 0;
+                bubbles[0].counter[0] = BUBBLE_START;
                 enemies[boss].bossMotion = 3;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
@@ -1521,7 +1521,7 @@ void updateSpecialStageScript()
             {
                 sceneProgress++;
                 sceneFrame = 0;
-                bubbles[0].counter[0] = 1;
+                bubbles[0].counter[0] = BUBBLE_NORMAL;
                 bubbles[0].radius = bubbles[0].targetRadius;
             }
         }
@@ -1549,7 +1549,7 @@ void updateSpecialStageScript()
                 bubbles[0].blue = 1.0;
                 bubbles[0].update = 149;
                 bubbles[0].rangeMarker = 0;
-                bubbles[0].counter[0] = 0;
+                bubbles[0].counter[0] = BUBBLE_START;
                 enemies[boss].bossMotion = 3;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
@@ -1558,7 +1558,7 @@ void updateSpecialStageScript()
             {
                 sceneProgress++;
                 sceneFrame = 0;
-                bubbles[0].counter[0] = 1;
+                bubbles[0].counter[0] = BUBBLE_NORMAL;
                 bubbles[0].radius = bubbles[0].targetRadius;
             }
         }
@@ -1587,7 +1587,7 @@ void updateSpecialStageScript()
                 bubbles[0].blue = 1.0;
                 bubbles[0].update = 151;
                 bubbles[0].rangeMarker = 0;
-                bubbles[0].counter[0] = 0;
+                bubbles[0].counter[0] = BUBBLE_START;
                 enemies[boss].bossMotion = 3;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
@@ -1596,7 +1596,7 @@ void updateSpecialStageScript()
             {
                 sceneProgress++;
                 sceneFrame = 0;
-                bubbles[0].counter[0] = 1;
+                bubbles[0].counter[0] = BUBBLE_NORMAL;
                 bubbles[0].radius = bubbles[0].targetRadius;
             }
         }
@@ -2793,7 +2793,7 @@ void updateSpecialStageScript()
                 bubbles[1].blue = 0.7;
                 bubbles[1].update = 158;
                 bubbles[1].rangeMarker = 0;
-                bubbles[1].counter[0] = 0;
+                bubbles[1].counter[0] = BUBBLE_START;
                 enemies[boss].bossMotion = 3;
                 enemies[boss].bossFrameTime = 0;
                 enemies[boss].bossFrame = 0;
@@ -2831,7 +2831,7 @@ void updateSpecialStageScript()
                 bubbles[i].blue = 0.5;
                 bubbles[i].update = 163;
                 bubbles[i].rangeMarker = 0;
-                bubbles[i].counter[0] = 0;
+                bubbles[i].counter[0] = BUBBLE_START;
                 bubbles[i].counter[1] = 0;
                 if (sceneFrame == 60)
                 {
@@ -2848,7 +2848,7 @@ void updateSpecialStageScript()
                     sceneFrame = 0;
                     for (int i=0; i<=15; i++)
                     {
-                        bubbles[i].counter[0] = 1;
+                        bubbles[i].counter[0] = BUBBLE_NORMAL;
                         bubbles[i].radius = bubbles[i].targetRadius;
                     }
                 }
@@ -2919,7 +2919,7 @@ void updateSpecialStageScript()
                 }
                 bubbles[i].update = 166;
                 bubbles[i].rangeMarker = 0;
-                bubbles[i].counter[0] = 0;
+                bubbles[i].counter[0] = BUBBLE_START;
                 if (sceneFrame == 60)
                 {
                     enemies[boss].bossMotion = 3;
@@ -2935,7 +2935,7 @@ void updateSpecialStageScript()
                     sceneFrame = 0;
                     for (int i=0; i<=23; i++)
                     {
-                        bubbles[i].counter[0] = 1;
+                        bubbles[i].counter[0] = BUBBLE_NORMAL;
                         bubbles[i].radius = bubbles[i].targetRadius;
                     }
                 }
@@ -2982,7 +2982,7 @@ void updateSpecialStageScript()
                         bubbles[i].blue = 0.7;
                         bubbles[i].update = 158;
                         bubbles[i].rangeMarker = 0;
-                        bubbles[i].counter[0] = 0;
+                        bubbles[i].counter[0] = BUBBLE_START;
                     }
                     for (int i=10; i<=14; i++)
                     {
@@ -3000,7 +3000,7 @@ void updateSpecialStageScript()
                         bubbles[i].blue = 0.7;
                         bubbles[i].update = 158;
                         bubbles[i].rangeMarker = 0;
-                        bubbles[i].counter[0] = 0;
+                        bubbles[i].counter[0] = BUBBLE_START;
                     }
                     soundRequests[18] = 1;
                     enemies[boss].bossMotion = 3;
@@ -3018,9 +3018,9 @@ void updateSpecialStageScript()
                 {
                     for (int i=0; i<=4; i++)
                     {
-                        bubbles[i].counter[0] = 1;
+                        bubbles[i].counter[0] = BUBBLE_NORMAL;
                         bubbles[i].radius = bubbles[i].targetRadius;
-                        bubbles[i+10].counter[0] = 1;
+                        bubbles[i+10].counter[0] = BUBBLE_NORMAL;
                         bubbles[i+10].radius = bubbles[i+10].targetRadius;
                     }
                 }

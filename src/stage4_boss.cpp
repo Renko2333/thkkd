@@ -165,7 +165,7 @@ void stageFourFinalEncounter()
             bubbles[0].blue=1.0;
             bubbles[0].update=75;
             bubbles[0].rangeMarker=0;
-            bubbles[0].counter[0]=0;
+            bubbles[0].counter[0]=BUBBLE_START;
             enemies[boss].bossMotion=3;
             enemies[boss].bossFrameTime=0;
             enemies[boss].bossFrame=0;
@@ -177,7 +177,7 @@ void stageFourFinalEncounter()
                 backgroundValues[10]=1.0;
                 backgroundValues[11]=0.4;
                 backgroundValues[12]=0.2;
-                bubbles[0].counter[0]=1;
+                bubbles[0].counter[0]=BUBBLE_NORMAL;
                 bubbles[0].radius=bubbles[0].targetRadius;
             }
             else if(sceneFrame==400) initializeDialogue(20);
@@ -356,7 +356,7 @@ void stageFourFinalEncounter()
                 bubbles[0].blue=0.6;
                 bubbles[0].update=75;
                 bubbles[0].rangeMarker=0;
-                bubbles[0].counter[0]=0;
+                bubbles[0].counter[0]=BUBBLE_START;
             }
             else if(difficulty==1) {
                 bubbles[0].active=1;
@@ -370,7 +370,7 @@ void stageFourFinalEncounter()
                 bubbles[0].blue=0.3;
                 bubbles[0].update=80;
                 bubbles[0].rangeMarker=0;
-                bubbles[0].counter[0]=0;
+                bubbles[0].counter[0]=BUBBLE_START;
             }
             else if(difficulty==2) {
                 bubbles[0].active=1;
@@ -384,7 +384,7 @@ void stageFourFinalEncounter()
                 bubbles[0].blue=0.6;
                 bubbles[0].update=82;
                 bubbles[0].rangeMarker=0;
-                bubbles[0].counter[0]=0;
+                bubbles[0].counter[0]=BUBBLE_START;
             }
             else {
                 bubbles[0].active=1;
@@ -398,7 +398,7 @@ void stageFourFinalEncounter()
                 bubbles[0].blue=1.0;
                 bubbles[0].update=75;
                 bubbles[0].rangeMarker=0;
-                bubbles[0].counter[0]=0;
+                bubbles[0].counter[0]=BUBBLE_START;
             }
             enemies[boss].bossMotion=3;
             enemies[boss].bossFrameTime=0;
@@ -428,7 +428,7 @@ void stageFourFinalEncounter()
                     backgroundValues[11]=0.4;
                     backgroundValues[12]=0.8;
                 }
-                bubbles[0].counter[0]=1;
+                bubbles[0].counter[0]=BUBBLE_NORMAL;
                 bubbles[0].radius=bubbles[0].targetRadius;
             }
             else if(sceneFrame==400) initializeDialogue(21);
@@ -652,7 +652,7 @@ void stageFourFinalEncounter()
                     bubbles[index].targetRadius=difficulty<=1?60:52;
                     bubbles[index].update=83;
                     bubbles[index].rangeMarker=0;
-                    bubbles[index].counter[0]=0;
+                    bubbles[index].counter[0]=BUBBLE_START;
                     bubbles[index].value[0]=i*82+64;
                     bubbles[index].red=(i%2)?selectDifficulty(0.7,1.0,1.0,0.8):1.0;
                     bubbles[index].green=(i%2)?selectDifficulty(1.0,0.7,0.7,0.6):1.0;
@@ -689,7 +689,7 @@ void stageFourFinalEncounter()
                     backgroundValues[12]=0.4;
                 }
                 for(int i=0;i<=15;i++) {
-                    bubbles[i].counter[0]=1;
+                    bubbles[i].counter[0]=BUBBLE_NORMAL;
                     bubbles[i].radius=bubbles[0].targetRadius;
                 }
             }
@@ -739,7 +739,7 @@ void stageFourFinalEncounter()
                 bubbles[i].targetRadius=48.0;
                 bubbles[i].update=80;
                 bubbles[i].rangeMarker=0;
-                bubbles[i].counter[0]=0;
+                bubbles[i].counter[0]=BUBBLE_START;
                 bubbles[i].red=1.0;
                 bubbles[i].green=1.0;
                 bubbles[i].blue=1.0;
@@ -758,7 +758,7 @@ void stageFourFinalEncounter()
                     backgroundValues[11]=0.0;
                     backgroundValues[12]=1.0;
                     for(int i=0;i<=7;i++) {
-                        bubbles[i].counter[0]=1;
+                        bubbles[i].counter[0]=BUBBLE_NORMAL;
                         bubbles[i].radius=bubbles[0].targetRadius;
                     }
                 }
@@ -788,7 +788,7 @@ void stageFourFinalEncounter()
                 bubbles[10].radius=0.0;
                 bubbles[10].targetRadius=64.0;
                 bubbles[10].update=80;
-                bubbles[10].counter[0]=0;
+                bubbles[10].counter[0]=BUBBLE_START;
                 bubbles[10].rangeMarker=0;
                 bubbles[10].red=1.0;
                 bubbles[10].green=1.0;
@@ -902,7 +902,7 @@ void stageFourFinalEncounter()
                 bubbles[10].targetRadius=64.0;
                 bubbles[10].update=80;
                 bubbles[10].rangeMarker=0;
-                bubbles[10].counter[0]=0;
+                bubbles[10].counter[0]=BUBBLE_START;
                 bubbles[10].red=1.0;
                 bubbles[10].green=1.0;
                 bubbles[10].blue=1.0;
@@ -997,7 +997,7 @@ void stageFourFinalEncounter()
                         bubbles[10].targetRadius=64.0;
                         bubbles[10].update=80;
                         bubbles[10].rangeMarker=0;
-                        bubbles[10].counter[0]=0;
+                        bubbles[10].counter[0]=BUBBLE_START;
                         bubbles[10].red=1.0;
                         bubbles[10].green=1.0;
                         bubbles[10].blue=1.0;

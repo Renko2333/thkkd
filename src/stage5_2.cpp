@@ -165,7 +165,7 @@ void stageFiveMiddleEncounter()
             bubbles[0].blue=1.0;
             bubbles[0].update=87;
             bubbles[0].rangeMarker=0;
-            bubbles[0].counter[0]=0;
+            bubbles[0].counter[0]=BUBBLE_START;
             bubbles[0].value[0]=30.0;
             enemies[enemy].bossMotion=3;
             enemies[enemy].bossFrameTime=0;
@@ -175,7 +175,7 @@ void stageFiveMiddleEncounter()
         if(bubbles[0].targetRadius+1.0>bubbles[0].radius && markBubblesContainingPlayer()!=0) {
             sceneProgress++;
             sceneFrame=0;
-            bubbles[0].counter[0]=1;
+            bubbles[0].counter[0]=BUBBLE_NORMAL;
             bubbles[0].radius=bubbles[0].targetRadius;
         }
         break;
@@ -224,7 +224,7 @@ void stageFiveMiddleEncounter()
                     bubbles[i].blue=scratchValues[2];
                     bubbles[i].update=88;
                     bubbles[i].rangeMarker=0;
-                    bubbles[i].counter[0]=0;
+                    bubbles[i].counter[0]=BUBBLE_START;
                     break;
                 }
             }

@@ -3047,7 +3047,7 @@ void enemyBehavior98(int i)
             enemies[i].counter[0]=1;
             enemies[i].y=64.0;
             enemies[i].value[0]=96.0;
-            bubbles[enemies[i].counter[1]*4].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==1) {
@@ -3055,7 +3055,7 @@ void enemyBehavior98(int i)
         if(enemies[i].x>=enemies[i].value[0]-0.1) {
             enemies[i].counter[0]=2;
             enemies[i].value[0]=192.0;
-            bubbles[enemies[i].counter[1]*4+1].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4+1].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==2) {
@@ -3063,7 +3063,7 @@ void enemyBehavior98(int i)
         if(enemies[i].x>=enemies[i].value[0]-0.1) {
             enemies[i].counter[0]=3;
             enemies[i].value[0]=288.0;
-            bubbles[enemies[i].counter[1]*4+2].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4+2].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==3) {
@@ -3087,7 +3087,7 @@ void enemyBehavior98(int i)
                 bubbles[20].targetRadius=48.0;
                 bubbles[20].update=84;
                 bubbles[20].rangeMarker=0;
-                bubbles[20].counter[0]=0;
+                bubbles[20].counter[0]=BUBBLE_START;
                 bubbles[20].red=0.9;
                 bubbles[20].green=0.9;
                 bubbles[20].blue=0.9;
@@ -3099,7 +3099,7 @@ void enemyBehavior98(int i)
                     bubbles[21].targetRadius=48.0;
                     bubbles[21].update=84;
                     bubbles[21].rangeMarker=0;
-                    bubbles[21].counter[0]=0;
+                    bubbles[21].counter[0]=BUBBLE_START;
                     bubbles[21].red=0.9;
                     bubbles[21].green=0.9;
                     bubbles[21].blue=0.9;
@@ -3111,7 +3111,7 @@ void enemyBehavior98(int i)
                         bubbles[22].targetRadius=48.0;
                         bubbles[22].update=84;
                         bubbles[22].rangeMarker=0;
-                        bubbles[22].counter[0]=0;
+                        bubbles[22].counter[0]=BUBBLE_START;
                         bubbles[22].red=0.9;
                         bubbles[22].green=0.9;
                         bubbles[22].blue=0.9;
@@ -3134,7 +3134,7 @@ void enemyBehavior98(int i)
             enemies[i].counter[0]=11;
             enemies[i].y=64.0;
             enemies[i].value[0]=336.0;
-            bubbles[enemies[i].counter[1]*4+3].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4+3].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==11) {
@@ -3142,7 +3142,7 @@ void enemyBehavior98(int i)
         if(enemies[i].x<=enemies[i].value[0]+0.1) {
             enemies[i].counter[0]=12;
             enemies[i].value[0]=240.0;
-            bubbles[enemies[i].counter[1]*4+2].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4+2].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==12) {
@@ -3150,7 +3150,7 @@ void enemyBehavior98(int i)
         if(enemies[i].x<=enemies[i].value[0]+0.1) {
             enemies[i].counter[0]=13;
             enemies[i].value[0]=144.0;
-            bubbles[enemies[i].counter[1]*4+1].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4+1].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==13) {
@@ -3158,7 +3158,7 @@ void enemyBehavior98(int i)
         if(enemies[i].x<=enemies[i].value[0]+0.1) {
             enemies[i].counter[0]=14;
             enemies[i].value[0]=48.0;
-            bubbles[enemies[i].counter[1]*4].counter[0]=2;
+            bubbles[enemies[i].counter[1]*4].counter[0]=BUBBLE_BURST;
         }
     }
     else if(enemies[i].counter[0]==14) {
@@ -3182,7 +3182,7 @@ void enemyBehavior98(int i)
                 bubbles[20].targetRadius=48.0;
                 bubbles[20].update=84;
                 bubbles[20].rangeMarker=0;
-                bubbles[20].counter[0]=0;
+                bubbles[20].counter[0]=BUBBLE_START;
                 bubbles[20].red=0.9;
                 bubbles[20].green=0.9;
                 bubbles[20].blue=0.9;
@@ -3194,7 +3194,7 @@ void enemyBehavior98(int i)
                     bubbles[21].targetRadius=48.0;
                     bubbles[21].update=84;
                     bubbles[21].rangeMarker=0;
-                    bubbles[21].counter[0]=0;
+                    bubbles[21].counter[0]=BUBBLE_START;
                     bubbles[21].red=0.9;
                     bubbles[21].green=0.9;
                     bubbles[21].blue=0.9;
@@ -3206,7 +3206,7 @@ void enemyBehavior98(int i)
                         bubbles[22].targetRadius=48.0;
                         bubbles[22].update=84;
                         bubbles[22].rangeMarker=0;
-                        bubbles[22].counter[0]=0;
+                        bubbles[22].counter[0]=BUBBLE_START;
                         bubbles[22].red=0.9;
                         bubbles[22].green=0.9;
                         bubbles[22].blue=0.9;

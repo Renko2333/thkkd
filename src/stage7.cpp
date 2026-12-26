@@ -496,14 +496,14 @@ void updateSpecialChallenge()
                     bubbles[0].blue=0.3;
                     bubbles[0].update=80;
                     bubbles[0].rangeMarker=0;
-                    bubbles[0].counter[0]=0;
+                    bubbles[0].counter[0]=BUBBLE_START;
                     enemies[boss].bossMotion=3;
                     enemies[boss].bossFrameTime=0;
                     enemies[boss].bossFrame=0;
                 }
                 else if(sceneFrame==140) beginBossIntro();
                 else if(sceneFrame==190) {
-                    bubbles[0].counter[0]=1;
+                    bubbles[0].counter[0]=BUBBLE_NORMAL;
                     bubbles[0].radius=bubbles[0].targetRadius;
                     sceneProgress=1;
                     sceneFrame=-1;
@@ -531,7 +531,7 @@ void updateSpecialChallenge()
                     bubbles[0].blue=1.0;
                     bubbles[0].update=208;
                     bubbles[0].rangeMarker=0;
-                    bubbles[0].counter[0]=0;
+                    bubbles[0].counter[0]=BUBBLE_START;
                     enemies[boss].bossMotion=3;
                     enemies[boss].bossFrameTime=0;
                     enemies[boss].bossFrame=0;
@@ -622,7 +622,7 @@ void updateSpecialChallenge()
                     enemies[boss].value[1]=-200.0;
                 }
                 else if(sceneFrame==100) {
-                    bubbles[0].counter[0]=1;
+                    bubbles[0].counter[0]=BUBBLE_NORMAL;
                     int itemSlot;
                     for(int i=0;i<=4;i++) {
                         for(int j=0;j<=4;j++) {

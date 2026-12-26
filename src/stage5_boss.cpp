@@ -986,7 +986,7 @@ void stageFiveFinalEncounter()
             bubbles[0].blue=1.0;
             bubbles[0].update=106;
             bubbles[0].rangeMarker=0;
-            bubbles[0].counter[0]=0;
+            bubbles[0].counter[0]=BUBBLE_START;
             enemies[enemy].bossMotion=3;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
@@ -994,7 +994,7 @@ void stageFiveFinalEncounter()
         if(bubbles[0].targetRadius+1.0>bubbles[0].radius && markBubblesContainingPlayer()!=0) {
             sceneProgress++;
             sceneFrame=0;
-            bubbles[0].counter[0]=1;
+            bubbles[0].counter[0]=BUBBLE_NORMAL;
             bubbles[0].radius=bubbles[0].targetRadius;
         }
         break;

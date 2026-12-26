@@ -25,7 +25,7 @@ void clearProjectile(int index, ClearCommand command)
         }
         break;
     case CLEAR_BUBBLE:
-        bubbles[index].counter[0] = -1;
+        bubbles[index].counter[0] = BUBBLE_CLOSE;
         break;
     }
 }

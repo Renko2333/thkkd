@@ -266,6 +266,13 @@ struct Bullet
     double value[10];
 };
 
+enum BubblePhase {
+    BUBBLE_CLOSE = -1,
+    BUBBLE_START,
+    BUBBLE_NORMAL,
+    BUBBLE_BURST
+};
+
 struct Bubble
 {
     int active;

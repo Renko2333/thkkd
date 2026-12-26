@@ -1713,9 +1713,9 @@ void moveFixedDirection(int index)
 
 void updateBubbleRadius(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         double dx = player.x-bubbles[index].x;
         double dy = player.y-bubbles[index].y;
@@ -1724,7 +1724,7 @@ void updateBubbleRadius(int index)
         bubbles[index].x = bubbles[index].x+cos(angle)*speed;
         bubbles[index].y = bubbles[index].y+sin(angle)*speed;
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -1872,12 +1872,13 @@ void moveWaveDown(int index)
 
 void updateBubbleStatic(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
+        // Hold the current position and radius.
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -1904,14 +1905,14 @@ void moveRampAndCull(int index)
 
 void updateBubbleAttached(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].x = enemies[bossState.enemyIndex].x;
         bubbles[index].y = enemies[bossState.enemyIndex].y+208.0;
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -1921,11 +1922,11 @@ void updateBubbleAttached(int index)
 
 void updateBubbleCycleEmit(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
         approachValue(&bubbles[index].y,bubbles[index].value[0],80.0);
-    else if (bubbles[index].counter[0] == 2)
+    else if (bubbles[index].counter[0] == BUBBLE_BURST)
     {
         approachValue(&bubbles[index].y,bubbles[index].value[0],80.0);
         bubbles[index].radius = bubbles[index].radius*0.9;
@@ -1946,12 +1947,12 @@ void updateBubbleCycleEmit(int index)
                 speed = speed+0.25;
             }
             bubbles[index].y = 698.0;
-            bubbles[index].counter[0] = 1;
+            bubbles[index].counter[0] = BUBBLE_NORMAL;
             bubbles[index].value[0] = 392.0;
             bubbles[index].radius = bubbles[index].targetRadius;
         }
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -1961,18 +1962,18 @@ void updateBubbleCycleEmit(int index)
 
 void updateBubbleBurst(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
     {
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
         if (bubbles[index].radius >= 47.0)
         {
-            bubbles[index].counter[0] = 1;
+            bubbles[index].counter[0] = BUBBLE_NORMAL;
             enemies[bossState.enemyIndex].bossMotion = 3;
             enemies[bossState.enemyIndex].bossFrameTime = 0;
             enemies[bossState.enemyIndex].bossFrame = 0;
         }
     }
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].radius = bubbles[index].radius*0.91;
         if (bubbles[index].radius <= 0.8)
@@ -1986,7 +1987,7 @@ void updateBubbleBurst(int index)
             bubbles[index].active = 0;
         }
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -2019,9 +2020,9 @@ void moveDampedHorizontal(int index)
 
 void updateBubbleTimedShrink(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         if (sceneFrame >= 200)
         {
@@ -2030,7 +2031,7 @@ void updateBubbleTimedShrink(int index)
                 bubbles[index].active = 0;
         }
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -2040,13 +2041,13 @@ void updateBubbleTimedShrink(int index)
 
 void updateBubbleRingBurst(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
     {
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
         if (bubbles[index].radius >= bubbles[index].targetRadius-0.1)
-            bubbles[index].counter[0] = 1;
+            bubbles[index].counter[0] = BUBBLE_NORMAL;
     }
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].radius = bubbles[index].radius*0.95;
         if (bubbles[index].radius <= 1.2)
@@ -2055,7 +2056,7 @@ void updateBubbleRingBurst(int index)
             bubbles[index].active = 0;
         }
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -2065,13 +2066,13 @@ void updateBubbleRingBurst(int index)
 
 void updateBubbleDoubleBurst(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
     {
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,10.0);
         if (bubbles[index].radius >= bubbles[index].targetRadius-0.1)
-            bubbles[index].counter[0] = 1;
+            bubbles[index].counter[0] = BUBBLE_NORMAL;
     }
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].radius = bubbles[index].radius*0.91;
         if (bubbles[index].radius <= 1.2)
@@ -2081,7 +2082,7 @@ void updateBubbleDoubleBurst(int index)
             bubbles[index].active = 0;
         }
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -2397,9 +2398,9 @@ void moveAndConvertAtContact(int index)
 
 void updateBubbleFollowPlayer(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         double dx = player.x-bubbles[index].x;
         double dy = player.y-bubbles[index].y;
@@ -2409,7 +2410,7 @@ void updateBubbleFollowPlayer(int index)
         bubbles[index].y = bubbles[index].y+sin(angle)*speed;
         approachValue(&bubbles[index].radius,bubbles[0].targetRadius,50.0);
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3212,11 +3213,11 @@ void moveRampThenCullTop(int index)
 
 void updateBubbleFastApproach(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,10.0);
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3226,9 +3227,9 @@ void updateBubbleFastApproach(int index)
 
 void updateBubbleAcceleratingFollow(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         double dx = player.x-bubbles[index].x;
         double dy = player.y-bubbles[index].y;
@@ -3239,7 +3240,7 @@ void updateBubbleAcceleratingFollow(int index)
         bubbles[index].x = bubbles[index].x+cos(angle)*speed;
         bubbles[index].y = bubbles[index].y+sin(angle)*speed;
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3281,9 +3282,9 @@ void moveBubbleOrbitBurst(int index)
 
 void updateBubbleFollowSlow(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
         double dx = player.x-bubbles[index].x;
@@ -3293,7 +3294,7 @@ void updateBubbleFollowSlow(int index)
         bubbles[index].x = bubbles[index].x+cos(angle)*speed;
         bubbles[index].y = bubbles[index].y+sin(angle)*speed;
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3313,9 +3314,9 @@ void moveTowardBubbleCenter(int index)
 
 void updateBubbleSharedAcceleration(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
         double dx = player.x-bubbles[index].x;
@@ -3327,7 +3328,7 @@ void updateBubbleSharedAcceleration(int index)
         if (scratchValues[1] < 0.015)
             scratchValues[1] += 0.00001;
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3392,9 +3393,9 @@ void moveSharedDirectionTimed(int index)
 
 void updateBubbleOrbitRamp(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].x = cos(bubbles[index].value[0])*bubbles[index].value[1]+192.0;
         bubbles[index].y = sin(bubbles[index].value[0])*bubbles[index].value[1]+90.0;
@@ -3402,7 +3403,7 @@ void updateBubbleOrbitRamp(int index)
         if (bubbles[0].value[3] < 1.0)
             bubbles[0].value[3] += 0.001;
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3498,9 +3499,9 @@ void moveThenAimTowardEnemy(int index)
 
 void updateBubbleCountdownRadius(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         if (bubbles[index].counter[1] == 0)
             approachValue(&bubbles[index].radius,bubbles[index].targetRadius,30.0);
@@ -3516,7 +3517,7 @@ void updateBubbleCountdownRadius(int index)
             approachValue(&bubbles[index].radius,80.0,10.0);
         }
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -3566,9 +3567,9 @@ void moveSpecialEnemyReverseOrbit(int index)
 
 void updateBubbleApproachOrbit(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].x = cos(bubbles[index].value[0])*bubbles[index].value[1]+192.0;
         bubbles[index].y = sin(bubbles[index].value[0])*bubbles[index].value[1]+224.0;
@@ -3577,7 +3578,7 @@ void updateBubbleApproachOrbit(int index)
         approachValue(&bubbles[index].value[4],40.0,40.0);
         approachValue(&bubbles[index].value[5],40.0,40.0);
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
@@ -4869,14 +4870,14 @@ void moveInwardOrbitThenRelease(int index)
 
 void updateBubbleRise(int index)
 {
-    if (bubbles[index].counter[0] == 0)
+    if (bubbles[index].counter[0] == BUBBLE_START)
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
-    else if (bubbles[index].counter[0] == 1)
+    else if (bubbles[index].counter[0] == BUBBLE_NORMAL)
     {
         bubbles[index].y -= 0.1;
         approachValue(&bubbles[index].radius,bubbles[index].targetRadius,20.0);
     }
-    else if (bubbles[index].counter[0] == -1)
+    else if (bubbles[index].counter[0] == BUBBLE_CLOSE)
     {
         approachValue(&bubbles[index].radius,0.0,20.0);
         if (bubbles[index].radius <= 1.0)
