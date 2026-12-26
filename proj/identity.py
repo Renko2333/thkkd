@@ -12,6 +12,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
+from pdbinfo import pdb_identity
 from project import (BUILDER_SHA, CONFIG_SHA, ROOT, SOURCE_SHA, TOOL_SHA, TARGET_SHA,
                      TARGET_SIZE, Image, builder_files, check, checksum, digest, output,
                      project, read, save, sha, sources, toolchain, verify_vcbuild, write)
@@ -19,37 +20,6 @@ from project import (BUILDER_SHA, CONFIG_SHA, ROOT, SOURCE_SHA, TOOL_SHA, TARGET
 
 UTC = datetime.datetime(2013, 8, 5, 14, 4, 55, tzinfo=datetime.timezone.utc)
 PDB = uuid.UUID('526ad9b6-54aa-4551-98cb-b1098c4bc7f0')
-
-
-def pdb_identity(data):
-    check(data[:32] == b'Microsoft C/C++ MSF 7.00\r\n\x1aDS\0\0\0', 'Not an MSF7 PDB')
-    size, _, blocks, n, _, start = struct.unpack_from('<6I', data, 32)
-    check(size in (512, 1024, 2048, 4096) and blocks*size == len(data) and start < blocks,
-          'Invalid PDB block structure')
-
-    def collect(seq, count):
-        check(all(k < blocks for k in seq), 'Invalid MSF block index')
-        return b''.join(data[i*size:i*size+size] for i in seq)[:count]
-
-    pages = (n+size-1)//size
-    check(pages*4 <= size, 'Unsupported MSF directory size')
-    directory = collect(struct.unpack_from('<%dI' % pages, data, start*size), n)
-    cnt = struct.unpack_from('<I', directory)[0]
-    check(4 <= cnt <= n//4-1, 'Missing PDB streams')
-    lengths = struct.unpack_from('<%dI' % cnt, directory, 4)
-    cursor = 4+4*cnt
-    streams = {}
-    for i, length in enumerate(lengths):
-        if length == 0xffffffff:
-            continue
-        count = (length+size-1)//size
-        if i in (1, 3):
-            streams[i] = collect(struct.unpack_from('<%dI' % count, directory, cursor), length)
-        cursor += count*4
-    check(cursor == n, 'Invalid stream indexes')
-    age = struct.unpack_from('<I', streams[1], 8)[0]
-    check(age == struct.unpack_from('<I', streams[3], 8)[0], 'DBI age differs')
-    return str(uuid.UUID(bytes_le=streams[1][12:28])), age
 
 
 def describe(data, path):

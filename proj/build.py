@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
+from pdbinfo import source_status
 from project import (BUILDER, BUILDER_SHA, CONFIG_SHA, ICON_SHA, PROJECT, PROJECT_INPUTS,
                      RC_SHA, ROOT, TOOLS, TOOL_SHA, VCBUILD_ATTEMPTS, Image, builder_files, check,
                      digest, output, project, read, retryable, safe, save, sha, sources, toolchain,
@@ -128,11 +129,17 @@ def build(tag, jobs, *, exact=True):
     artifacts = {n: sha(read(work/n)) for n in ('game.exe', 'game.map', 'game.pdb', 'vc90.pdb',
                  'game.exe.intermediate.manifest', 'application.res')}
     check(sha(native) == artifacts['game.exe'] == vcbuild['sha256'], 'VCBuild output changed')
+    debug_sources = source_status(read(work/'game.pdb'), snapshot, ids)
     rec = dict(project=CONFIG_SHA, source=digest(ids), native_tools=TOOL_SHA, builder=BUILDER_SHA,
                commands=commands, vcbuild=vcbuild, inputs=sha(read(base/'inputs.json')),
                compile=sha(read(base/'compile.json')), embedded_manifest=manifest,
-               artifacts=artifacts, size=len(native), game_executed=False)
+               artifacts=artifacts, size=len(native), pdb_sources=debug_sources, game_executed=False)
     save(base/'native.json', rec)
+    print(f"Native PDB matches {debug_sources['matched']} of {len(ids)} source files")
+    for name in debug_sources['mismatched']:
+        print(f'Warning - VC9 recorded a different source checksum for {name}', file=sys.stderr)
+    for name in debug_sources['missing']:
+        print(f'No native PDB source record for {name}', file=sys.stderr)
     print('Native', len(native), 'bytes', vcbuild['sha256'])
     return base
 
