@@ -84,7 +84,18 @@ Windows SDK 6.0A 的 `mt.exe` 嵌入链接器生成的应用程序清单。遇�
 fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 ```
 
-修改源码后，可使用 `python -B proj/build.py local --native-only` 只生成原生版本，输出位于 `build/local/native/`。
+### 验证源码改动
+
+默认构建会核对当前版本登记的源码散列。修改 C++ 源码或头文件后，可先原生构建，再用同一次构建的产物验证改动。
+
+```powershell
+python -B proj/build.py local --native-only
+python -B proj/identity.py local --check-edits
+```
+
+第一条命令生成 `build/local/native/` 中的 EXE 和 PDB。第二条命令要求工作区源码与编译快照一致，重新核对工具链、工程和构建产物。只有最终 EXE 的大小和完整 SHA-256 都符合原版时，才会写入 `build/local/Release/` 并显示已验证的 `SOURCE_SHA`。这两条命令都不会改写源码或登记的散列。
+
+## 运行游戏
 
 运行游戏时需自行提供同版本的 `dat.dxa` 和 `bgm.dxa`。
 

@@ -84,7 +84,18 @@ If you have the original Japanese executable, replace the first path below with 
 fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 ```
 
-After editing the source, run `python -B proj/build.py local --native-only` to generate just the native build in `build/local/native/`.
+### Verify source edits
+
+The default build checks the source digest recorded for this revision. After editing C++ sources or headers, build the native program first and verify the same build separately.
+
+```powershell
+python -B proj/build.py local --native-only
+python -B proj/identity.py local --check-edits
+```
+
+The first command produces the EXE and PDB in `build/local/native/`. The second requires the working sources to match the compiled snapshot and rechecks the toolchain, project and build outputs. It writes `build/local/Release/` and prints the verified `SOURCE_SHA` only when the final EXE matches the original size and full SHA-256 digest. Both commands leave the sources and recorded digest unchanged.
+
+## Running the game
 
 To run the game, supply your own `dat.dxa` and `bgm.dxa` from the same release.
 

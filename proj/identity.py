@@ -12,8 +12,8 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from project import (BUILDER_SHA, CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TARGET_SHA,
-                     TARGET_SIZE, Image, builder_files, check, checksum, output,
+from project import (BUILDER_SHA, CONFIG_SHA, ROOT, SOURCE_SHA, TOOL_SHA, TARGET_SHA,
+                     TARGET_SIZE, Image, builder_files, check, checksum, digest, output,
                      project, read, save, sha, sources, toolchain, verify_vcbuild, write)
 
 
@@ -81,10 +81,13 @@ def describe(data, path):
                 sections={k: sha(p.section(k)) for k in p.sections})
 
 
-def validate(base, cfg):
+def validate(base, cfg, *, check_edits=False):
     record = json.loads(read(base/'native.json'))
     work = base/'native'
-    check(record['project'] == CONFIG_SHA and record['source'] == SOURCE_SHA
+    snapshot = sources(base/'source', cfg, exact=not check_edits)
+    if check_edits:
+        check(sources(ROOT, cfg, exact=False) == snapshot, 'Sources changed since compilation')
+    check(record['project'] == CONFIG_SHA and record['source'] == digest(snapshot)
           and record['native_tools'] == TOOL_SHA and record['builder'] == BUILDER_SHA
           and record['game_executed'] is False, 'Unexpected build profile')
     check(sha(read(base/'inputs.json')) == record['inputs'] and
@@ -92,7 +95,7 @@ def validate(base, cfg):
     original = json.loads(read(base/'inputs.json'))
     check(original['tools'] == toolchain() and original['builder'] == builder_files()
           and project(base/'source/proj') == cfg
-          and original['sources'] == sources(base/'source', cfg), 'Build inputs differ')
+          and original['sources'] == snapshot, 'Build inputs differ')
     vcbuild = verify_vcbuild(work, record['commands'], cfg, original['jobs'])
     check(record.get('vcbuild') == vcbuild and record['artifacts']['game.exe'] == vcbuild['sha256'],
           'VCBuild output changed')
@@ -104,12 +107,12 @@ def validate(base, cfg):
     return record
 
 
-def replay(tag):
+def replay(tag, *, check_edits=False):
     cfg = project()
     base = output(tag)
     dest = base/'Release'
     check(not dest.exists(), 'Historical output already exists')
-    native = validate(base, cfg)
+    native = validate(base, cfg, check_edits=check_edits)
     work = base/'native'
     raw = read(work/'game.exe')
     alt = cfg['pdb_path']
@@ -141,18 +144,27 @@ def replay(tag):
     check(len(final) == TARGET_SIZE and dst['sha256'] == TARGET_SHA,
           f"Release mismatch ({len(final)} bytes, SHA-256 {dst['sha256']}). "
           "The original native build has been preserved.")
+    if check_edits:
+        check(digest(sources(ROOT, cfg, exact=False)) == native['source'],
+              'Sources changed during verification')
     path = dest/'th_kaikeidou.exe'
     write(path, final)
     save(base/'identity.json', dict(raw=src, historical=dst, native_receipt=sha(read(base/'native.json')),
+         source=native['source'], source_matches_pin=native['source'] == SOURCE_SHA,
          native_pdb_verified=True, historical_pdb_supplied=False, utc=UTC.isoformat(),
          checksum_api='CheckSumMappedFile', before_checksum=sha(intermediate),
          changes=edits, game_executed=False))
     print('Verified', path)
     print('Size', dst['size'], 'bytes')
     print('SHA-256', dst['sha256'])
+    if check_edits:
+        print('Verified SOURCE_SHA', native['source'])
 
 
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('name')
-    replay(cli.parse_args().name)
+    cli.add_argument('--check-edits', action='store_true',
+                     help='Verify a native build against the current source tree and the original EXE digest')
+    opts = cli.parse_args()
+    replay(opts.name, check_edits=opts.check_edits)
