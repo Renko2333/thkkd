@@ -1,5 +1,9 @@
 #include "../include/GV.h"
 
+const bool testStart = false;
+const bool testOmniverse = true;
+const bool startAtFullPower = false;
+
 void setBulletRadius(BulletRadius *radius, double hit)
 {
     radius->graze = hit + 32.0;
@@ -17,8 +21,8 @@ void resetStage(int keepStage)
     nextBulletSlot[3] = 2*BULLET_GROUP_SIZE;
     if (practiceMode == 0 && sceneMode != 6 && sceneMode != 7 && keepStage == 0)
         sceneMode = 0;
-    if (0) {
-        if (1) {
+    if (testStart) {
+        if (testOmniverse) {
             sceneMode = 7;
             subMode = menuValues[MENU_STAGE];
         } else {
@@ -90,7 +94,7 @@ void resetStage(int keepStage)
         player.bombs = 2;
         player.power = 200;
     }
-    if (0)
+    if (startAtFullPower)
         player.power = 400;
     initializeOptions(0, (int)floor(player.power * 0.01));
     switch (playerCharacter * 10 + playerShot) {
