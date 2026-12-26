@@ -390,7 +390,7 @@ void processPlayerHits()
     {
         if (bullets[i].active == 1 && bullets[i].noCollision == 0 &&
             circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
-                           bulletRadius[bullets[i].kind][0], player.hitRadius))
+                           bulletRadius[bullets[i].kind].graze, player.hitRadius))
         {
             if (bullets[i].kind == 34)
             {
@@ -428,7 +428,7 @@ void processPlayerHits()
             if (true)
             {
                 if (circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
-                                   bulletRadius[bullets[i].kind][1], player.hitRadius))
+                                   bulletRadius[bullets[i].kind].hit, player.hitRadius))
                 {
                     clearProjectile(i, 0);
                     if (player.state == 0 && player.invulnerabilityTimer == 0)

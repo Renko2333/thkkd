@@ -173,6 +173,10 @@ struct Enemy
     double value[10];
 };
 
+struct BulletRadius {
+    double graze, hit;
+};
+
 struct Bullet
 {
     int active;

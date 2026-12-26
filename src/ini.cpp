@@ -1,9 +1,9 @@
 #include "../include/GV.h"
 
-void setBulletRadius(double *radius, double hit)
+void setBulletRadius(BulletRadius *radius, double hit)
 {
-    radius[0] = hit + 32.0;
-    radius[1] = hit;
+    radius->graze = hit + 32.0;
+    radius->hit = hit;
 }
 
 void resetStage(int keepStage)
@@ -128,43 +128,43 @@ void initializeMenuAndSaveState()
 {
     loadSaveData();
     initialValues[0] = 200;
-    setBulletRadius(bulletRadius[0], 5.0);
-    setBulletRadius(bulletRadius[1], 7.5);
-    setBulletRadius(bulletRadius[2], 16.0);
-    setBulletRadius(bulletRadius[3], 5.0);
-    setBulletRadius(bulletRadius[4], 3.5);
-    setBulletRadius(bulletRadius[5], 14.0);
-    setBulletRadius(bulletRadius[6], 5.0);
-    setBulletRadius(bulletRadius[7], 30.0);
-    setBulletRadius(bulletRadius[8], 5.0);
-    setBulletRadius(bulletRadius[9], 5.0);
-    setBulletRadius(bulletRadius[10], 4.0);
-    setBulletRadius(bulletRadius[11], 6.0);
-    setBulletRadius(bulletRadius[12], 4.0);
-    setBulletRadius(bulletRadius[13], 5.0);
-    setBulletRadius(bulletRadius[14], 4.0);
-    setBulletRadius(bulletRadius[15], 6.0);
-    setBulletRadius(bulletRadius[16], 6.0);
-    setBulletRadius(bulletRadius[18], 40.0);
-    setBulletRadius(bulletRadius[19], 108.0);
-    setBulletRadius(bulletRadius[20], 5.0);
-    setBulletRadius(bulletRadius[21], 5.0);
-    setBulletRadius(bulletRadius[22], 6.0);
-    setBulletRadius(bulletRadius[23], 5.0);
-    setBulletRadius(bulletRadius[24], 5.0);
-    setBulletRadius(bulletRadius[25], 10.0);
-    setBulletRadius(bulletRadius[26], 78.0);
-    setBulletRadius(bulletRadius[27], 26.0);
-    setBulletRadius(bulletRadius[28], 0.0);
-    setBulletRadius(bulletRadius[29], 0.0);
-    setBulletRadius(bulletRadius[30], 53.0);
-    setBulletRadius(bulletRadius[31], 0.0);
-    setBulletRadius(bulletRadius[32], 0.0);
-    setBulletRadius(bulletRadius[33], 7.5);
-    setBulletRadius(bulletRadius[34], 5.0);
-    setBulletRadius(bulletRadius[35], 5.0);
-    setBulletRadius(bulletRadius[36], 3.5);
-    setBulletRadius(bulletRadius[37], 0.0);
+    setBulletRadius(&bulletRadius[0], 5.0);
+    setBulletRadius(&bulletRadius[1], 7.5);
+    setBulletRadius(&bulletRadius[2], 16.0);
+    setBulletRadius(&bulletRadius[3], 5.0);
+    setBulletRadius(&bulletRadius[4], 3.5);
+    setBulletRadius(&bulletRadius[5], 14.0);
+    setBulletRadius(&bulletRadius[6], 5.0);
+    setBulletRadius(&bulletRadius[7], 30.0);
+    setBulletRadius(&bulletRadius[8], 5.0);
+    setBulletRadius(&bulletRadius[9], 5.0);
+    setBulletRadius(&bulletRadius[10], 4.0);
+    setBulletRadius(&bulletRadius[11], 6.0);
+    setBulletRadius(&bulletRadius[12], 4.0);
+    setBulletRadius(&bulletRadius[13], 5.0);
+    setBulletRadius(&bulletRadius[14], 4.0);
+    setBulletRadius(&bulletRadius[15], 6.0);
+    setBulletRadius(&bulletRadius[16], 6.0);
+    setBulletRadius(&bulletRadius[18], 40.0);
+    setBulletRadius(&bulletRadius[19], 108.0);
+    setBulletRadius(&bulletRadius[20], 5.0);
+    setBulletRadius(&bulletRadius[21], 5.0);
+    setBulletRadius(&bulletRadius[22], 6.0);
+    setBulletRadius(&bulletRadius[23], 5.0);
+    setBulletRadius(&bulletRadius[24], 5.0);
+    setBulletRadius(&bulletRadius[25], 10.0);
+    setBulletRadius(&bulletRadius[26], 78.0);
+    setBulletRadius(&bulletRadius[27], 26.0);
+    setBulletRadius(&bulletRadius[28], 0.0);
+    setBulletRadius(&bulletRadius[29], 0.0);
+    setBulletRadius(&bulletRadius[30], 53.0);
+    setBulletRadius(&bulletRadius[31], 0.0);
+    setBulletRadius(&bulletRadius[32], 0.0);
+    setBulletRadius(&bulletRadius[33], 7.5);
+    setBulletRadius(&bulletRadius[34], 5.0);
+    setBulletRadius(&bulletRadius[35], 5.0);
+    setBulletRadius(&bulletRadius[36], 3.5);
+    setBulletRadius(&bulletRadius[37], 0.0);
     menuValues[MENU_TITLE] = 0;
     menuValues[MENU_DIFFICULTY] = 1;
     difficulty = 1;

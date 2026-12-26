@@ -29,7 +29,7 @@ extern int fonts[FONT_COUNT];
 extern int bombGraphs[3][3];
 extern int sequenceIndex;
 extern int playerCharacter;
-extern double bulletRadius[40][2];
+extern BulletRadius bulletRadius[40];
 extern int initialValues[6];
 extern int bossPortraitGraphs[8][5];
 extern int focusGraphs[10];
