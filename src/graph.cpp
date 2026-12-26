@@ -930,12 +930,12 @@ void drawPlayerAttacks()
         {
             for(i=0;i<optionCount;i++)
                 for(int j=0;j<=15;j++)
-                    DrawCircle((int)player.x+32,(int)player.y+16,(int)(options[i].currentOffsetY-7.5)+j,GetColor(96,96,96),FALSE);
+                    DrawCircle((int)player.x+FX,(int)player.y+FY,(int)(options[i].currentOffsetY-7.5)+j,GetColor(96,96,96),FALSE);
         }
         else
         {
             for(i=0;i<optionCount;i++)
-                DrawCircle((int)player.x+32,(int)player.y+16,(int)options[i].currentOffsetY,GetColor(96,96,96),FALSE);
+                DrawCircle((int)player.x+FX,(int)player.y+FY,(int)options[i].currentOffsetY,GetColor(96,96,96),FALSE);
         }
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         break;
@@ -1082,7 +1082,7 @@ void drawLiveBullet(int i)
         break;
     case 25:
     {
-        x=bullets[i].x+32.0; y=bullets[i].y+16.0;
+        x=bullets[i].x+FX; y=bullets[i].y+FY;
         angle=bullets[i].value[0];
         radius=16.0;
         DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
@@ -1120,14 +1120,14 @@ void drawLiveBullet(int i)
             if(bullets[i].count<=29) radius=bullets[i].value[0]*bullets[i].count/30.0;
             else radius=bullets[i].value[0]*(60-bullets[i].count)/30.0;
             for(int j=-7;j<=7;j++)
-                DrawCircle((int)bullets[i].x+32,(int)bullets[i].y+16,(int)(j+radius),0x00ffff,FALSE);
+                DrawCircle((int)bullets[i].x+FX,(int)bullets[i].y+FY,(int)(j+radius),0x00ffff,FALSE);
         }
         else if(bullets[i].counter[0]==2)
         {
             if(bullets[i].count<=29) radius=bullets[i].value[0]*bullets[i].count/30.0;
             else radius=bullets[i].value[0]*(60-bullets[i].count)/30.0;
             for(int j=-7;j<=7;j++)
-                DrawCircle((int)bullets[i].x+32,(int)bullets[i].y+16,(int)(j+radius),0xff00ff,FALSE);
+                DrawCircle((int)bullets[i].x+FX,(int)bullets[i].y+FY,(int)(j+radius),0xff00ff,FALSE);
         }
         break;
     }
@@ -1393,7 +1393,7 @@ void drawDisappearingBullet(int i)
     case 25:
     {
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
-        x=bullets[i].x+32.0; y=bullets[i].y+16.0;
+        x=bullets[i].x+FX; y=bullets[i].y+FY;
         angle=bullets[i].value[0];
         radius=16.0;
         DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
@@ -1454,7 +1454,7 @@ void drawBossHud()
         if(bossState.phaseResultTimer>=135)
         {
             SetDrawBlendMode(DX_BLENDMODE_ALPHA,(160-bossState.phaseResultTimer)*10);
-            DrawModiGraphFdF(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
+            DrawModiGraphFdF(0.0,120.0,FMX,120.0,FMX,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
                 char text[12];
@@ -1466,7 +1466,7 @@ void drawBossHud()
         else if(bossState.phaseResultTimer<=24)
         {
             double width=bossState.phaseResultTimer/3.0;
-            DrawModiGraphFdF(0.0,128.0-width,384.0,128.0-width,384.0,128.0+width,0.0,128.0+width,overlayGraphs[bossState.phaseResult],TRUE);
+            DrawModiGraphFdF(0.0,128.0-width,FMX,128.0-width,FMX,128.0+width,0.0,128.0+width,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.phaseResultTimer*10);
@@ -1478,7 +1478,7 @@ void drawBossHud()
         }
         else
         {
-            DrawModiGraphFdF(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
+            DrawModiGraphFdF(0.0,120.0,FMX,120.0,FMX,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
                 char text[12];
@@ -1554,7 +1554,7 @@ void drawBossHud()
         strcpy(hudText,"99.");
         drawRightText(370.0,0.0,hudText,GetColor(255,255,255),fonts[FONT_TIMER_INTEGER]);
         strcpy(hudText,"99");
-        drawRightText(384.0,4.5,hudText,GetColor(255,255,255),fonts[FONT_TIMER_FRACTION]);
+        drawRightText(FMX,4.5,hudText,GetColor(255,255,255),fonts[FONT_TIMER_FRACTION]);
     }
     else if(bossState.phaseSeconds>=0)
     {
@@ -1565,14 +1565,14 @@ void drawBossHud()
         drawRightText(370.0,0.0,hudText,color,fonts[FONT_TIMER_INTEGER]);
         if(fraction<=9) sprintf(hudText,"0%d",fraction);
         else sprintf(hudText,"%d",fraction);
-        drawRightText(384.0,4.5,hudText,color,fonts[FONT_TIMER_FRACTION]);
+        drawRightText(FMX,4.5,hudText,color,fonts[FONT_TIMER_FRACTION]);
     }
     else
     {
         strcpy(hudText,"00.");
         drawRightText(370.0,0.0,hudText,GetColor(240,0,0),fonts[FONT_TIMER_INTEGER]);
         strcpy(hudText,"00");
-        drawRightText(384.0,4.5,hudText,GetColor(240,0,0),fonts[FONT_TIMER_FRACTION]);
+        drawRightText(FMX,4.5,hudText,GetColor(240,0,0),fonts[FONT_TIMER_FRACTION]);
     }
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
@@ -1583,7 +1583,7 @@ void drawStageBanners()
     {
         if(stageTitle.frame<=128) SetDrawBlendMode(DX_BLENDMODE_ALPHA,192);
         else SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(stageTitle.alpha*0.75));
-        DrawBox(32,64,(int)(stageTitle.frame*stageTitle.frame*0.08)+32,192,GetColor(16,16,16),TRUE);
+        DrawBox(FX,64,(int)(stageTitle.frame*stageTitle.frame*0.08)+FX,192,GetColor(16,16,16),TRUE);
         SetDrawBlendMode(DX_BLENDMODE_ALPHA,stageTitle.alpha);
         DrawRotaGraphFdF(192.0,160.0,1.0,0.0,stageTitle.graph,TRUE);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
@@ -1674,17 +1674,17 @@ void drawEffectsEarly()
         switch (effects[i].kind) {
         case 0:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, 255 - effects[i].frame * 10);
-            DrawCircle((int)effects[i].x + 32, (int)effects[i].y + 16,
+            DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
                        effects[i].frame * 3, effects[i].color, TRUE);
             break;
         case 1:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, 255 - effects[i].frame * 8);
-            DrawCircle((int)effects[i].x + 32, (int)effects[i].y + 16,
+            DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
                        effects[i].frame * 14, effects[i].color, TRUE);
             break;
         case 2:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, 255 - effects[i].frame * 8);
-            DrawCircle((int)effects[i].x + 32, (int)effects[i].y + 16,
+            DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
                        effects[i].frame * 12, effects[i].color, TRUE);
             break;
         }
@@ -1707,32 +1707,32 @@ void drawEffectsLate()
         switch (effects[i].kind) {
         case 10:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
-            DrawCircle((int)effects[i].x + 32, (int)effects[i].y + 16,
+            DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
                        256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
             break;
         case 11:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, 255 - effects[i].frame * 10);
-            DrawCircle((int)effects[i].x + 32, (int)effects[i].y + 16,
+            DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
                        effects[i].frame * 12, effects[i].color, TRUE);
             break;
         case 12:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
-            DrawCircle((int)enemies[bossState.enemyIndex].x + 32, (int)enemies[bossState.enemyIndex].y + 16,
+            DrawCircle((int)enemies[bossState.enemyIndex].x + FX, (int)enemies[bossState.enemyIndex].y + FY,
                        256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
             break;
         case 13:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
-            DrawCircle((int)player.x + 32, (int)player.y + 16,
+            DrawCircle((int)player.x + FX, (int)player.y + FY,
                        256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
             break;
         case 14:
             SetDrawBlendMode(DX_BLENDMODE_ADD, 255 - effects[i].frame * 4);
-            DrawCircle((int)effects[i].x + 32, (int)effects[i].y + 16,
+            DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
                        effects[i].frame * 3, effects[i].color, TRUE);
             break;
         case 15:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
-            DrawCircle((int)bubbles[0].x + 32, (int)bubbles[0].y + 16,
+            DrawCircle((int)bubbles[0].x + FX, (int)bubbles[0].y + FY,
                        256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
             break;
         }
@@ -1753,7 +1753,7 @@ void drawWhiteFlash()
     if(flash.active>0)
     {
         SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)flash.alpha);
-        DrawBox(32,16,416,464,GetColor(255,255,255),TRUE);
+        DrawBox(FX,FY,FX+FMX,FY+FMY,GetColor(255,255,255),TRUE);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,0);
     }
 }
@@ -1809,7 +1809,7 @@ void updateBossPhaseTimer()
             }
         }
         if (bossState.titleY > 19.0) {
-            if (bossState.titleX > 384.0)
+            if (bossState.titleX > FMX)
                 approachValue(&bossState.titleX,383.0,12.0);
             else
                 approachValue(&bossState.titleY,19.0,12.0);
@@ -1827,12 +1827,12 @@ void updateBossPhaseTimer()
 void drawFieldFrame()
 {
     DrawGraph(0,0,frameGraphs[0],FALSE);
-    DrawGraph(32,0,frameGraphs[1],FALSE);
-    DrawGraph(32,464,frameGraphs[2],FALSE);
-    DrawGraph(416,0,frameGraphs[3],FALSE);
+    DrawGraph(FX,0,frameGraphs[1],FALSE);
+    DrawGraph(FX,FY+FMY,frameGraphs[2],FALSE);
+    DrawGraph(FX+FMX,0,frameGraphs[3],FALSE);
     drawHud();
-    if(bossState.active!=0 && bossState.showMarker!=0 && 0.0<enemies[bossState.enemyIndex].x && enemies[bossState.enemyIndex].x<384.0)
-        DrawRotaGraph((int)enemies[bossState.enemyIndex].x+32,472,1.0,0.0,overlayGraphs[6],TRUE);
+    if(bossState.active!=0 && bossState.showMarker!=0 && 0.0<enemies[bossState.enemyIndex].x && enemies[bossState.enemyIndex].x<FMX)
+        DrawRotaGraph((int)enemies[bossState.enemyIndex].x+FX,472,1.0,0.0,overlayGraphs[6],TRUE);
 }
 
 void drawScene()

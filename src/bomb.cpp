@@ -458,7 +458,7 @@ void drawBombCaption()
     if(player.bombTimer==0)return;
     {
         DrawStringToHandle((int)player.bombNameX+33,(int)player.bombNameY+17,player.bombName,GetColor(0,0,0),fonts[FONT_BOMB_NAME],0,FALSE);
-        DrawStringToHandle((int)player.bombNameX+32,(int)player.bombNameY+16,player.bombName,GetColor(240,240,240),fonts[FONT_BOMB_NAME],0,FALSE);
+        DrawStringToHandle((int)player.bombNameX+FX,(int)player.bombNameY+FY,player.bombName,GetColor(240,240,240),fonts[FONT_BOMB_NAME],0,FALSE);
     }
 }
 
@@ -515,11 +515,11 @@ void drawBombEffect()
                 light=255-abs(bombEffects[0].stripeColumn-i)*64;
                 if(player.bombTimer%6==0) light*=1.5;
                 if(light<0.0)light=0.0;
-                DrawBox(i*64,16,i*64+64,464,GetColor((int)(light*0.1),(int)(light*0.3),(int)light),TRUE);
+                DrawBox(i*64,FY,i*64+64,FY+FMY,GetColor((int)(light*0.1),(int)(light*0.3),(int)light),TRUE);
                 light=255-abs(bombEffects[0].stripeRow-i)*64;
                 if(player.bombTimer%6==3) light*=1.5;
                 if(light<0.0)light=0.0;
-                DrawBox(32,i*64+16,416,i*64+80,GetColor((int)(light*0.3),(int)(light*0.1),(int)light),TRUE);
+                DrawBox(FX,i*64+FY,FX+FMX,i*64+64+FY,GetColor((int)(light*0.3),(int)(light*0.1),(int)light),TRUE);
             }
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
@@ -538,7 +538,7 @@ void drawBombEffect()
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<30;i++)
                 if(bombEffects[i].active==1)
-                    DrawCircle((int)bombEffects[i].x+32,(int)bombEffects[i].y+16,(int)bombEffects[i].value[1],GetColor(48,221,96),TRUE);
+                    DrawCircle((int)bombEffects[i].x+FX,(int)bombEffects[i].y+FY,(int)bombEffects[i].value[1],GetColor(48,221,96),TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 22:

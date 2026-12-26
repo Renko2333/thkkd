@@ -2,8 +2,8 @@
 
 int enemyInsidePlayfield(int index)
 {
-    if (0.0 < enemies[index].x && enemies[index].x < 384.0 &&
-        0.0 < enemies[index].y && enemies[index].y < 448.0)
+    if (0.0 < enemies[index].x && enemies[index].x < FMX &&
+        0.0 < enemies[index].y && enemies[index].y < FMY)
         return 1;
     return 0;
 }
@@ -234,7 +234,7 @@ void beginBossPhase(int spell,int duration,int hp,int record)
         bossState.phaseTitleActive = 1;
         bossState.titleSlide = 512.0;
         bossState.titleOpacity = 255.0;
-        bossState.titleX = 384.0;
+        bossState.titleX = FMX;
         bossState.titleY = 424.0;
         bossState.effectMode = 1;
         bossState.effectScale = 0.0;

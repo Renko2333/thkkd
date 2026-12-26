@@ -220,8 +220,8 @@ void createEnemyDrops(int index)
                 items[slot].x = x;
                 if (items[slot].x < 0.0)
                     items[slot].x = 0.0;
-                else if (items[slot].x > 384.0)
-                    items[slot].x = 384.0;
+                else if (items[slot].x > FMX)
+                    items[slot].x = FMX;
                 items[slot].y = y;
                 angle = degreesToRadians(nextSequenceValue(359.0));
                 speed = (nextSequenceValue(32.0) + 48.0) / 20.0;
@@ -241,8 +241,8 @@ void createEnemyDrops(int index)
                 items[slot].x = x;
                 if (items[slot].x < 0.0)
                     items[slot].x = 0.0;
-                else if (items[slot].x > 384.0)
-                    items[slot].x = 384.0;
+                else if (items[slot].x > FMX)
+                    items[slot].x = FMX;
                 items[slot].y = y;
                 angle = degreesToRadians(nextSequenceValue(359.0));
                 speed = (nextSequenceValue(32.0) + 48.0) / 20.0;
@@ -304,8 +304,8 @@ void createEnemyDrops(int index)
                 items[slot].x = enemies[index].x;
                 if (items[slot].x < 0.0)
                     items[slot].x = 0.0;
-                else if (items[slot].x > 384.0)
-                    items[slot].x = 384.0;
+                else if (items[slot].x > FMX)
+                    items[slot].x = FMX;
                 items[slot].y = enemies[index].y;
                 if (enemies[index].dropCount == 1) {
                     angle = 0.0;

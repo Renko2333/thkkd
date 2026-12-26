@@ -3753,28 +3753,28 @@ void updateConcentricTrack(int unused)
             if (bullets[0].value[i] < i*40+80)
             {
                 bullets[0].value[i] += 1.0;
-                DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)bullets[0].value[i],0xff00ff,0);
-                DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
+                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
+                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
             }
             else
             {
-                DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)bullets[0].value[i],0x00ffff,0);
-                DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)(bullets[0].value[i]+1.0),0x00ffff,0);
+                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0x00ffff,0);
+                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0x00ffff,0);
             }
         }
         else if (bullets[0].counter[i] == 2)
         {
-            DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)bullets[0].value[i],0xff00ff,0);
-            DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
-            DxLib::DrawCircle((int)bullets[0].x+32,(int)bullets[0].y+16,(int)(bullets[0].value[i]-1.0),0xff00ff,0);
+            DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
+            DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
+            DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]-1.0),0xff00ff,0);
         }
         if (bullets[1].counter[i] == 1)
         {
             r1 = i*40+40;
             r2 = i*40+80;
             angle = degreesToRadians(bullets[1].value[i]);
-            DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+32,(int)(sin(angle)*r1+bullets[0].y)+16,
-                            (int)(cos(angle)*r2+bullets[0].x)+32,(int)(sin(angle)*r2+bullets[0].y)+16,0x00ffff,1);
+            DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
+                            (int)(cos(angle)*r2+bullets[0].x)+FX,(int)(sin(angle)*r2+bullets[0].y)+FY,0x00ffff,1);
             switch (i)
             {
             case 0: bullets[1].value[i] += 0.0; break;
@@ -3789,8 +3789,8 @@ void updateConcentricTrack(int unused)
             else if (bullets[1].value[i] < 0.0)
                 bullets[1].value[i] += 360.0;
             angle = degreesToRadians(bullets[1].value[i]);
-            DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+32,(int)(sin(angle)*r1+bullets[0].y)+16,
-                            (int)(cos(angle)*r2+bullets[0].x)+32,(int)(sin(angle)*r2+bullets[0].y)+16,0x00ffff,1);
+            DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
+                            (int)(cos(angle)*r2+bullets[0].x)+FX,(int)(sin(angle)*r2+bullets[0].y)+FY,0x00ffff,1);
         }
     }
     if (scratchCounters[0] >= 100)
@@ -3867,7 +3867,7 @@ void updateGridPattern(int index)
 {
     if (bullets[index].counter[0] == 1)
     {
-        DxLib::DrawLine(bullets[index].counter[9]+32,16,bullets[index].counter[9]+32,bullets[index].counter[8]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+        DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
         if (bullets[index].counter[8] < 448)
             bullets[index].counter[8] += 12;
         if (bullets[index].count == 0)
@@ -3951,7 +3951,7 @@ void updateGridPattern(int index)
     }
     else if (bullets[index].counter[0] == 2)
     {
-        DxLib::DrawLine(bullets[index].counter[9]+32,16,bullets[index].counter[9]+32,bullets[index].counter[8]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+        DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
         if (bullets[index].counter[8] < 448)
             bullets[index].counter[8] += 12;
         if (bullets[index].count == 150)
@@ -3987,13 +3987,13 @@ void updateGridPattern(int index)
     {
         if (bullets[index].counter[3] > 0)
         {
-            DxLib::DrawLine(32,bullets[index].counter[9]+16,bullets[index].counter[8]+32,bullets[index].counter[9]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+            DxLib::DrawLine(FX,bullets[index].counter[9]+FY,bullets[index].counter[8]+FX,bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
         else
         {
-            DxLib::DrawLine(416,bullets[index].counter[9]+16,416-bullets[index].counter[8],bullets[index].counter[9]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+            DxLib::DrawLine(FX+FMX,bullets[index].counter[9]+FY,FX+FMX-bullets[index].counter[8],bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
@@ -4064,13 +4064,13 @@ void updateGridPattern(int index)
     {
         if (bullets[index].counter[3] > 0)
         {
-            DxLib::DrawLine(32,bullets[index].counter[9]+16,bullets[index].counter[8]+32,bullets[index].counter[9]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+            DxLib::DrawLine(FX,bullets[index].counter[9]+FY,bullets[index].counter[8]+FX,bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
         else
         {
-            DxLib::DrawLine(416,bullets[index].counter[9]+16,416-bullets[index].counter[8],bullets[index].counter[9]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+            DxLib::DrawLine(FX+FMX,bullets[index].counter[9]+FY,FX+FMX-bullets[index].counter[8],bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
@@ -4109,7 +4109,7 @@ void updateGridPattern(int index)
     }
     else if (bullets[index].counter[0] == 5)
     {
-        DxLib::DrawLine(bullets[index].counter[9]+32,16,bullets[index].counter[9]+32,bullets[index].counter[8]+16,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
+        DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),1);
         if (bullets[index].counter[8] < 448)
             bullets[index].counter[8] += 12;
         if (bullets[index].count == 0)
@@ -4484,7 +4484,7 @@ void moveSeekingConversionCircle(int index)
         }
         approachValue(&bullets[index].x,bullets[index].value[0],80.0);
         approachValue(&bullets[index].y,bullets[index].value[1],80.0);
-        DxLib::DrawCircle((int)bullets[index].x+32,(int)bullets[index].y+16,50,0xeeeeee,0);
+        DxLib::DrawCircle((int)bullets[index].x+FX,(int)bullets[index].y+FY,50,0xeeeeee,0);
         for (int i=0; i<BULLET_MAX; i++)
         {
             if (bullets[i].active == 1 && bullets[i].kind == 1)

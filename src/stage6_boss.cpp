@@ -2325,9 +2325,9 @@ void updateSpecialStageScript()
                         }
                     }
                     for (int i=1; i<=8; i++)
-                        DrawLine(i*48+32,16,i*48+32,scratchCounters[0]+16,0xffffff,1);
+                        DrawLine(i*48+FX,FY,i*48+FX,scratchCounters[0]+FY,0xffffff,1);
                     for (int i=1; i<=10; i++)
-                        DrawLine(32,(int)(16.0+bullets[1000].value[9]+0.0+i*48),scratchCounters[1]+32,(int)(16.0+bullets[1000].value[9]+0.0+i*48),0xffffff,1);
+                        DrawLine(FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),scratchCounters[1]+FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),0xffffff,1);
                     if (scratchCounters[0] <=448)
                         scratchCounters[0] += 4;
                     if (scratchCounters[1] <=384)
@@ -4624,9 +4624,9 @@ void updateSpecialStageScript()
                                 else if (sceneFrame%180 == 0)
                                     soundRequests[44] = 1;
                             }
-                            DrawLine((int)(32.0+scratchValues[8]),16,(int)(32.0+scratchValues[8]),scratchCounters[0]+16,GetColor(255,0,0),1);
-                            DrawLine((int)(32.0+scratchValues[9]),16,(int)(32.0+scratchValues[9]),scratchCounters[0]+16,GetColor(0,0,255),1);
-                            DrawLine((int)(32.0+scratchValues[2]),16,(int)(32.0+scratchValues[2]),scratchCounters[0]+16,GetColor(255,0,255),1);
+                            DrawLine((int)(FX+scratchValues[8]),FY,(int)(FX+scratchValues[8]),scratchCounters[0]+FY,GetColor(255,0,0),1);
+                            DrawLine((int)(FX+scratchValues[9]),FY,(int)(FX+scratchValues[9]),scratchCounters[0]+FY,GetColor(0,0,255),1);
+                            DrawLine((int)(FX+scratchValues[2]),FY,(int)(FX+scratchValues[2]),scratchCounters[0]+FY,GetColor(255,0,255),1);
                             if (scratchCounters[0] < 448)
                                 scratchCounters[0] += 8;
                             if (sceneFrame%2 == 0)

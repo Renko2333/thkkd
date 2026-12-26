@@ -1321,11 +1321,11 @@ void updateSpecialChallenge()
                                 enemies[i].value[0]+=enemies[i].value[3];
                                 enemies[i].value[1]+=enemies[i].value[4];
                                 if(enemies[i].counter[1]==0)
-                                    DrawLine((int)enemies[i].value[0]+32,(int)enemies[i].value[1]+16,(int)(enemies[i].value[0]+enemies[i].value[2])+32,(int)enemies[i].value[1]+16,GetColor(255,255,255),1);
+                                    DrawLine((int)enemies[i].value[0]+FX,(int)enemies[i].value[1]+FY,(int)(enemies[i].value[0]+enemies[i].value[2])+FX,(int)enemies[i].value[1]+FY,GetColor(255,255,255),1);
                                 else if(enemies[i].counter[1]==1)
-                                    DrawLine((int)enemies[i].value[0]+32,(int)enemies[i].value[1]+16,(int)enemies[i].value[0]+32,(int)(enemies[i].value[1]+enemies[i].value[2])+16,GetColor(255,255,255),1);
+                                    DrawLine((int)enemies[i].value[0]+FX,(int)enemies[i].value[1]+FY,(int)enemies[i].value[0]+FX,(int)(enemies[i].value[1]+enemies[i].value[2])+FY,GetColor(255,255,255),1);
                                 else if(enemies[i].counter[1]==2)
-                                    DrawCircle((int)enemies[i].value[0]+32,(int)enemies[i].value[1]+16,(int)enemies[i].value[2],GetColor(255,255,255),0);
+                                    DrawCircle((int)enemies[i].value[0]+FX,(int)enemies[i].value[1]+FY,(int)enemies[i].value[2],GetColor(255,255,255),0);
                             }
                         }
                     }
@@ -1347,11 +1347,11 @@ void updateSpecialChallenge()
                                     if(enemies[i].value[2]<enemies[i].value[5]) enemies[i].value[2]+=1.0;
                                 }
                                 if(enemies[i].counter[1]==0)
-                                    DrawLine((int)enemies[i].value[0]+32,(int)enemies[i].value[1]+16,(int)(enemies[i].value[0]+enemies[i].value[2])+32,(int)enemies[i].value[1]+16,GetColor(255,255,255),1);
+                                    DrawLine((int)enemies[i].value[0]+FX,(int)enemies[i].value[1]+FY,(int)(enemies[i].value[0]+enemies[i].value[2])+FX,(int)enemies[i].value[1]+FY,GetColor(255,255,255),1);
                                 else if(enemies[i].counter[1]==1)
-                                    DrawLine((int)enemies[i].value[0]+32,(int)enemies[i].value[1]+16,(int)enemies[i].value[0]+32,(int)(enemies[i].value[1]+enemies[i].value[2])+16,GetColor(255,255,255),1);
+                                    DrawLine((int)enemies[i].value[0]+FX,(int)enemies[i].value[1]+FY,(int)enemies[i].value[0]+FX,(int)(enemies[i].value[1]+enemies[i].value[2])+FY,GetColor(255,255,255),1);
                                 else if(enemies[i].counter[1]==2)
-                                    DrawCircle((int)enemies[i].value[0]+32,(int)enemies[i].value[1]+16,(int)enemies[i].value[2],GetColor(255,255,255),0);
+                                    DrawCircle((int)enemies[i].value[0]+FX,(int)enemies[i].value[1]+FY,(int)enemies[i].value[2],GetColor(255,255,255),0);
                             }
                         }
                     }

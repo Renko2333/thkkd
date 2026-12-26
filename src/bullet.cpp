@@ -2,8 +2,8 @@
 
 int bulletInsidePlayfield(int index)
 {
-    if (0.0 < bullets[index].x && bullets[index].x < 384.0 &&
-        0.0 < bullets[index].y && bullets[index].y < 448.0)
+    if (0.0 < bullets[index].x && bullets[index].x < FMX &&
+        0.0 < bullets[index].y && bullets[index].y < FMY)
         return 1;
     return 0;
 }

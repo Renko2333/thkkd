@@ -64,7 +64,7 @@ void resetStage(int keepStage)
     memset(scratchValues, 0, sizeof(scratchValues));
     memset(backgroundCounters, 0, sizeof(backgroundCounters));
     memset(backgroundValues, 0, sizeof(backgroundValues));
-    player.x = 192.0;
+    player.x = FMX/2;
     player.y = 384.0;
     setMovementScale(1.0);
     player.itemDistance = selectCharacter(48, 96, 48);

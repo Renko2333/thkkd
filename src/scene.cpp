@@ -679,7 +679,7 @@ void drawScenery()
 {
     if(saveData.showBackground!=0)
     {
-        SetDrawArea((int)dn.x+32,(int)dn.y+16,(int)dn.x+416,(int)dn.y+464);
+        SetDrawArea((int)dn.x+FX,(int)dn.y+FY,(int)dn.x+FX+FMX,(int)dn.y+FY+FMY);
         if(bossState.phase==BOSS_PHASE_SPELL || sceneMode==7)
         {
             switch(sceneMode)

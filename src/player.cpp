@@ -71,10 +71,10 @@ void movePlayer()
         }
     }
     if(player.x<8.0) player.x=8.0;
-    else if(376.0<player.x) player.x=376.0;
+    else if(FMX-8.0<player.x) player.x=FMX-8.0;
     if(player.y<16.0) player.y=16.0;
-    else if(432.0<player.y && (player.state!=2 || player.stateFrame>39))
-        player.y=432.0;
+    else if(FMY-16.0<player.y && (player.state!=2 || player.stateFrame>39))
+        player.y=FMY-16.0;
 }
 
 void updatePlayerLife()
@@ -103,7 +103,7 @@ void updatePlayerLife()
                 player.power=0;
                 initializeOptions(0,0);
                 if(player.bombs<=1) player.bombs=2;
-                player.x=192.0;
+                player.x=FMX/2;
                 player.y=480.0;
                 if(sceneMode==5 && subMode==3 && sceneProgress==11 && bossState.phase==BOSS_PHASE_SPELL)
                     bubbles[0].targetRadius=50.0;

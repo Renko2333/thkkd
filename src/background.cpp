@@ -125,7 +125,7 @@ void drawBackgroundPanels()
         updateBackgroundPanels();
         sortBackgroundSlices();
     }
-    SetDrawArea(32,16,416,464);
+    SetDrawArea(FX,FY,FX+FMX,FY+FMY);
     for(i=0;i<backgroundPanelCount;i++)
         for(j=0;j<backgroundPanels[i].sliceCount;j++)
             DrawPolygon3D(backgroundPanels[i].slices[j].vertices,2,backgroundPanels[i].graph,1);

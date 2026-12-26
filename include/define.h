@@ -3,6 +3,8 @@
 #define PI 3.1415926535898
 #define PI2 (PI*2)
 
+#define FMX 384
+#define FMY 448
 #define FX 32
 #define FY 16
 
