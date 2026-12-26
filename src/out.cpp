@@ -58,7 +58,7 @@ void checkEnemyDeath(int index)
         case 5: createEffect(0,GetColor(255,0,255),enemies[index].x,enemies[index].y);break;
         }
     } else if (enemies[index].kind >= 10) {
-        if (sceneMode == 6 && subMode == 3 && sceneProgress == 22) {
+        if (sceneMode == STAGE_EXTRA && subMode == 3 && sceneProgress == 22) {
             scratchCounters[5]++;
             if (scratchCounters[5] == 3) {
                 enemies[scratchCounters[2]].update = ENEMY_HOLD;
@@ -93,7 +93,7 @@ void checkEnemyDeath(int index)
                 createEffect(1,GetColor(0,0,0),enemies[index].x,enemies[index].y);
                 enemies[index].active = 0;
             }
-        } else if (sceneMode == 7 && subMode == 7 && playerCharacter == 1) {
+        } else if (sceneMode == STAGE_OMNIVERSE && subMode == BOSS_OTOHIME && playerCharacter == PLAYER_MARISA) {
             int n;
             double angle,radius;
             for (int i=0;i<=9;i++) {
@@ -170,10 +170,10 @@ void createEnemyDrops(int index)
     ItemKind type;
     if (enemies[index].kind >= 10) {
         double x,y;
-        if (sceneMode == 6 && subMode == 3 && (sceneProgress == 17 || sceneProgress == 18)) {
+        if (sceneMode == STAGE_EXTRA && subMode == 3 && (sceneProgress == 17 || sceneProgress == 18)) {
             x = 192.0;
             y = 100.0;
-        } else if (sceneMode == 7 && subMode == 7) {
+        } else if (sceneMode == STAGE_OMNIVERSE && subMode == BOSS_OTOHIME) {
             if (playerCharacter == 0) {
                 x = 192.0;
                 y = 80.0;
@@ -464,8 +464,8 @@ void processPlayerHits()
     if (((sceneMode == 4 && subMode == 3) ||
          (sceneMode == 5 && subMode == 1 && sceneProgress == 5) ||
          (sceneMode == 5 && subMode == 3 && sceneProgress == 11) ||
-         (sceneMode == 6 && subMode == 3 && (sceneProgress == 9 || sceneProgress == 14)) ||
-         (sceneMode == 7 && subMode == 5 && sceneProgress == 1 && playerCharacter != 2)) &&
+         (sceneMode == STAGE_EXTRA && subMode == 3 && (sceneProgress == 9 || sceneProgress == 14)) ||
+         (sceneMode == STAGE_OMNIVERSE && subMode == BOSS_MEGUMI && sceneProgress == 1 && playerCharacter != PLAYER_SANAE)) &&
         bossState.phase == BOSS_PHASE_SPELL && markBubblesContainingPlayer() == 0)
     {
         player.state = PLAYER_HIT;

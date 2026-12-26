@@ -51,7 +51,7 @@ struct SaveData {
     int matchless, musicVolume, effectVolume, showBackground, optionValue;
     int score[RANK_EXTRA+1][PLAYER_COUNT][PLAYER_SHOT_COUNT];
     int omniverseScore[PLAYER_COUNT][PLAYER_SHOT_COUNT][OMNIVERSE_RECORDS];
-    StageResult stageProgress[RANK_EXTRA+1][PLAYER_COUNT][PLAYER_SHOT_COUNT][STAGE_NUM+1];
+    StageResult stageProgress[RANK_EXTRA+1][PLAYER_COUNT][PLAYER_SHOT_COUNT][STAGE_EXTRA+1];
     int spellRecord[PLAYER_COUNT][PLAYER_SHOT_COUNT][SPELL_RECORDS][SPELL_STAT_COUNT];
     int omniverseSpellRecord[PLAYER_COUNT][PLAYER_SHOT_COUNT][OMNIVERSE_RECORDS][SPELL_STAT_COUNT];
 };

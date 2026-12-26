@@ -273,7 +273,7 @@ void updateScenery()
             setFieldViewport(backgroundValues[1],backgroundValues[3]);
         }
         break;
-    case 6:
+    case STAGE_EXTRA:
         if(bossState.phase==BOSS_PHASE_SPELL) {
             backgroundValues[4]-=0.002;
             backgroundValues[2]=cos(backgroundValues[4])*500.0+192.0-1075.0;
@@ -306,20 +306,20 @@ void updateScenery()
                              sin(angle)*distance+224.0+sin(backgroundValues[6])*radius);
         }
         break;
-    case 7:
+    case STAGE_OMNIVERSE:
         switch(subMode) {
-        case 0:
+        case BOSS_KONOHA:
             backgroundValues[0]+=2.5;
             backgroundValues[1]+=2.5;
             if(backgroundValues[0]>=648.0) backgroundValues[0]-=848.0;
             if(backgroundValues[1]>=648.0) backgroundValues[1]-=848.0;
             break;
-        case 1: backgroundValues[0]+=0.02; break;
-        case 4:
+        case BOSS_NARUKO: backgroundValues[0]+=0.02; break;
+        case BOSS_KASUMI:
             backgroundValues[1]+=0.0065;
             backgroundValues[2]=sin(backgroundValues[1])*192.0;
             break;
-        case 7:
+        case BOSS_OTOHIME:
             backgroundValues[4]-=0.002;
             backgroundValues[2]=cos(backgroundValues[4])*500.0+192.0-1075.0;
             backgroundValues[3]=sin(backgroundValues[4])*500.0+224.0-1075.0;
@@ -428,7 +428,7 @@ void loadSceneGraphics(int stage)
         backgroundValues[1] = 0.0;
         backgroundValues[2] = sin(backgroundValues[1]) * 192.0;
         break;
-    case 6:
+    case STAGE_EXTRA:
         sceneGraphs[0] = LoadGraph("dat/img/back/back700.png");
         sceneGraphs[5] = LoadGraph("dat/img/back/back700.png");
         backgroundValues[0] = 0.0;
@@ -465,31 +465,31 @@ void loadSceneGraphics(int stage)
         backgroundValues[5] = 0.0;
         backgroundValues[6] = 0.0;
         break;
-    case 7:
+    case STAGE_OMNIVERSE:
         switch (subMode) {
-        case 0:
+        case BOSS_KONOHA:
             backgroundValues[0] = -200.0;
             backgroundValues[1] = 224.0;
             sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg");
             sceneGraphs[2] = LoadGraph("dat/img/back/back111.png");
             sceneGraphs[3] = LoadGraph("dat/img/back/back112.png");
             break;
-        case 1:
+        case BOSS_NARUKO:
             backgroundValues[0] = 0.0;
             sceneGraphs[0] = LoadGraph("dat/img/back/back210.jpg");
             sceneGraphs[1] = LoadGraph("dat/img/back/back211.png");
             break;
-        case 2:
+        case BOSS_MIYO:
             sceneGraphs[1] = LoadGraph("dat/img/back/back310.jpg");
             break;
-        case 3:
+        case BOSS_TUBAME:
             sceneGraphs[2] = LoadGraph("dat/img/back/back311.png");
             break;
-        case 4:
+        case BOSS_KASUMI:
             sceneGraphs[1] = LoadGraph("dat/img/back/back410.jpg");
             sceneGraphs[2] = LoadGraph("dat/img/back/back411.jpg");
             break;
-        case 5:
+        case BOSS_MEGUMI:
             sceneGraphs[0] = LoadGraph("dat/img/back/back510.jpg");
             sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
             sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
@@ -507,10 +507,10 @@ void loadSceneGraphics(int stage)
                 backgroundValues[12] = 0.1;
             }
             break;
-        case 6:
+        case BOSS_MIKOTO:
             sceneGraphs[3] = LoadGraph("dat/img/back/back610.jpg");
             break;
-        case 7:
+        case BOSS_OTOHIME:
             if (playerCharacter == 0) {
                 sceneGraphs[3] = LoadGraph("dat/img/back/back710.png");
                 backgroundValues[7] = 0.15;
@@ -680,7 +680,7 @@ void drawScenery()
     if(saveData.showBackground!=0)
     {
         SetDrawArea((int)dn.x+FX,(int)dn.y+FY,(int)dn.x+FX+FMX,(int)dn.y+FY+FMY);
-        if(bossState.phase==BOSS_PHASE_SPELL || sceneMode==7)
+        if(bossState.phase==BOSS_PHASE_SPELL || sceneMode==STAGE_OMNIVERSE)
         {
             switch(sceneMode)
             {
@@ -700,22 +700,22 @@ void drawScenery()
                 }
                 else drawBossBackground5Default();
                 break;
-            case 6:
+            case STAGE_EXTRA:
                 if(subMode==1) drawBossBackground6Variant();
                 else if(sceneProgress==17) drawBossBackground6Phase17();
                 else drawBossBackground6Default();
                 break;
-            case 7:
+            case STAGE_OMNIVERSE:
                 switch(subMode)
                 {
-                case 0: drawBossBackground0();break;
-                case 1: drawBossBackground1();break;
-                case 2: drawBossBackground2Variant();break;
-                case 3: drawBossBackground7Sub3();break;
-                case 4: drawBossBackground3();break;
-                case 5: drawBossBackground4();break;
-                case 6: drawBossBackground7Sub6();break;
-                case 7: drawBossBackground7Sub7();break;
+                case BOSS_KONOHA: drawBossBackground0();break;
+                case BOSS_NARUKO: drawBossBackground1();break;
+                case BOSS_MIYO: drawBossBackground2Variant();break;
+                case BOSS_TUBAME: drawBossBackground7Sub3();break;
+                case BOSS_KASUMI: drawBossBackground3();break;
+                case BOSS_MEGUMI: drawBossBackground4();break;
+                case BOSS_MIKOTO: drawBossBackground7Sub6();break;
+                case BOSS_OTOHIME: drawBossBackground7Sub7();break;
                 }
                 break;
             }
@@ -730,7 +730,7 @@ void drawScenery()
             case 3: drawStageBackground3();break;
             case 4: drawStageBackground4();break;
             case 5: drawStageBackground5();break;
-            case 6: drawStageBackground6();break;
+            case STAGE_EXTRA: drawStageBackground6();break;
             }
         }
         SetDrawArea(0,0,640,480);

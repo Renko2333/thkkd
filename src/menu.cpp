@@ -214,7 +214,7 @@ int omniverseUnlocked()
 {
     for(int i=0;i<=PLAYER_COUNT-1;i++){
         for(int j=0;j<=PLAYER_SHOT_COUNT-1;j++){
-            if(saveData.stageProgress[RANK_EXTRA][i][j][STAGE_NUM]==STAGE_CLEAR_NO_CONTINUE) return 1;
+            if(saveData.stageProgress[RANK_EXTRA][i][j][STAGE_EXTRA]==STAGE_CLEAR_NO_CONTINUE) return 1;
         }
     }
     return 0;
@@ -488,7 +488,7 @@ void updateCharacterSelect()
         if(menuValues[MENU_TIME]==20){
             playerCharacter=menuValues[MENU_CHARACTER];
             playerShot=menuValues[MENU_SHOT];
-            sceneMode=difficulty<=3?0:6;
+            sceneMode=difficulty<=RANK_LUNATIC?0:STAGE_EXTRA;
             func_state=SCENE_GAME_INIT;
         }
         break;
@@ -500,18 +500,18 @@ void updateCharacterSelect()
         DrawBox(180,144,460,456,GetColor(110,110,110),1);
         DrawBox(240,144,400,456,GetColor(80,80,80),1);
         SetDrawBlendMode(0,255);
-        for(i=0;i<=5;i++){
+        for(i=0;i<=STAGE_NUM-1;i++){
             if(saveData.stageProgress[difficulty][menuValues[MENU_CHARACTER]][menuValues[MENU_SHOT]][i]!=STAGE_UNCLEARED || unlockAllPracticeStages)
                 drawCenterText(320.0,i*44+176,stageName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),fonts[FONT_STAGE]);
             else
                 drawCenterText(320.0,i*44+176,"------",i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),fonts[FONT_STAGE]);
         }
         if(CheckStatePadOrKey(configpad.up)==1){
-            if(menuValues[MENU_STAGE]==0) menuValues[MENU_STAGE]=5; else menuValues[MENU_STAGE]--;
+            if(menuValues[MENU_STAGE]==0) menuValues[MENU_STAGE]=STAGE_NUM-1; else menuValues[MENU_STAGE]--;
             soundRequests[2]=1;
         }
         if(CheckStatePadOrKey(configpad.down)==1){
-            if(menuValues[MENU_STAGE]==5) menuValues[MENU_STAGE]=0; else menuValues[MENU_STAGE]++;
+            if(menuValues[MENU_STAGE]==STAGE_NUM-1) menuValues[MENU_STAGE]=0; else menuValues[MENU_STAGE]++;
             soundRequests[2]=1;
         }
         if(CheckStatePadOrKey(configpad.shot)==1){
@@ -550,15 +550,15 @@ void updateCharacterSelect()
         DrawBox(260,144,540,456,GetColor(110,110,110),1);
         DrawBox(320,144,480,456,GetColor(80,80,80),1);
         SetDrawBlendMode(0,255);
-        for(i=0;i<=7;i++){
+        for(i=0;i<=BOSS_COUNT-1;i++){
             drawCenterText(400.0,i*32+176,bossName(i),i==menuValues[MENU_STAGE]?GetColor(255,255,0):GetColor(160,160,160),fonts[FONT_STAGE]);
         }
         if(CheckStatePadOrKey(configpad.up)==1){
-            if(menuValues[MENU_STAGE]==0) menuValues[MENU_STAGE]=7; else menuValues[MENU_STAGE]--;
+            if(menuValues[MENU_STAGE]==0) menuValues[MENU_STAGE]=BOSS_COUNT-1; else menuValues[MENU_STAGE]--;
             soundRequests[2]=1;
         }
         if(CheckStatePadOrKey(configpad.down)==1){
-            if(menuValues[MENU_STAGE]==7) menuValues[MENU_STAGE]=0; else menuValues[MENU_STAGE]++;
+            if(menuValues[MENU_STAGE]==BOSS_COUNT-1) menuValues[MENU_STAGE]=0; else menuValues[MENU_STAGE]++;
             soundRequests[2]=1;
         }
         if(CheckStatePadOrKey(configpad.shot)==1){
@@ -578,7 +578,7 @@ void updateCharacterSelect()
         if(menuValues[MENU_TIME]==20){
             playerCharacter=menuValues[MENU_CHARACTER];
             playerShot=menuValues[MENU_SHOT];
-            sceneMode=7;
+            sceneMode=STAGE_OMNIVERSE;
             func_state=SCENE_GAME_INIT;
         }
         break;

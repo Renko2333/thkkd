@@ -19,11 +19,11 @@ void resetStage(int keepStage)
     nextBulletSlot[1] = 0;
     nextBulletSlot[2] = BULLET_GROUP_SIZE;
     nextBulletSlot[3] = 2*BULLET_GROUP_SIZE;
-    if (practiceMode == 0 && sceneMode != 6 && sceneMode != 7 && keepStage == 0)
+    if (practiceMode == 0 && sceneMode != STAGE_EXTRA && sceneMode != STAGE_OMNIVERSE && keepStage == 0)
         sceneMode = 0;
     if (testStart) {
         if (testOmniverse) {
-            sceneMode = 7;
+            sceneMode = STAGE_OMNIVERSE;
             subMode = menuValues[MENU_STAGE];
         } else {
             sceneMode = 0;
@@ -38,7 +38,7 @@ void resetStage(int keepStage)
         sceneFrame = 0;
         sceneMultiplier = 1;
     } else {
-        if (sceneMode == 7)
+        if (sceneMode == STAGE_OMNIVERSE)
             subMode = menuValues[MENU_STAGE];
         else
             subMode = 0;
@@ -85,10 +85,11 @@ void resetStage(int keepStage)
         player.bombs = 0;
         player.power = 400;
         // The last three encounters have a different spell for each character.
-        if (menuValues[MENU_STAGE] <= 4)
+        if (menuValues[MENU_STAGE] <= BOSS_KASUMI)
             bossState.spellRecordIndex = menuValues[MENU_STAGE] + FIRST_OMNIVERSE_SPELL;
         else
-            bossState.spellRecordIndex = (menuValues[MENU_STAGE] - 5) * 3 + playerCharacter + 158;
+            bossState.spellRecordIndex = (menuValues[MENU_STAGE] - BOSS_MEGUMI) * PLAYER_COUNT
+                                        + playerCharacter + FIRST_OMNIVERSE_VARIANT;
     } else {
         player.lives = 2;
         player.bombs = 2;

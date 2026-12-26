@@ -60,7 +60,7 @@ extern stage_title_t stageTitle;
 extern int nextBulletSlot[BULLET_GROUPS+1];
 extern int bossColorGraphs[2];
 extern MusicBanner musicBanner;
-extern int stageNameGraphs[7];
+extern int stageNameGraphs[STAGE_EXTRA+1];
 extern int weaponShotGraphs[3][3];
 extern WeaponShot weaponShots[WEAPON_SHOT_MAX];
 extern int optionGraphs[3][3];

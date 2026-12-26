@@ -46,7 +46,7 @@ void updateSpecialChallenge()
     }
     int boss=bossState.enemyIndex;
     switch(subMode) {
-    case 0:
+    case BOSS_KONOHA:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -67,7 +67,7 @@ void updateSpecialChallenge()
         case 1:
             if(sceneFrame==0) {
             strcpy(bossState.phaseDisplayName,"「隠神家の狸寝入り」");
-            beginBossPhase(1,60,6000,153);
+            beginBossPhase(1,60,6000,FIRST_OMNIVERSE_SPELL);
             enemies[boss].bossMotion=BOSS_IDLE;
             enemies[boss].update=139;
             enemies[boss].count=260;
@@ -77,7 +77,7 @@ void updateSpecialChallenge()
             break;
         }
         break;
-    case 1:
+    case BOSS_NARUKO:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -169,7 +169,7 @@ void updateSpecialChallenge()
             }
         }
         break;
-    case 2:
+    case BOSS_MIYO:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -199,7 +199,7 @@ void updateSpecialChallenge()
             break;
         }
         break;
-    case 3:
+    case BOSS_TUBAME:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -335,7 +335,7 @@ void updateSpecialChallenge()
             break;
         }
         break;
-    case 4:
+    case BOSS_KASUMI:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -471,10 +471,10 @@ void updateSpecialChallenge()
             break;
         }
         break;
-    case 5:
+    case BOSS_MEGUMI:
         switch(sceneProgress) {
         case 0:
-            if(playerCharacter==0) {
+            if(playerCharacter==PLAYER_REIMU) {
                 if(sceneFrame==1) {
                     if(player.continueCount==0) playMusic(BGM_BOSS5);
                     boss=allocateSpecialEnemy(BOSS_MEGUMI);
@@ -509,7 +509,7 @@ void updateSpecialChallenge()
                     sceneFrame=-1;
                 }
             }
-            else if(playerCharacter==1) {
+            else if(playerCharacter==PLAYER_MARISA) {
                 if(sceneFrame==1) {
                     if(player.continueCount==0) playMusic(BGM_BOSS5);
                     boss=allocateSpecialEnemy(BOSS_MEGUMI);
@@ -559,10 +559,10 @@ void updateSpecialChallenge()
             }
             break;
         case 1:
-            if(playerCharacter==0) {
+            if(playerCharacter==PLAYER_REIMU) {
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「バースデイ・イブ」");
-                    beginBossPhase(1,60,28000,158);
+                    beginBossPhase(1,60,28000,FIRST_OMNIVERSE_VARIANT);
                     scratchValues[0]=-PI/2;
                     scratchValues[1]=0.0;
                     scratchValues[2]=-PI/2;
@@ -611,7 +611,7 @@ void updateSpecialChallenge()
                     scratchValues[1]+=0.025;
                 }
             }
-            else if(playerCharacter==1) {
+            else if(playerCharacter==PLAYER_MARISA) {
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「知恵の樹の黙示」");
                     beginBossPhase(1,60,600,159);
@@ -958,7 +958,7 @@ void updateSpecialChallenge()
             break;
         }
         break;
-    case 6:
+    case BOSS_MIKOTO:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -977,7 +977,7 @@ void updateSpecialChallenge()
             }
             break;
         case 1:
-            if(playerCharacter==0) {
+            if(playerCharacter==PLAYER_REIMU) {
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「塩生む白色の星」");
                     beginBossPhase(1,90,0,161);
@@ -1430,7 +1430,7 @@ void updateSpecialChallenge()
                     }
                 }
             }
-            else if(playerCharacter==1) {
+            else if(playerCharacter==PLAYER_MARISA) {
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「生老病死オブザーバー」");
                     beginBossPhase(1,60,0,162);
@@ -1609,7 +1609,7 @@ void updateSpecialChallenge()
             break;
         }
         break;
-    case 7:
+    case BOSS_OTOHIME:
         switch(sceneProgress) {
         case 0:
             if(sceneFrame==1) {
@@ -1617,7 +1617,7 @@ void updateSpecialChallenge()
                 boss=allocateSpecialEnemy(BOSS_OTOHIME);
                 enemies[boss].x=selectCharacter(192,999999,192);
                 enemies[boss].y=selectCharacter(-30,-999999,-30);
-                if(playerCharacter==1) enemies[boss].update=ENEMY_HOLD;
+                if(playerCharacter==PLAYER_MARISA) enemies[boss].update=ENEMY_HOLD;
                 else {
                     enemies[boss].update=14;
                     enemies[boss].value[0]=192.0;
@@ -1625,7 +1625,7 @@ void updateSpecialChallenge()
                 }
             }
             else if(sceneFrame==10) {
-                if(playerCharacter!=1) beginBossIntro();
+                if(playerCharacter!=PLAYER_MARISA) beginBossIntro();
             }
             else if(sceneFrame==60) {
                 sceneProgress=1;
@@ -1633,7 +1633,7 @@ void updateSpecialChallenge()
             }
             break;
         case 1:
-            if(playerCharacter==0) {
+            if(playerCharacter==PLAYER_REIMU) {
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「死を生む黒色の星」");
                     beginBossPhase(1,90,0,164);
@@ -1662,7 +1662,7 @@ void updateSpecialChallenge()
                     enemies[boss].y=-999999.0;
                 }
             }
-            else if(playerCharacter==1) {
+            else if(playerCharacter==PLAYER_MARISA) {
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「死生有命リボルター」");
                     beginBossPhase(1,60,0,165);
@@ -1965,7 +1965,7 @@ void updateSpecialChallenge()
             if(bossState.phaseResult==SPELL_FAILED) sceneProgress=3;
             bossState.alpha=255;
             bossState.damageMode=0;
-            if(enemies[boss].kind-10==BOSS_OTOHIME && playerCharacter==1) {
+            if(enemies[boss].kind-10==BOSS_OTOHIME && playerCharacter==PLAYER_MARISA) {
                 enemies[scratchCounters[0]].update=ENEMY_HOLD;
                 enemies[scratchCounters[0]].noContact=1;
                 enemies[scratchCounters[0]].bossMotion=BOSS_IDLE;
@@ -1973,8 +1973,8 @@ void updateSpecialChallenge()
         }
         else if(sceneFrame==32) {
             if(enemies[boss].kind-10==BOSS_OTOHIME) {
-                if(playerCharacter==0) createEffect(1,GetColor(0,0,0),192.0,80.0);
-                else if(playerCharacter==1 && enemies[scratchCounters[0]].active==1) {
+                if(playerCharacter==PLAYER_REIMU) createEffect(1,GetColor(0,0,0),192.0,80.0);
+                else if(playerCharacter==PLAYER_MARISA && enemies[scratchCounters[0]].active==1) {
                     enemies[scratchCounters[0]].health=0;
                     enemies[scratchCounters[0]].dropCount=0;
                     enemies[scratchCounters[0]].active=0;

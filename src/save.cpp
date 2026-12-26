@@ -23,7 +23,7 @@ void saveSettingsAndScores()
         for (i = 0; i <= RANK_EXTRA; i++) {
             for (j = 0; j <= PLAYER_COUNT - 1; j++) {
                 for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
-                    for (l = 0; l <= STAGE_NUM; l++) {
+                    for (l = 0; l <= STAGE_EXTRA; l++) {
                         fwrite(&saveData.stageProgress[i][j][k][l], sizeof(StageResult), 1, fp);
                     }
                 }
@@ -99,7 +99,7 @@ void loadSaveData()
         for (i = 0; i <= RANK_EXTRA; i++) {
             for (j = 0; j <= PLAYER_COUNT - 1; j++) {
                 for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
-                    for (l = 0; l <= STAGE_NUM; l++) {
+                    for (l = 0; l <= STAGE_EXTRA; l++) {
                         saveData.stageProgress[i][j][k][l] = STAGE_UNCLEARED;
                     }
                 }
@@ -123,7 +123,7 @@ void loadSaveData()
         for (i = 0; i <= RANK_EXTRA; i++) {
             for (j = 0; j <= PLAYER_COUNT - 1; j++) {
                 for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
-                    for (l = 0; l <= STAGE_NUM; l++) {
+                    for (l = 0; l <= STAGE_EXTRA; l++) {
                         fread(&saveData.stageProgress[i][j][k][l], sizeof(StageResult), 1, fp);
                     }
                 }

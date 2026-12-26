@@ -113,7 +113,7 @@ void loadResources(int loadSound)
     }
     bossColorGraphs[0] = DxLib::LoadGraph("dat/img/enemy/red.png");
     bossColorGraphs[1] = DxLib::LoadGraph("dat/img/enemy/blue.png");
-    for (i = 0; i <= 6; i++)
+    for (i = 0; i <= STAGE_EXTRA; i++)
     {
         sprintf(filename, "dat/img/enemy/name%d.png", i);
         stageNameGraphs[i] = DxLib::LoadGraph(filename);

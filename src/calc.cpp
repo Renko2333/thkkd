@@ -13,7 +13,7 @@ void startStageTitle()
     case 3: stageTitle.graph = LoadGraph("dat/img/board/title3.png"); break;
     case 4: stageTitle.graph = LoadGraph("dat/img/board/title4.png"); break;
     case 5: stageTitle.graph = LoadGraph("dat/img/board/title5.png"); break;
-    case 6: stageTitle.graph = LoadGraph("dat/img/board/title6.png"); break;
+    case STAGE_EXTRA: stageTitle.graph = LoadGraph("dat/img/board/title6.png"); break;
     }
 }
 

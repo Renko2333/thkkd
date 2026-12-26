@@ -12,6 +12,8 @@
 #define HYDROGEN_MAX 384
 
 #define STAGE_NUM 6
+const int STAGE_EXTRA = STAGE_NUM;
+const int STAGE_OMNIVERSE = STAGE_NUM + 1;
 #define OBJECT_NUM_MAX 11
 #define OBCHILD_MAX 11
 
@@ -46,3 +48,4 @@ const int SEQUENCE_LENGTH = 1024;
 const int SPELL_RECORDS = 160;
 const int OMNIVERSE_RECORDS = 40;
 const int FIRST_OMNIVERSE_SPELL = 153;
+const int FIRST_OMNIVERSE_VARIANT = 158;

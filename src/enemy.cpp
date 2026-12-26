@@ -78,12 +78,12 @@ int allocateSpecialEnemy(BossId kind)
                 if (subMode==1) bossState.spellsLeft=0;
                 else bossState.spellsLeft=4;
                 break;
-            case 6:
+            case STAGE_EXTRA:
                 if (subMode==1) bossState.spellsLeft=2;
                 else if (sceneProgress==0) bossState.spellsLeft=9;
                 else bossState.spellsLeft=0;
                 break;
-            case 7:
+            case STAGE_OMNIVERSE:
                 bossState.spellsLeft=0;
                 break;
             }
@@ -149,7 +149,7 @@ void finishBossPhase(BossPhaseEnd outcome)
         if (bossState.phaseMiss == 0)
             createEnemyDrops(bossState.enemyIndex);
         createEffect(2,GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
-        if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
+        if (sceneMode == STAGE_EXTRA && subMode == 1 && sceneProgress == 2) {
             clearAllProjectiles(CLEAR_BULLET);
             for (int i=0;i<BULLET_MAX;i++)
                 if (bullets[i].kind == 18) {
@@ -187,7 +187,7 @@ void finishBossPhase(BossPhaseEnd outcome)
             }
             saveSpellRecords();
         }
-        if (sceneMode == 6 && subMode == 1 && sceneProgress == 2) {
+        if (sceneMode == STAGE_EXTRA && subMode == 1 && sceneProgress == 2) {
             clearAllProjectiles(CLEAR_BULLET);
             for (int j=0;j<BULLET_MAX;j++)
                 if (bullets[j].kind == 18) {
@@ -348,7 +348,7 @@ void updateEnemies()
         case 3: stageFiveFinalEncounter();break;
         }
         break;
-    case 6:
+    case STAGE_EXTRA:
         switch(subMode) {
         case 0: stageSixOpening();break;
         case 1: stageSixMiddleEncounter();break;
@@ -356,7 +356,7 @@ void updateEnemies()
         case 3: updateSpecialStageScript();break;
         }
         break;
-    case 7: updateSpecialChallenge();break;
+    case STAGE_OMNIVERSE: updateSpecialChallenge();break;
     }
     for(int i=0;i<ENEMY_MAX;i++) {
         if(enemies[i].active==1) {

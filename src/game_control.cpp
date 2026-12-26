@@ -124,7 +124,7 @@ int pauseGate()
                     resetStage(1);
                     player.continueCount++;
                     player.power=sceneMode==0?200:400;
-                    if(sceneMode==6)
+                    if(sceneMode==STAGE_EXTRA)
                     {
                         player.lives=2;
                         player.bombs=2;
