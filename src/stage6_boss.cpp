@@ -1181,7 +1181,7 @@ void updateSpecialStageScript()
                         bullets[slot].update = 140;
                         bullets[slot].clearProtection = 1;
                     }
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                 }
             }
             else if (playerCharacter == 1)
@@ -1668,7 +1668,7 @@ void updateSpecialStageScript()
                                 spherePoints[i*10+j].z = (float)cos(i*(PI/10.0));
                                 bullets[slot].x = spherePoints[j].x*scratchValues[5]+bubbles[0].x;
                                 bullets[slot].y = spherePoints[j].y*scratchValues[5]+bubbles[0].y;
-                                bullets[slot].update = 25;
+                                bullets[slot].update = BULLET_HOLD;
                                 bullets[slot].clearProtection = 1;
                                 bullets[i*10+j].counter[9] = slot;
                             }
@@ -1684,7 +1684,7 @@ void updateSpecialStageScript()
                             spherePoints[i].z = (float)cos(i*PI);
                             bullets[slot].x = spherePoints[i].x*scratchValues[5]+bubbles[0].x;
                             bullets[slot].y = spherePoints[i].y*scratchValues[5]+bubbles[0].y;
-                            bullets[slot].update = 25;
+                            bullets[slot].update = BULLET_HOLD;
                             bullets[slot].clearProtection = 1;
                             bullets[i].counter[9] = slot;
                         }
@@ -3524,7 +3524,7 @@ void updateSpecialStageScript()
                     scratchValues[0] = enemies[boss].x;
                     scratchValues[1] = enemies[boss].y;
                     scratchValues[2] = 200.0;
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                     enemies[boss].x = 90000.0;
                     enemies[boss].y = 90000.0;
                 }
@@ -3913,7 +3913,7 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 245)
                 {
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                     enemies[boss].x = 90000.0;
                     enemies[boss].y = 90000.0;
                 }
@@ -4015,7 +4015,7 @@ void updateSpecialStageScript()
                             }
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
-                            bullets[slot].update = 25;
+                            bullets[slot].update = BULLET_HOLD;
                         }
                     }
                     else if (sceneFrame >= 1600 && sceneFrame <= 2600)
@@ -4050,7 +4050,7 @@ void updateSpecialStageScript()
                                 bullets[slot].value[1] = -100.0;
                                 bullets[slot].x = scratchValues[0];
                                 bullets[slot].y = scratchValues[1];
-                                bullets[slot].update = 25;
+                                bullets[slot].update = BULLET_HOLD;
                             }
                         }
                         else if (sceneFrame == 2100)
@@ -4081,7 +4081,7 @@ void updateSpecialStageScript()
                             bullets[slot].value[1] = 120.0;
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
-                            bullets[slot].update = 25;
+                            bullets[slot].update = BULLET_HOLD;
                         }
                     }
                     else if (sceneFrame >= 3000)
@@ -4143,7 +4143,7 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].y = scratchValues[1];
                             bullets[bulletIndex].moveX = cos(angle)*2.0;
                             bullets[bulletIndex].moveY = sin(angle)*2.0;
-                            bullets[bulletIndex].update = 25;
+                            bullets[bulletIndex].update = BULLET_HOLD;
                             angle += PI2/3.0;
                             scratchCounters[0]++;
                             bulletIndex = scratchCounters[0];
@@ -4171,7 +4171,7 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].y = scratchValues[1];
                             bullets[bulletIndex].moveX = cos(angle)*2.0;
                             bullets[bulletIndex].moveY = sin(angle)*2.0;
-                            bullets[bulletIndex].update = 25;
+                            bullets[bulletIndex].update = BULLET_HOLD;
                             angle += PI2/3.0;
                             scratchCounters[0]++;
                             bulletIndex = scratchCounters[0];
@@ -4199,7 +4199,7 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].y = scratchValues[1];
                             bullets[bulletIndex].moveX = cos(angle)*2.0;
                             bullets[bulletIndex].moveY = sin(angle)*2.0;
-                            bullets[bulletIndex].update = 25;
+                            bullets[bulletIndex].update = BULLET_HOLD;
                         }
                     }
                 }
@@ -4252,7 +4252,7 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 300)
                 {
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                     enemies[boss].x = 90000.0;
                     enemies[boss].y = 90000.0;
                 }
@@ -4709,7 +4709,7 @@ void updateSpecialStageScript()
             {
                 enemies[boss].x = 90000.0;
                 enemies[boss].y = 90000.0;
-                enemies[boss].update = 0;
+                enemies[boss].update = ENEMY_HOLD;
                 bossState.introMode = 2;
             }
             if (playerCharacter == 0)
@@ -4718,7 +4718,7 @@ void updateSpecialStageScript()
                 {
                     strcpy(bossState.phaseDisplayName,"「集中豪無　白」");
                     beginBossPhase(1,62,0,146);
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                 }
                 else if (sceneFrame == 300)
                 {
@@ -4785,7 +4785,7 @@ void updateSpecialStageScript()
                 {
                     strcpy(bossState.phaseDisplayName,"「集中豪無　黒」");
                     beginBossPhase(1,62,0,147);
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                 }
                 else if (sceneFrame == 300)
                 {
@@ -4856,7 +4856,7 @@ void updateSpecialStageScript()
                 {
                     strcpy(bossState.phaseDisplayName,"「集中豪無　虹」");
                     beginBossPhase(1,62,0,148);
-                    enemies[boss].update = 0;
+                    enemies[boss].update = ENEMY_HOLD;
                     scratchCounters[1] = nextSequenceValue(5);
                 }
                 else if (sceneFrame == 300)
@@ -5477,7 +5477,7 @@ void updateSpecialStageScript()
             {
                 strcpy(bossState.phaseDisplayName,"過去「|7Д5\"|\"」");
                 beginBossPhase(1,90,sceneMultiplier*33000,150);
-                enemies[boss].update = 0;
+                enemies[boss].update = ENEMY_HOLD;
                 scratchCounters[1] = 90000;
             }
             if (sceneFrame >= 300)
@@ -5589,7 +5589,7 @@ void updateSpecialStageScript()
             {
                 strcpy(bossState.phaseDisplayName,"現在「9|`3§|=-//7」");
                 beginBossPhase(1,90,sceneMultiplier*35000,151);
-                enemies[boss].update = 0;
+                enemies[boss].update = ENEMY_HOLD;
                 scratchCounters[0] = 0;
                 scratchCounters[1] = 90000;
             }
@@ -5907,7 +5907,7 @@ void updateSpecialStageScript()
         if (sceneFrame == 1)
         {
             for (int i=2; i<=4; i++)
-                enemies[scratchCounters[i]].update = 0;
+                enemies[scratchCounters[i]].update = ENEMY_HOLD;
             clearAllProjectiles(FORCE_CLEAR_BULLET);
         }
         else if (sceneFrame == 32)

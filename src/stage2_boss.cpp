@@ -16,7 +16,7 @@ void stageTwoFinalEncounter()
             enemies[boss].value[1]=0.0;
         }
         else if(sceneFrame==40)beginBossIntro();
-        else if(sceneFrame==80)enemies[boss].update=0;
+        else if(sceneFrame==80)enemies[boss].update=ENEMY_HOLD;
         else if(sceneFrame==130)
         {
             sceneProgress=1;
@@ -136,7 +136,7 @@ void stageTwoFinalEncounter()
             case 3:strcpy(bossState.phaseDisplayName,"íæñvÅuñ ë«àÍîtäCè„âŒç–Åv");break;
             }
             beginBossPhase(1,50,selectDifficulty(23000,23000,17000,17000)*sceneMultiplier,35);
-            enemies[boss].update=0;
+            enemies[boss].update=ENEMY_HOLD;
             createEffect(12,GetColor(scratchCounters[10],scratchCounters[11],scratchCounters[12]),enemies[boss].x,enemies[boss].y);
         }
         else if(sceneFrame==60)
@@ -295,7 +295,7 @@ void stageTwoFinalEncounter()
             case 3:strcpy(bossState.phaseDisplayName,"ïtërê_ÅuñqînÅ@å∫è„Åv");break;
             }
             beginBossPhase(1,50,26000,39);
-            enemies[boss].update=0;
+            enemies[boss].update=ENEMY_HOLD;
             enemies[boss].x=192.0;
             enemies[boss].y=140.0;
             scratchCounters[0]=selectDifficulty(160,100,80,65);

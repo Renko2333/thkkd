@@ -186,7 +186,7 @@ void stageThreeFinalEncounter()
             enemies[enemy].bossMotion=3;
             enemies[enemy].bossFrameTime=0;
             enemies[enemy].bossFrame=0;
-            enemies[enemy].update=0;
+            enemies[enemy].update=ENEMY_HOLD;
             enemies[enemy].x=192.0;
             enemies[enemy].y=224.0;
             int index=allocateProjectile(22,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
@@ -412,7 +412,7 @@ void stageThreeFinalEncounter()
                 case 3:strcpy(bossState.phaseDisplayName,"生霊「夢裡封印」");break;
                 }
                 beginBossPhase(1,60,20000,55);
-                enemies[enemy].update=0;
+                enemies[enemy].update=ENEMY_HOLD;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=50.0;
                 createEffect(12,GetColor(scratchCounters[0],scratchCounters[1],scratchCounters[2]),enemies[enemy].x,enemies[enemy].y);
@@ -439,7 +439,7 @@ void stageThreeFinalEncounter()
                         bullets[index].value[2]=-PI/2;
                         bullets[index].x=player.x+cos(bullets[index].value[0])*bullets[index].value[1];
                         bullets[index].y=player.y+sin(bullets[index].value[0])*bullets[index].value[1];
-                        bullets[index].update=25;
+                        bullets[index].update=BULLET_HOLD;
                         bullets[index].clearProtection=1;
                         bullets[index].count=scratchCounters[6]/(scratchCounters[5]+1)*i;
                         bullets[index].counter[8]=0;
@@ -458,7 +458,7 @@ void stageThreeFinalEncounter()
                             bullets[index].value[2]=PI/2;
                             bullets[index].x=player.x+cos(bullets[index].value[0])*bullets[index].value[1];
                             bullets[index].y=player.y+sin(bullets[index].value[0])*bullets[index].value[1];
-                            bullets[index].update=25;
+                            bullets[index].update=BULLET_HOLD;
                             bullets[index].clearProtection=1;
                             bullets[index].count=scratchCounters[7]/(scratchCounters[8]+1)*i;
                             bullets[index].counter[8]=0;
@@ -516,7 +516,7 @@ void stageThreeFinalEncounter()
                 case 3:strcpy(bossState.phaseDisplayName,"星辰「アストラルトラベル」");break;
                 }
                 beginBossPhase(1,60,17000,59);
-                enemies[enemy].update=0;
+                enemies[enemy].update=ENEMY_HOLD;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=170.0;
                 createEffect(12,GetColor(scratchCounters[0],scratchCounters[1],scratchCounters[2]),enemies[enemy].x,enemies[enemy].y);
@@ -539,7 +539,7 @@ void stageThreeFinalEncounter()
                     bullets[index].value[4]=0.1;
                     bullets[index].x=bullets[index].value[0];
                     bullets[index].y=bullets[index].value[1];
-                    bullets[index].update=25;
+                    bullets[index].update=BULLET_HOLD;
                     bullets[index].clearProtection=1;
                     bullets[index].noCollision=1;
                     bullets[index].counter[8]=0;
@@ -559,7 +559,7 @@ void stageThreeFinalEncounter()
                         scratchCounters[5+i]=index;
                         bullets[index].value[0]=192.0;
                         bullets[index].value[1]=120.0;
-                        bullets[index].update=25;
+                        bullets[index].update=BULLET_HOLD;
                         bullets[index].clearProtection=1;
                         bullets[index].noCollision=1;
                     }
@@ -709,7 +709,7 @@ void stageThreeFinalEncounter()
                 case 3:strcpy(bossState.phaseDisplayName,"凪符「幻想に移る水鏡」");break;
                 }
                 beginBossPhase(1,60,22000,63);
-                enemies[enemy].update=0;
+                enemies[enemy].update=ENEMY_HOLD;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=100.0;
                 scratchCounters[3]=40;

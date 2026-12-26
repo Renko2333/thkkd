@@ -1,7 +1,5 @@
 #include "../include/GV.h"
 
-// Handler labels track real selector identity. Field names remain current-round evidence names.
-
 void enemyBehavior00(int)
 {
 }
@@ -4126,7 +4124,7 @@ void enemyBehavior149(int n){enemies[n].x+=enemies[n].moveX;if(enemies[n].x>0&&e
 
 void enemyBehavior150(int n){enemies[n].x+=enemies[n].moveX;if(enemies[n].x>0&&enemies[n].x<384&&enemies[n].count%100==0){createProjectileSpread(35,1,0,0,0,0,255,enemies[n].x,enemies[n].y,2,.05,2.8,.15,0,0,0);createProjectileSpread(35,1,0,0,0,0,255,enemies[n].x,enemies[n].y,2,.05,2.8,-.15,0,0,0);}if(enemies[n].x>404||enemies[n].x<-20)enemies[n].active=0;}
 
-EnemyUpdateHandler enemyUpdateHandlers[170] = {
+void (*enemy_pattern[ENEMY_PATTERN_MAX])(int) = {
     enemyBehavior00,
     enemyBehavior01,
     enemyBehavior02,

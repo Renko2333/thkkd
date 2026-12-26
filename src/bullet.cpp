@@ -65,7 +65,7 @@ void updateProjectiles()
     {
         if (bullets[i].state == BULLET_ACTIVE)
         {
-            updateHandlers[bullets[i].update](i);
+            shot_bullet[bullets[i].update](i);
             bullets[i].count++;
         }
         else if (bullets[i].state == BULLET_APPEARING)
@@ -109,7 +109,7 @@ void updateProjectiles()
     {
         if (bubbles[i].active == 1)
         {
-            updateHandlers[bubbles[i].update](i);
+            shot_bullet[bubbles[i].update](i);
             bubbles[i].count++;
         }
     }

@@ -500,6 +500,3 @@ struct EndingScene
     int fade;
     char text[4][96];
 };
-
-typedef void (*EnemyUpdateHandler)(int);
-typedef void (*UpdateHandler)(int);

@@ -733,7 +733,7 @@ void stageFiveFinalEncounter()
                 beginBossPhase(1,60,16000,106);
             }
             else if(sceneFrame==160) {
-                enemies[enemy].update=0;
+                enemies[enemy].update=ENEMY_HOLD;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=224.0;
                 createEffect(12,GetColor(255,0,0),enemies[enemy].x,enemies[enemy].y);
@@ -798,7 +798,7 @@ void stageFiveFinalEncounter()
                 beginBossPhase(1,60,23000,110);
             }
             else if(sceneFrame==160) {
-                enemies[enemy].update=0;
+                enemies[enemy].update=ENEMY_HOLD;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=224.0;
                 createEffect(12,GetColor(0,0,255),enemies[enemy].x,enemies[enemy].y);
@@ -823,7 +823,7 @@ void stageFiveFinalEncounter()
                     if(bulletIndex!=-1) {
                         bullets[bulletIndex].x=192.0;
                         bullets[bulletIndex].x=224.0;
-                        bullets[bulletIndex].update=25;
+                        bullets[bulletIndex].update=BULLET_HOLD;
                         bullets[bulletIndex].clearProtection=1;
                         scratchCounters[i]=bulletIndex;
                     }
@@ -916,7 +916,7 @@ void stageFiveFinalEncounter()
                 beginBossPhase(1,60,14000,114);
             }
             else if(sceneFrame==160) {
-                enemies[enemy].update=0;
+                enemies[enemy].update=ENEMY_HOLD;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=80.0;
                 createEffect(12,GetColor(0,255,0),enemies[enemy].x,enemies[enemy].y);

@@ -102,7 +102,7 @@ void stageFiveMiddleEncounter()
                 if(bullet!=-1) {
                     bullets[bullet].x=192.0;
                     bullets[bullet].y=224.0;
-                    bullets[bullet].update=25;
+                    bullets[bullet].update=BULLET_HOLD;
                     bullets[bullet].clearProtection=1;
                 }
             }
@@ -188,7 +188,7 @@ void stageFiveMiddleEncounter()
             case 3: strcpy(bossState.phaseDisplayName,"Åuñ≤å∂ÇÃñAñóÅv"); break;
             }
             beginBossPhase(1,44,9000,90);
-            enemies[enemy].update=0;
+            enemies[enemy].update=ENEMY_HOLD;
             enemies[enemy].value[0]=192.0;
             enemies[enemy].value[1]=180.0;
             enemies[enemy].value[2]=1.9;

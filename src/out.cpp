@@ -61,9 +61,9 @@ void checkEnemyDeath(int index)
         if (sceneMode == 6 && subMode == 3 && sceneProgress == 22) {
             scratchCounters[5]++;
             if (scratchCounters[5] == 3) {
-                enemies[scratchCounters[2]].update = 0;
-                enemies[scratchCounters[3]].update = 0;
-                enemies[scratchCounters[4]].update = 0;
+                enemies[scratchCounters[2]].update = ENEMY_HOLD;
+                enemies[scratchCounters[3]].update = ENEMY_HOLD;
+                enemies[scratchCounters[4]].update = ENEMY_HOLD;
                 enemies[scratchCounters[2]].noContact = 1;
                 enemies[scratchCounters[3]].noContact = 1;
                 enemies[scratchCounters[4]].noContact = 1;

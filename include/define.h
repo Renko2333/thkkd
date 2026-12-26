@@ -30,6 +30,11 @@
 #define ITEM_MAX 100
 #define EFFECT_MAX 50
 
+#define ENEMY_PATTERN_MAX 170
+#define SHOT_KND_MAX 250
+const int ENEMY_HOLD = 0;
+const int BULLET_HOLD = 25;
+
 #define PAD_MAX 16
 #define SE_MAX 100
 const int SEQUENCE_LENGTH = 1024;

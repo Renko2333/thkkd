@@ -457,7 +457,7 @@ void stageZeroFinalEncounter()
                     bullets[index].y=i*34;
                     bullets[index].moveX=selectDifficulty(1.3,1.5,2.5,2.5);
                     bullets[index].clearProtection=1;
-                    bullets[index].update=25;
+                    bullets[index].update=BULLET_HOLD;
                     bullets[pairIndex].x=416.0;
                     bullets[pairIndex].y=bullets[index].y;
                     bullets[pairIndex].moveX=selectDifficulty(-1.3,-1.5,-2.5,-2.5);

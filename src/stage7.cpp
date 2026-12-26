@@ -1617,7 +1617,7 @@ void updateSpecialChallenge()
                 boss=allocateSpecialEnemy(BOSS_OTOHIME);
                 enemies[boss].x=selectCharacter(192,999999,192);
                 enemies[boss].y=selectCharacter(-30,-999999,-30);
-                if(playerCharacter==1) enemies[boss].update=0;
+                if(playerCharacter==1) enemies[boss].update=ENEMY_HOLD;
                 else {
                     enemies[boss].update=14;
                     enemies[boss].value[0]=192.0;
@@ -1657,7 +1657,7 @@ void updateSpecialChallenge()
                         createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x+80.0,enemies[boss].y+20.0,1,0.0,i*0.5+3.5,0.0,0,0,1);
                         createProjectileSpread(11,0,240,240,240,0,255,enemies[boss].x-80.0,enemies[boss].y+20.0,1,0.0,i*0.5+3.5,0.0,0,0,1);
                     }
-                    enemies[boss].update=0;
+                    enemies[boss].update=ENEMY_HOLD;
                     enemies[boss].x=999999.0;
                     enemies[boss].y=-999999.0;
                 }
@@ -1745,7 +1745,7 @@ void updateSpecialChallenge()
                                 bullets[n].clearProtection=1;
                             }
                         }
-                        enemies[boss].update=0;
+                        enemies[boss].update=ENEMY_HOLD;
                         enemies[boss].x=999999.0;
                         enemies[boss].y=-999999.0;
                         scratchCounters[0]=10;
@@ -1966,7 +1966,7 @@ void updateSpecialChallenge()
             bossState.alpha=255;
             bossState.damageMode=0;
             if(enemies[boss].kind-10==7 && playerCharacter==1) {
-                enemies[scratchCounters[0]].update=0;
+                enemies[scratchCounters[0]].update=ENEMY_HOLD;
                 enemies[scratchCounters[0]].noContact=1;
                 enemies[scratchCounters[0]].bossMotion=0;
             }

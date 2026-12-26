@@ -491,7 +491,7 @@ void stageFourFinalEncounter()
                 scratchValues[3]=-PI/2;
                 int n=allocateProjectile(2,0,255,255,0,2,255,1);
                 if(n!=-1) {
-                    bullets[n].update=25;
+                    bullets[n].update=BULLET_HOLD;
                     bullets[n].x=192.0;
                     bullets[n].y=112.0;
                     bullets[n].clearProtection=1;
@@ -775,7 +775,7 @@ void stageFourFinalEncounter()
             case 3:strcpy(bossState.phaseDisplayName,"「笑い転げる八百万の神々」");break;
             }
             beginBossPhase(1,selectDifficulty(60,44,57,60),selectDifficulty(20000,0,0,0),83);
-            enemies[boss].update=0;
+            enemies[boss].update=ENEMY_HOLD;
         }
         if(difficulty==0) {
             if(sceneFrame==61) {

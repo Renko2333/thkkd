@@ -100,5 +100,5 @@ extern ShotChoice shotChoice[3];
 extern VECTOR stageVectors[12];
 extern VECTOR spherePoints[100];
 
-extern EnemyUpdateHandler enemyUpdateHandlers[170];
-extern UpdateHandler updateHandlers[250];
+extern void (*enemy_pattern[ENEMY_PATTERN_MAX])(int);
+extern void (*shot_bullet[SHOT_KND_MAX])(int);

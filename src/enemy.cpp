@@ -121,7 +121,7 @@ void finishBossPhase(BossPhaseEnd outcome)
         startSceneMovies(0);
     sceneProgress++;
     sceneFrame = 0;
-    enemies[bossState.enemyIndex].update = 0;
+    enemies[bossState.enemyIndex].update = ENEMY_HOLD;
     enemies[bossState.enemyIndex].noContact = 1;
     enemies[bossState.enemyIndex].bossMotion = 0;
     if (bossState.phase == BOSS_PHASE_SPELL)
@@ -153,7 +153,7 @@ void finishBossPhase(BossPhaseEnd outcome)
             clearAllProjectiles(CLEAR_BULLET);
             for (int i=0;i<BULLET_MAX;i++)
                 if (bullets[i].kind == 18) {
-                    bullets[i].update = 25;
+                    bullets[i].update = BULLET_HOLD;
                     break;
                 }
         } else {
@@ -191,7 +191,7 @@ void finishBossPhase(BossPhaseEnd outcome)
             clearAllProjectiles(CLEAR_BULLET);
             for (int j=0;j<BULLET_MAX;j++)
                 if (bullets[j].kind == 18) {
-                    bullets[j].update = 25;
+                    bullets[j].update = BULLET_HOLD;
                     break;
                 }
         } else {
@@ -360,7 +360,7 @@ void updateEnemies()
     }
     for(int i=0;i<ENEMY_MAX;i++) {
         if(enemies[i].active==1) {
-            enemyUpdateHandlers[enemies[i].update](i);
+            enemy_pattern[enemies[i].update](i);
             enemies[i].count++;
             if(enemies[i].kind>=10 && enemies[i].kind<=99) continue;
             if(enemies[i].x==enemies[i].lastMoveX) {

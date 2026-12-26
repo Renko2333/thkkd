@@ -467,7 +467,7 @@ void moveTurningRatePhases(int index)
         bullets[index].state = BULLET_FREE;
 }
 
-void stayStillAlternate(int index)
+void holdBullet(int)
 {
 }
 
@@ -1143,7 +1143,7 @@ void moveVerticalBand(int index)
     bullets[index].noCollision = (scratchCounters[3] != bullets[index].counter[0]);
 }
 
-void stayStillThird(int index)
+void bulletPattern53(int)
 {
 }
 
@@ -5641,11 +5641,11 @@ void moveAndRotate(int index)
         bullets[index].state = BULLET_FREE;
 }
 
-void stayStill(int index)
+void bulletPattern227(int)
 {
 }
 
-UpdateHandler updateHandlers[250] = {
+void (*shot_bullet[SHOT_KND_MAX])(int) = {
     moveUpperLeft,
     moveLowerLeft,
     moveUpperRight,
@@ -5671,7 +5671,7 @@ UpdateHandler updateHandlers[250] = {
     moveHorizontalFromEnemy,
     moveVerticalFromEnemy,
     moveTurningRatePhases,
-    stayStillAlternate,
+    holdBullet,
     moveBrakeRampTurn,
     moveRampThenTurn,
     moveDelayedTurn,
@@ -5699,7 +5699,7 @@ UpdateHandler updateHandlers[250] = {
     moveBandThenEmit,
     moveHomingPhase,
     moveVerticalBand,
-    stayStillThird,
+    bulletPattern53,
     moveExpandingOrbitalBand,
     moveOscillatingEmitter,
     moveDelayedTriggered,
@@ -5873,5 +5873,5 @@ UpdateHandler updateHandlers[250] = {
     emitColoredEnemyRing,
     moveAroundPlayer,
     moveAndRotate,
-    stayStill,
+    bulletPattern227,
 };
