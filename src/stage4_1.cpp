@@ -133,8 +133,8 @@ void stageFourOpening()
                 enemies[n].update=82;
                 enemies[n].x=backgroundValues[5];
                 enemies[n].y=backgroundValues[6];
-                enemies[n].value[0]=cos(i*(3.1415926535898*2/10)+(-3.1415926535898/2))*0.4;
-                enemies[n].value[1]=sin(i*(3.1415926535898*2/10)+(-3.1415926535898/2))*0.4;
+                enemies[n].value[0]=cos(i*(PI2/10)+(-PI/2))*0.4;
+                enemies[n].value[1]=sin(i*(PI2/10)+(-PI/2))*0.4;
                 enemies[n].counter[0]=selectDifficulty(35,33,31,29);
             }
         }
@@ -179,8 +179,8 @@ void stageFourOpening()
                     enemies[n].update=83;
                     enemies[n].x=backgroundValues[5];
                     enemies[n].y=backgroundValues[6];
-                    enemies[n].value[0]=cos(i*(3.1415926535898*2/5)+angle)*1.1;
-                    enemies[n].value[1]=sin(i*(3.1415926535898*2/5)+angle)*1.1;
+                    enemies[n].value[0]=cos(i*(PI2/5)+angle)*1.1;
+                    enemies[n].value[1]=sin(i*(PI2/5)+angle)*1.1;
                     enemies[n].counter[0]=selectDifficulty(66,62,58,54);
                     enemies[n].counter[1]=scratchCounters[0]%enemies[n].counter[0];
                     scratchCounters[0]+=11;
@@ -198,7 +198,7 @@ void stageFourOpening()
             enemies[n].update=84;
             enemies[n].x=backgroundValues[5];
             enemies[n].y=backgroundValues[6];
-            enemies[n].value[0]=atan2(player.y-enemies[n].y,player.x-enemies[n].x)+3.1415926535898;
+            enemies[n].value[0]=atan2(player.y-enemies[n].y,player.x-enemies[n].x)+PI;
             scratchCounters[0]=n;
         }
     }

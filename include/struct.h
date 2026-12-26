@@ -1,6 +1,7 @@
 #pragma once
 
 #include <DxLib.h>
+#include "define.h"
 
 struct Point {
     double x, y;
@@ -26,10 +27,6 @@ enum SpellStat {
     SPELL_CAPTURES,
     SPELL_STAT_COUNT
 };
-
-const int SPELL_RECORDS = 160;
-const int OMNIVERSE_RECORDS = 40;
-const int FIRST_OMNIVERSE_SPELL = 153;
 
 struct SaveData {
     int matchless, musicVolume, effectVolume, showBackground, optionValue;

@@ -7,12 +7,11 @@
 #include <string.h>
 #include <limits.h>
 
+#include "define.h"
 #include "struct.h"
 #include "function.h"
 
 const bool selectPracticePart = false;
-const int SE_MAX = 100;
-const int SEQUENCE_LENGTH = 1024;
 
 extern BombEffect bombEffects[30];
 extern int playerGraphs[3][12];

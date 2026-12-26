@@ -183,7 +183,7 @@ void stageZeroFinalEncounter()
             {
                 double shotX,angle;
                 if(enemies[bossSlot].x<192.0){shotX=16.0;angle=0.0;}
-                else{shotX=368.0;angle=3.1415926535898;}
+                else{shotX=368.0;angle=PI;}
                 double shotY;
                 if(player.y>=224.0)
                     shotY=player.y-(4-difficulty)*64+nextSequenceValue(40.0)-20.0;
@@ -200,7 +200,7 @@ void stageZeroFinalEncounter()
             {
                 double shotX,angle;
                 if(enemies[bossSlot].x<192.0){shotX=-16.0;angle=0.0;}
-                else{shotX=400.0;angle=3.1415926535898;}
+                else{shotX=400.0;angle=PI;}
                 scratchCounters[2]=selectDifficulty(78,60,24,24);
                 for(i=0;i<=5;i++)
                 {
@@ -366,9 +366,9 @@ void stageZeroFinalEncounter()
                 if(sceneFrame%20==0)
                 {
                     index=allocateProjectile(2,1,0,255,0,2,255,0);
-                    bullets[index].value[0]=3.1415926535898;
+                    bullets[index].value[0]=PI;
                     bullets[index].value[1]=92.0;
-                    bullets[index].value[2]=0.0130899693899575;
+                    bullets[index].value[2]=PI/240;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
                     bullets[index].y=(sceneFrame-170)*3.4;
                     bullets[index].clearProtection=1;
@@ -379,7 +379,7 @@ void stageZeroFinalEncounter()
                     index=allocateProjectile(2,1,255,0,0,2,255,0);
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=292.0;
-                    bullets[index].value[2]=0.0130899693899575;
+                    bullets[index].value[2]=PI/240;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
                     bullets[index].y=(sceneFrame-170)*3.4;
                     bullets[index].clearProtection=1;
@@ -396,9 +396,9 @@ void stageZeroFinalEncounter()
                 if(sceneFrame%20==10)
                 {
                     index=allocateProjectile(2,1,0,255,0,2,255,0);
-                    bullets[index].value[0]=3.1415926535898;
+                    bullets[index].value[0]=PI;
                     bullets[index].value[1]=92.0;
-                    bullets[index].value[2]=0.0130899693899575;
+                    bullets[index].value[2]=PI/240;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
                     bullets[index].y=(sceneFrame-410)*3.4;
                     bullets[index].clearProtection=1;
@@ -409,7 +409,7 @@ void stageZeroFinalEncounter()
                     index=allocateProjectile(2,1,255,0,0,2,255,0);
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=292.0;
-                    bullets[index].value[2]=0.0130899693899575;
+                    bullets[index].value[2]=PI/240;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
                     bullets[index].y=(sceneFrame-410)*3.4;
                     bullets[index].clearProtection=1;

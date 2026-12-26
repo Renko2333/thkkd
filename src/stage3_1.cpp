@@ -58,7 +58,7 @@ void stageThreeOpening()
                 enemies[enemy].update=61;
                 enemies[enemy].value[0]=192.0;
                 enemies[enemy].value[1]=-160.0;
-                enemies[enemy].value[2]=i*2.0943951023932;
+                enemies[enemy].value[2]=i*(PI2/3);
                 enemies[enemy].value[3]=0.0;
                 enemies[enemy].x=enemies[enemy].value[0]+cos(enemies[enemy].value[2])*sin(enemies[enemy].value[3])*128.0;
                 enemies[enemy].y=enemies[enemy].value[1]+sin(enemies[enemy].value[2])*sin(enemies[enemy].value[3])*128.0;

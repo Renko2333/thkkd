@@ -101,7 +101,7 @@ void stageTwoOpening()
             enemies[enemy].dropCount=1;
             enemies[enemy].value[0]=-256.0;
             enemies[enemy].value[1]=128.0;
-            enemies[enemy].value[2]=i*6.2831853071796/count;
+            enemies[enemy].value[2]=i*(PI2)/count;
             enemies[enemy].x=enemies[enemy].value[0]+cos(enemies[enemy].value[2])*100.0;
             enemies[enemy].y=enemies[enemy].value[1]+sin(enemies[enemy].value[2])*100.0;
             enemies[enemy].counter[0]=interval;
@@ -253,13 +253,13 @@ void stageTwoOpening()
                 {
                     enemies[enemy].value[0]=(-1.0-floor(i/2.0))*0.5;
                     enemies[enemy].counter[0]=0;
-                    enemies[enemy].value[2]=-1.5707963267949+enemies[enemy].value[0];
+                    enemies[enemy].value[2]=-PI/2+enemies[enemy].value[0];
                 }
                 else
                 {
                     enemies[enemy].value[0]=floor(i/2.0)*0.5;
                     enemies[enemy].counter[0]=scratchCounters[0]/2;
-                    enemies[enemy].value[2]=-1.5707963267949+enemies[enemy].value[0];
+                    enemies[enemy].value[2]=-PI/2+enemies[enemy].value[0];
                 }
                 enemies[enemy].value[1]=enemies[enemy].value[0];
             }
@@ -280,7 +280,7 @@ void stageTwoOpening()
             enemies[enemy].counter[0]=selectDifficulty(11,9,7,5);
             enemies[enemy].counter[1]=255;
             enemies[enemy].counter[2]=selectDifficulty(4,7,11,15);
-            enemies[enemy].value[0]=6.2831853071796/enemies[enemy].counter[2];
+            enemies[enemy].value[0]=PI2/enemies[enemy].counter[2];
             enemies[enemy].value[1]=selectDifficulty(1.5,2.0,2.5,2.8);
             enemies[enemy].value[2]=0.0;
             enemies[enemy].value[3]=0.1;

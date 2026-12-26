@@ -222,7 +222,7 @@ void fireAngledShots()
     if(player.shotFrame%3!=1) return;
     int powerLevel=(int)floor(player.power*0.01);
     int index;
-    double direction=3.1415926535898*3.0/2.0+options[0].historyAux[0];
+    double direction=PI*3.0/2.0+options[0].historyAux[0];
     for(int i=0;i<powerLevel;i++) {
         index=findAngledSlot();
         if(index!=-1) {
@@ -328,7 +328,7 @@ void updateOptionPositions()
         double angle;
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++) {
-                angle=player.animationFrame*0.02+i*3.1415926535898*options[0].distance;
+                angle=player.animationFrame*0.02+i*PI*options[0].distance;
                 if(options[i].currentOffsetX>48.0) options[i].currentOffsetX-=1.0;
                 if(options[i].currentOffsetY<32.0) options[i].currentOffsetY+=1.0;
                 options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
@@ -336,7 +336,7 @@ void updateOptionPositions()
             }
         } else {
             for(i=0;i<numOptions;i++) {
-                angle=player.animationFrame*0.02+i*3.1415926535898*options[0].distance;
+                angle=player.animationFrame*0.02+i*PI*options[0].distance;
                 if(options[i].currentOffsetX<192.0) options[i].currentOffsetX+=1.0;
                 if(options[i].currentOffsetY<32.0) options[i].currentOffsetY+=1.0;
                 options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
@@ -363,7 +363,7 @@ void updateOptionPositions()
             for(i=0;i<numOptions;i++) {
                 approachValue(&options[i].currentOffsetX,options[i].rate,5.0);
                 approachValue(&options[i].currentOffsetY,options[i].secondRate,5.0);
-                double angle=3.1415926535898/2.0+options[0].historyAux[0]+options[i].currentOffsetX;
+                double angle=PI/2.0+options[0].historyAux[0]+options[i].currentOffsetX;
                 options[i].x=cos(angle)*options[i].currentOffsetY+player.x;
                 options[i].y=sin(angle)*options[i].currentOffsetY+player.y;
             }
@@ -384,7 +384,7 @@ void updateOptionPositions()
             for(i=0;i<numOptions;i++) {
                 approachValue(&options[i].currentOffsetX,options[i].distance,5.0);
                 approachValue(&options[i].currentOffsetY,options[i].secondDistance,5.0);
-                double angle=3.1415926535898/2.0+options[0].historyAux[0]+options[i].currentOffsetX;
+                double angle=PI/2.0+options[0].historyAux[0]+options[i].currentOffsetX;
                 options[i].x=cos(angle)*options[i].currentOffsetY+player.x;
                 options[i].y=sin(angle)*options[i].currentOffsetY+player.y;
             }
@@ -396,7 +396,7 @@ void updateOptionPositions()
         options[0].historyAux[2]+=0.01;
         radius=sin(options[0].historyAux[1])*256.0;
         for(i=0;i<=2;i++) {
-            double angle=i*3.1415926535898*2.0/3.0+options[0].historyAux[0];
+            double angle=i*PI*2.0/3.0+options[0].historyAux[0];
             options[i].x=32.0+player.x+cos(angle)*radius;
             options[i].y=16.0+player.y+sin(angle)*radius;
         }
@@ -413,14 +413,14 @@ void updateOptionPositions()
     case 22:
         if(CheckStatePadOrKey(configpad.slow)) {
             for(i=0;i<numOptions;i++) {
-                double angle=player.animationFrame*options[i].rate+3.1415926535898/2.0;
+                double angle=player.animationFrame*options[i].rate+PI/2.0;
                 approachValue(&options[i].currentOffsetX,0.0,5.0);
                 options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
                 options[i].y=sin(angle)*options[i].currentOffsetX+player.y;
             }
         } else {
             for(i=0;i<numOptions;i++) {
-                double angle=player.animationFrame*options[i].rate+3.1415926535898/2.0;
+                double angle=player.animationFrame*options[i].rate+PI/2.0;
                 approachValue(&options[i].currentOffsetX,options[i].distance,5.0);
                 options[i].x=cos(angle)*options[i].currentOffsetX+player.x;
                 options[i].y=sin(angle)*options[i].currentOffsetX+player.y;
@@ -519,7 +519,7 @@ void fireHomingShots()
                 moving[index].angle=atan2(enemies[n].y-moving[index].y,enemies[n].x-moving[index].x);
                 options[i].targetSerial=enemies[n].serial;
             } else {
-                moving[index].angle=-3.1415926535898/2.0;
+                moving[index].angle=-PI/2.0;
                 options[i].targetSerial=-1;
             }
             options[i].targetEnemy=n;

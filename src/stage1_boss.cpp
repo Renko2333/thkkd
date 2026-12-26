@@ -19,14 +19,14 @@ void stageOneFinalEncounter()
         else if(sceneFrame==50) {
             enemies[enemy].counter[0]=1;
             beginBossPhase(0,30,sceneMultiplier*8500,-10);
-            enemies[enemy].value[1]=-1.5707963267949;
+            enemies[enemy].value[1]=-PI/2;
             enemies[enemy].counter[1]=0;
             enemies[enemy].counter[2]=0;
             scratchCounters[1]=selectDifficulty(100,80,48,42);
             scratchCounters[2]=selectDifficulty(3,4,5,5);
             scratchValues[0]=3.0;
             scratchValues[1]=0.7;
-            scratchValues[2]=selectDifficulty(3.4,3.0,2.6,2.2)*1.3/scratchCounters[1]+0.5235987755983;
+            scratchValues[2]=selectDifficulty(3.4,3.0,2.6,2.2)*1.3/scratchCounters[1]+PI/6;
             scratchValues[3]=selectDifficulty(3.6,4.1,4.6,5.1);
         }
         break;
@@ -72,8 +72,8 @@ void stageOneFinalEncounter()
             enemies[enemy].x=142.0;
             enemies[enemy].y=140.0;
             enemies[enemy].update=38;
-            enemies[enemy].value[0]=3.1415926535898;
-            enemies[enemy].value[1]=-1.5707963267949;
+            enemies[enemy].value[0]=PI;
+            enemies[enemy].value[1]=-PI/2;
             enemies[enemy].counter[1]=0;
             enemies[enemy].counter[2]=0;
             enemies[enemy].counter[3]=0;
@@ -107,7 +107,7 @@ void stageOneFinalEncounter()
                 enemies[enemy].update=39;
                 enemies[enemy].counter[0]=0;
                 enemies[enemy].counter[1]=selectDifficulty(40,90,20,20);
-                enemies[enemy].value[0]=-1.5707963267949;
+                enemies[enemy].value[0]=-PI/2;
                 // Original writes across this 10-double region into following physical record.
                 enemies[enemy].value[10]=242.0;
                 enemies[enemy].value[11]=140.0;

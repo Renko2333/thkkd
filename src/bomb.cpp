@@ -24,7 +24,7 @@ void activateBomb()
         player.invulnerabilityTimer=player.bombTimer+20;
         bombEffects[0].value[7]=player.x;
         bombEffects[0].value[8]=player.y;
-        bombEffects[0].value[0]=3.1415926535898/4.0;
+        bombEffects[0].value[0]=PI/4.0;
         bombEffects[0].value[1]=128.0;
         bombEffects[0].value[2]=10.0;
         bombEffects[0].value[3]=0.0;
@@ -128,7 +128,7 @@ void updateBomb()
             }
         }
         for(i=0;i<=7;i++) {
-            theta=i*3.1415926535898/4.0+bombEffects[0].value[0];
+            theta=i*PI/4.0+bombEffects[0].value[0];
             rad=sin(bombEffects[0].value[3])*bombEffects[0].value[1];
             bombEffects[i].x=cos(theta)*rad+bombEffects[0].value[7];
             bombEffects[i].y=sin(theta)*rad+bombEffects[0].value[8];
@@ -201,7 +201,7 @@ void updateBomb()
                     bombEffects[i].x=416.0;
                     y=nextSequenceValue(128.0)-64.0;
                     bombEffects[i].y=player.y+y;
-                    bombEffects[i].value[0]=sin(player.bombTimer*0.1)*0.2+3.1415926535898;
+                    bombEffects[i].value[0]=sin(player.bombTimer*0.1)*0.2+PI;
                     bombEffects[i].value[1]=cos(bombEffects[i].value[0])*16.0;
                     bombEffects[i].value[2]=sin(bombEffects[i].value[0])*16.0;
                     bombEffects[i].value[3]=255.0-fabs(y)*3.0;
@@ -259,7 +259,7 @@ void processBombHits()
         int columnDamage[7], rowDamage[7];
     case 0:
         for(i=0;i<=3;i++) {
-            theta=i*3.1415926535898/2.0+bombEffects[0].value[5]+3.1415926535898/4.0;
+            theta=i*PI/2.0+bombEffects[0].value[5]+PI/4.0;
             rad=bombEffects[0].value[0]*50.0*sqrt(2.0);
             corners[i].x=cos(theta)*rad+bombEffects[0].x;
             corners[i].y=sin(theta)*rad+bombEffects[0].y;

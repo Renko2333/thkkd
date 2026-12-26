@@ -35,8 +35,8 @@ void stageFourMiddleEncounter()
             enemies[boss].counter[0]=1;
             enemies[boss].counter[1]=selectDifficulty(22,22,14,12);
             enemies[boss].counter[2]=selectDifficulty(28,28,20,14);
-            enemies[boss].value[0]=-3.1415926535898/2;
-            enemies[boss].value[1]=-3.1415926535898/2;
+            enemies[boss].value[0]=-PI/2;
+            enemies[boss].value[1]=-PI/2;
         }
         break;
     case 2:
@@ -55,7 +55,7 @@ void stageFourMiddleEncounter()
             enemies[boss].value[2]=selectDifficulty(-0.016,-0.017,-0.018,-0.019);
             scratchCounters[0]=selectDifficulty(1,1,1,3);
             scratchValues[0]=selectDifficulty(0.6,0.8,1.0,1.0);
-            scratchValues[1]=3.1415926535898*2/scratchCounters[0];
+            scratchValues[1]=PI2/scratchCounters[0];
             backgroundValues[10]=1.0;
             backgroundValues[11]=0.2;
             backgroundValues[12]=0.2;
@@ -89,7 +89,7 @@ void stageFourLaterWaves()
     backgroundValues[5]=cos(backgroundValues[0])*backgroundValues[4]+192.0;
     backgroundValues[6]=sin(backgroundValues[0])*backgroundValues[4]+224.0;
     if(sceneFrame==1) {
-        scratchValues[0]=-3.1415926535898/2;
+        scratchValues[0]=-PI/2;
         scratchValues[1]=selectDifficulty(2.0,2.3,2.6,3.0);
         scratchValues[2]=-0.3;
         scratchCounters[0]=100;
@@ -108,7 +108,7 @@ void stageFourLaterWaves()
                     enemies[n].health=enemies[n].maxHealth;
                     enemies[n].dropCount=1;
                     enemies[n].update=87;
-                    angle=i*(3.1415926535898*2/3)+scratchValues[0];
+                    angle=i*(PI2/3)+scratchValues[0];
                     enemies[n].x=cos(angle)*32.0+backgroundValues[5];
                     enemies[n].y=sin(angle)*32.0+backgroundValues[6];
                     enemies[n].value[0]=cos(angle)*1.9;
@@ -129,7 +129,7 @@ void stageFourLaterWaves()
                     enemies[n].health=enemies[n].maxHealth;
                     enemies[n].dropCount=1;
                     enemies[n].update=88;
-                    angle=i*(3.1415926535898*2/3)+scratchValues[0];
+                    angle=i*(PI2/3)+scratchValues[0];
                     enemies[n].x=cos(angle)*32.0+backgroundValues[5];
                     enemies[n].y=sin(angle)*32.0+backgroundValues[6];
                     enemies[n].value[0]=cos(angle)*1.9;

@@ -98,22 +98,22 @@ void stageFiveFinalEncounter()
                 }
                 switch(enemies[n].kind-100) {
                 case 0:
-                    createProjectileSpread(15,1,255,0,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],6.2831853071796/scratchCounters[1],3.5,0.0,0,2,0);
+                    createProjectileSpread(15,1,255,0,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 case 1:
-                    createProjectileSpread(15,1,0,0,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],6.2831853071796/scratchCounters[1],3.5,0.0,0,2,0);
+                    createProjectileSpread(15,1,0,0,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 case 2:
-                    createProjectileSpread(15,1,0,255,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],6.2831853071796/scratchCounters[1],3.5,0.0,0,2,0);
+                    createProjectileSpread(15,1,0,255,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 case 3:
-                    createProjectileSpread(15,1,0,255,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],6.2831853071796/scratchCounters[1],3.5,0.0,0,2,0);
+                    createProjectileSpread(15,1,0,255,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 case 4:
-                    createProjectileSpread(15,1,255,255,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],6.2831853071796/scratchCounters[1],3.5,0.0,0,2,0);
+                    createProjectileSpread(15,1,255,255,0,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 case 5:
-                    createProjectileSpread(15,1,255,0,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],6.2831853071796/scratchCounters[1],3.5,0.0,0,2,0);
+                    createProjectileSpread(15,1,255,0,255,0,255,enemies[n].x,enemies[n].y,scratchCounters[1],PI2/scratchCounters[1],3.5,0.0,0,2,0);
                     break;
                 }
                 if(difficulty>=2) {
@@ -174,7 +174,7 @@ void stageFiveFinalEncounter()
                     bullets[bulletIndex].value[1]=190.0;
                     bullets[bulletIndex].value[2]=0.0;
                     bullets[bulletIndex].value[3]=selectDifficulty(0.7,0.8,1.0,1.0)*0.021;
-                    bullets[bulletIndex].value[4]=3.1415926535898;
+                    bullets[bulletIndex].value[4]=PI;
                     bullets[bulletIndex].x=enemies[enemy].x;
                     bullets[bulletIndex].y=enemies[enemy].y;
                     bullets[bulletIndex].update=94;
@@ -189,7 +189,7 @@ void stageFiveFinalEncounter()
                     bullets[bulletIndex].value[1]=190.0;
                     bullets[bulletIndex].value[2]=0.0;
                     bullets[bulletIndex].value[3]=selectDifficulty(0.7,0.8,1.0,1.0)*0.021;
-                    bullets[bulletIndex].value[4]=-1.5707963267949;
+                    bullets[bulletIndex].value[4]=-PI/2;
                     bullets[bulletIndex].x=enemies[enemy].x;
                     bullets[bulletIndex].y=enemies[enemy].y;
                     bullets[bulletIndex].update=94;
@@ -213,7 +213,7 @@ void stageFiveFinalEncounter()
                 bullets[bulletIndex].value[1]=90.0;
                 bullets[bulletIndex].value[2]=0.0;
                 bullets[bulletIndex].value[3]=selectDifficulty(0.7,0.8,1.0,1.0)*(-0.033);
-                bullets[bulletIndex].value[4]=-1.5707963267949;
+                bullets[bulletIndex].value[4]=-PI/2;
                 bullets[bulletIndex].x=enemies[enemy].x;
                 bullets[bulletIndex].y=enemies[enemy].y;
                 bullets[bulletIndex].update=94;
@@ -492,12 +492,12 @@ void stageFiveFinalEncounter()
                 if(sceneFrame%100==0) {
                     double angle=atan2(player.y-enemies[enemy].y,player.x-enemies[enemy].x);
                     createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x,enemies[enemy].y,1,0.0,2.2,angle,1,0,1);
-                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle+1.5707963267949)*32.0,enemies[enemy].y+sin(angle+1.5707963267949)*28.0,1,0.0,2.2,angle,1,0,1);
-                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle-1.5707963267949)*32.0,enemies[enemy].y+sin(angle-1.5707963267949)*28.0,1,0.0,2.2,angle,1,0,1);
-                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle+1.5707963267949)*64.0,enemies[enemy].y+sin(angle+1.5707963267949)*56.0,1,0.0,2.2,angle,1,0,1);
-                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle-1.5707963267949)*64.0,enemies[enemy].y+sin(angle-1.5707963267949)*56.0,1,0.0,2.2,angle,1,0,1);
-                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle+1.5707963267949)*96.0,enemies[enemy].y+sin(angle+1.5707963267949)*84.0,1,0.0,2.2,angle,1,0,1);
-                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle-1.5707963267949)*96.0,enemies[enemy].y+sin(angle-1.5707963267949)*84.0,1,0.0,2.2,angle,1,0,1);
+                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle+PI/2)*32.0,enemies[enemy].y+sin(angle+PI/2)*28.0,1,0.0,2.2,angle,1,0,1);
+                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle-PI/2)*32.0,enemies[enemy].y+sin(angle-PI/2)*28.0,1,0.0,2.2,angle,1,0,1);
+                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle+PI/2)*64.0,enemies[enemy].y+sin(angle+PI/2)*56.0,1,0.0,2.2,angle,1,0,1);
+                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle-PI/2)*64.0,enemies[enemy].y+sin(angle-PI/2)*56.0,1,0.0,2.2,angle,1,0,1);
+                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle+PI/2)*96.0,enemies[enemy].y+sin(angle+PI/2)*84.0,1,0.0,2.2,angle,1,0,1);
+                    createProjectileSpread(11,2,220,0,255,0,255,enemies[enemy].x+cos(angle-PI/2)*96.0,enemies[enemy].y+sin(angle-PI/2)*84.0,1,0.0,2.2,angle,1,0,1);
                 }
                 if(sceneFrame%60==0) {
                     enemy=allocateBasicEnemy();
@@ -652,7 +652,7 @@ void stageFiveFinalEncounter()
             scratchCounters[2]=selectDifficulty(15,15,9,7);
             scratchCounters[3]=selectDifficulty(19,19,13,11);
             scratchValues[0]=selectDifficulty(2.3,2.6,3.4,3.6);
-            scratchValues[1]=4.7123889803847;
+            scratchValues[1]=PI*3/2;
             scratchValues[2]=0.0;
             scratchValues[3]=0.0;
             beginBossPhase(0,60,sceneMultiplier*13000,-10);
@@ -670,7 +670,7 @@ void stageFiveFinalEncounter()
             int bulletIndex=allocateProjectile(18,0,0,0,255,2,255,0);
             if(bulletIndex!=-1) {
                 bullets[bulletIndex].counter[0]=1;
-                bullets[bulletIndex].value[0]=-1.5707963267949;
+                bullets[bulletIndex].value[0]=-PI/2;
                 bullets[bulletIndex].value[1]=0.0;
                 bullets[bulletIndex].x=enemies[enemy].x;
                 bullets[bulletIndex].y=enemies[enemy].y;
@@ -680,8 +680,8 @@ void stageFiveFinalEncounter()
             bulletIndex=allocateProjectile(18,0,255,0,0,2,255,0);
             if(bulletIndex!=-1) {
                 bullets[bulletIndex].counter[0]=-1;
-                bullets[bulletIndex].value[0]=-1.5707963267949;
-                bullets[bulletIndex].value[1]=3.1415926535898;
+                bullets[bulletIndex].value[0]=-PI/2;
+                bullets[bulletIndex].value[1]=PI;
                 bullets[bulletIndex].x=enemies[enemy].x;
                 bullets[bulletIndex].y=enemies[enemy].y;
                 bullets[bulletIndex].update=97;
@@ -701,7 +701,7 @@ void stageFiveFinalEncounter()
                 bullets[bulletIndex].x=enemies[enemy].x;
                 bullets[bulletIndex].y=enemies[enemy].y;
                 bullets[bulletIndex].update=98;
-                bullets[bulletIndex].value[0]=-1.5707963267949;
+                bullets[bulletIndex].value[0]=-PI/2;
                 bullets[bulletIndex].clearProtection=1;
             }
             enemies[enemy].bossMotion=0;
@@ -764,7 +764,7 @@ void stageFiveFinalEncounter()
                     stageVectors[i].x=cos(angle);
                     stageVectors[i].y=sin(angle);
                     stageVectors[i].z=0.0f;
-                    angle+=0.5235987755983;
+                    angle+=PI/6;
                 }
                 enemies[enemy].bossMotion=0;
             }
@@ -781,9 +781,9 @@ void stageFiveFinalEncounter()
                 }
                 if(sceneFrame%70==60) {
                     if(difficulty==3)
-                        createProjectileSpread(2,0,255,0,0,2,255,enemies[enemy].x,enemies[enemy].y,scratchCounters[19],6.2831853071796/scratchCounters[19],scratchValues[4],nextSequenceValue(6283.0)*0.001,0,1,1,43);
+                        createProjectileSpread(2,0,255,0,0,2,255,enemies[enemy].x,enemies[enemy].y,scratchCounters[19],PI2/scratchCounters[19],scratchValues[4],nextSequenceValue(6283.0)*0.001,0,1,1,43);
                     else
-                        createProjectileSpread(2,0,255,0,0,2,255,enemies[enemy].x,enemies[enemy].y,scratchCounters[19],6.2831853071796/scratchCounters[19],scratchValues[4],0.0,0,1,1,43);
+                        createProjectileSpread(2,0,255,0,0,2,255,enemies[enemy].x,enemies[enemy].y,scratchCounters[19],PI2/scratchCounters[19],scratchValues[4],0.0,0,1,1,43);
                 }
             }
         }
@@ -810,7 +810,7 @@ void stageFiveFinalEncounter()
                 scratchValues[0]=nextSequenceValue(6283.0)*0.001;
                 scratchValues[1]=nextSequenceValue(6283.0)*0.001;
                 scratchValues[2]=nextSequenceValue(6283.0)*0.001;
-                scratchValues[3]=3.1415926535898;
+                scratchValues[3]=PI;
                 scratchValues[5]=0.0;
                 scratchValues[7]=0.0;
                 scratchValues[6]=selectDifficulty(4,5,7,8);
@@ -948,7 +948,7 @@ void stageFiveFinalEncounter()
                             bullets[bulletIndex].x=412.0-nextSequenceValue(200.0)*0.01;
                             bullets[bulletIndex].y=nextSequenceValue((double)(scratchCounters[2]*10))*0.1+32.0;
                             bullets[bulletIndex].moveX=-2.0-nextSequenceValue(140.0)*0.01;
-                            bullets[bulletIndex].angle=3.1415926535898;
+                            bullets[bulletIndex].angle=PI;
                         }
                     }
                 }
@@ -1044,7 +1044,7 @@ void stageFiveFinalEncounter()
                         if(items[itemSlot].x<0.0) items[itemSlot].x=0.0;
                         else if(items[itemSlot].x>384.0) items[itemSlot].x=384.0;
                         items[itemSlot].y=enemies[enemy].y;
-                        angle=j*3.1415926535898*2/20.0+theta;
+                        angle=j*PI*2/20.0+theta;
                         speed=(i*12+48)/20.0;
                         items[itemSlot].moveX=cos(angle)*speed;
                         items[itemSlot].moveY=sin(angle)*speed;
@@ -1129,7 +1129,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1144,7 +1144,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1159,7 +1159,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1194,7 +1194,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1207,7 +1207,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=100.0;
                         enemies[enemyIndex].counter[0]=420;
                     }
@@ -1222,7 +1222,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1237,7 +1237,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1272,7 +1272,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1285,7 +1285,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=100.0;
                         enemies[enemyIndex].counter[0]=420;
                     }
@@ -1300,7 +1300,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1313,7 +1313,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=120.0;
                         enemies[enemyIndex].counter[0]=462;
                     }
@@ -1328,7 +1328,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1363,7 +1363,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1376,7 +1376,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=100.0;
                         enemies[enemyIndex].counter[0]=420;
                     }
@@ -1391,7 +1391,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1404,7 +1404,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=120.0;
                         enemies[enemyIndex].counter[0]=462;
                     }
@@ -1419,7 +1419,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
                         enemies[enemyIndex].counter[0]=336;
                     }
@@ -1432,7 +1432,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                         enemies[enemyIndex].x=effects[markerIndex].x;
                         enemies[enemyIndex].y=effects[markerIndex].y;
-                        enemies[enemyIndex].value[0]=-1.5707963267949;
+                        enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=140.0;
                         enemies[enemyIndex].counter[0]=504;
                     }
@@ -1462,7 +1462,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                             enemies[enemyIndex].x=effects[markerIndex].x;
                             enemies[enemyIndex].y=effects[markerIndex].y;
-                            enemies[enemyIndex].value[0]=-1.5707963267949;
+                            enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=40.0;
                             enemies[enemyIndex].counter[0]=336;
                         }
@@ -1475,7 +1475,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                             enemies[enemyIndex].x=effects[markerIndex].x;
                             enemies[enemyIndex].y=effects[markerIndex].y;
-                            enemies[enemyIndex].value[0]=-1.5707963267949;
+                            enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=100.0;
                             enemies[enemyIndex].counter[0]=420;
                         }
@@ -1490,7 +1490,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                             enemies[enemyIndex].x=effects[markerIndex].x;
                             enemies[enemyIndex].y=effects[markerIndex].y;
-                            enemies[enemyIndex].value[0]=-1.5707963267949;
+                            enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=60.0;
                             enemies[enemyIndex].counter[0]=336;
                         }
@@ -1503,7 +1503,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                             enemies[enemyIndex].x=effects[markerIndex].x;
                             enemies[enemyIndex].y=effects[markerIndex].y;
-                            enemies[enemyIndex].value[0]=-1.5707963267949;
+                            enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=120.0;
                             enemies[enemyIndex].counter[0]=462;
                         }
@@ -1518,7 +1518,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                             enemies[enemyIndex].x=effects[markerIndex].x;
                             enemies[enemyIndex].y=effects[markerIndex].y;
-                            enemies[enemyIndex].value[0]=-1.5707963267949;
+                            enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=80.0;
                             enemies[enemyIndex].counter[0]=336;
                         }
@@ -1531,7 +1531,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].update=effects[markerIndex].enemyUpdate;
                             enemies[enemyIndex].x=effects[markerIndex].x;
                             enemies[enemyIndex].y=effects[markerIndex].y;
-                            enemies[enemyIndex].value[0]=-1.5707963267949;
+                            enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=140.0;
                             enemies[enemyIndex].counter[0]=504;
                         }

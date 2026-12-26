@@ -48,7 +48,7 @@ void stageSixMiddleEncounter()
                 bullets[n].clearProtection=1;
                 bullets[n].speed=0.0;
                 bullets[n].counter[0]=nextSequenceValue(1);
-                bullets[n].value[0]=bullets[n].counter[0]?3.1415926535898:0.0;
+                bullets[n].value[0]=bullets[n].counter[0]?PI:0.0;
                 bullets[n].value[1]=0.1;
             }
             enemies[boss].bossMotion=0;
@@ -121,7 +121,7 @@ void stageSixMiddleEncounter()
             enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==260) {
-            scratchValues[0]=3.1415926535898/2;
+            scratchValues[0]=PI/2;
             scratchValues[1]=0.0;
             scratchCounters[0]=5;
             scratchCounters[1]=255;
@@ -154,9 +154,9 @@ void stageSixMiddleEncounter()
                 scratchCounters[3]-=5;
                 if(scratchCounters[3]==0) scratchCounters[0]=0;
             }
-            createProjectileSpread(4,2,scratchCounters[1],scratchCounters[2],scratchCounters[3],0,255,cos(scratchValues[0])*192.0+192.0,-8.0,1,0.0,sin(scratchValues[1])*0.5+2.5,3.1415926535898/2,1,0,0);
+            createProjectileSpread(4,2,scratchCounters[1],scratchCounters[2],scratchCounters[3],0,255,cos(scratchValues[0])*192.0+192.0,-8.0,1,0.0,sin(scratchValues[1])*0.5+2.5,PI/2,1,0,0);
             if(sceneFrame%68==0)
-                createProjectileSpread(2,1,scratchCounters[1],scratchCounters[2],scratchCounters[3],2,255,cos(scratchValues[0])*192.0+192.0,-35.0,1,0.0,(sin(scratchValues[1])*0.5+2.5)*2,3.1415926535898/2,1,0,0);
+                createProjectileSpread(2,1,scratchCounters[1],scratchCounters[2],scratchCounters[3],2,255,cos(scratchValues[0])*192.0+192.0,-35.0,1,0.0,(sin(scratchValues[1])*0.5+2.5)*2,PI/2,1,0,0);
             scratchValues[0]+=0.12;
             scratchValues[1]+=0.033;
             scratchValues[2]+=0.188;

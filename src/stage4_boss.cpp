@@ -41,7 +41,7 @@ void stageFourFinalEncounter()
             enemies[boss].bossFrame=0;
         }
         else if(sceneFrame==120) {
-            scratchValues[2]=-3.1415926535898;
+            scratchValues[2]=-PI;
             scratchValues[0]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+scratchValues[2];
             scratchValues[1]=1.6;
             enemies[boss].counter[0]=selectDifficulty(48,40,32,32);
@@ -121,8 +121,8 @@ void stageFourFinalEncounter()
                 for(int i=0;i<enemies[boss].counter[1];i++) {
                     n=allocateProjectile(0,3,128,0,0,0,255,1);
                     if(n!=-1) {
-                        bullets[n].x=enemies[boss].x+cos(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
-                        bullets[n].y=enemies[boss].y+sin(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
+                        bullets[n].x=enemies[boss].x+cos(PI2/enemies[boss].counter[1]*i+angle)*96.0;
+                        bullets[n].y=enemies[boss].y+sin(PI2/enemies[boss].counter[1]*i+angle)*96.0;
                         bullets[n].update=74;
                     }
                 }
@@ -222,8 +222,8 @@ void stageFourFinalEncounter()
         backgroundValues[6]=enemies[boss].y;
         if(sceneFrame==1) {
             enemies[boss].update=90;
-            enemies[boss].value[0]=cos(-3.1415926535898/2+1.5)*160.0+192.0;
-            enemies[boss].value[1]=sin(-3.1415926535898/2+1.5)*160.0+180.0;
+            enemies[boss].value[0]=cos(-PI/2+1.5)*160.0+192.0;
+            enemies[boss].value[1]=sin(-PI/2+1.5)*160.0+180.0;
             enemies[boss].value[2]=60.0;
         }
         else if(sceneFrame==101) {
@@ -236,7 +236,7 @@ void stageFourFinalEncounter()
         else if(sceneFrame==140) {
             enemies[boss].update=91;
             enemies[boss].value[0]=0.0;
-            scratchValues[2]=3.1415926535898;
+            scratchValues[2]=PI;
             scratchValues[0]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+scratchValues[2];
             scratchValues[1]=1.5;
             enemies[boss].counter[0]=selectDifficulty(32,28,24,24);
@@ -316,8 +316,8 @@ void stageFourFinalEncounter()
                 for(int i=0;i<enemies[boss].counter[1];i++) {
                     n=allocateProjectile(0,3,0,128,0,0,255,1);
                     if(n!=-1) {
-                        bullets[n].x=enemies[boss].x+cos(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
-                        bullets[n].y=enemies[boss].y+sin(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
+                        bullets[n].x=enemies[boss].x+cos(PI2/enemies[boss].counter[1]*i+angle)*96.0;
+                        bullets[n].y=enemies[boss].y+sin(PI2/enemies[boss].counter[1]*i+angle)*96.0;
                         bullets[n].update=74;
                     }
                 }
@@ -338,8 +338,8 @@ void stageFourFinalEncounter()
         nextSequenceValue(0.0);
         if(sceneFrame==1) {
             enemies[boss].update=90;
-            enemies[boss].value[0]=selectDifficulty(192.0,192.0,cos(-3.1415926535898/2)*56.0+192.0-cos(-3.6651914291881007)*(-32.0),192.0);
-            enemies[boss].value[1]=selectDifficulty(100.0,44.0,sin(-3.1415926535898/2)*56.0+112.0-sin(-3.6651914291881007)*(-32.0),100.0);
+            enemies[boss].value[0]=selectDifficulty(192.0,192.0,cos(-PI/2)*56.0+192.0-cos(-3.6651914291881007)*(-32.0),192.0);
+            enemies[boss].value[1]=selectDifficulty(100.0,44.0,sin(-PI/2)*56.0+112.0-sin(-3.6651914291881007)*(-32.0),100.0);
             enemies[boss].value[2]=210.0;
             bossState.damageMode=2;
         }
@@ -467,8 +467,8 @@ void stageFourFinalEncounter()
             }
             else if(sceneFrame==101) {
                 enemies[boss].update=95;
-                enemies[boss].value[0]=-3.1415926535898/2;
-                double angle=sin(enemies[boss].value[0])*3.1415926535898*2;
+                enemies[boss].value[0]=-PI/2;
+                double angle=sin(enemies[boss].value[0])*PI*2;
                 enemies[boss].x=sin(angle)*180.0+192.0;
                 enemies[boss].y=224.0-cos(angle)*180.0;
             }
@@ -482,13 +482,13 @@ void stageFourFinalEncounter()
             }
             else if(sceneFrame==101) {
                 enemies[boss].update=96;
-                enemies[boss].value[0]=-3.1415926535898/2;
-                enemies[boss].value[1]=-3.1415926535898/2;
+                enemies[boss].value[0]=-PI/2;
+                enemies[boss].value[1]=-PI/2;
                 enemies[boss].value[2]=0.0;
                 scratchValues[0]=32.0;
                 scratchValues[1]=24.0;
                 scratchValues[2]=-32.0;
-                scratchValues[3]=-3.1415926535898/2;
+                scratchValues[3]=-PI/2;
                 int n=allocateProjectile(2,0,255,255,0,2,255,1);
                 if(n!=-1) {
                     bullets[n].update=25;
@@ -516,8 +516,8 @@ void stageFourFinalEncounter()
         backgroundValues[6]=enemies[boss].y;
         if(sceneFrame==1) {
             enemies[boss].update=90;
-            enemies[boss].value[0]=cos(-3.1415926535898/2)*160.0+192.0;
-            enemies[boss].value[1]=sin(-3.1415926535898/2)*160.0+224.0;
+            enemies[boss].value[0]=cos(-PI/2)*160.0+192.0;
+            enemies[boss].value[1]=sin(-PI/2)*160.0+224.0;
             enemies[boss].value[2]=60.0;
         }
         else if(sceneFrame==101) {
@@ -530,9 +530,9 @@ void stageFourFinalEncounter()
         else if(sceneFrame==140) {
             enemies[boss].update=92;
             enemies[boss].count=1;
-            enemies[boss].value[0]=-3.1415926535898/2;
-            enemies[boss].value[1]=-3.1415926535898/2;
-            scratchValues[2]=-3.1415926535898;
+            enemies[boss].value[0]=-PI/2;
+            enemies[boss].value[1]=-PI/2;
+            scratchValues[2]=-PI;
             scratchValues[0]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x)+scratchValues[2];
             scratchValues[1]=1.6;
             enemies[boss].counter[0]=selectDifficulty(70,50,40,30);
@@ -612,8 +612,8 @@ void stageFourFinalEncounter()
                 for(int i=0;i<enemies[boss].counter[1];i++) {
                     n=allocateProjectile(0,3,0,0,128,0,255,1);
                     if(n!=-1) {
-                        bullets[n].x=enemies[boss].x+cos(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
-                        bullets[n].y=enemies[boss].y+sin(3.1415926535898*2/enemies[boss].counter[1]*i+angle)*96.0;
+                        bullets[n].x=enemies[boss].x+cos(PI2/enemies[boss].counter[1]*i+angle)*96.0;
+                        bullets[n].y=enemies[boss].y+sin(PI2/enemies[boss].counter[1]*i+angle)*96.0;
                         bullets[n].update=74;
                     }
                 }
@@ -732,7 +732,7 @@ void stageFourFinalEncounter()
         else if(sceneFrame==180) {
             for(int i=0;i<=7;i++) {
                 bubbles[i].active=1;
-                bubbles[i].value[0]=i*(3.1415926535898*2/8)+(-3.1415926535898/2);
+                bubbles[i].value[0]=i*(PI2/8)+(-PI/2);
                 bubbles[i].x=cos(bubbles[i].value[0])*150.0+192.0;
                 bubbles[i].y=sin(bubbles[i].value[0])*150.0+224.0;
                 bubbles[i].radius=800.0;
@@ -920,7 +920,7 @@ void stageFourFinalEncounter()
                     scratchCounters[0]=0;
                     scratchValues[0]=0.0;
                     scratchValues[1]=0.0;
-                    scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0)*3.1415926535898;
+                    scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0)*PI;
                     scratchValues[3]=selectDifficulty(0.025,0.031,0.034,0.037);
                     scratchValues[10]=0.99;
                 }
@@ -933,11 +933,11 @@ void stageFourFinalEncounter()
                         scratchCounters[0]=1;
                         scratchValues[0]=0.0;
                         scratchValues[1]=0.0;
-                        scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0)*3.1415926535898;
+                        scratchValues[2]=selectDifficulty(1.0,2.0,4.0,4.0)*PI;
                         scratchValues[3]=selectDifficulty(0.025,0.031,0.034,0.041);
                         scratchValues[10]=0.99;
                     }
-                    else if(scratchValues[2]-3.1415926535898/2<=scratchValues[0]) {
+                    else if(scratchValues[2]-PI/2<=scratchValues[0]) {
                         scratchValues[1]*=scratchValues[10];
                         scratchValues[10]-=0.0008;
                     }
@@ -950,7 +950,7 @@ void stageFourFinalEncounter()
                         scratchCounters[0]=2;
                         scratchValues[0]=0.0;
                         scratchValues[1]=0.0;
-                        scratchValues[2]=selectDifficulty(2.0,4.0,8.0,8.0)*3.1415926535898;
+                        scratchValues[2]=selectDifficulty(2.0,4.0,8.0,8.0)*PI;
                         scratchValues[3]=selectDifficulty(0.025,0.029,0.032,0.036);
                         scratchValues[4]=150.0;
                         scratchValues[5]=48.0;
@@ -962,7 +962,7 @@ void stageFourFinalEncounter()
                         backgroundValues[12]=0.0;
                         soundRequests[18]=1;
                     }
-                    else if(scratchValues[2]-3.1415926535898/2<=scratchValues[0]) {
+                    else if(scratchValues[2]-PI/2<=scratchValues[0]) {
                         scratchValues[1]*=scratchValues[10];
                         scratchValues[10]-=0.0008;
                     }
@@ -1002,7 +1002,7 @@ void stageFourFinalEncounter()
                         bubbles[10].green=1.0;
                         bubbles[10].blue=1.0;
                     }
-                    else if(-scratchValues[2]+3.1415926535898/2>=scratchValues[0]) {
+                    else if(-scratchValues[2]+PI/2>=scratchValues[0]) {
                         scratchValues[1]*=scratchValues[10];
                         scratchValues[10]-=0.0008;
                     }

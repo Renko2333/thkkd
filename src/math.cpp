@@ -18,10 +18,10 @@ double nextSequenceValue(double maximum)
 
 double radiansToDegrees(double angle)
 {
-    return angle * 180.0 / 3.1415926535898;
+    return angle * 180.0 / PI;
 }
 
 double degreesToRadians(double angle)
 {
-    return angle * 3.1415926535898 / 180.0;
+    return angle * PI / 180.0;
 }

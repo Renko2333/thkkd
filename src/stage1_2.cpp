@@ -23,13 +23,13 @@ void stageOneMiddleEncounter()
         if(sceneFrame==1) {
             enemies[enemy].counter[0]=1;
             beginBossPhase(0,30,9000,-10);
-            enemies[enemy].value[1]=-1.5707963267949;
+            enemies[enemy].value[1]=-PI/2;
             enemies[enemy].counter[1]=0;
             enemies[enemy].counter[2]=0;
             scratchCounters[1]=selectDifficulty(50,30,25,20);
             scratchValues[0]=3.0;
             scratchValues[1]=0.7;
-            scratchValues[2]=selectDifficulty(16.0,14.0,4.0,2.7)/scratchCounters[1]+1.0471975511966;
+            scratchValues[2]=selectDifficulty(16.0,14.0,4.0,2.7)/scratchCounters[1]+PI/3;
             scratchValues[3]=selectDifficulty(2.1,2.4,2.7,3.0);
         }
         break;

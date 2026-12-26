@@ -26,7 +26,7 @@ void updateBossEffects()
         if (bossState.introPercent >= 100.0) {
             bossState.introMode = 2;
             bossState.introPercent = 100.0;
-            bossState.introAngle = 1.5707963267949;
+            bossState.introAngle = PI/2;
         }
     } else if (bossState.introMode == 3) {
         approachValue(&bossState.introPercent,0.0,40.0);

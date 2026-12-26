@@ -3893,7 +3893,7 @@ void drawDialogue()
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
                                     items[itemSlot].y=bullets[scratchCounters[0]].y;
-                                    angle=j*3.1415926535898*2.0/20.0+theta;
+                                    angle=j*PI*2.0/20.0+theta;
                                     speed=(i*12+48)/20.0;
                                     items[itemSlot].moveX=cos(angle)*speed;
                                     items[itemSlot].moveY=sin(angle)*speed;
@@ -3938,7 +3938,7 @@ void drawDialogue()
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
                                     items[itemSlot].y=bullets[scratchCounters[1]].y;
-                                    angle=j*3.1415926535898*2.0/20.0+theta;
+                                    angle=j*PI*2.0/20.0+theta;
                                     speed=(i*12+48)/20.0;
                                     items[itemSlot].moveX=cos(angle)*speed;
                                     items[itemSlot].moveY=sin(angle)*speed;
@@ -4278,7 +4278,7 @@ void drawDialogue()
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
                                     items[itemSlot].y=bullets[scratchCounters[0]].y;
-                                    angle=j*3.1415926535898*2.0/20.0+theta;
+                                    angle=j*PI*2.0/20.0+theta;
                                     speed=(i*12+48)/20.0;
                                     items[itemSlot].moveX=cos(angle)*speed;
                                     items[itemSlot].moveY=sin(angle)*speed;
@@ -4323,7 +4323,7 @@ void drawDialogue()
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
                                     items[itemSlot].y=bullets[scratchCounters[1]].y;
-                                    angle=j*3.1415926535898*2.0/20.0+theta;
+                                    angle=j*PI*2.0/20.0+theta;
                                     speed=(i*12+48)/20.0;
                                     items[itemSlot].moveX=cos(angle)*speed;
                                     items[itemSlot].moveY=sin(angle)*speed;
@@ -4664,7 +4664,7 @@ void drawDialogue()
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
                                     items[itemSlot].y=bullets[scratchCounters[0]].y;
-                                    angle=j*3.1415926535898*2.0/20.0+theta;
+                                    angle=j*PI*2.0/20.0+theta;
                                     speed=(i*12+48)/20.0;
                                     items[itemSlot].moveX=cos(angle)*speed;
                                     items[itemSlot].moveY=sin(angle)*speed;
@@ -4709,7 +4709,7 @@ void drawDialogue()
                                     if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
                                     else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
                                     items[itemSlot].y=bullets[scratchCounters[1]].y;
-                                    angle=j*3.1415926535898*2.0/20.0+theta;
+                                    angle=j*PI*2.0/20.0+theta;
                                     speed=(i*12+48)/20.0;
                                     items[itemSlot].moveX=cos(angle)*speed;
                                     items[itemSlot].moveY=sin(angle)*speed;

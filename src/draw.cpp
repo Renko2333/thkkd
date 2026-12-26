@@ -918,9 +918,9 @@ void drawPlayerAttacks()
                 case 1: SetDrawBright(0,223,0); break;
                 case 2: SetDrawBright(32,32,255); break;
                 }
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,-1.5707963267949,bulletGraphs[16][0],TRUE,FALSE);
+                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,-PI/2,bulletGraphs[16][0],TRUE,FALSE);
                 SetDrawBright(254,254,254);
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,-1.5707963267949,bulletGraphs[16][1],TRUE,FALSE);
+                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,-PI/2,bulletGraphs[16][1],TRUE,FALSE);
             }
         SetDrawBright(254,254,254);
         break;
@@ -1085,13 +1085,13 @@ void drawLiveBullet(int i)
         x=bullets[i].x+32.0; y=bullets[i].y+16.0;
         angle=bullets[i].value[0];
         radius=16.0;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
-        angle+=3.1415926535898;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
+        angle+=PI;
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
         radius=13.0;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(255,255,255),TRUE);
-        angle+=3.1415926535898;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(255,255,255),TRUE);
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(255,255,255),TRUE);
+        angle+=PI;
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(255,255,255),TRUE);
         break;
     }
     case 26:
@@ -1396,13 +1396,13 @@ void drawDisappearingBullet(int i)
         x=bullets[i].x+32.0; y=bullets[i].y+16.0;
         angle=bullets[i].value[0];
         radius=16.0;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
-        angle+=3.1415926535898;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
+        angle+=PI;
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(bullets[i].red,bullets[i].green,bullets[i].blue),TRUE);
         radius=13.0;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(255,255,255),TRUE);
-        angle+=3.1415926535898;
-        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+2.0943951023932)*radius+x),(int)(sin(angle+2.0943951023932)*radius+y),(int)(cos(angle+4.1887902047864)*radius+x),(int)(sin(angle+4.1887902047864)*radius+y),GetColor(255,255,255),TRUE);
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(255,255,255),TRUE);
+        angle+=PI;
+        DrawTriangle((int)(cos(angle)*radius+x),(int)(sin(angle)*radius+y),(int)(cos(angle+PI2/3)*radius+x),(int)(sin(angle+PI2/3)*radius+y),(int)(cos(angle+PI*4/3)*radius+x),(int)(sin(angle+PI*4/3)*radius+y),GetColor(255,255,255),TRUE);
         break;
     }
     case 27:

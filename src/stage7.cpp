@@ -229,7 +229,7 @@ void updateSpecialChallenge()
             else if(sceneFrame==140) {
                 int n=allocateProjectile(18,1,0,255,0,2,255,1);
                 if(n!=-1) {
-                    bullets[n].value[0]=3.1415926535898/2;
+                    bullets[n].value[0]=PI/2;
                     bullets[n].value[1]=0.0;
                     bullets[n].value[2]=0.0;
                     bullets[n].value[3]=40.0;
@@ -237,13 +237,13 @@ void updateSpecialChallenge()
                     bullets[n].counter[0]=1;
                     bullets[n].x=cos(bullets[n].value[0])*bullets[n].value[1]+192.0;
                     bullets[n].y=sin(bullets[n].value[0])*bullets[n].value[1]+50.0;
-                    bullets[n].angle=3.1415926535898/2;
+                    bullets[n].angle=PI/2;
                     bullets[n].update=199;
                     bullets[n].clearProtection=1;
                 }
                 n=allocateProjectile(18,1,0,255,0,2,255,1);
                 if(n!=-1) {
-                    bullets[n].value[0]=3.1415926535898/2;
+                    bullets[n].value[0]=PI/2;
                     bullets[n].value[1]=0.0;
                     bullets[n].value[2]=0.0;
                     bullets[n].value[3]=115.0;
@@ -251,61 +251,61 @@ void updateSpecialChallenge()
                     bullets[n].counter[0]=-1;
                     bullets[n].x=cos(bullets[n].value[0])*bullets[n].value[1]+192.0;
                     bullets[n].y=sin(bullets[n].value[0])*bullets[n].value[1]+50.0;
-                    bullets[n].angle=3.1415926535898/2;
+                    bullets[n].angle=PI/2;
                     bullets[n].update=199;
                     bullets[n].clearProtection=1;
                 }
                 n=allocateProjectile(18,1,0,0,255,2,255,1);
                 if(n!=-1) {
-                    bullets[n].value[0]=3.1415926535898/2;
+                    bullets[n].value[0]=PI/2;
                     bullets[n].value[1]=0.0;
                     bullets[n].value[2]=0.0;
                     bullets[n].value[3]=190.0;
                     bullets[n].value[4]=1.85;
                     bullets[n].counter[0]=1;
-                    bullets[n].x=cos(cos(bullets[n].value[0])*1.5+3.1415926535898/2)*bullets[n].value[1]+192.0;
-                    bullets[n].y=sin(cos(bullets[n].value[0])*1.5+3.1415926535898/2)*bullets[n].value[1]+50.0;
-                    bullets[n].angle=3.1415926535898/2;
+                    bullets[n].x=cos(cos(bullets[n].value[0])*1.5+PI/2)*bullets[n].value[1]+192.0;
+                    bullets[n].y=sin(cos(bullets[n].value[0])*1.5+PI/2)*bullets[n].value[1]+50.0;
+                    bullets[n].angle=PI/2;
                     bullets[n].update=200;
                     bullets[n].clearProtection=1;
                 }
                 n=allocateProjectile(18,1,0,0,255,2,255,1);
                 if(n!=-1) {
-                    bullets[n].value[0]=3.1415926535898/2;
+                    bullets[n].value[0]=PI/2;
                     bullets[n].value[1]=0.0;
                     bullets[n].value[2]=0.0;
                     bullets[n].value[3]=265.0;
                     bullets[n].value[4]=0.9;
                     bullets[n].counter[0]=-1;
-                    bullets[n].x=cos(cos(bullets[n].value[0])*1.5+3.1415926535898/2)*bullets[n].value[1]+192.0;
-                    bullets[n].y=sin(cos(bullets[n].value[0])*1.5+3.1415926535898/2)*bullets[n].value[1]+50.0;
-                    bullets[n].angle=3.1415926535898/2;
+                    bullets[n].x=cos(cos(bullets[n].value[0])*1.5+PI/2)*bullets[n].value[1]+192.0;
+                    bullets[n].y=sin(cos(bullets[n].value[0])*1.5+PI/2)*bullets[n].value[1]+50.0;
+                    bullets[n].angle=PI/2;
                     bullets[n].update=200;
                     bullets[n].clearProtection=1;
                 }
                 n=allocateProjectile(18,1,255,0,0,2,255,1);
                 if(n!=-1) {
-                    bullets[n].value[0]=3.1415926535898/2;
+                    bullets[n].value[0]=PI/2;
                     bullets[n].value[1]=0.0;
                     bullets[n].value[2]=0.0;
                     bullets[n].value[3]=280.0;
                     bullets[n].counter[0]=-1;
                     bullets[n].x=cos(bullets[n].value[0])*200.0+192.0;
                     bullets[n].y=50.0+bullets[n].value[1];
-                    bullets[n].angle=3.1415926535898/2;
+                    bullets[n].angle=PI/2;
                     bullets[n].update=201;
                     bullets[n].clearProtection=1;
                 }
                 n=allocateProjectile(18,1,255,0,0,2,255,1);
                 if(n!=-1) {
-                    bullets[n].value[0]=3.1415926535898/2;
+                    bullets[n].value[0]=PI/2;
                     bullets[n].value[1]=0.0;
                     bullets[n].value[2]=0.0;
                     bullets[n].value[3]=355.0;
                     bullets[n].counter[0]=1;
                     bullets[n].x=cos(bullets[n].value[0])*200.0+192.0;
                     bullets[n].y=50.0+bullets[n].value[1];
-                    bullets[n].angle=3.1415926535898/2;
+                    bullets[n].angle=PI/2;
                     bullets[n].update=201;
                     bullets[n].clearProtection=1;
                 }
@@ -314,7 +314,7 @@ void updateSpecialChallenge()
                 if(sceneFrame%200==100) createEffect(12,GetColor(255,255,0),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame%200>=140 && sceneFrame%200<=169) {
                     if(sceneFrame%200==140) {
-                        scratchValues[0]=nextSequenceValue(1)?0.0:3.1415926535898;
+                        scratchValues[0]=nextSequenceValue(1)?0.0:PI;
                         scratchValues[1]=atan2(player.y-enemies[boss].y,player.x-enemies[boss].x);
                     }
                     scratchValues[0]+=0.1;
@@ -563,9 +563,9 @@ void updateSpecialChallenge()
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「バースデイ・イブ」");
                     beginBossPhase(1,60,28000,158);
-                    scratchValues[0]=-3.1415926535898/2;
+                    scratchValues[0]=-PI/2;
                     scratchValues[1]=0.0;
-                    scratchValues[2]=-3.1415926535898/2;
+                    scratchValues[2]=-PI/2;
                     scratchCounters[0]=0;
                 }
                 else if(sceneFrame==60) {
@@ -694,9 +694,9 @@ void updateSpecialChallenge()
                             items[n].moveY=0.0;
                             items[n].fallSpeed=1.5;
                         }
-                        if(scratchCounters[0]==0) createProjectileSpread(9,2,255,0,0,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
-                        else if(scratchCounters[0]==1) createProjectileSpread(9,2,0,0,255,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
-                        else createProjectileSpread(9,2,0,255,0,2,255,player.x,-20.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
+                        if(scratchCounters[0]==0) createProjectileSpread(9,2,255,0,0,2,255,player.x,-20.0,1,0.0,1.5,PI/2,1,0,0);
+                        else if(scratchCounters[0]==1) createProjectileSpread(9,2,0,0,255,2,255,player.x,-20.0,1,0.0,1.5,PI/2,1,0,0);
+                        else createProjectileSpread(9,2,0,255,0,2,255,player.x,-20.0,1,0.0,1.5,PI/2,1,0,0);
                         if(scratchCounters[0]++==2) scratchCounters[0]=0;
                     }
                     if(sceneFrame%80==40) {
@@ -721,17 +721,17 @@ void updateSpecialChallenge()
                             double angle=nextSequenceValue(6283.0)*0.001;
                             if(scratchCounters[2]==0) {
                                 for(int i=0;i<=8;i++) {
-                                    createProjectileSpread(1,2,0,255,255,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
-                                    angle+=3.1415926535898*2/9;
+                                    createProjectileSpread(1,2,0,255,255,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,PI/2,1,0,0);
+                                    angle+=PI2/9;
                                 }
-                                createProjectileSpread(2,2,0,255,255,2,255,items[n].x,items[n].y,1,0.0,1.5,3.1415926535898/2,1,0,0);
+                                createProjectileSpread(2,2,0,255,255,2,255,items[n].x,items[n].y,1,0.0,1.5,PI/2,1,0,0);
                             }
                             else {
                                 for(int i=0;i<=8;i++) {
-                                    createProjectileSpread(1,2,255,255,0,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,3.1415926535898/2,1,0,0);
-                                    angle+=3.1415926535898*2/9;
+                                    createProjectileSpread(1,2,255,255,0,2,255,items[n].x+cos(angle)*60.0,items[n].y+sin(angle)*60.0,1,0.0,1.5,PI/2,1,0,0);
+                                    angle+=PI2/9;
                                 }
-                                createProjectileSpread(2,2,255,255,0,2,255,items[n].x,items[n].y,1,0.0,1.5,3.1415926535898/2,1,0,0);
+                                createProjectileSpread(2,2,255,255,0,2,255,items[n].x,items[n].y,1,0.0,1.5,PI/2,1,0,0);
                             }
                         }
                         scratchCounters[2]=1-scratchCounters[2];
@@ -765,7 +765,7 @@ void updateSpecialChallenge()
                     strcpy(bossState.phaseDisplayName,"「人蛇リリス」");
                     beginBossPhase(1,60,20000,160);
                     bossState.damageDelay=4;
-                    enemies[boss].value[2]=-3.1415926535898/2;
+                    enemies[boss].value[2]=-PI/2;
                     enemies[boss].value[3]=0.0;
                     enemies[boss].value[0]=192.0;
                     enemies[boss].value[1]=sin(enemies[boss].value[2])*170.0+224.0;
@@ -775,9 +775,9 @@ void updateSpecialChallenge()
                     double angle;
                     int n,r,g,b;
                     for(int i=0;i<=2;i++) {
-                        if(i==0) {r=0;g=127;b=255;angle=-3.1415926535898*2/3;}
+                        if(i==0) {r=0;g=127;b=255;angle=-PI2/3;}
                         else if(i==1) {r=127;g=255;b=0;angle=0.0;}
-                        else {r=255;g=0;b=127;angle=3.1415926535898*2/3;}
+                        else {r=255;g=0;b=127;angle=PI2/3;}
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=72.8;
@@ -864,24 +864,24 @@ void updateSpecialChallenge()
                             bullets[n].value[0]=30.0;
                             bullets[n].value[1]=3.0;
                         }
-                        angle+=3.1415926535898/6;
+                        angle+=PI/6;
                     }
                 }
                 else if(sceneFrame==130) createEffect(12,GetColor(0,127,255),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==170) {
                     int n;
-                    double angle=nextSequenceValue(1)?0.0:3.1415926535898;
+                    double angle=nextSequenceValue(1)?0.0:PI;
                     for(int i=0;i<=49;i++) {
                         n=allocateProjectile(15,0,16,32,64,2,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=angle;
-                            bullets[n].value[1]=-3.1415926535898*2/3;
+                            bullets[n].value[1]=-PI2/3;
                             bullets[n].value[2]=0.2;
                             bullets[n].value[3]=3.5;
                             bullets[n].x=enemies[boss].x;
                             bullets[n].y=enemies[boss].y;
                             bullets[n].speed=5.7;
-                            bullets[n].angle=scratchValues[0]-3.1415926535898*2/3;
+                            bullets[n].angle=scratchValues[0]-PI2/3;
                             if(i==0) {
                                 bullets[n].update=209;
                                 bullets[n].counter[0]=0;
@@ -899,7 +899,7 @@ void updateSpecialChallenge()
                 else if(sceneFrame==180) createEffect(12,GetColor(127,255,0),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==220) {
                     int n;
-                    double angle=nextSequenceValue(1)?0.0:3.1415926535898;
+                    double angle=nextSequenceValue(1)?0.0:PI;
                     for(int i=0;i<=49;i++) {
                         n=allocateProjectile(15,0,32,64,16,2,255,0);
                         if(n!=-1) {
@@ -928,18 +928,18 @@ void updateSpecialChallenge()
                 else if(sceneFrame==230) createEffect(12,GetColor(255,0,127),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==270) {
                     int n;
-                    double angle=nextSequenceValue(1)?0.0:3.1415926535898;
+                    double angle=nextSequenceValue(1)?0.0:PI;
                     for(int i=0;i<=49;i++) {
                         n=allocateProjectile(15,0,64,16,32,2,255,0);
                         if(n!=-1) {
                             bullets[n].value[0]=angle;
-                            bullets[n].value[1]=3.1415926535898*2/3;
+                            bullets[n].value[1]=PI2/3;
                             bullets[n].value[2]=0.3;
                             bullets[n].value[3]=8.0;
                             bullets[n].x=enemies[boss].x;
                             bullets[n].y=enemies[boss].y;
                             bullets[n].speed=5.5;
-                            bullets[n].angle=scratchValues[0]+3.1415926535898*2/3;
+                            bullets[n].angle=scratchValues[0]+PI2/3;
                             if(i==0) {
                                 bullets[n].update=209;
                                 bullets[n].counter[0]=144;
@@ -1334,8 +1334,8 @@ void updateSpecialChallenge()
                             scratchCounters[1]-=2;
                             scratchCounters[2]=scratchCounters[1];
                             double angle=nextSequenceValue(6283.0)*0.001;
-                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,3.1415926535898*2/10,2.6,angle,0,0,1);
-                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,3.1415926535898*2/10,1.7,angle+3.1415926535898/10,0,0,1);
+                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,PI2/10,2.6,angle,0,0,1);
+                            createProjectileSpread(2,0,255,255,255,2,255,enemies[boss].x,enemies[boss].y,10,PI2/10,1.7,angle+PI/10,0,0,1);
                         }
                         for(i=1;i<=scratchCounters[0];i++) {
                             if(enemies[i].counter[0]==1) {
@@ -1370,7 +1370,7 @@ void updateSpecialChallenge()
                                             lineOffset=enemies[i].value[1]-enemies[j].value[1];
                                             if(abs(lineOffset)<=enemies[j].value[2]) {
                                                 halfAngle=acos(abs(lineOffset)/enemies[j].value[2]);
-                                                theta=lineOffset>=0.0?3.1415926535898/2:-3.1415926535898/2;
+                                                theta=lineOffset>=0.0?PI/2:-PI/2;
                                                 xP=enemies[j].value[0]+enemies[j].value[2]*cos(theta+halfAngle);
                                                 yP=enemies[j].value[1]+enemies[j].value[2]*sin(theta+halfAngle);
                                                 otherX=enemies[j].value[0]+enemies[j].value[2]*cos(theta-halfAngle);
@@ -1387,7 +1387,7 @@ void updateSpecialChallenge()
                                             lineOffset=enemies[i].value[0]-enemies[j].value[0];
                                             if(abs(lineOffset)<=enemies[j].value[2]) {
                                                 halfAngle=acos(abs(lineOffset)/enemies[j].value[2]);
-                                                theta=lineOffset>=0.0?0.0:3.1415926535898;
+                                                theta=lineOffset>=0.0?0.0:PI;
                                                 xP=enemies[j].value[0]+enemies[j].value[2]*cos(theta+halfAngle);
                                                 yP=enemies[j].value[1]+enemies[j].value[2]*sin(theta+halfAngle);
                                                 otherX=enemies[j].value[0]+enemies[j].value[2]*cos(theta-halfAngle);
@@ -1399,7 +1399,7 @@ void updateSpecialChallenge()
                                         lineOffset=enemies[j].value[1]-enemies[i].value[1];
                                         if(abs(lineOffset)<=enemies[i].value[2]) {
                                             halfAngle=acos(abs(lineOffset)/enemies[i].value[2]);
-                                            theta=lineOffset>=0.0?3.1415926535898/2:-3.1415926535898/2;
+                                            theta=lineOffset>=0.0?PI/2:-PI/2;
                                             xP=enemies[i].value[0]+enemies[i].value[2]*cos(theta+halfAngle);
                                             yP=enemies[i].value[1]+enemies[i].value[2]*sin(theta+halfAngle);
                                             otherX=enemies[i].value[0]+enemies[i].value[2]*cos(theta-halfAngle);
@@ -1410,7 +1410,7 @@ void updateSpecialChallenge()
                                         lineOffset=enemies[j].value[0]-enemies[i].value[0];
                                         if(abs(lineOffset)<=enemies[i].value[2]) {
                                             halfAngle=acos(abs(lineOffset)/enemies[i].value[2]);
-                                            theta=lineOffset>=0.0?0.0:3.1415926535898;
+                                            theta=lineOffset>=0.0?0.0:PI;
                                             xP=enemies[i].value[0]+enemies[i].value[2]*cos(theta+halfAngle);
                                             yP=enemies[i].value[1]+enemies[i].value[2]*sin(theta+halfAngle);
                                             otherX=enemies[i].value[0]+enemies[i].value[2]*cos(theta-halfAngle);
@@ -1484,7 +1484,7 @@ void updateSpecialChallenge()
                             bullets[n].update=213;
                             bullets[n].clearProtection=1;
                         }
-                        angle+=3.1415926535898*2/60;
+                        angle+=PI2/60;
                     }
                 }
                 else if(sceneFrame>=2700 && sceneFrame%50==0) {
@@ -1506,7 +1506,7 @@ void updateSpecialChallenge()
                             enemies[enemyIndex].moveX=cos(angle)*speed;
                             enemies[enemyIndex].moveY=sin(angle)*speed;
                         }
-                        angle+=3.1415926535898*2/5;
+                        angle+=PI2/5;
                     }
                     scratchValues[0]+=nextSequenceValue(100.0)*0.001+0.4;
                 }
@@ -1543,7 +1543,7 @@ void updateSpecialChallenge()
                         bullets[n].clearProtection=1;
                         bullets[n].speed=0.0;
                         bullets[n].counter[0]=nextSequenceValue(1);
-                        bullets[n].value[0]=bullets[n].counter[0]?3.1415926535898:0.0;
+                        bullets[n].value[0]=bullets[n].counter[0]?PI:0.0;
                         bullets[n].value[1]=0.0;
                     }
                     enemies[boss].bossMotion=0;
@@ -1717,7 +1717,7 @@ void updateSpecialChallenge()
                         for(int i=0;i<30;i++) {
                             n=allocateProjectile(37,3,0,0,0,1,255,0);
                             if(n!=-1) {
-                                angle=enemies[boss].value[0]+i*(3.1415926535898*2/30);
+                                angle=enemies[boss].value[0]+i*(PI2/30);
                                 bullets[n].update=226;
                                 bullets[n].value[0]=nextSequenceValue(1)?nextSequenceValue(100.0)*0.0001+0.003:-(nextSequenceValue(100.0)*0.0001+0.003);
                                 bullets[n].x=192.0;
@@ -1733,7 +1733,7 @@ void updateSpecialChallenge()
                         for(int i=0;i<30;i++) {
                             n=allocateProjectile(37,2,0,0,0,1,255,0);
                             if(n!=-1) {
-                                angle=enemies[boss].value[0]+i*(3.1415926535898*2/30);
+                                angle=enemies[boss].value[0]+i*(PI2/30);
                                 bullets[n].update=226;
                                 bullets[n].value[0]=nextSequenceValue(1)?nextSequenceValue(100.0)*0.0001+0.003:-(nextSequenceValue(100.0)*0.0001+0.003);
                                 bullets[n].x=192.0;
@@ -1783,7 +1783,7 @@ void updateSpecialChallenge()
                         for(int i=0;i<scratchCounters[0];i++) {
                             n=allocateProjectile(37,3,0,0,0,1,255,0);
                             if(n!=-1) {
-                                angle=enemies[boss].value[0]+3.1415926535898*2/scratchCounters[0]*i;
+                                angle=enemies[boss].value[0]+PI2/scratchCounters[0]*i;
                                 bullets[n].update=226;
                                 bullets[n].value[0]=nextSequenceValue(1)?nextSequenceValue(100.0)*0.0001+0.003:-(nextSequenceValue(100.0)*0.0001+0.003);
                                 bullets[n].x=192.0;
@@ -1804,7 +1804,7 @@ void updateSpecialChallenge()
                         for(int i=0;i<scratchCounters[1];i++) {
                             n=allocateProjectile(37,2,0,0,0,1,255,0);
                             if(n!=-1) {
-                                angle=enemies[boss].value[0]+3.1415926535898*2/scratchCounters[1]*i;
+                                angle=enemies[boss].value[0]+PI2/scratchCounters[1]*i;
                                 bullets[n].update=226;
                                 bullets[n].value[0]=nextSequenceValue(1)?nextSequenceValue(100.0)*0.0001+0.003:-(nextSequenceValue(100.0)*0.0001+0.003);
                                 bullets[n].x=192.0;

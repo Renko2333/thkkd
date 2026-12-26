@@ -82,7 +82,7 @@ void stageSixOpening()
     }
     else if(sceneFrame==2070) {
         startStageTitle();
-        scratchValues[0]=3.1415926535898/2;
+        scratchValues[0]=PI/2;
     }
     else if(sceneFrame>=2300 && sceneFrame<=2700) {
         if(sceneFrame%40==0) {
@@ -227,12 +227,12 @@ void stageSixOpening()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=2;
                 enemies[n].update=122;
-                enemies[n].value[0]=3.1415926535898;
+                enemies[n].value[0]=PI;
                 enemies[n].value[1]=-0.015;
                 enemies[n].value[2]=290.0;
                 enemies[n].value[3]=192.0;
                 enemies[n].value[4]=-30.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -245,12 +245,12 @@ void stageSixOpening()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=2;
                 enemies[n].update=122;
-                enemies[n].value[0]=3.1415926535898;
+                enemies[n].value[0]=PI;
                 enemies[n].value[1]=-0.015;
                 enemies[n].value[2]=250.0;
                 enemies[n].value[3]=192.0;
                 enemies[n].value[4]=-30.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -266,12 +266,12 @@ void stageSixOpening()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=2;
                 enemies[n].update=122;
-                enemies[n].value[0]=3.1415926535898*3/2;
+                enemies[n].value[0]=PI*3/2;
                 enemies[n].value[1]=-0.015;
                 enemies[n].value[2]=260.0;
                 enemies[n].value[3]=414.0;
                 enemies[n].value[4]=224.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -284,12 +284,12 @@ void stageSixOpening()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=2;
                 enemies[n].update=122;
-                enemies[n].value[0]=3.1415926535898*3/2;
+                enemies[n].value[0]=PI*3/2;
                 enemies[n].value[1]=-0.015;
                 enemies[n].value[2]=220.0;
                 enemies[n].value[3]=414.0;
                 enemies[n].value[4]=224.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -310,7 +310,7 @@ void stageSixOpening()
                 enemies[n].value[2]=290.0;
                 enemies[n].value[3]=192.0;
                 enemies[n].value[4]=478.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -328,7 +328,7 @@ void stageSixOpening()
                 enemies[n].value[2]=250.0;
                 enemies[n].value[3]=192.0;
                 enemies[n].value[4]=478.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -344,12 +344,12 @@ void stageSixOpening()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=2;
                 enemies[n].update=122;
-                enemies[n].value[0]=3.1415926535898/2;
+                enemies[n].value[0]=PI/2;
                 enemies[n].value[1]=-0.015;
                 enemies[n].value[2]=260.0;
                 enemies[n].value[3]=-30.0;
                 enemies[n].value[4]=224.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }
@@ -362,12 +362,12 @@ void stageSixOpening()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=2;
                 enemies[n].update=122;
-                enemies[n].value[0]=3.1415926535898/2;
+                enemies[n].value[0]=PI/2;
                 enemies[n].value[1]=-0.015;
                 enemies[n].value[2]=220.0;
                 enemies[n].value[3]=-30.0;
                 enemies[n].value[4]=224.0;
-                enemies[n].counter[0]=(int)abs(3.1415926535898/enemies[n].value[1]);
+                enemies[n].counter[0]=(int)abs(PI/enemies[n].value[1]);
                 enemies[n].x=enemies[n].value[3]+cos(enemies[n].value[0])*enemies[n].value[2];
                 enemies[n].y=enemies[n].value[4]+sin(enemies[n].value[0])*enemies[n].value[2];
             }

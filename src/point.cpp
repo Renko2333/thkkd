@@ -13,8 +13,8 @@ int circleIntersectsQuad(Point *corners, Point incomingCenter, double radius)
     }
     angle1 = directedAngle(corners[0], corners[1], incomingCenter);
     angle2 = directedAngle(corners[2], corners[3], incomingCenter);
-    if (0.0 <= angle1 && angle1 <= 1.5707963267949 &&
-        0.0 <= angle2 && angle2 <= 1.5707963267949)
+    if (0.0 <= angle1 && angle1 <= PI/2 &&
+        0.0 <= angle2 && angle2 <= PI/2)
         return 1;
     for (i = 0; i < 4; i++) {
         if (pointSegmentDistance(incomingCenter.x, incomingCenter.y, corners[i].x, corners[i].y,

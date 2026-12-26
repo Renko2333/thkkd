@@ -132,7 +132,7 @@ void stageTwoLaterWaves()
                 enemies[enemy].dropCount=1;
                 enemies[enemy].value[0]=-256.0;
                 enemies[enemy].value[1]=128.0;
-                enemies[enemy].value[2]=i*6.2831853071796/count;
+                enemies[enemy].value[2]=i*(PI2)/count;
                 enemies[enemy].value[3]=1.8;
                 enemies[enemy].x=enemies[enemy].value[0]+cos(enemies[enemy].value[2])*100.0;
                 enemies[enemy].y=enemies[enemy].value[1]+sin(enemies[enemy].value[2])*100.0;
@@ -156,7 +156,7 @@ void stageTwoLaterWaves()
                 enemies[enemy].dropCount=2;
                 enemies[enemy].value[0]=-256.0;
                 enemies[enemy].value[1]=128.0;
-                enemies[enemy].value[2]=i*6.2831853071796/count;
+                enemies[enemy].value[2]=i*(PI2)/count;
                 enemies[enemy].value[3]=1.8;
                 enemies[enemy].x=enemies[enemy].value[0]+cos(enemies[enemy].value[2])*100.0;
                 enemies[enemy].y=enemies[enemy].value[1]+sin(enemies[enemy].value[2])*100.0;

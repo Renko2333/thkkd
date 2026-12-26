@@ -103,7 +103,7 @@ void resetStage(int keepStage)
     case 20:
         strcpy(player.bombName, "緑符「スプリングイーストウィンド」");
         options[0].historyAux[0] = 0.0;
-        options[0].historyAux[1] = 1.5707963267949;
+        options[0].historyAux[1] = PI/2;
         options[0].historyAux[2] = 0.0;
         break;
     case 21: strcpy(player.bombName, "翠符「翡翠色の海」"); break;

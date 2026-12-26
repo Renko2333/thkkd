@@ -97,7 +97,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].update=69;
                 enemies[enemy].x=i*185+192;
                 enemies[enemy].y=-30.0;
-                enemies[enemy].value[0]=i*1.5707963267949+1.5707963267949;
+                enemies[enemy].value[0]=i*(PI/2)+PI/2;
                 enemies[enemy].counter[0]=selectDifficulty(150,130,110,90);
                 enemies[enemy].count=(i==-1?0:selectDifficulty(75,65,55,45));
             }
@@ -176,7 +176,7 @@ void stageThreeLaterWaves()
                 enemies[enemy].update=72;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-30.0;
-                enemies[enemy].value[0]=-1.5707963267949;
+                enemies[enemy].value[0]=-PI/2;
                 enemies[enemy].value[1]=i*0.02;
                 enemies[enemy].counter[0]=selectDifficulty(44,36,28,24);
                 enemies[enemy].counter[1]=i;
