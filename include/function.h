@@ -18,7 +18,7 @@ void drawBombCaption();
 void drawBombEffect();
 
 // check_time.cpp
-void recordFunctionTime(const char *label, int finish);
+void recordFunctionTime(const char *label, int finish = 0);
 
 // shake.cpp
 void startScreenShake(int strength, int frames);

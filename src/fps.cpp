@@ -1,7 +1,9 @@
 #include "../include/GV.h"
 
+const int FLAME = 60;
+
 int fps_count, count0t;
-int f[60];
+int f[FLAME];
 double ave;
 
 void waitFrame()
@@ -12,25 +14,24 @@ void waitFrame()
         if (t == 0)
             term = 0;
         else
-            term = count0t + 1000 - GetNowCount(0);
+            term = count0t + 1000 - GetNowCount();
     } else {
-        term = (int)(count0t + fps_count * (1000.0/60.0)) - GetNowCount(0);
+        term = (int)(count0t + fps_count * (1000.0/FLAME)) - GetNowCount();
     }
     if (term > 0)
         Sleep(term);
-    gnt = GetNowCount(0);
+    gnt = GetNowCount();
     if (fps_count == 0)
         count0t = gnt;
     f[fps_count] = gnt - t;
     t = gnt;
-    if (fps_count == 59) {
+    if (fps_count == FLAME-1) {
         ave = 0.0;
-        for (i=0; i<60; i++)
+        for (i=0; i<FLAME; i++)
             ave += f[i];
-        ave /= 60.0;
+        ave /= FLAME;
     }
-    fps_count++;
-    fps_count %= 60;
+    fps_count = (++fps_count) % FLAME;
 }
 
 void drawFPS(int x, int y)
