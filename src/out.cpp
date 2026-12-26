@@ -1,5 +1,9 @@
 #include "../include/GV.h"
 
+#define CSHOT_RANGE_MAX 2
+
+int cshot_range[CSHOT_RANGE_MAX] = {6};
+
 int enemyCollisionExtent(int category)
 {
     if (category <= 4)

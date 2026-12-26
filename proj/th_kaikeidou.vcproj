@@ -143,7 +143,7 @@
 				Name="Collision"
 				>
 				<File
-					RelativePath="..\src\collision.cpp"
+					RelativePath="..\src\out.cpp"
 					>
 				</File>
 				<File

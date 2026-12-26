@@ -550,6 +550,4 @@ void drawBombEffect()
     }
 }
 
-// Present before the duration table in all three releases. Use unknown.
-int unreferencedPair[2] = {6};
 int bombDuration[9]={320,280,280,280,280,300,360,340,340};
