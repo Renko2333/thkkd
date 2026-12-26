@@ -155,7 +155,7 @@ void initializeMenuAndSaveState()
     setBulletRadius(&bulletRadius[19], 108.0);
     setBulletRadius(&bulletRadius[20], 5.0);
     setBulletRadius(&bulletRadius[21], 5.0);
-    setBulletRadius(&bulletRadius[22], 6.0);
+    setBulletRadius(&bulletRadius[BULLET_ILLUSION], 6.0);
     setBulletRadius(&bulletRadius[23], 5.0);
     setBulletRadius(&bulletRadius[24], 5.0);
     setBulletRadius(&bulletRadius[25], 10.0);

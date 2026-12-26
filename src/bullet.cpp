@@ -70,10 +70,10 @@ void updateProjectiles()
         }
         else if (bullets[i].state == BULLET_APPEARING)
         {
-            if (bullets[i].kind == 22)
+            if (bullets[i].kind == BULLET_ILLUSION)
             {
                 bullets[i].lifecycleCount++;
-                if (bullets[i].lifecycleCount == 89)
+                if (bullets[i].lifecycleCount == ILLUSION_FADE-1)
                     bullets[i].state = BULLET_ACTIVE;
             }
             else if (bullets[i].kind == 18 || bullets[i].kind == 26 || bullets[i].kind == 30)
@@ -91,10 +91,10 @@ void updateProjectiles()
         }
         else if (bullets[i].state == BULLET_DISAPPEARING)
         {
-            if (bullets[i].kind == 22)
+            if (bullets[i].kind == BULLET_ILLUSION)
             {
                 bullets[i].lifecycleCount++;
-                if (bullets[i].lifecycleCount == 90)
+                if (bullets[i].lifecycleCount == ILLUSION_FADE)
                     bullets[i].state = BULLET_FREE;
             }
             else

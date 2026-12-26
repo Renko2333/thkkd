@@ -1234,7 +1234,7 @@ void moveOscillatingEmitter(int index)
                 bullets[child].y = bullets[index].y + sin(bullets[index].value[0])*bullets[index].value[1]*0.2;
                 bullets[child].update = 56;
                 bullets[child].noCollision = 1;
-                bullets[child].counter[0] = bullets[index].counter[0];
+                bullets[child].counter[ILLUSION_PLAYER] = bullets[index].counter[ILLUSION_PLAYER];
                 bullets[child].counter[1] = bullets[index].counter[1];
                 bullets[child].value[0] = bullets[index].x;
                 bullets[child].value[1] = bullets[index].y;
@@ -1249,7 +1249,7 @@ void moveOscillatingEmitter(int index)
                 bullets[child].y = bullets[index].y + sin(bullets[index].value[0])*bullets[index].value[1]*0.3;
                 bullets[child].update = 56;
                 bullets[child].noCollision = 1;
-                bullets[child].counter[0] = bullets[index].counter[0];
+                bullets[child].counter[ILLUSION_PLAYER] = bullets[index].counter[ILLUSION_PLAYER];
                 bullets[child].counter[1] = bullets[index].counter[1];
                 bullets[child].value[0] = 192.0;
                 bullets[child].value[1] = bullets[index].y;
@@ -1268,20 +1268,20 @@ void moveDelayedTriggered(int index)
         {
             bullets[index].noCollision = 0;
             double direction;
-            switch (bullets[index].counter[0])
+            switch (bullets[index].counter[ILLUSION_PLAYER])
             {
-            case 0:
+            case PLAYER_REIMU:
                 direction = atan2(player.y-bullets[index].value[1],player.x-bullets[index].value[0])+scratchValues[1];
                 scratchValues[1] = scratchValues[1]+PI/2;
                 bullets[index].moveX = cos(direction)*scratchValues[2];
                 bullets[index].moveY = sin(direction)*scratchValues[2];
                 break;
-            case 1:
+            case PLAYER_MARISA:
                 bullets[index].moveX = cos(scratchValues[0])*(scratchValues[2]+0.4);
                 bullets[index].moveY = sin(scratchValues[0])*(scratchValues[2]+0.4);
                 scratchValues[0] = scratchValues[0]-(PI+0.1);
                 break;
-            case 2:
+            case PLAYER_SANAE:
                 direction = nextSequenceValue(6283.0)*0.001;
                 bullets[index].moveX = cos(direction)*scratchValues[2];
                 bullets[index].moveY = sin(direction)*scratchValues[2];
@@ -1319,7 +1319,7 @@ void moveReflectingTrailEmitter(int index)
             bullets[child].counter[1] = bullets[index].counter[1];
         }
     }
-    if (bullets[index].counter[0] == 0)
+    if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_REIMU)
     {
         bullets[index].x = bullets[index].x + bullets[index].moveX;
         bullets[index].y = bullets[index].y + bullets[index].moveY;
@@ -1328,7 +1328,7 @@ void moveReflectingTrailEmitter(int index)
         if (bullets[index].y < -85.0)
             bullets[index].y = bullets[index].y + 618.0;
     }
-    else if (bullets[index].counter[0] == 1)
+    else if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_MARISA)
     {
         bullets[index].x = bullets[index].x + bullets[index].moveX;
         bullets[index].y = bullets[index].y + bullets[index].moveY;
@@ -1401,9 +1401,9 @@ void moveApproachAndEmit(int index)
         }
         if (bullets[index].count % scratchCounters[3] == 0)
         {
-            if (bullets[index].counter[0] == 0)
+            if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_REIMU)
                 createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,2,nextSequenceValue(300.0)*0.01,scratchValues[1],0.0,0,60,0);
-            else if (bullets[index].counter[0] == 1)
+            else if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_MARISA)
             {
                 createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,PI2/5,scratchValues[1]+0.2,scratchValues[2],1,60,0);
                 scratchValues[2] = scratchValues[2] + 0.111;
@@ -1447,9 +1447,9 @@ void moveApproachAndEmitWide(int index)
         }
         if (bullets[index].count % scratchCounters[3] == 0)
         {
-            if (bullets[index].counter[0] == 0)
+            if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_REIMU)
                 createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,3,nextSequenceValue(300.0)*0.01,scratchValues[1],nextSequenceValue(240.0)*0.01 + -1.2,0,62,0);
-            else if (bullets[index].counter[0] == 1)
+            else if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_MARISA)
             {
                 createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,6,PI/3,scratchValues[1],scratchValues[2],1,62,0);
                 scratchValues[2] = scratchValues[2] + 0.111;

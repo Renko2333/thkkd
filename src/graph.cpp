@@ -1031,17 +1031,17 @@ void drawLiveBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 22:
+    case BULLET_ILLUSION:
         if(sceneMode==3 && subMode==3 && sceneProgress==6)
-            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0*scratchValues[0],0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0*scratchValues[0],0.0,bossGraphs[ILLUSION_GRAPH][bullets[i].counter[ILLUSION_PLAYER]*ILLUSION_FRAMES+bullets[i].counter[ILLUSION_FRAME]],TRUE);
         else
-            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
-        bullets[i].counter[8]++;
-        if(bullets[i].counter[8]==10)
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[ILLUSION_GRAPH][bullets[i].counter[ILLUSION_PLAYER]*ILLUSION_FRAMES+bullets[i].counter[ILLUSION_FRAME]],TRUE);
+        bullets[i].counter[ILLUSION_TIMER]++;
+        if(bullets[i].counter[ILLUSION_TIMER]==10)
         {
-            bullets[i].counter[9]++;
-            if(bullets[i].counter[9]==4) bullets[i].counter[9]=0;
-            bullets[i].counter[8]=nextSequenceValue(5);
+            bullets[i].counter[ILLUSION_FRAME]++;
+            if(bullets[i].counter[ILLUSION_FRAME]==ILLUSION_FRAMES) bullets[i].counter[ILLUSION_FRAME]=0;
+            bullets[i].counter[ILLUSION_TIMER]=nextSequenceValue(5);
         }
         break;
     case 23:
@@ -1257,15 +1257,15 @@ void drawAppearingBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 22:
-        SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(bullets[i].lifecycleCount/90.0*255.0));
-        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
-        bullets[i].counter[8]++;
-        if(bullets[i].counter[8]==10)
+    case BULLET_ILLUSION:
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(bullets[i].lifecycleCount/(double)ILLUSION_FADE*255.0));
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[ILLUSION_GRAPH][bullets[i].counter[ILLUSION_PLAYER]*ILLUSION_FRAMES+bullets[i].counter[ILLUSION_FRAME]],TRUE);
+        bullets[i].counter[ILLUSION_TIMER]++;
+        if(bullets[i].counter[ILLUSION_TIMER]==10)
         {
-            bullets[i].counter[9]++;
-            if(bullets[i].counter[9]==4) bullets[i].counter[9]=0;
-            bullets[i].counter[8]=nextSequenceValue(5);
+            bullets[i].counter[ILLUSION_FRAME]++;
+            if(bullets[i].counter[ILLUSION_FRAME]==ILLUSION_FRAMES) bullets[i].counter[ILLUSION_FRAME]=0;
+            bullets[i].counter[ILLUSION_TIMER]=nextSequenceValue(5);
         }
         break;
     case 26:
@@ -1373,15 +1373,15 @@ void drawDisappearingBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 22:
-        SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)((1.0-bullets[i].lifecycleCount/90.0)*255.0));
-        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
-        bullets[i].counter[8]++;
-        if(bullets[i].counter[8]==10)
+    case BULLET_ILLUSION:
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)((1.0-bullets[i].lifecycleCount/(double)ILLUSION_FADE)*255.0));
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[ILLUSION_GRAPH][bullets[i].counter[ILLUSION_PLAYER]*ILLUSION_FRAMES+bullets[i].counter[ILLUSION_FRAME]],TRUE);
+        bullets[i].counter[ILLUSION_TIMER]++;
+        if(bullets[i].counter[ILLUSION_TIMER]==10)
         {
-            bullets[i].counter[9]++;
-            if(bullets[i].counter[9]==4) bullets[i].counter[9]=0;
-            bullets[i].counter[8]=nextSequenceValue(5);
+            bullets[i].counter[ILLUSION_FRAME]++;
+            if(bullets[i].counter[ILLUSION_FRAME]==ILLUSION_FRAMES) bullets[i].counter[ILLUSION_FRAME]=0;
+            bullets[i].counter[ILLUSION_TIMER]=nextSequenceValue(5);
         }
         break;
     case 23:

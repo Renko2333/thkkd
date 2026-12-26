@@ -268,6 +268,15 @@ struct BulletRadius {
     double graze, hit;
 };
 
+enum IllusionCounter {
+    ILLUSION_PLAYER,
+    ILLUSION_TIMER = 8,
+    ILLUSION_FRAME
+};
+
+const int ILLUSION_FRAMES = 4;
+const int ILLUSION_FADE = 90;
+
 enum BulletState {
     BULLET_FREE,
     BULLET_ACTIVE,
@@ -410,6 +419,8 @@ enum BossId {
     BOSS_OTOHIME,
     BOSS_COUNT
 };
+
+const int ILLUSION_GRAPH = BOSS_COUNT;
 
 enum BossPhase {
     BOSS_PHASE_NONE,

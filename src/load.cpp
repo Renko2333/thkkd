@@ -91,7 +91,8 @@ void loadResources(int loadSound)
     DxLib::LoadDivGraph("dat/img/enemy/b5.png", 16, 4, 4, 93, 111, &bossGraphs[5][0]);
     DxLib::LoadDivGraph("dat/img/enemy/b6.png", 16, 4, 4, 114, 125, &bossGraphs[6][0]);
     DxLib::LoadDivGraph("dat/img/enemy/b7.png", 16, 4, 4, 126, 96, &bossGraphs[7][0]);
-    DxLib::LoadDivGraph("dat/img/enemy/b10.png", 12, 4, 3, 63, 115, &bossGraphs[8][0]);
+    DxLib::LoadDivGraph("dat/img/enemy/b10.png", PLAYER_COUNT*ILLUSION_FRAMES, ILLUSION_FRAMES, PLAYER_COUNT,
+                       63, 115, &bossGraphs[ILLUSION_GRAPH][0]);
     for (i = 0; i <= 7; i++)
     {
         switch (i)
