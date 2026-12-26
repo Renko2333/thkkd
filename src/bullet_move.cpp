@@ -5342,7 +5342,7 @@ void updateMultiPhaseRingEmitter(int index)
             {
                 for (int j=0; j<=7; j++)
                 {
-                    bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
+                    bulletIndex = allocateProjectile(BULLET_OXYGEN_DRAIN,0,0,0,0,0,255,0);
                     if (bulletIndex != -1)
                     {
                         bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5377,7 +5377,7 @@ void updateMultiPhaseRingEmitter(int index)
             {
                 for (int j=0; j<=10; j++)
                 {
-                    bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
+                    bulletIndex = allocateProjectile(BULLET_OXYGEN_DRAIN,0,0,0,0,0,255,0);
                     if (bulletIndex != -1)
                     {
                         bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5415,7 +5415,7 @@ void updateMultiPhaseRingEmitter(int index)
                 {
                     for (int j=0; j<=9; j++)
                     {
-                        bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
+                        bulletIndex = allocateProjectile(BULLET_OXYGEN_DRAIN,0,0,0,0,0,255,0);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5441,7 +5441,7 @@ void updateMultiPhaseRingEmitter(int index)
                 {
                     for (int j=0; j<=10; j++)
                     {
-                        bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
+                        bulletIndex = allocateProjectile(BULLET_OXYGEN_DRAIN,0,0,0,0,0,255,0);
                         if (bulletIndex != -1)
                         {
                             bullets[bulletIndex].value[0] = bullets[index].x;
@@ -5482,7 +5482,7 @@ void updateMultiPhaseRingEmitter(int index)
             double angle = PI/2.0;
             for (int i=0; i<=35; i++)
             {
-                bulletIndex = allocateProjectile(34,0,0,0,0,0,255,0);
+                bulletIndex = allocateProjectile(BULLET_OXYGEN_DRAIN,0,0,0,0,0,255,0);
                 if (bulletIndex != -1)
                 {
                     bullets[bulletIndex].value[0] = bullets[index].x;

@@ -392,7 +392,7 @@ void processPlayerHits()
             circlesOverlap(bullets[i].x, bullets[i].y, player.x, player.y,
                            bulletRadius[bullets[i].kind].graze, player.hitRadius))
         {
-            if (bullets[i].kind == 34)
+            if (bullets[i].kind == BULLET_OXYGEN_DRAIN)
             {
                 if (bullets[i].counter[9] == 0)
                 {
@@ -409,7 +409,7 @@ void processPlayerHits()
                             menuValues[MENU_PAUSE_SELECTION] = 0;
                         }
                         else
-                            player.oxygen += 64;
+                            player.oxygen += OXYGEN_MAX;
                     }
                 }
             }
@@ -975,15 +975,15 @@ void collectItems()
         initializeOptions(level1,level2);
         soundRequests[15] = 1;
     }
-    if (player.hydrogen >= 384) {
-        player.hydrogen -= 384 - player.initialHydrogen;
+    if (player.hydrogen >= HYDROGEN_MAX) {
+        player.hydrogen -= HYDROGEN_MAX - player.initialHydrogen;
         if (player.bombs <= 7) {
             player.bombs++;
             soundRequests[17] = 1;
         }
     }
-    if (player.oxygen >= 64) {
-        player.oxygen -= 64;
+    if (player.oxygen >= OXYGEN_MAX) {
+        player.oxygen -= OXYGEN_MAX;
         if (player.lives <= 7) {
             player.lives++;
             soundRequests[16] = 1;

@@ -8,6 +8,9 @@
 #define FX 32
 #define FY 16
 
+#define OXYGEN_MAX 64
+#define HYDROGEN_MAX 384
+
 #define STAGE_NUM 6
 #define OBJECT_NUM_MAX 11
 #define OBCHILD_MAX 11
@@ -34,6 +37,7 @@
 #define SHOT_KND_MAX 250
 const int ENEMY_HOLD = 0;
 const int BULLET_HOLD = 25;
+const int BULLET_OXYGEN_DRAIN = 34;
 
 #define PAD_MAX 16
 #define SE_MAX 100

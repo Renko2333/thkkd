@@ -1153,7 +1153,7 @@ void drawLiveBullet(int i)
         SetDrawBright(0,0,0);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE);
         break;
-    case 34:
+    case BULLET_OXYGEN_DRAIN:
         if(bullets[i].counter[9]==0)
         {
             SetDrawBright(64,64,64);
@@ -1610,6 +1610,8 @@ void drawStageBanners()
     }
 }
 
+const int GAUGE_Y = 10;
+
 void drawHud()
 {
     char scoreText[12];
@@ -1657,10 +1659,10 @@ void drawHud()
         strcpy(difficultyText,"OMNIVERSE");
         DrawStringToHandle(470,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,32,32),FALSE);break;
     }
-    DrawGraph(1,player.oxygen+10,overlayGraphs[10],TRUE);
-    DrawGraph(1,player.oxygen+10+player.hydrogen,overlayGraphs[12],TRUE);
-    DrawGraph(1,74,overlayGraphs[11],TRUE);
-    DrawGraph(1,player.oxygen+394,overlayGraphs[13],TRUE);
+    DrawGraph(1,player.oxygen+GAUGE_Y,overlayGraphs[10],TRUE);
+    DrawGraph(1,player.oxygen+GAUGE_Y+player.hydrogen,overlayGraphs[12],TRUE);
+    DrawGraph(1,GAUGE_Y+OXYGEN_MAX,overlayGraphs[11],TRUE);
+    DrawGraph(1,player.oxygen+(GAUGE_Y+HYDROGEN_MAX),overlayGraphs[13],TRUE);
 }
 
 void drawEffectsEarly()
