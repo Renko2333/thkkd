@@ -3,6 +3,9 @@
 #define PI 3.1415926535898
 #define PI2 (PI*2)
 
+#define FX 32
+#define FY 16
+
 #define BULLET_GROUPS 3
 #define BULLET_GROUP_SIZE 1000
 #define BULLET_MAX (BULLET_GROUPS*BULLET_GROUP_SIZE)

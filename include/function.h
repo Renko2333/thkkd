@@ -86,12 +86,12 @@ void beginBossPhase(int spell, int duration, int hp, int record = -10);
 void removeBoss(int mode);
 void updateEnemies();
 
-// draw.cpp
-void drawFieldGraph(int x, int y, int graph, int trans);
+// graph.cpp
+int DrawGraphFd(int x, int y, int graph, int trans);
 void drawCenterText(double x, double y, const char *text, int color, int font);
 void drawCenterFormat(double x, double y, int color, const char *text);
 void setScaledDrawBright(double r, double g, double b);
-void drawFieldRotaGraph(double x, double y, double scale, double angle, int graph, int trans, int turn);
+int DrawRotaGraphFdF(double x, double y, double scale, double angle, int graph, int trans, int turn = FALSE);
 void updateBossPhaseTimer();
 void drawScene();
 

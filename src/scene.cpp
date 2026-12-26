@@ -91,46 +91,46 @@ void pauseSceneMovies()
 
 void drawStageBackground0()
 {
-    drawFieldGraph(0,0,sceneGraphs[0],0);
+    DrawGraphFd(0,0,sceneGraphs[0],0);
 }
 
 void drawStageBackground1()
 {
     switch(backgroundCounters[0]) {
     case 0:
-        drawFieldGraph(0,0,sceneGraphs[2],0);
+        DrawGraphFd(0,0,sceneGraphs[2],0);
         break;
     case 1:
         setScaledDrawBright(0.1,0.7,1.0);
-        drawFieldGraph(0,0,sceneGraphs[3],1);
+        DrawGraphFd(0,0,sceneGraphs[3],1);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         SetDrawBlendMode(1,backgroundCounters[1]);
-        drawFieldGraph(0,0,sceneGraphs[2],0);
+        DrawGraphFd(0,0,sceneGraphs[2],0);
         SetDrawBlendMode(0,255);
         break;
     case 2:
         setScaledDrawBright(0.1,0.7,1.0);
-        drawFieldGraph(0,0,sceneGraphs[3],1);
+        DrawGraphFd(0,0,sceneGraphs[3],1);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     case 3:
         setScaledDrawBright(0.1,0.7,1.0);
-        drawFieldGraph(0,0,sceneGraphs[4],0);
+        DrawGraphFd(0,0,sceneGraphs[4],0);
         SetDrawBlendMode(1,backgroundCounters[1]);
-        drawFieldGraph(0,0,sceneGraphs[3],1);
+        DrawGraphFd(0,0,sceneGraphs[3],1);
         SetDrawBlendMode(0,255);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     case 4:
         setScaledDrawBright(0.1,0.7,1.0);
-        drawFieldGraph(0,0,sceneGraphs[4],0);
+        DrawGraphFd(0,0,sceneGraphs[4],0);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
     case 5:
         setScaledDrawBright(0.1,0.7,1.0);
-        drawFieldGraph(0,0,sceneGraphs[3],1);
+        DrawGraphFd(0,0,sceneGraphs[3],1);
         SetDrawBlendMode(1,backgroundCounters[1]);
-        drawFieldGraph(0,0,sceneGraphs[4],0);
+        DrawGraphFd(0,0,sceneGraphs[4],0);
         SetDrawBlendMode(0,255);
         SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
         break;
@@ -142,52 +142,52 @@ void drawStageBackground2()
     if(pauseState == PAUSE_NONE && GetMovieStateToGraph(sceneGraphs[0])==0)
         startSceneMovies(1);
     setScaledDrawBright(0.8,1.0,1.0);
-    drawFieldGraph(0,0,sceneGraphs[0],0);
+    DrawGraphFd(0,0,sceneGraphs[0],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
 void drawBossBackground2Variant()
 {
-    drawFieldGraph(0,0,sceneGraphs[1],0);
+    DrawGraphFd(0,0,sceneGraphs[1],0);
 }
 
 void drawBossBackground2Default()
 {
     setScaledDrawBright(0.8,0.2,0.5);
-    drawFieldGraph(0,0,sceneGraphs[2],0);
+    DrawGraphFd(0,0,sceneGraphs[2],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
 void drawBossBackground7Sub3()
 {
     setScaledDrawBright(0.4,0.2,0.3);
-    drawFieldGraph(0,0,sceneGraphs[2],0);
+    DrawGraphFd(0,0,sceneGraphs[2],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
 void drawStageBackground3()
 {
-    drawFieldGraph(0,(int)backgroundValues[0],sceneGraphs[0],0);
+    DrawGraphFd(0,(int)backgroundValues[0],sceneGraphs[0],0);
 }
 
 void drawBossBackground5Default()
 {
     setScaledDrawBright(0.3,0.3,0.3);
-    drawFieldGraph(-160,-80,sceneGraphs[3],0);
+    DrawGraphFd(-160,-80,sceneGraphs[3],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
 void drawBossBackground7Sub6()
 {
     SetDrawBlendMode(2,76);
-    drawFieldGraph(-160,-80,sceneGraphs[3],0);
+    DrawGraphFd(-160,-80,sceneGraphs[3],0);
     SetDrawBlendMode(0,255);
 }
 
 void drawBossBackground6Variant()
 {
     setScaledDrawBright(0.3,0.3,0.3);
-    drawFieldGraph(-160,-80,sceneGraphs[4],0);
+    DrawGraphFd(-160,-80,sceneGraphs[4],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
@@ -195,7 +195,7 @@ void drawBossBackground7Sub7()
 {
     SetDrawBlendMode(2,255);
     setScaledDrawBright(backgroundValues[7],backgroundValues[8],backgroundValues[9]);
-    drawFieldGraph((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
+    DrawGraphFd((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
     setScaledDrawBright(1.0,1.0,1.0);
     SetDrawBlendMode(0,255);
 }
@@ -541,23 +541,23 @@ void loadSceneGraphics(int scene)
 void drawBossBackground0()
 {
     setScaledDrawBright(0.02,0.1,0.0);
-    drawFieldGraph(0,0,sceneGraphs[1],1);
+    DrawGraphFd(0,0,sceneGraphs[1],1);
     double rate=backgroundValues[0]<=0.0?0.0:backgroundValues[0]/648.0;
     setScaledDrawBright(rate*0.55,0.3,0.1-rate*0.1);
-    drawFieldRotaGraph(192.0,backgroundValues[0],1.0,0.0,sceneGraphs[2],1,0);
+    DrawRotaGraphFdF(192.0,backgroundValues[0],1.0,0.0,sceneGraphs[2],1);
     rate=backgroundValues[1]<=0.0?0.0:backgroundValues[1]/648.0;
     setScaledDrawBright(rate*0.55,0.3,0.1-rate*0.1);
-    drawFieldRotaGraph(192.0,backgroundValues[1],1.0,0.0,sceneGraphs[3],1,0);
+    DrawRotaGraphFdF(192.0,backgroundValues[1],1.0,0.0,sceneGraphs[3],1);
     SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
 }
 
 void drawBossBackground1()
 {
     setScaledDrawBright(0.1,0.1,0.5);
-    drawFieldGraph(0,0,sceneGraphs[0],1);
+    DrawGraphFd(0,0,sceneGraphs[0],1);
     setScaledDrawBright(1.0,1.0,1.0);
     SetDrawBlendMode(2,255);
-    drawFieldRotaGraph(192.0,224.0,1.2,backgroundValues[0],sceneGraphs[1],1,0);
+    DrawRotaGraphFdF(192.0,224.0,1.2,backgroundValues[0],sceneGraphs[1],1);
     SetDrawBlendMode(0,255);
     SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);
 }
@@ -565,30 +565,30 @@ void drawBossBackground1()
 void drawBossBackground3()
 {
     SetDrawBlendMode(2,64);
-    drawFieldRotaGraph(192.0+backgroundValues[2],224.0,1.024,0.0,sceneGraphs[1],0,0);
-    drawFieldRotaGraph(192.0-backgroundValues[2],224.0,1.024,0.0,sceneGraphs[2],0,0);
+    DrawRotaGraphFdF(192.0+backgroundValues[2],224.0,1.024,0.0,sceneGraphs[1],0);
+    DrawRotaGraphFdF(192.0-backgroundValues[2],224.0,1.024,0.0,sceneGraphs[2],0);
     SetDrawBlendMode(0,255);
 }
 
 void drawBossBackground4()
 {
     setScaledDrawBright(backgroundValues[10],backgroundValues[11],backgroundValues[12]);
-    drawFieldRotaGraph(192.0,224.0,1.0,0.0,sceneGraphs[0],0,0);
+    DrawRotaGraphFdF(192.0,224.0,1.0,0.0,sceneGraphs[0],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
 void drawBossBackground5First()
 {
     SetDrawBlendMode(2,64);
-    drawFieldRotaGraph(192.0+backgroundValues[6],224.0,1.024,0.0,sceneGraphs[5],0,0);
-    drawFieldRotaGraph(192.0-backgroundValues[6],224.0,1.024,0.0,sceneGraphs[6],0,0);
+    DrawRotaGraphFdF(192.0+backgroundValues[6],224.0,1.024,0.0,sceneGraphs[5],0);
+    DrawRotaGraphFdF(192.0-backgroundValues[6],224.0,1.024,0.0,sceneGraphs[6],0);
     SetDrawBlendMode(0,255);
 }
 
 void drawBossBackground5Later()
 {
     setScaledDrawBright(0.5,0.5,0.5);
-    drawFieldRotaGraph(192.0,224.0,1.0,0.0,sceneGraphs[4],0,0);
+    DrawRotaGraphFdF(192.0,224.0,1.0,0.0,sceneGraphs[4],0);
     setScaledDrawBright(1.0,1.0,1.0);
 }
 
@@ -596,13 +596,13 @@ void drawBossBackground6Phase17()
 {
     setScaledDrawBright(backgroundValues[7],backgroundValues[8],backgroundValues[9]);
     if(playerCharacter==2) {
-        drawFieldRotaGraph(192.0,144.0,12.0,-sceneFrame*0.0033,bulletGraphs[18][0],1,0);
-        drawFieldRotaGraph(192.0,304.0,12.0,-sceneFrame*0.006,bulletGraphs[18][0],1,0);
-        drawFieldRotaGraph(232.0,224.0,12.0,sceneFrame*0.005,bulletGraphs[18][0],1,0);
-        drawFieldRotaGraph(152.0,224.0,12.0,sceneFrame*0.008,bulletGraphs[18][0],1,0);
+        DrawRotaGraphFdF(192.0,144.0,12.0,-sceneFrame*0.0033,bulletGraphs[18][0],1);
+        DrawRotaGraphFdF(192.0,304.0,12.0,-sceneFrame*0.006,bulletGraphs[18][0],1);
+        DrawRotaGraphFdF(232.0,224.0,12.0,sceneFrame*0.005,bulletGraphs[18][0],1);
+        DrawRotaGraphFdF(152.0,224.0,12.0,sceneFrame*0.008,bulletGraphs[18][0],1);
     } else {
-        drawFieldRotaGraph(192.0,224.0,6.0,-sceneFrame*0.0033,bulletGraphs[18][0],1,0);
-        drawFieldRotaGraph(192.0,224.0,4.0,sceneFrame*0.005,bulletGraphs[18][0],1,0);
+        DrawRotaGraphFdF(192.0,224.0,6.0,-sceneFrame*0.0033,bulletGraphs[18][0],1);
+        DrawRotaGraphFdF(192.0,224.0,4.0,sceneFrame*0.005,bulletGraphs[18][0],1);
     }
     setScaledDrawBright(1.0,1.0,1.0);
 }
@@ -610,9 +610,9 @@ void drawBossBackground6Phase17()
 void drawBossBackground6Default()
 {
     SetDrawBlendMode(1,32);
-    drawFieldGraph((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
+    DrawGraphFd((int)backgroundValues[2],(int)backgroundValues[3],sceneGraphs[3],0);
     if(sceneProgress!=16)
-        drawFieldRotaGraph(157.0,174.0,1.0,0.0,bossPortraitGraphs[7][0],1,0);
+        DrawRotaGraphFdF(157.0,174.0,1.0,0.0,bossPortraitGraphs[7][0],1);
     SetDrawBlendMode(0,255);
 }
 
@@ -620,30 +620,30 @@ void drawBackgroundOverlay()
 {
     SetDrawBlendMode(2,255);
     if(bossState.effectMode!=0) {
-        drawFieldRotaGraph(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1,0);
-        drawFieldRotaGraph(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1,0);
+        DrawRotaGraphFdF(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1);
+        DrawRotaGraphFdF(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1);
     }
     if(bossState.introMode==2) {
         if(bossState.introVariant==0)
-            drawFieldRotaGraph(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+            DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
         else {
             for(int i=2;i<=4;i++) {
                 if(enemies[scratchCounters[i]].active==1)
-                    drawFieldRotaGraph(enemies[scratchCounters[i]].x,enemies[scratchCounters[i]].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+                    DrawRotaGraphFdF(enemies[scratchCounters[i]].x,enemies[scratchCounters[i]].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
             }
         }
     } else if(bossState.introMode==1) {
         if(bossState.introVariant==0)
-            drawFieldRotaGraph(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+            DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
         else {
-            drawFieldRotaGraph(enemies[scratchCounters[2]].x,enemies[scratchCounters[2]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
-            drawFieldRotaGraph(enemies[scratchCounters[3]].x,enemies[scratchCounters[3]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
-            drawFieldRotaGraph(enemies[scratchCounters[4]].x,enemies[scratchCounters[4]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+            DrawRotaGraphFdF(enemies[scratchCounters[2]].x,enemies[scratchCounters[2]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+            DrawRotaGraphFdF(enemies[scratchCounters[3]].x,enemies[scratchCounters[3]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+            DrawRotaGraphFdF(enemies[scratchCounters[4]].x,enemies[scratchCounters[4]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
         }
     } else if(bossState.introMode==4) {
-        drawFieldRotaGraph(scratchValues[0],scratchValues[1],1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+        DrawRotaGraphFdF(scratchValues[0],scratchValues[1],1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
     } else if(bossState.introMode==3) {
-        drawFieldRotaGraph(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1,0);
+        DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
     }
     SetDrawBlendMode(0,255);
 }
@@ -669,8 +669,8 @@ void drawStageBackground6()
         case 4: setScaledDrawBright(0.2,0.2,1.0); break;
         case 5: setScaledDrawBright(1.0,0.0,1.0); break;
         }
-        drawFieldGraph(backgroundCounters[0],(int)backgroundValues[0],sceneGraphs[0],0);
-        drawFieldGraph(backgroundCounters[1],(int)backgroundValues[1],sceneGraphs[5],0);
+        DrawGraphFd(backgroundCounters[0],(int)backgroundValues[0],sceneGraphs[0],0);
+        DrawGraphFd(backgroundCounters[1],(int)backgroundValues[1],sceneGraphs[5],0);
         setScaledDrawBright(1.0,1.0,1.0);
     } else drawBackgroundPanels();
 }

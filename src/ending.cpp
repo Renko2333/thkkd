@@ -783,7 +783,7 @@ void drawEndingStory()
             break;
         }
     }
-    drawFieldRotaGraph(288.0,224.0,1.0,0.0,endingGraphs[playerCharacter][ending.picture],TRUE,FALSE);
+    DrawRotaGraphFdF(288.0,224.0,1.0,0.0,endingGraphs[playerCharacter][ending.picture],TRUE);
     DrawStringToHandle(58,375,ending.text[0],GetColor(255,255,255),fonts[FONT_STORY],0,FALSE);
     DrawStringToHandle(57,374,ending.text[0],ending.color[0],fonts[FONT_STORY],0,FALSE);
     DrawStringToHandle(58,395,ending.text[1],GetColor(255,255,255),fonts[FONT_STORY],0,FALSE);
@@ -817,21 +817,21 @@ void drawEndingStory()
 
 void drawStaffRoll()
 {
-    drawFieldRotaGraph(288.0,ending.frame*0.1+124.0,1.0,0.0,overlayGraphs[7],TRUE,FALSE);
+    DrawRotaGraphFdF(288.0,ending.frame*0.1+124.0,1.0,0.0,overlayGraphs[7],TRUE);
     SetDrawBlendMode(3,64);
     DrawBox(0,0,640,480,GetColor(255,255,255),TRUE);
     SetDrawBlendMode(0,255);
     if(ending.frame>=100 && ending.frame<772)
-        drawFieldRotaGraph(288.0,576-ending.frame+100,1.0,0.0,sceneGraphs[0],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+100,1.0,0.0,sceneGraphs[0],TRUE);
     if(ending.frame>=600 && ending.frame<1272)
-        drawFieldRotaGraph(288.0,576-ending.frame+600,1.0,0.0,sceneGraphs[1],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+600,1.0,0.0,sceneGraphs[1],TRUE);
     if(ending.frame>=1100 && ending.frame<1772)
-        drawFieldRotaGraph(288.0,576-ending.frame+1100,1.0,0.0,sceneGraphs[2],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+1100,1.0,0.0,sceneGraphs[2],TRUE);
     if(ending.frame>=1500 && ending.frame<2172)
-        drawFieldRotaGraph(288.0,576-ending.frame+1500,1.0,0.0,sceneGraphs[3],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+1500,1.0,0.0,sceneGraphs[3],TRUE);
     if(ending.frame>=2000 && ending.frame<2672)
     {
-        drawFieldRotaGraph(288.0,576-ending.frame+2000,1.0,0.0,sceneGraphs[4],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+2000,1.0,0.0,sceneGraphs[4],TRUE);
         if(ending.frame<=2030)
         {
             sceneGraphs[0]=LoadGraph("dat/img/ending/staff08.png",0);
@@ -839,15 +839,15 @@ void drawStaffRoll()
         }
     }
     if(ending.frame>=2400 && ending.frame<3072)
-        drawFieldRotaGraph(288.0,576-ending.frame+2400,1.0,0.0,sceneGraphs[5],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+2400,1.0,0.0,sceneGraphs[5],TRUE);
     if(ending.frame>=2800 && ending.frame<3472)
-        drawFieldRotaGraph(288.0,576-ending.frame+2800,1.0,0.0,sceneGraphs[6],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+2800,1.0,0.0,sceneGraphs[6],TRUE);
     if(ending.frame>=3200 && ending.frame<3872)
-        drawFieldRotaGraph(288.0,576-ending.frame+3200,1.0,0.0,sceneGraphs[7],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+3200,1.0,0.0,sceneGraphs[7],TRUE);
     if(ending.frame>=3600 && ending.frame<4272)
-        drawFieldRotaGraph(288.0,576-ending.frame+3600,1.0,0.0,sceneGraphs[0],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+3600,1.0,0.0,sceneGraphs[0],TRUE);
     if(ending.frame>=4200 && ending.frame<4872)
-        drawFieldRotaGraph(288.0,576-ending.frame+4200,1.0,0.0,sceneGraphs[1],TRUE,FALSE);
+        DrawRotaGraphFdF(288.0,576-ending.frame+4200,1.0,0.0,sceneGraphs[1],TRUE);
     if(CheckStatePadOrKey(configpad.skip)>=1)ending.frame+=9;
     if(ending.frame++>=5000)
     {

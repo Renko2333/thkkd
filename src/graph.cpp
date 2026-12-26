@@ -1,18 +1,18 @@
 #include "../include/GV.h"
 
-void drawRotaGraphDouble(double x, double y, double scale, double angle, int graph, int trans, int turn)
+int DrawRotaGraphF(double x, double y, double scale, double angle, int graph, int trans, int turn = FALSE)
 {
-    DrawRotaGraphF((float)x, (float)y, scale, angle, graph, trans, turn);
+    return DxLib::DrawRotaGraphF((float)x, (float)y, scale, angle, graph, trans, turn);
 }
 
-void drawModiGraphDouble(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
+int DrawModiGraphF(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
 {
-    DrawModiGraphF((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3, (float)x4, (float)y4, graph, trans);
+    return DxLib::DrawModiGraphF((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3, (float)x4, (float)y4, graph, trans);
 }
 
-void drawFieldGraph(int x, int y, int graph, int trans)
+int DrawGraphFd(int x, int y, int graph, int trans)
 {
-    DrawGraph(x + (int)dn.x + 32, y + (int)dn.y + 16, graph, trans);
+    return DrawGraph(x + (int)dn.x + FX, y + (int)dn.y + FY, graph, trans);
 }
 
 void drawCenterText(double x, double y, const char *text, int color, int font)
@@ -28,7 +28,7 @@ void drawCenterFormat(double x, double y, int color, const char *text)
 
 void drawRightText(double x, double y, const char *text, int color, int font)
 {
-    DrawStringToHandle((int)x - GetDrawFormatStringWidthToHandle(font, text) + 32, (int)y + 16,
+    DrawStringToHandle((int)x - GetDrawFormatStringWidthToHandle(font, text) + FX, (int)y + FY,
                        text, color, font);
 }
 
@@ -37,18 +37,18 @@ void setScaledDrawBright(double r, double g, double b)
     SetDrawBright((int)(bright_set.brt * r), (int)(bright_set.brt * g), (int)(bright_set.brt * b));
 }
 
-void drawFieldRotaGraph(double x, double y, double scale, double angle, int graph, int trans, int turn)
+int DrawRotaGraphFdF(double x, double y, double scale, double angle, int graph, int trans, int turn)
 {
-    drawRotaGraphDouble((float)x + 32.0 + dn.x, (float)y + 16.0 + dn.y,
+    return DrawRotaGraphF((float)x + FX + dn.x, (float)y + FY + dn.y,
                         scale, angle, graph, trans, turn);
 }
 
-void drawFieldModiGraph(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
+int DrawModiGraphFdF(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
 {
-    drawModiGraphDouble((float)x1 + 32.0 + dn.x, (float)y1 + 16.0 + dn.y,
-                        (float)x2 + 32.0 + dn.x, (float)y2 + 16.0 + dn.y,
-                        (float)x3 + 32.0 + dn.x, (float)y3 + 16.0 + dn.y,
-                        (float)x4 + 32.0 + dn.x, (float)y4 + 16.0 + dn.y, graph, trans);
+    return DrawModiGraphF((float)x1 + FX + dn.x, (float)y1 + FY + dn.y,
+                        (float)x2 + FX + dn.x, (float)y2 + FY + dn.y,
+                        (float)x3 + FX + dn.x, (float)y3 + FY + dn.y,
+                        (float)x4 + FX + dn.x, (float)y4 + FY + dn.y, graph, trans);
 }
 
 int decimalDigit(int number, int place)
@@ -63,7 +63,7 @@ void drawItems()
 {
     for(int i=0;i<ITEM_MAX;i++)
         if(items[i].active==1)
-            drawFieldRotaGraph(items[i].x,items[i].y,1.0,0.0,itemGraphs[items[i].kind],TRUE,FALSE);
+            DrawRotaGraphFdF(items[i].x,items[i].y,1.0,0.0,itemGraphs[items[i].kind],TRUE);
 }
 
 void drawEnemies()
@@ -75,7 +75,7 @@ void drawEnemies()
         {
             if(enemies[i].kind>=100)
             {
-                drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
+                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind-100][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
                 unsigned int color;
                 switch(enemies[i].kind-100)
                 {
@@ -100,7 +100,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -117,7 +117,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -133,7 +133,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -153,7 +153,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -163,7 +163,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -182,7 +182,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==8)
                         {
@@ -200,7 +200,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -216,7 +216,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -236,7 +236,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==8)
                             {
@@ -246,7 +246,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==8)
                             {
@@ -265,7 +265,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -275,7 +275,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -293,7 +293,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==10)
                         {
@@ -315,7 +315,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -331,7 +331,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -351,7 +351,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -361,7 +361,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -384,7 +384,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==10)
                         {
@@ -406,7 +406,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -422,7 +422,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -442,7 +442,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -452,7 +452,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,scale,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -472,7 +472,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         if(enemies[i].bossFrame<=2)
                         {
                             enemies[i].bossFrameTime++;
@@ -495,7 +495,7 @@ void drawEnemies()
                     }
                     else if(enemies[i].bossMotion==4)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         if(enemies[i].bossFrame<=2)
                         {
                             enemies[i].bossFrameTime++;
@@ -518,7 +518,7 @@ void drawEnemies()
                     }
                     else if(enemies[i].bossMotion==5)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,TRUE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,TRUE);
                         if(enemies[i].bossFrame<=2)
                         {
                             enemies[i].bossFrameTime++;
@@ -548,7 +548,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -564,7 +564,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -582,7 +582,7 @@ void drawEnemies()
                         }
                         enemies[i].bossMotion=0;
 
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==8)
                         {
@@ -596,7 +596,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         if(enemies[i].bossFrame<=1)
                         {
                             enemies[i].bossFrameTime++;
@@ -634,7 +634,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -650,7 +650,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -670,7 +670,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -680,7 +680,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -699,7 +699,7 @@ void drawEnemies()
 
                     if(enemies[i].bossMotion==3)
                     {
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][12+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==10)
                         {
@@ -721,7 +721,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=1;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][4+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -737,7 +737,7 @@ void drawEnemies()
                             enemies[i].bossFrame=0;
                         }
                         enemies[i].bossMotion=2;
-                        drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE,FALSE);
+                        DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][8+enemies[i].bossFrame],TRUE);
                         enemies[i].bossFrameTime++;
                         if(enemies[i].bossFrameTime==5)
                         {
@@ -757,7 +757,7 @@ void drawEnemies()
 
                         if(enemies[i].bossFrame==-1)
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][1],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -767,7 +767,7 @@ void drawEnemies()
                         }
                         else
                         {
-                            drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE,FALSE);
+                            DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,bossGraphs[kind][enemies[i].bossFrame],TRUE);
                             enemies[i].bossFrameTime++;
                             if(enemies[i].bossFrameTime==10)
                             {
@@ -788,7 +788,7 @@ void drawEnemies()
             }
             else
             {
-                drawFieldRotaGraph(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
+                DrawRotaGraphFdF(enemies[i].x,enemies[i].y,1.0,0.0,fairyGraphs[enemies[i].kind][enemies[i].spriteFrame],TRUE,enemies[i].direction==1);
                 unsigned int color;
                 switch(enemies[i].kind)
                 {
@@ -819,7 +819,7 @@ void drawPlayerSprite()
             else SetDrawBright(96,96,255);
         }
     }
-    drawFieldRotaGraph(player.x,player.y,1.0,0.0,playerGraphs[playerCharacter][player.animationIndex],TRUE,FALSE);
+    DrawRotaGraphFdF(player.x,player.y,1.0,0.0,playerGraphs[playerCharacter][player.animationIndex],TRUE);
     SetDrawBright(254,254,254);
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
@@ -830,38 +830,38 @@ void drawPlayerAttacks()
     int optionCount=(int)floor(player.power*0.01);
     for(i=0;i<20;i++)
         if(smallShots[i].active>=1)
-            drawFieldRotaGraph(smallShots[i].x,smallShots[i].y,1.0,0.0,smallAttackGraphs[playerCharacter],TRUE,FALSE);
+            DrawRotaGraphFdF(smallShots[i].x,smallShots[i].y,1.0,0.0,smallAttackGraphs[playerCharacter],TRUE);
     switch(playerCharacter*10+playerShot)
     {
     case 0:
         for(i=0;i<40;i++)
             if(moving[i].active>=1)
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,0.0,attackGraphs[0][0],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,1.0,0.0,attackGraphs[0][0],TRUE);
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][0],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][0],TRUE);
         break;
     case 1:
         SetDrawBlendMode(DX_BLENDMODE_ADD,255);
         for(i=0;i<80;i++)
             if(moving[i].active>=1)
-                drawFieldRotaGraph(moving[i].x,moving[i].y,0.8,moving[i].angle,attackGraphs[0][1],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,0.8,moving[i].angle,attackGraphs[0][1],TRUE);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][1],TRUE);
         break;
     case 2:
         for(i=0;i<40;i++)
             if(moving[i].active>=1)
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,moving[i].angle,attackGraphs[0][2],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,1.0,moving[i].angle,attackGraphs[0][2],TRUE);
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][2],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,1.0,player.animationFrame*0.1,optionGraphs[0][2],TRUE);
         break;
     case 10:
         for(i=0;i<40;i++)
             if(moving[i].active>=1)
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,0.0,attackGraphs[1][0],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,1.0,0.0,attackGraphs[1][0],TRUE);
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][0],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][0],TRUE);
         break;
     case 11:
         if(CheckStatePadOrKey(configpad.shot)!=0 && dialogue.lineStep==0)
@@ -876,7 +876,7 @@ void drawPlayerAttacks()
                 {
                     light=(player.animationFrame-j)%32*8;
                     SetDrawBright(light,light,light);
-                    drawFieldRotaGraph(options[i].x,y,1.0,0.0,attackGraphs[1][1],TRUE,FALSE);
+                    DrawRotaGraphFdF(options[i].x,y,1.0,0.0,attackGraphs[1][1],TRUE);
                     j++;
                     y=options[i].y-8.0-j*16;
                 }
@@ -885,14 +885,14 @@ void drawPlayerAttacks()
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         }
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][1],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][1],TRUE);
         break;
     case 12:
         for(i=0;i<40;i++)
             if(moving[i].active>=1)
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,moving[i].angle,attackGraphs[1][2],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,1.0,moving[i].angle,attackGraphs[1][2],TRUE);
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][2],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[1][2],TRUE);
         break;
     case 20:
         SetDrawBlendMode(DX_BLENDMODE_ADD,255);
@@ -918,9 +918,9 @@ void drawPlayerAttacks()
                 case 1: SetDrawBright(0,223,0); break;
                 case 2: SetDrawBright(32,32,255); break;
                 }
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,-PI/2,bulletGraphs[16][0],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,1.0,-PI/2,bulletGraphs[16][0],TRUE);
                 SetDrawBright(254,254,254);
-                drawFieldRotaGraph(moving[i].x,moving[i].y,1.0,-PI/2,bulletGraphs[16][1],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,1.0,-PI/2,bulletGraphs[16][1],TRUE);
             }
         SetDrawBright(254,254,254);
         break;
@@ -944,17 +944,17 @@ void drawPlayerAttacks()
             if(moving[i].active>=1)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,255);
-                drawFieldRotaGraph(moving[i].x,moving[i].y,moving[i].scale,player.animationFrame*0.1,attackGraphs[2][1],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,moving[i].scale,player.animationFrame*0.1,attackGraphs[2][1],TRUE);
             }
         for(i=0;i<16;i++)
             if(moving[i].active>=1)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-                drawFieldRotaGraph(moving[i].x,moving[i].y,moving[i].scale,player.animationFrame*0.1,attackGraphs[2][2],TRUE,FALSE);
+                DrawRotaGraphFdF(moving[i].x,moving[i].y,moving[i].scale,player.animationFrame*0.1,attackGraphs[2][2],TRUE);
             }
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         for(i=0;i<optionCount;i++)
-            drawFieldRotaGraph(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[2][2],TRUE,FALSE);
+            DrawRotaGraphFdF(options[i].x,options[i].y,fabs(sin(player.animationFrame*0.05))*0.4+0.8,0.0,optionGraphs[2][2],TRUE);
         break;
     }
 }
@@ -967,75 +967,75 @@ void drawLiveBullet(int i)
         double x, y, radius;
     case 1:
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE);
         break;
     case 2:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
     case 5:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[5][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[5][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 14:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[10][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[10][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 15:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[11][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[11][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 17:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][1],TRUE);
         break;
     case 18:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.5,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.5,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.5,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.5,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.5,bullets[i].angle,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.5,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 19:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.3,0.0,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.0,0.0,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.0,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.3,0.0,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.0,0.0,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.0,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 20:
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][0],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.8,0.0,bulletGraphs[0][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.8,0.0,bulletGraphs[0][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 21:
         if(bullets[i].noCollision==0)
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE);
         }
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 22:
         if(sceneMode==3 && subMode==3 && sceneProgress==6)
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0*scratchValues[0],0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0*scratchValues[0],0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
         else
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
         bullets[i].counter[8]++;
         if(bullets[i].counter[8]==10)
         {
@@ -1048,17 +1048,17 @@ void drawLiveBullet(int i)
         if(bullets[i].noCollision==0)
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE);
             SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE);
             SetDrawBright(254,254,254);
         }
         else
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.5,0.0,bulletGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.5,0.0,bulletGraphs[0][1],TRUE);
             SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.125,0.0,bulletGraphs[2][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.125,0.0,bulletGraphs[2][1],TRUE);
             SetDrawBright(254,254,254);
         }
         break;
@@ -1066,17 +1066,17 @@ void drawLiveBullet(int i)
         if(bullets[i].noCollision==0)
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[0][1],TRUE);
             SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE);
             SetDrawBright(254,254,254);
         }
         else
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.0,0.0,bulletGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.0,0.0,bulletGraphs[0][1],TRUE);
             SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[2][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bulletGraphs[2][1],TRUE);
             SetDrawBright(254,254,254);
         }
         break;
@@ -1096,22 +1096,22 @@ void drawLiveBullet(int i)
     }
     case 26:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,3.0,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 27:
         SetDrawBright(96,96,96);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 28:
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
     case 29:
     {
@@ -1133,62 +1133,62 @@ void drawLiveBullet(int i)
     }
     case 30:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,2.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,2.0,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,2.0,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,2.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,2.0,bullets[i].angle,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,2.0,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 31:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[18][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[18][0],TRUE);
         break;
     case 32:
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,playerGraphs[bullets[i].counter[0]][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,playerGraphs[bullets[i].counter[0]][0],TRUE);
         break;
     case 33:
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE);
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE);
         break;
     case 34:
         if(bullets[i].counter[9]==0)
         {
             SetDrawBright(64,64,64);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[0][0],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[0][0],TRUE);
             SetDrawBright(0,0,0);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.1,bullets[i].angle,bulletGraphs[0][1],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.1,bullets[i].angle,bulletGraphs[0][1],TRUE);
         }
         else
         {
             SetDrawBright(254,254,254);
-            drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,itemGraphs[ITEM_OXYGEN],TRUE,FALSE);
+            DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,itemGraphs[ITEM_OXYGEN],TRUE);
         }
         break;
     case 35:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[0][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[0][0],TRUE);
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.1,bullets[i].angle,bulletGraphs[0][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.1,bullets[i].angle,bulletGraphs[0][1],TRUE);
         break;
     case 36:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[4][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[4][0],TRUE);
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[4][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[4][1],TRUE);
         break;
     case 37:
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[18][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[18][0],TRUE);
         bullets[i].blendParam=255;
         break;
     default:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[bullets[i].kind][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[bullets[i].kind][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[bullets[i].kind][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[bullets[i].kind][1],TRUE);
         break;
     }
 }
@@ -1209,57 +1209,57 @@ void drawAppearingBullet(int i)
     case 24:
     drawFirstGraphPair:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[0][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[0][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[0][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[0][1],TRUE);
         break;
     case 1: goto drawSecondGraphPair;
     case 11: goto drawSecondGraphPair;
     case 25:
     drawSecondGraphPair:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][1],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][2],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][2],TRUE);
         break;
     case 2:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
     case 5:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[5][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[5][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 14:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[0][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[0][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 15:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 17:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,bullets[i].scale,bullets[i].angle,bulletGraphs[17][1],TRUE);
         break;
     case 18:
         scale=bullets[i].lifecycleCount*0.05;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 22:
         SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(bullets[i].lifecycleCount/90.0*255.0));
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
         bullets[i].counter[8]++;
         if(bullets[i].counter[8]==10)
         {
@@ -1271,44 +1271,44 @@ void drawAppearingBullet(int i)
     case 26:
         scale=bullets[i].lifecycleCount*0.1;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 27:
         scale=bullets[i].lifecycleCount*0.05;
         SetDrawBright(96,96,96);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 28:
         scale=bullets[i].lifecycleCount*0.05;
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
     case 29:
         break;
     case 30:
         scale=bullets[i].lifecycleCount*0.06667;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 31:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,bullets[i].lifecycleCount*0.05,bullets[i].angle,bulletGraphs[18][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,bullets[i].lifecycleCount*0.05,bullets[i].angle,bulletGraphs[18][0],TRUE);
         break;
     default:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][1],TRUE);
         break;
     }
 }
@@ -1322,60 +1322,60 @@ void drawDisappearingBullet(int i)
     case 1:
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE);
         break;
     case 2:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBlendMode(bullets[i].blendMode,bullets[i].blendParam);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
     case 14:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[10][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[10][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 18:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.5*scale,0.0,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.5*scale,0.0,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.5*scale,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.5*scale,0.0,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.5*scale,0.0,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.5*scale,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 19:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.3*scale,0.0,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.0*scale,0.0,bulletGraphs[2][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,4.0*scale,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.3*scale,0.0,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.0*scale,0.0,bulletGraphs[2][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,4.0*scale,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 20:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,0.0,bulletGraphs[0][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,0.0,bulletGraphs[0][0],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.8*scale,0.0,bulletGraphs[0][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.8*scale,0.0,bulletGraphs[0][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 21:
     case 24:
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.25,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 22:
         SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)((1.0-bullets[i].lifecycleCount/90.0)*255.0));
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,bossGraphs[8][bullets[i].counter[0]*4+bullets[i].counter[9]],TRUE);
         bullets[i].counter[8]++;
         if(bullets[i].counter[8]==10)
         {
@@ -1387,7 +1387,7 @@ void drawDisappearingBullet(int i)
     case 23:
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.125,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.125,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 25:
@@ -1408,34 +1408,34 @@ void drawDisappearingBullet(int i)
     case 27:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(96,96,96);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0*scale,0.0,bulletGraphs[1][0],TRUE,FALSE);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0*scale,0.0,bulletGraphs[2][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0*scale,0.0,bulletGraphs[1][0],TRUE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0*scale,0.0,bulletGraphs[2][0],TRUE);
         SetDrawBright(254,254,254);
         break;
     case 28:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE);
         break;
     case 29:
         break;
     case 33:
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][0],TRUE);
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][1],TRUE);
         SetDrawBright(0,0,0);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[1][2],TRUE);
         break;
     default:
         scale=1.0-bullets[i].lifecycleCount*0.1;
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][0],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][0],TRUE);
         SetDrawBright(254,254,254);
-        drawFieldRotaGraph(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][1],TRUE,FALSE);
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[bullets[i].kind][1],TRUE);
         break;
     }
 }
@@ -1454,7 +1454,7 @@ void drawBossHud()
         if(bossState.phaseResultTimer>=135)
         {
             SetDrawBlendMode(DX_BLENDMODE_ALPHA,(160-bossState.phaseResultTimer)*10);
-            drawFieldModiGraph(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
+            DrawModiGraphFdF(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
                 char text[12];
@@ -1466,7 +1466,7 @@ void drawBossHud()
         else if(bossState.phaseResultTimer<=24)
         {
             double width=bossState.phaseResultTimer/3.0;
-            drawFieldModiGraph(0.0,128.0-width,384.0,128.0-width,384.0,128.0+width,0.0,128.0+width,overlayGraphs[bossState.phaseResult],TRUE);
+            DrawModiGraphFdF(0.0,128.0-width,384.0,128.0-width,384.0,128.0+width,0.0,128.0+width,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ALPHA,bossState.phaseResultTimer*10);
@@ -1478,7 +1478,7 @@ void drawBossHud()
         }
         else
         {
-            drawFieldModiGraph(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
+            DrawModiGraphFdF(0.0,120.0,384.0,120.0,384.0,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
                 char text[12];
@@ -1494,13 +1494,13 @@ void drawBossHud()
         {
             SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)bossState.titleOpacity);
             if(bossState.kind==4)
-                drawFieldRotaGraph(bossState.titleSlide-70.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
+                DrawRotaGraphFdF(bossState.titleSlide-70.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE);
             else if(bossState.kind==5)
-                drawFieldRotaGraph(bossState.titleSlide-100.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
+                DrawRotaGraphFdF(bossState.titleSlide-100.0,224.0,1.0,0.0,bossState.portraitGraph,TRUE);
             else if(bossState.kind==7)
-                drawFieldRotaGraph(bossState.titleSlide-35.0,174.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
+                DrawRotaGraphFdF(bossState.titleSlide-35.0,174.0,1.0,0.0,bossState.portraitGraph,TRUE);
             else
-                drawFieldRotaGraph(bossState.titleSlide,224.0,1.0,0.0,bossState.portraitGraph,TRUE,FALSE);
+                DrawRotaGraphFdF(bossState.titleSlide,224.0,1.0,0.0,bossState.portraitGraph,TRUE);
         }
         if(player.y<96.0) SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(player.y*255.0/96.0));
         else SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
@@ -1546,8 +1546,8 @@ void drawBossHud()
     DrawStringToHandle(40,26,bossState.bossDisplayName,GetColor(255,255,32),fonts[FONT_HISTORY],0,FALSE);
     for(int i=1;i<=bossState.spellsLeft;i++)
     {
-        if(i<=5) DrawRotaGraph(i*10+32,41,0.7,0.0,overlayGraphs[9],TRUE,FALSE);
-        else DrawRotaGraph((i-5)*10+32,49,0.7,0.0,overlayGraphs[9],TRUE,FALSE);
+        if(i<=5) DrawRotaGraph(i*10+32,41,0.7,0.0,overlayGraphs[9],TRUE);
+        else DrawRotaGraph((i-5)*10+32,49,0.7,0.0,overlayGraphs[9],TRUE);
     }
     if(bossState.phaseSeconds>=100)
     {
@@ -1585,7 +1585,7 @@ void drawStageBanners()
         else SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(stageTitle.alpha*0.75));
         DrawBox(32,64,(int)(stageTitle.frame*stageTitle.frame*0.08)+32,192,GetColor(16,16,16),TRUE);
         SetDrawBlendMode(DX_BLENDMODE_ALPHA,stageTitle.alpha);
-        drawFieldRotaGraph(192.0,160.0,1.0,0.0,stageTitle.graph,TRUE,FALSE);
+        DrawRotaGraphFdF(192.0,160.0,1.0,0.0,stageTitle.graph,TRUE);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
     }
     if(player.clearBonusFrame!=0)
@@ -1693,8 +1693,8 @@ void drawEffectsEarly()
         if (bubbles[j].active != 1)
             continue;
         SetDrawBlendMode(DX_BLENDMODE_ADD, 255);
-        drawFieldRotaGraph((float)bubbles[j].x, (float)bubbles[j].y, bubbles[j].radius * 0.0196,
-                           1.0, sceneGraphs[1], FALSE, FALSE);
+        DrawRotaGraphFdF((float)bubbles[j].x, (float)bubbles[j].y, bubbles[j].radius * 0.0196,
+                           1.0, sceneGraphs[1], FALSE);
     }
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
 }
@@ -1742,8 +1742,8 @@ void drawEffectsLate()
         if (bubbles[j].active != 1)
             continue;
         setScaledDrawBright(bubbles[j].red, bubbles[j].green, bubbles[j].blue);
-        drawFieldRotaGraph((float)bubbles[j].x, (float)bubbles[j].y, bubbles[j].radius * 0.01,
-                           (double)sceneFrame, sceneGraphs[2], TRUE, FALSE);
+        DrawRotaGraphFdF((float)bubbles[j].x, (float)bubbles[j].y, bubbles[j].radius * 0.01,
+                           (double)sceneFrame, sceneGraphs[2], TRUE);
     }
     SetDrawBright(254, 254, 254);
 }
@@ -1832,7 +1832,7 @@ void drawFieldFrame()
     DrawGraph(416,0,frameGraphs[3],FALSE);
     drawHud();
     if(bossState.active!=0 && bossState.showMarker!=0 && 0.0<enemies[bossState.enemyIndex].x && enemies[bossState.enemyIndex].x<384.0)
-        DrawRotaGraph((int)enemies[bossState.enemyIndex].x+32,472,1.0,0.0,overlayGraphs[6],TRUE,FALSE);
+        DrawRotaGraph((int)enemies[bossState.enemyIndex].x+32,472,1.0,0.0,overlayGraphs[6],TRUE);
 }
 
 void drawScene()
@@ -1854,7 +1854,7 @@ void drawScene()
         drawEffectsLate();
         if(bright_set.brt!=255) SetDrawBright(254,254,254);
         if(CheckStatePadOrKey(configpad.slow)>0)
-            drawFieldRotaGraph(player.x,player.y,1.0,0.0,focusGraphs[0],TRUE,FALSE);
+            DrawRotaGraphFdF(player.x,player.y,1.0,0.0,focusGraphs[0],TRUE);
     }
     if(bright_set.brt!=255) SetDrawBright(254,254,254);
     drawDialogue();

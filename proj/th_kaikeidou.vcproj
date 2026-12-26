@@ -203,7 +203,7 @@
 				Name="Drawing"
 				>
 				<File
-					RelativePath="..\src\draw.cpp"
+					RelativePath="..\src\graph.cpp"
 					>
 				</File>
 				<File

@@ -56,29 +56,29 @@ void drawDialogue()
         {
             SetDrawBright(128,128,128);
             if(dialogue.enemyIds[0]==4)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==5)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==6)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==7)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==8)
             {
                 if(dialogue.enemyIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
                     if(dialogue.enemyPosition[2].x<344.0){dialogue.enemyPosition[2].x+=5.0;dialogue.enemyPosition[2].y+=4.0;}
                 }
                 if(dialogue.enemyIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
                     if(dialogue.enemyPosition[1].x<344.0){dialogue.enemyPosition[1].x+=5.0;dialogue.enemyPosition[1].y+=4.0;}
                 }
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             if(dialogue.enemyPosition[0].x<344.0){dialogue.enemyPosition[0].x+=5.0;dialogue.enemyPosition[0].y+=4.0;}
         }
@@ -88,18 +88,18 @@ void drawDialogue()
             {
                 if(dialogue.playerIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     if(dialogue.playerPosition[2].x<80.0){dialogue.playerPosition[2].x+=5.0;dialogue.playerPosition[2].y-=4.0;}
                 }
                 if(dialogue.playerIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     if(dialogue.playerPosition[1].x<80.0){dialogue.playerPosition[1].x+=5.0;dialogue.playerPosition[1].y-=4.0;}
                 }
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE);
             if(dialogue.playerPosition[0].x<80.0){dialogue.playerPosition[0].x+=5.0;dialogue.playerPosition[0].y-=4.0;}
         }
     }
@@ -113,47 +113,47 @@ void drawDialogue()
             {
                 if(dialogue.playerIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     if(dialogue.playerPosition[2].x>40.0){dialogue.playerPosition[2].x-=5.0;dialogue.playerPosition[2].y+=4.0;}
                 }
                 if(dialogue.playerIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     if(dialogue.playerPosition[1].x>40.0){dialogue.playerPosition[1].x-=5.0;dialogue.playerPosition[1].y+=4.0;}
                 }
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             if(dialogue.playerPosition[0].x>40.0){dialogue.playerPosition[0].x-=5.0;dialogue.playerPosition[0].y+=4.0;}
         }
         if(dialogue.enemyIds[0]!=-1)
         {
             if(dialogue.enemyIds[0]==4)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==5)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==6)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==7)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==8)
             {
                 if(dialogue.enemyIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
                     if(dialogue.enemyPosition[2].x>304.0){dialogue.enemyPosition[2].x-=5.0;dialogue.enemyPosition[2].y-=4.0;}
                 }
                 if(dialogue.enemyIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
                     if(dialogue.enemyPosition[1].x>304.0){dialogue.enemyPosition[1].x-=5.0;dialogue.enemyPosition[1].y-=4.0;}
                 }
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             if(dialogue.enemyPosition[0].x>304.0){dialogue.enemyPosition[0].x-=5.0;dialogue.enemyPosition[0].y-=4.0;}
         }
     }
@@ -166,18 +166,18 @@ void drawDialogue()
             {
                 if(dialogue.playerIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     dialogue.playerPosition[2].x-=15.0;dialogue.playerPosition[2].y+=12.0;
                 }
                 if(dialogue.playerIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     dialogue.playerPosition[1].x-=15.0;dialogue.playerPosition[1].y+=12.0;
                 }
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             dialogue.playerPosition[0].x-=15.0;dialogue.playerPosition[0].y+=12.0;
         }
@@ -185,29 +185,29 @@ void drawDialogue()
         {
             SetDrawBright(128,128,128);
             if(dialogue.enemyIds[0]==4)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x-70.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==5)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x-100.0,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==6)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-50.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==7)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else if(dialogue.enemyIds[0]==8)
             {
                 if(dialogue.enemyIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
                     dialogue.enemyPosition[2].x+=15.0;dialogue.enemyPosition[2].y+=12.0;
                 }
                 if(dialogue.enemyIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
                     dialogue.enemyPosition[1].x+=15.0;dialogue.enemyPosition[1].y+=12.0;
                 }
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             dialogue.enemyPosition[0].x+=15.0;dialogue.enemyPosition[0].y+=12.0;
         }
@@ -228,18 +228,18 @@ void drawDialogue()
             {
                 if(dialogue.playerIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[2].x,dialogue.playerPosition[2].y-200.0,characterScale(dialogue.playerIds[2],1.0),0.0,portraitGraphs[dialogue.playerIds[2]][dialogue.playerExpressions[2]],TRUE);
                     if(dialogue.playerPosition[2].x>-70.0){dialogue.playerPosition[2].x-=5.0;dialogue.playerPosition[2].y+=4.0;}
                 }
                 if(dialogue.playerIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.playerPosition[1].x,dialogue.playerPosition[1].y-80.0,characterScale(dialogue.playerIds[1],1.0),0.0,portraitGraphs[dialogue.playerIds[1]][dialogue.playerExpressions[1]],TRUE);
                     if(dialogue.playerPosition[1].x>-70.0){dialogue.playerPosition[1].x-=5.0;dialogue.playerPosition[1].y+=4.0;}
                 }
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[playerCharacter][dialogue.playerExpressions[0]],TRUE);
             }
             else
-                drawFieldRotaGraph(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.playerPosition[0].x,dialogue.playerPosition[0].y+dialogue.playerOffset,characterScale(playerCharacter,1.0),0.0,portraitGraphs[dialogue.playerIds[0]][dialogue.playerExpressions[0]],TRUE);
             SetDrawBright(254,254,254);
             if(dialogue.playerPosition[0].x>-70.0){dialogue.playerPosition[0].x-=5.0;dialogue.playerPosition[0].y+=4.0;}
         }
@@ -247,20 +247,20 @@ void drawDialogue()
         {
             SetDrawBright(128,128,128);
             if(dialogue.enemyIds[0]==7)
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y-100.0,1.0,0.0,bossPortraitGraphs[dialogue.enemyIds[0]][dialogue.enemyExpressions[0]],TRUE);
             else
             {
                 if(dialogue.enemyIds[2]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[2].x,dialogue.enemyPosition[2].y-280.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[2]],TRUE);
                     if(dialogue.enemyPosition[2].x<454.0){dialogue.enemyPosition[2].x+=5.0;dialogue.enemyPosition[2].y+=4.0;}
                 }
                 if(dialogue.enemyIds[1]!=-1)
                 {
-                    drawFieldRotaGraph(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE,FALSE);
+                    DrawRotaGraphFdF(dialogue.enemyPosition[1].x,dialogue.enemyPosition[1].y-90.0,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[1]],TRUE);
                     if(dialogue.enemyPosition[1].x<454.0){dialogue.enemyPosition[1].x+=5.0;dialogue.enemyPosition[1].y+=4.0;}
                 }
-                drawFieldRotaGraph(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE,FALSE);
+                DrawRotaGraphFdF(dialogue.enemyPosition[0].x,dialogue.enemyPosition[0].y+dialogue.enemyOffset,dialogue.scale,0.0,bossPortraitGraphs[7][dialogue.enemyExpressions[0]],TRUE);
             }
             SetDrawBright(254,254,254);
             if(dialogue.enemyPosition[0].x<454.0){dialogue.enemyPosition[0].x+=5.0;dialogue.enemyPosition[0].y+=4.0;}
@@ -269,7 +269,7 @@ void drawDialogue()
     if(dialogueTitleTimer!=0)
     {
         SetDrawBlendMode(DX_BLENDMODE_ALPHA,dialogueTitleAlpha);
-        drawFieldRotaGraph(320.0,352.0,1.0,0.0,stageNameGraphs[sceneMode],TRUE,FALSE);
+        DrawRotaGraphFdF(320.0,352.0,1.0,0.0,stageNameGraphs[sceneMode],TRUE);
         if(dialogueTitleTimer>=240)
         {
             if(dialogueTitleAlpha<255) dialogueTitleAlpha+=15;
@@ -278,10 +278,10 @@ void drawDialogue()
         dialogueTitleTimer--;
     }
     SetDrawBlendMode(DX_BLENDMODE_ALPHA,128);
-    drawFieldRotaGraph(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE,FALSE);
+    DrawRotaGraphFdF(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE);
     SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-    drawFieldRotaGraph(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE,FALSE);
-    drawFieldRotaGraph(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE,FALSE);
+    DrawRotaGraphFdF(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE);
+    DrawRotaGraphFdF(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE);
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
     if(pauseState == PAUSE_NONE && dialogue.waitFrames!=0)
     {

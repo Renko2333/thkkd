@@ -74,7 +74,7 @@ int drawTitleScene()
 {
     drawMenuBackground(); updateMenuParticles(); drawTitleLetters();
     SetDrawBlendMode(2,255);
-    DrawRotaGraphF(160.0f,320.0f,1.0,0.0,portraitGraphs[0][0],1,0);
+    DrawRotaGraphF(160.0f,320.0f,1.0,0.0,portraitGraphs[0][0],1);
     SetDrawBlendMode(0,255);
     if(updateTitleMenu()) return 1;
     drawFPS(572,465); waitFrame();
@@ -151,7 +151,7 @@ void drawMenuBackground()
     SetDrawBlendMode(2,96);
     for (int i=0; i<=4; i++) {
         SetDrawBright(menuLights[i].red, menuLights[i].green, menuLights[i].blue);
-        DrawRotaGraphF((float)menuLights[i].x, (float)menuLights[i].y, 8.0, 0.0, sceneGraphs[1],0,0);
+        DrawRotaGraphF((float)menuLights[i].x, (float)menuLights[i].y, 8.0, 0.0, sceneGraphs[1],0);
     }
     SetDrawBright(254,254,254);
     SetDrawBlendMode(0,255);
@@ -171,7 +171,7 @@ void updateMenuParticles()
             menuParticles[i].vx = GetRand(200) * 0.05 - 5.0;
             menuParticles[i].vy = -menuParticles[i].scale * menuParticles[i].scale * 6.0 - 0.2;
         }
-        DrawRotaGraphF((float)menuParticles[i].x, (float)menuParticles[i].y, menuParticles[i].scale, 0.0, sceneGraphs[2], 0, 0);
+        DrawRotaGraphF((float)menuParticles[i].x, (float)menuParticles[i].y, menuParticles[i].scale, 0.0, sceneGraphs[2], 0);
     }
     SetDrawBlendMode(0,255);
 }
@@ -258,7 +258,7 @@ void updateRankSelect()
         approachValue(&rankTitle[i].scale,rankTitle[i].targetScale,10.0);
         approachValue(&rankTitle[i].alpha,rankTitle[i].targetAlpha,10.0);
         SetDrawBlendMode(2,(int)rankTitle[i].alpha);
-        DrawRotaGraphF(320.0f,(float)rankTitle[i].position,rankTitle[i].scale,0.0,rankGraphs[i],0,0);
+        DrawRotaGraphF(320.0f,(float)rankTitle[i].position,rankTitle[i].scale,0.0,rankGraphs[i],0);
     }
     SetDrawBlendMode(0,255);
     switch(menuValues[MENU_STATE]){
@@ -316,7 +316,7 @@ void updateCharacterSelect()
     int i;
     SetDrawBlendMode(2,255);
     approachValue(&rankTitle[difficulty].position,rankTitle[difficulty].targetPosition,10.0);
-    DrawRotaGraphF(512.0f,(float)rankTitle[difficulty].position,0.2,0.0,rankGraphs[difficulty],0,0);
+    DrawRotaGraphF(512.0f,(float)rankTitle[difficulty].position,0.2,0.0,rankGraphs[difficulty],0);
     SetDrawBlendMode(0,255);
     if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],-1) && !unlockAllExtraShots){
         drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(127,103,0),fonts[FONT_NAME]);
@@ -600,7 +600,7 @@ void drawTitleLetters()
                 if(titleLetters[i].y<=100.0) titleLetters[i].settled=1;
             }
         }
-        DrawRotaGraphF((float)titleLetters[i].x,(float)titleLetters[i].y,1.0,sin(titleLetters[i].angle)/8.0,titleLetterGraphs[i],0,0);
+        DrawRotaGraphF((float)titleLetters[i].x,(float)titleLetters[i].y,1.0,sin(titleLetters[i].angle)/8.0,titleLetterGraphs[i],0);
     }
     SetDrawBlendMode(0,255);
 }
@@ -715,11 +715,11 @@ void updatePortraits()
 void drawPortraits(int a,int b,int c)
 {
     SetDrawBlendMode(1,(int)characterPortrait[a].alpha);
-    DrawRotaGraphF((float)characterPortrait[a].x,(float)characterPortrait[a].y,characterPortrait[a].scale,0.0,portraitGraphs[a][0],1,0);
+    DrawRotaGraphF((float)characterPortrait[a].x,(float)characterPortrait[a].y,characterPortrait[a].scale,0.0,portraitGraphs[a][0],1);
     SetDrawBlendMode(1,(int)characterPortrait[b].alpha);
-    DrawRotaGraphF((float)characterPortrait[b].x,(float)characterPortrait[b].y,characterPortrait[b].scale,0.0,portraitGraphs[b][0],1,0);
+    DrawRotaGraphF((float)characterPortrait[b].x,(float)characterPortrait[b].y,characterPortrait[b].scale,0.0,portraitGraphs[b][0],1);
     SetDrawBlendMode(1,(int)characterPortrait[c].alpha);
-    DrawRotaGraphF((float)characterPortrait[c].x,(float)characterPortrait[c].y,characterPortrait[c].scale,0.0,portraitGraphs[c][0],1,0);
+    DrawRotaGraphF((float)characterPortrait[c].x,(float)characterPortrait[c].y,characterPortrait[c].scale,0.0,portraitGraphs[c][0],1);
     SetDrawBlendMode(0,255);
 }
 
@@ -831,7 +831,7 @@ void updateExtraStart()
     approachValue(&rankTitle[4].scale,rankTitle[4].targetScale,10.0);
     approachValue(&rankTitle[4].alpha,rankTitle[4].targetAlpha,10.0);
     SetDrawBlendMode(2,(int)rankTitle[4].alpha);
-    DrawRotaGraphF(320.0f,(float)rankTitle[4].position,rankTitle[4].scale,0.0,rankGraphs[4],0,0);
+    DrawRotaGraphF(320.0f,(float)rankTitle[4].position,rankTitle[4].scale,0.0,rankGraphs[4],0);
     SetDrawBlendMode(0,255);
     switch(menuValues[MENU_STATE]) {
     case 0:
@@ -866,7 +866,7 @@ void updateOmniverseStart()
     approachValue(&rankTitle[5].scale,rankTitle[5].targetScale,10.0);
     approachValue(&rankTitle[5].alpha,rankTitle[5].targetAlpha,10.0);
     SetDrawBlendMode(2,(int)rankTitle[5].alpha);
-    DrawRotaGraphF(320.0f,(float)rankTitle[5].position,rankTitle[5].scale,0.0,rankGraphs[5],0,0);
+    DrawRotaGraphF(320.0f,(float)rankTitle[5].position,rankTitle[5].scale,0.0,rankGraphs[5],0);
     SetDrawBlendMode(0,255);
     switch(menuValues[MENU_STATE]) {
     case 0:

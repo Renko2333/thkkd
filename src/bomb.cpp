@@ -472,27 +472,27 @@ void drawBombEffect()
         {
         case 0:
             SetDrawBlendMode(DX_BLENDMODE_ADD,(int)bombEffects[0].value[4]);
-            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],bombEffects[0].value[5],bombGraphs[0][0],TRUE,FALSE);
+            DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],bombEffects[0].value[5],bombGraphs[0][0],TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 1:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<=7;i++)
-                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[0].value[6],0.0,bombGraphs[0][1],TRUE,FALSE);
+                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[0].value[6],0.0,bombGraphs[0][1],TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 2:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[1],bombEffects[0].value[0],bombGraphs[0][2],TRUE,FALSE);
+            DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[1],bombEffects[0].value[0],bombGraphs[0][2],TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 10:
             for(i=0;i<=1;i++)
             {
                 SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.3));
-                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0]*1.4,-player.bombTimer*0.1,bombGraphs[1][0],TRUE,FALSE);
+                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0]*1.4,-player.bombTimer*0.1,bombGraphs[1][0],TRUE);
                 SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.6));
-                drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],-player.bombTimer*0.1,bombGraphs[1][0],TRUE,FALSE);
+                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],-player.bombTimer*0.1,bombGraphs[1][0],TRUE);
             }
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
@@ -500,7 +500,7 @@ void drawBombEffect()
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<30;i++)
                 if(bombEffects[i].active==1)
-                    drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],0.0,bombGraphs[1][1],TRUE,FALSE);
+                    DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],0.0,bombGraphs[1][1],TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         case 12:
@@ -529,7 +529,7 @@ void drawBombEffect()
                 if(bombEffects[i].active==1)
                 {
                     SetDrawBright(32,(int)bombEffects[i].value[3],32);
-                    drawFieldRotaGraph(bombEffects[i].x,bombEffects[i].y,1.0,bombEffects[i].value[0],bombGraphs[2][0],TRUE,FALSE);
+                    DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,1.0,bombEffects[i].value[0],bombGraphs[2][0],TRUE);
                 }
             SetDrawBright(254,254,254);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
@@ -543,7 +543,7 @@ void drawBombEffect()
             break;
         case 22:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            drawFieldRotaGraph(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],player.animationFrame*0.1,bombGraphs[2][2],TRUE,FALSE);
+            DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],player.animationFrame*0.1,bombGraphs[2][2],TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
             break;
         }
