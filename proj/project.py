@@ -164,7 +164,7 @@ def command_log(work, row):
     return log
 
 
-def verify_build_log(work, commands, cfg, jobs):
+def verify_vcbuild(work, commands, cfg, jobs):
     # /logcommands records the native compiler and linker response files
     # even though VCBuild removes the temporary .rsp files afterwards.
     check(1 <= len(commands) <= 5 and commands[-1]['exit'] == 0, 'VCBuild did not succeed')
@@ -186,6 +186,21 @@ def verify_build_log(work, commands, cfg, jobs):
     objects = re.findall(rb'"\.\.\\\.\.\\native\\([^"\\]+\.obj)"', log)
     check(objects == [u['object'].lower().encode('ascii') for u in units], 'Link inputs differ')
     check(f'/mp{jobs}'.encode('ascii') in log, 'Unexpected compiler parallelism')
+    return verify_native_image(read(work/'game.exe'), reports)
+
+
+def verify_native_image(data, reports):
+    # A resumed manifest step can find the resource already embedded and
+    # leave LINK's zero checksum intact. Require a successful mt.exe retry
+    # with no intervening link before accepting this particular output.
+    resumed = (len(reports) > 1 and b'c101008d' in reports[-2] and b'mt.exe @' in reports[-2]
+               and b'mt.exe @' in reports[-1] and b'link.exe @' not in reports[-1])
+    image = Image(data)
+    stored = image.u32(image.opt+64)
+    computed = checksum(data)
+    check(stored == computed or (resumed and stored == 0), 'Incorrect native checksum')
+    return dict(sha256=sha(data), checksum=stored, computed_checksum=computed,
+                resumed_manifest=resumed)
 
 
 def checksum(data):

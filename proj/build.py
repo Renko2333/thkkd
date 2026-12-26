@@ -7,14 +7,13 @@ import subprocess
 import sys
 import time
 import xml.etree.ElementTree as ET
-from ctypes import wintypes as wt
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 from project import (BUILDER, BUILDER_SHA, CONFIG_SHA, ICON_SHA, PROJECT, PROJECT_INPUTS,
-                     RC_SHA, ROOT, TOOLS, TOOL_SHA, Image, builder_files, check, checksum,
+                     RC_SHA, ROOT, TOOLS, TOOL_SHA, Image, builder_files, check,
                      digest, output, project, read, safe, save, sha, sources, toolchain,
-                     verify_build_log, vcbuild_args, write)
+                     verify_vcbuild, vcbuild_args, write)
 
 
 def environment(tmp, jobs):
@@ -51,31 +50,6 @@ def run_tool(work, env, log, argv, *, cwd=None):
         rec['log_sha256'] = sha(read(work/log))
     save(work/(log+'.json'), rec)
     return rec
-
-
-def ready(path):
-    system = ct.WinDLL('kernel32', use_last_error=True)
-    create = system.CreateFileW
-    create.argtypes = [wt.LPCWSTR, wt.DWORD, wt.DWORD, ct.c_void_p,
-                       wt.DWORD, wt.DWORD, wt.HANDLE]
-    create.restype = wt.HANDLE
-    system.CloseHandle.argtypes = [wt.HANDLE]
-    start = time.monotonic()
-    successes = 0
-    while time.monotonic()-start < 20:
-        handle = create(str(path), 0xc0000000, 0, None, 3, 0, None)
-        if handle == ct.c_void_p(-1).value:
-            err = ct.get_last_error()
-            if err not in (32, 33):
-                raise ct.WinError(err)
-            successes = 0
-        else:
-            check(system.CloseHandle(handle), 'Failed to close temporary file handle')
-            successes += 1
-            if successes == 4:
-                return round(time.monotonic()-start, 4)
-        time.sleep(0.25)
-    raise TimeoutError('The output is still in use')
 
 
 def build_project(base, cfg, env):
@@ -139,41 +113,28 @@ def build(tag, jobs, *, exact=True):
          jobs=jobs, game_executed=False))
 
     commands = build_project(base, cfg, env)
-    verify_build_log(work, commands, cfg, jobs)
+    vcbuild = verify_vcbuild(work, commands, cfg, jobs)
     compiled = [dict(name=u['object'], source=u['source'], sha256=sha(read(work/u['object'])))
                 for u in cfg['translation_units']]
     save(base/'compile.json', compiled)
     print(len(compiled), 'translation units built by VCBuild', flush=True)
 
-    # After a sharing violation mt.exe may find the resource already embedded
-    # and leave a zero checksum. Only the VC9 editor may complete that field.
-    exe = work/'game.exe'
-    mid = read(exe)
-    write(base/'before-checksum.exe', mid)
-    manifest = check_manifest(work, mid)
-    image = Image(mid)
-    at = image.opt+64
-    editor = None
-    if image.u32(at) == 0:
-        ready(exe)
-        editor = run_tool(work, env, 'release.log',
-                          [TOOLS/'native/vc/bin/link.exe', '/edit', '/release', 'game.exe'])
-        check(editor['exit'] == 0, 'Checksum editor failed. See ' + str(work/'release.log'))
-    final = read(exe)
-    check(mid[:at] == final[:at] and mid[at+4:] == final[at+4:], 'Unexpected checksum edits')
-    check(Image(final).u32(at) == checksum(final), 'Incorrect native checksum')
+    # Keep the binary exactly as VCBuild produced it, together with its PDB.
+    native = read(work/'game.exe')
+    manifest = check_manifest(work, native)
     check(sources(snapshot, cfg, exact=exact) == sources(ROOT, cfg, exact=exact) == ids, 'Sources changed')
     check(project(snapshot/'proj') == project() == cfg, 'Project changed')
     check(toolchain() == tools and builder_files() == builder, 'Toolchain changed')
     check(all(sha(read(work/r['name'])) == r['sha256'] for r in compiled), 'An object changed')
     artifacts = {n: sha(read(work/n)) for n in ('game.exe', 'game.map', 'game.pdb', 'vc90.pdb',
                  'game.exe.intermediate.manifest', 'application.res')}
+    check(sha(native) == artifacts['game.exe'] == vcbuild['sha256'], 'VCBuild output changed')
     rec = dict(project=CONFIG_SHA, source=digest(ids), native_tools=TOOL_SHA, builder=BUILDER_SHA,
-               commands=commands, editor=editor, inputs=sha(read(base/'inputs.json')),
+               commands=commands, vcbuild=vcbuild, inputs=sha(read(base/'inputs.json')),
                compile=sha(read(base/'compile.json')), embedded_manifest=manifest,
-               pre_checksum=sha(mid), artifacts=artifacts, size=len(final), game_executed=False)
+               artifacts=artifacts, size=len(native), game_executed=False)
     save(base/'native.json', rec)
-    print('Native', len(final), 'bytes', sha(final))
+    print('Native', len(native), 'bytes', vcbuild['sha256'])
     return base
 
 

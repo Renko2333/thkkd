@@ -12,9 +12,9 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from project import (BUILDER_SHA, CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TOOLS, TARGET_SHA,
-                     TARGET_SIZE, Image, builder_files, check, checksum, command_log, output,
-                     project, read, save, sha, sources, toolchain, verify_build_log, write)
+from project import (BUILDER_SHA, CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TARGET_SHA,
+                     TARGET_SIZE, Image, builder_files, check, checksum, output,
+                     project, read, save, sha, sources, toolchain, verify_vcbuild, write)
 
 
 UTC = datetime.datetime(2013, 8, 5, 14, 4, 55, tzinfo=datetime.timezone.utc)
@@ -76,7 +76,6 @@ def describe(data, path):
     check(at <= d and d+28 <= at+length and at <= filepos and filepos+size <= at+length,
           'Unexpected debug record location')
     check(p.opt+68 <= p.u32(p.opt+60), 'Invalid header size')
-    check(p.u32(p.opt+64) == checksum(data), 'Incorrect image checksum')
     return dict(sha256=sha(data), size=len(data), timestamp=stamp, guid=guid, age=age, path=path,
                 checksum=p.u32(p.opt+64), fields=fields,
                 sections={k: sha(p.section(k)) for k in p.sections})
@@ -94,26 +93,14 @@ def validate(base, cfg):
     check(original['tools'] == toolchain() and original['builder'] == builder_files()
           and project(base/'source/proj') == cfg
           and original['sources'] == sources(base/'source', cfg), 'Build inputs differ')
-    verify_build_log(work, record['commands'], cfg, original['jobs'])
+    vcbuild = verify_vcbuild(work, record['commands'], cfg, original['jobs'])
+    check(record.get('vcbuild') == vcbuild and record['artifacts']['game.exe'] == vcbuild['sha256'],
+          'VCBuild output changed')
     compiled = json.loads(read(base/'compile.json'))
     for item, entry in zip(compiled, cfg['translation_units'], strict=True):
         check(item['name'] == entry['object'] and item['source'] == entry['source']
               and sha(read(work/item['name'])) == item['sha256'], 'Object changed')
     check(all(sha(read(work/k)) == h for k, h in record['artifacts'].items()), 'Native outputs changed')
-    before = read(base/'before-checksum.exe')
-    check(sha(before) == record['pre_checksum'], 'Link output changed')
-    after = read(work/'game.exe')
-    if record['editor'] is None:
-        check(before == after, 'Unexpected change after VCBuild')
-    else:
-        editor = record['editor']
-        command_log(work, editor)
-        check(editor['exit'] == 0 and editor['args'] ==
-              [str(TOOLS/'native/vc/bin/link.exe'), '/edit', '/release', 'game.exe'],
-              'Unexpected checksum command')
-        at = Image(before).opt+64
-        check(Image(before).u32(at) == 0 and before[:at] == after[:at]
-              and before[at+4:] == after[at+4:], 'Unexpected checksum edits')
     return record
 
 
@@ -139,6 +126,7 @@ def replay(tag):
     struct.pack_into('<I', data, src['fields']['checksum'][0], new)
     final = bytes(data)
     dst = describe(final, alt)
+    check(dst['checksum'] == checksum(final), 'Incorrect release checksum')
     check(dst['timestamp'] == stamp and dst['guid'] == str(PDB) and src['fields'] == dst['fields'],
           'Incorrect historical identity')
     fields = {i: key for key, (pos, length) in src['fields'].items() for i in range(pos, pos+length)}
