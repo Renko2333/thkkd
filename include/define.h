@@ -11,6 +11,7 @@
 #define ITEM_MAX 100
 #define EFFECT_MAX 50
 
+#define PAD_MAX 16
 #define SE_MAX 100
 const int SEQUENCE_LENGTH = 1024;
 

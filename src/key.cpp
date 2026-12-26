@@ -3,7 +3,7 @@
 unsigned int stateKey[256];
 pad_t pad;
 
-int updateKeyboardTime()
+int GetHitKeyStateAll_2()
 {
     char state[256];
     GetHitKeyStateAll(state);
@@ -16,19 +16,19 @@ int updateKeyboardTime()
     return 0;
 }
 
-int checkKeyboardTime(unsigned char key)
+int CheckStateKey(unsigned char key)
 {
     return stateKey[key];
 }
 
-void mergeInputTime(int *current, int value)
+void input_pad_or_key(int *current, int value)
 {
     *current = *current > value ? *current : value;
 }
 
 int CheckStatePadOrKey(unsigned int key)
 {
-    if (key >= 0 && key < 16)
+    if (0 <= key && key < PAD_MAX)
         return pad.key[key];
     else {
         printfDx("CheckStatePadOrKey‚É“n‚µ‚½’l‚ª•s³‚Å‚·\n");
@@ -36,24 +36,24 @@ int CheckStatePadOrKey(unsigned int key)
     }
 }
 
-void updatePadOrKeyTime()
+void GetHitPadStateAll()
 {
     int i, PadInput, mul = 1;
     PadInput = GetJoypadInputState(DX_INPUT_PAD1);
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < PAD_MAX; i++) {
         if (PadInput & mul)
             pad.key[i]++;
         else
             pad.key[i] = 0;
         mul *= 2;
     }
-    mergeInputTime(&pad.key[configpad.left], checkKeyboardTime(KEY_INPUT_LEFT));
-    mergeInputTime(&pad.key[configpad.up], checkKeyboardTime(KEY_INPUT_UP));
-    mergeInputTime(&pad.key[configpad.right], checkKeyboardTime(KEY_INPUT_RIGHT));
-    mergeInputTime(&pad.key[configpad.down], checkKeyboardTime(KEY_INPUT_DOWN));
-    mergeInputTime(&pad.key[configpad.shot], checkKeyboardTime(KEY_INPUT_Z));
-    mergeInputTime(&pad.key[configpad.bomb], checkKeyboardTime(KEY_INPUT_X));
-    mergeInputTime(&pad.key[configpad.slow], checkKeyboardTime(KEY_INPUT_LSHIFT));
-    mergeInputTime(&pad.key[configpad.pause], checkKeyboardTime(KEY_INPUT_ESCAPE));
-    mergeInputTime(&pad.key[configpad.skip], checkKeyboardTime(KEY_INPUT_LCONTROL));
+    input_pad_or_key(&pad.key[configpad.left], CheckStateKey(KEY_INPUT_LEFT));
+    input_pad_or_key(&pad.key[configpad.up], CheckStateKey(KEY_INPUT_UP));
+    input_pad_or_key(&pad.key[configpad.right], CheckStateKey(KEY_INPUT_RIGHT));
+    input_pad_or_key(&pad.key[configpad.down], CheckStateKey(KEY_INPUT_DOWN));
+    input_pad_or_key(&pad.key[configpad.shot], CheckStateKey(KEY_INPUT_Z));
+    input_pad_or_key(&pad.key[configpad.bomb], CheckStateKey(KEY_INPUT_X));
+    input_pad_or_key(&pad.key[configpad.slow], CheckStateKey(KEY_INPUT_LSHIFT));
+    input_pad_or_key(&pad.key[configpad.pause], CheckStateKey(KEY_INPUT_ESCAPE));
+    input_pad_or_key(&pad.key[configpad.skip], CheckStateKey(KEY_INPUT_LCONTROL));
 }

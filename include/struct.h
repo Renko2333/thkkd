@@ -8,7 +8,7 @@ struct Point {
 };
 
 struct pad_t {
-    int key[16];
+    int key[PAD_MAX];
 };
 
 struct configpad_t {

@@ -64,9 +64,9 @@ void resetStage(int keepStage);
 void initializeMenuAndSaveState();
 
 // key.cpp
-int updateKeyboardTime();
+int GetHitKeyStateAll_2();
 int CheckStatePadOrKey(unsigned int key);
-void updatePadOrKeyTime();
+void GetHitPadStateAll();
 
 // load.cpp
 void loadResources(int loadSound);

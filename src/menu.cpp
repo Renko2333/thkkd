@@ -973,11 +973,11 @@ void updateKeyConfig()
         break;
     case 2:
         PadInput=GetJoypadInputState(DX_INPUT_PAD1);
-        for (i=0;i<16;i++) {
+        for (i=0;i<PAD_MAX;i++) {
             if (PadInput & mul) break;
             mul <<= 1;
         }
-        if (i==16) break;
+        if (i==PAD_MAX) break;
         switch (menuValues[MENU_KEY_CONFIG]) {
             case 0: editPad.left=i; break;
             case 1: editPad.right=i; break;

@@ -153,8 +153,8 @@ int prepareFrame()
         return -1;
     if (DxLib::ClearDrawScreen() != 0)
         return -1;
-    updateKeyboardTime();
-    updatePadOrKeyTime();
+    GetHitKeyStateAll_2();
+    GetHitPadStateAll();
     return 0;
 }
 
