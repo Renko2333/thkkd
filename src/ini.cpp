@@ -131,7 +131,7 @@ void resetStage(int keepStage)
 void initializeMenuAndSaveState()
 {
     loadSaveData();
-    initialValues[0] = 200;
+    stage_title_count[0] = 200;
     setBulletRadius(&bulletRadius[0], 5.0);
     setBulletRadius(&bulletRadius[1], 7.5);
     setBulletRadius(&bulletRadius[2], 16.0);

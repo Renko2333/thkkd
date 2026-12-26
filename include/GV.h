@@ -30,7 +30,7 @@ extern int bombGraphs[3][3];
 extern int sequenceIndex;
 extern int playerCharacter;
 extern BulletRadius bulletRadius[40];
-extern int initialValues[6];
+extern int stage_title_count[STAGE_NUM];
 extern int bossPortraitGraphs[8][5];
 extern int focusGraphs[10];
 extern Option options[OPTION_MAX];

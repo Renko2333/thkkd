@@ -8,6 +8,8 @@
 #define FX 32
 #define FY 16
 
+#define STAGE_NUM 6
+
 #define OPTION_MAX 4
 #define HOMING_LENGTH 20
 #define MAIN_SHOT_MAX 20

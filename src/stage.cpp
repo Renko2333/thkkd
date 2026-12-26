@@ -5,13 +5,13 @@ void startStageTitle()
     stageTitle.active = 1;
     stageTitle.frame = 0;
     switch (sceneMode) {
-    case 0: stageTitle.graph = LoadGraph("dat/img/board/title0.png", 0); break;
-    case 1: stageTitle.graph = LoadGraph("dat/img/board/title1.png", 0); break;
-    case 2: stageTitle.graph = LoadGraph("dat/img/board/title2_0.png", 0); break;
-    case 3: stageTitle.graph = LoadGraph("dat/img/board/title3.png", 0); break;
-    case 4: stageTitle.graph = LoadGraph("dat/img/board/title4.png", 0); break;
-    case 5: stageTitle.graph = LoadGraph("dat/img/board/title5.png", 0); break;
-    case 6: stageTitle.graph = LoadGraph("dat/img/board/title6.png", 0); break;
+    case 0: stageTitle.graph = LoadGraph("dat/img/board/title0.png"); break;
+    case 1: stageTitle.graph = LoadGraph("dat/img/board/title1.png"); break;
+    case 2: stageTitle.graph = LoadGraph("dat/img/board/title2_0.png"); break;
+    case 3: stageTitle.graph = LoadGraph("dat/img/board/title3.png"); break;
+    case 4: stageTitle.graph = LoadGraph("dat/img/board/title4.png"); break;
+    case 5: stageTitle.graph = LoadGraph("dat/img/board/title5.png"); break;
+    case 6: stageTitle.graph = LoadGraph("dat/img/board/title6.png"); break;
     }
 }
 
@@ -20,12 +20,12 @@ void updateStageTitle()
     if (!stageTitle.active) return;
     if (sceneMode == 2 && stageTitle.frame % 6 == 0) {
         switch (stageTitle.frame % 36 / 6) {
-        case 0: stageTitle.graph = LoadGraph("dat/img/board/title2_0.png", 0); break;
-        case 1: stageTitle.graph = LoadGraph("dat/img/board/title2_1.png", 0); break;
-        case 2: stageTitle.graph = LoadGraph("dat/img/board/title2_2.png", 0); break;
-        case 3: stageTitle.graph = LoadGraph("dat/img/board/title2_3.png", 0); break;
-        case 4: stageTitle.graph = LoadGraph("dat/img/board/title2_4.png", 0); break;
-        case 5: stageTitle.graph = LoadGraph("dat/img/board/title2_5.png", 0); break;
+        case 0: stageTitle.graph = LoadGraph("dat/img/board/title2_0.png"); break;
+        case 1: stageTitle.graph = LoadGraph("dat/img/board/title2_1.png"); break;
+        case 2: stageTitle.graph = LoadGraph("dat/img/board/title2_2.png"); break;
+        case 3: stageTitle.graph = LoadGraph("dat/img/board/title2_3.png"); break;
+        case 4: stageTitle.graph = LoadGraph("dat/img/board/title2_4.png"); break;
+        case 5: stageTitle.graph = LoadGraph("dat/img/board/title2_5.png"); break;
         }
     }
     if (stageTitle.frame < 64) stageTitle.alpha += 4;
@@ -34,7 +34,7 @@ void updateStageTitle()
         stageTitle.frame = 0;
         stageTitle.alpha = 0;
         stageTitle.active = 0;
-        DeleteGraph(stageTitle.graph, 0);
+        DeleteGraph(stageTitle.graph);
     } else stageTitle.frame++;
 }
 
