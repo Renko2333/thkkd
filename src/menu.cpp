@@ -77,7 +77,7 @@ int drawTitleScene()
     DrawRotaGraphF(160.0f,320.0f,1.0,0.0,portraitGraphs[0][0],1);
     SetDrawBlendMode(0,255);
     if(updateTitleMenu()) return 1;
-    drawFPS(572,465); waitFrame();
+    draw_fps(572,465); fps_wait();
     return 0;
 }
 
@@ -247,7 +247,7 @@ void drawRankSelectScene()
 {
     drawMenuBackground(); updateMenuParticles(); updateRankSelect();
     drawMenuTitle("どこで泳ぐ？","Rank Select");
-    drawFPS(572,465); waitFrame();
+    draw_fps(572,465); fps_wait();
 }
 
 void updateRankSelect()
@@ -308,7 +308,7 @@ void drawCharacterSelectScene()
     else if(menuValues[MENU_STATE]<=19) drawMenuTitle("何を持っていく？","Weapon Select");
     else if(menuValues[MENU_STATE]<=29) drawMenuTitle("ステージはどれ？","Stage Select");
     else if(menuValues[MENU_STATE]<=39) drawMenuTitle("対戦相手はだれ？","Enemy Select");
-    drawFPS(572,465); waitFrame();
+    draw_fps(572,465); fps_wait();
 }
 
 void updateCharacterSelect()
@@ -822,7 +822,7 @@ void drawExtraStartScene()
 {
     drawMenuBackground(); updateMenuParticles(); updateExtraStart();
     drawMenuTitle("どこで泳ぐ？","Rank Select");
-    drawFPS(572,465); waitFrame();
+    draw_fps(572,465); fps_wait();
 }
 
 void updateExtraStart()
@@ -857,7 +857,7 @@ void drawOmniverseStartScene()
 {
     drawMenuBackground(); updateMenuParticles(); updateOmniverseStart();
     drawMenuTitle("どこで泳ぐ？","Rank Select");
-    drawFPS(572,465); waitFrame();
+    draw_fps(572,465); fps_wait();
 }
 
 void updateOmniverseStart()
@@ -892,7 +892,7 @@ void drawMusicRoomScene()
 {
     drawMenuBackground(); updateMenuParticles(); updateMusicRoom();
     drawMenuTitle("五分前の音楽","Music Room");
-    drawFPS(572,465); waitFrame();
+    draw_fps(572,465); fps_wait();
 }
 
 void updateMusicRoom()
@@ -952,8 +952,8 @@ void drawKeyConfigScene()
         drawMenuTitle("パッドを入力","Key Config");
     else
         drawMenuTitle("変更する入力を選択","Key Config");
-    drawFPS(572,465);
-    waitFrame();
+    draw_fps(572,465);
+    fps_wait();
 }
 
 void updateKeyConfig()
@@ -1033,8 +1033,8 @@ void drawOptionsScene()
     updateMenuParticles();
     drawMenuTitle("左右移動キーで変更", "Option");
     updateOptions();
-    drawFPS(572,465);
-    waitFrame();
+    draw_fps(572,465);
+    fps_wait();
 }
 
 void updateOptions()

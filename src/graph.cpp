@@ -1870,7 +1870,7 @@ void drawScene()
 #ifndef NDEBUG
     graph_develop();
 #endif
-    drawFPS(572,465);
+    draw_fps(572,465);
     if(ending.fade>=1)
     {
         SetDrawBlendMode(DX_BLENDMODE_SUB,ending.fade);

@@ -1,18 +1,19 @@
 #include "../include/GV.h"
 
-const int FUNC_MAX = 30;
-const int STR_MAX = 64;
+#define STR_MAX 64
+#define FUNC_MAX 30
 
-struct FunctionTime {
-    int elapsed;
-    char label[STR_MAX];
-};
-
-FunctionTime func_tm[FUNC_MAX];
 int func_count;
 LONGLONG lt;
 
-void recordFunctionTime(const char *label, int finish)
+struct func_tm_t {
+    int tm;
+    char str[STR_MAX];
+};
+
+func_tm_t func_tm[FUNC_MAX];
+
+void enter_func_tm(char label[], int finish)
 {
     if (func_count >= FUNC_MAX) {
         printfDx("func_count‚Ì’l%d‚ªˆÙí‚Å‚·\n", func_count);
@@ -20,15 +21,15 @@ void recordFunctionTime(const char *label, int finish)
     }
     LONGLONG current = GetNowHiPerformanceCount();
     if (current - lt < INT_MAX) {
-        func_tm[func_count].elapsed = (int)(current - lt);
-        memcpy(func_tm[func_count].label, label, STR_MAX-1);
-        func_tm[func_count].label[STR_MAX-1] = 0;
+        func_tm[func_count].tm = (int)(current - lt);
+        memcpy(func_tm[func_count].str, label, STR_MAX-1);
+        func_tm[func_count].str[STR_MAX-1] = 0;
     } else
-        func_tm[func_count].elapsed = -1;
+        func_tm[func_count].tm = -1;
     lt = current;
     if (finish) {
         for (int i = func_count+1; i < FUNC_MAX; ++i)
-            func_tm[i].label[0] = 0;
+            func_tm[i].str[0] = 0;
         func_count = 0;
     } else
         func_count++;

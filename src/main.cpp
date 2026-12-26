@@ -247,7 +247,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
         }
         playRequestedEffects();
         drawFanworkNotice(534, 2);
-        waitFrame();
+        fps_wait();
         DxLib::ScreenFlip();
         totalFrames++;
     }

@@ -1,12 +1,12 @@
 #include "../include/GV.h"
 
-const int FLAME = 60;
+#define FLAME 60
 
 int fps_count, count0t;
 int f[FLAME];
 double ave;
 
-void waitFrame()
+void fps_wait()
 {
     int term, i, gnt;
     static int t=0;
@@ -34,7 +34,7 @@ void waitFrame()
     fps_count = (++fps_count) % FLAME;
 }
 
-void drawFPS(int x, int y)
+void draw_fps(int x, int y)
 {
     if (ave != 0.0)
         DrawFormatString(x, y, GetColor(255,255,255), "%.1fFPS", 1000.0/ave);

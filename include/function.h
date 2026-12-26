@@ -22,7 +22,7 @@ void startScreenShake(int strength, int frames);
 void updateScreenShake();
 
 // check_time.cpp
-void recordFunctionTime(const char *label, int finish = 0);
+void enter_func_tm(char label[], int finish = 0);
 
 // effect.cpp
 void updateVisualEffects();
@@ -33,8 +33,8 @@ void drawEndingStory();
 void drawStaffRoll();
 
 // fps.cpp
-void waitFrame();
-void drawFPS(int x, int y);
+void fps_wait();
+void draw_fps(int x, int y);
 
 // out.cpp
 int enemyCollisionExtent(int kind);
