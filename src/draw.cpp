@@ -1579,13 +1579,13 @@ void drawBossHud()
 
 void drawStageBanners()
 {
-    if(stageTitle.stageTitleActive!=0)
+    if(stageTitle.active!=0)
     {
-        if(stageTitle.stageTitleFrame<=128) SetDrawBlendMode(DX_BLENDMODE_ALPHA,192);
-        else SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(stageTitle.stageTitleAlpha*0.75));
-        DrawBox(32,64,(int)(stageTitle.stageTitleFrame*stageTitle.stageTitleFrame*0.08)+32,192,GetColor(16,16,16),TRUE);
-        SetDrawBlendMode(DX_BLENDMODE_ALPHA,stageTitle.stageTitleAlpha);
-        drawFieldRotaGraph(192.0,160.0,1.0,0.0,stageTitle.stageTitleGraph,TRUE,FALSE);
+        if(stageTitle.frame<=128) SetDrawBlendMode(DX_BLENDMODE_ALPHA,192);
+        else SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)(stageTitle.alpha*0.75));
+        DrawBox(32,64,(int)(stageTitle.frame*stageTitle.frame*0.08)+32,192,GetColor(16,16,16),TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,stageTitle.alpha);
+        drawFieldRotaGraph(192.0,160.0,1.0,0.0,stageTitle.graph,TRUE,FALSE);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
     }
     if(player.clearBonusFrame!=0)
@@ -1750,9 +1750,9 @@ void drawEffectsLate()
 
 void drawWhiteFlash()
 {
-    if(whiteFlashActive>0)
+    if(flash.active>0)
     {
-        SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)whiteFlashAlpha);
+        SetDrawBlendMode(DX_BLENDMODE_ALPHA,(int)flash.alpha);
         DrawBox(32,16,416,464,GetColor(255,255,255),TRUE);
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,0);
     }

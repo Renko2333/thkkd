@@ -333,11 +333,13 @@ struct BossPhaseState {
     unsigned char unrecovered360[80];
 };
 
-struct StageTitleState {
-    int stageTitleActive;
-    int stageTitleGraph;
-    int stageTitleFrame;
-    int stageTitleAlpha;
+struct flash_t {
+    int active, frame, mode, duration;
+    double alpha;
+};
+
+struct stage_title_t {
+    int active, graph, frame, alpha;
 };
 
 struct BackgroundSlice {

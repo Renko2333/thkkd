@@ -2,59 +2,59 @@
 
 void startStageTitle()
 {
-    stageTitle.stageTitleActive = 1;
-    stageTitle.stageTitleFrame = 0;
+    stageTitle.active = 1;
+    stageTitle.frame = 0;
     switch (sceneMode) {
-    case 0: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title0.png", 0); break;
-    case 1: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title1.png", 0); break;
-    case 2: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_0.png", 0); break;
-    case 3: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title3.png", 0); break;
-    case 4: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title4.png", 0); break;
-    case 5: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title5.png", 0); break;
-    case 6: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title6.png", 0); break;
+    case 0: stageTitle.graph = LoadGraph("dat/img/board/title0.png", 0); break;
+    case 1: stageTitle.graph = LoadGraph("dat/img/board/title1.png", 0); break;
+    case 2: stageTitle.graph = LoadGraph("dat/img/board/title2_0.png", 0); break;
+    case 3: stageTitle.graph = LoadGraph("dat/img/board/title3.png", 0); break;
+    case 4: stageTitle.graph = LoadGraph("dat/img/board/title4.png", 0); break;
+    case 5: stageTitle.graph = LoadGraph("dat/img/board/title5.png", 0); break;
+    case 6: stageTitle.graph = LoadGraph("dat/img/board/title6.png", 0); break;
     }
 }
 
 void updateStageTitle()
 {
-    if (!stageTitle.stageTitleActive) return;
-    if (sceneMode == 2 && stageTitle.stageTitleFrame % 6 == 0) {
-        switch (stageTitle.stageTitleFrame % 36 / 6) {
-        case 0: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_0.png", 0); break;
-        case 1: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_1.png", 0); break;
-        case 2: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_2.png", 0); break;
-        case 3: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_3.png", 0); break;
-        case 4: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_4.png", 0); break;
-        case 5: stageTitle.stageTitleGraph = LoadGraph("dat/img/board/title2_5.png", 0); break;
+    if (!stageTitle.active) return;
+    if (sceneMode == 2 && stageTitle.frame % 6 == 0) {
+        switch (stageTitle.frame % 36 / 6) {
+        case 0: stageTitle.graph = LoadGraph("dat/img/board/title2_0.png", 0); break;
+        case 1: stageTitle.graph = LoadGraph("dat/img/board/title2_1.png", 0); break;
+        case 2: stageTitle.graph = LoadGraph("dat/img/board/title2_2.png", 0); break;
+        case 3: stageTitle.graph = LoadGraph("dat/img/board/title2_3.png", 0); break;
+        case 4: stageTitle.graph = LoadGraph("dat/img/board/title2_4.png", 0); break;
+        case 5: stageTitle.graph = LoadGraph("dat/img/board/title2_5.png", 0); break;
         }
     }
-    if (stageTitle.stageTitleFrame < 64) stageTitle.stageTitleAlpha += 4;
-    if (stageTitle.stageTitleFrame > 192) stageTitle.stageTitleAlpha -= 4;
-    if (stageTitle.stageTitleFrame > 256) {
-        stageTitle.stageTitleFrame = 0;
-        stageTitle.stageTitleAlpha = 0;
-        stageTitle.stageTitleActive = 0;
-        DeleteGraph(stageTitle.stageTitleGraph, 0);
-    } else stageTitle.stageTitleFrame++;
+    if (stageTitle.frame < 64) stageTitle.alpha += 4;
+    if (stageTitle.frame > 192) stageTitle.alpha -= 4;
+    if (stageTitle.frame > 256) {
+        stageTitle.frame = 0;
+        stageTitle.alpha = 0;
+        stageTitle.active = 0;
+        DeleteGraph(stageTitle.graph, 0);
+    } else stageTitle.frame++;
 }
 
 void updateWhiteFlash()
 {
-    if (whiteFlashActive > 0) {
-        if (whiteFlashMode == 0) {
-            if (whiteFlashFrame == 0) whiteFlashAlpha = 0.0;
-            if (whiteFlashFrame < whiteFlashDuration)
-                whiteFlashAlpha += 255.0 / whiteFlashDuration;
+    if (flash.active > 0) {
+        if (flash.mode == 0) {
+            if (flash.frame == 0) flash.alpha = 0.0;
+            if (flash.frame < flash.duration)
+                flash.alpha += 255.0 / flash.duration;
             else
-                whiteFlashAlpha -= 255.0 / whiteFlashDuration;
+                flash.alpha -= 255.0 / flash.duration;
         }
-        if (whiteFlashMode == 1) {
-            if (whiteFlashFrame == 0) whiteFlashAlpha = 255.0;
-            whiteFlashAlpha -= 255.0 / whiteFlashDuration;
+        if (flash.mode == 1) {
+            if (flash.frame == 0) flash.alpha = 255.0;
+            flash.alpha -= 255.0 / flash.duration;
         }
-        whiteFlashFrame++;
-        if (whiteFlashMode == 0 && whiteFlashFrame > whiteFlashDuration * 2) whiteFlashActive = 0;
-        if (whiteFlashMode == 1 && whiteFlashFrame > whiteFlashDuration) whiteFlashActive = 0;
+        flash.frame++;
+        if (flash.mode == 0 && flash.frame > flash.duration * 2) flash.active = 0;
+        if (flash.mode == 1 && flash.frame > flash.duration) flash.active = 0;
     }
 }
 
