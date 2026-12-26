@@ -88,7 +88,7 @@ void updatePlayerLife()
             player.invulnerabilityTimer=310;
             bossState.phaseMiss=1;
             bright_set.brt=255;
-            if(difficulty==5) {
+            if(difficulty==RANK_OMNIVERSE) {
                 pauseState = PAUSE_OMNIVERSE_OVER;
                 menuValues[MENU_STATE]=0;
                 menuValues[MENU_PAUSE_SELECTION]=0;

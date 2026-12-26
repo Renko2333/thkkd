@@ -157,7 +157,7 @@ void awardStageClearBonus()
         if (saveData.stageProgress[difficulty][playerCharacter][playerShot][sceneMode] <= STAGE_CLEAR_WITH_CONTINUE)
             saveData.stageProgress[difficulty][playerCharacter][playerShot][sceneMode] =
                 player.continueCount == 0 ? STAGE_CLEAR_NO_CONTINUE : STAGE_CLEAR_WITH_CONTINUE;
-        saveData.highScore[difficulty][playerCharacter][playerShot] = player.score;
+        saveData.score[difficulty][playerCharacter][playerShot] = player.score;
         saveSettingsAndScores();
     }
 }

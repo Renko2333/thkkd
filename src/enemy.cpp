@@ -129,7 +129,7 @@ void finishBossPhase(BossPhaseEnd outcome)
     switch (outcome) {
     case BOSS_HP_DEPLETED:
         if (bossState.phase == BOSS_PHASE_SPELL) {
-            if (difficulty == 5)
+            if (difficulty == RANK_OMNIVERSE)
                 saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
             else
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -138,7 +138,7 @@ void finishBossPhase(BossPhaseEnd outcome)
                 bossState.phaseResult = SPELL_FAILED;
             else {
                 bossState.phaseResult = SPELL_CAPTURED;
-                if (difficulty == 5)
+                if (difficulty == RANK_OMNIVERSE)
                     saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES]++;
                 else
                     saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_CAPTURES]++;
@@ -163,7 +163,7 @@ void finishBossPhase(BossPhaseEnd outcome)
         break;
     case BOSS_TIME_UP:
         if (bossState.phase == BOSS_PHASE_SPELL) {
-            if (difficulty == 5)
+            if (difficulty == RANK_OMNIVERSE)
                 saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
             else
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
@@ -177,7 +177,7 @@ void finishBossPhase(BossPhaseEnd outcome)
                 else {
                     bossState.phaseResult = SPELL_CAPTURED;
                     player.score += bossState.bonus;
-                    if (difficulty == 5)
+                    if (difficulty == RANK_OMNIVERSE)
                         saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES]++;
                     else
                         saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_CAPTURES]++;
@@ -241,8 +241,8 @@ void beginBossPhase(int spell,int duration,int hp,int record)
         bossState.effectX = enemies[i].x;
         bossState.effectY = enemies[i].y;
         bossState.effectDecay = 0.84 / (duration * 60.0);
-        bossState.spellRecordIndex = difficulty >= 4 ? record : record + difficulty;
-        bossState.bonus = difficulty == 5 ? 8000000 : (sceneMode + difficulty + 1) * 2000000;
+        bossState.spellRecordIndex = difficulty >= RANK_EXTRA ? record : record + difficulty;
+        bossState.bonus = difficulty == RANK_OMNIVERSE ? 8000000 : (sceneMode + difficulty + 1) * 2000000;
         if (enemies[bossState.enemyIndex].maxHealth != 0)
             bossState.bonusDecay = (int)ceil(bossState.bonus / (bossState.phaseDuration - 5.0) * 0.075 / 60.0) * 10;
         else

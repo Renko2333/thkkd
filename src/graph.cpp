@@ -1507,7 +1507,7 @@ void drawBossHud()
         drawRightText(bossState.titleX+1.0,bossState.titleY+1.0,bossState.phaseDisplayName,GetColor(0,0,0),fonts[FONT_BOMB_NAME]);
         drawRightText(bossState.titleX,bossState.titleY,bossState.phaseDisplayName,GetColor(240,240,240),fonts[FONT_BOMB_NAME]);
         drawRightText(bossState.titleX-42.0,bossState.titleY+20.0,"History",GetColor(255,220,160),fonts[FONT_HISTORY]);
-        if(difficulty==5)
+        if(difficulty==RANK_OMNIVERSE)
         {
             attempts=saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS];
             captures=saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_CAPTURES];
@@ -1622,8 +1622,8 @@ void drawHud()
     scoreNum=player.score;
     sprintf(scoreText,"%d%d%d%d%d%d%d%d%d",decimalDigit(scoreNum,8),decimalDigit(scoreNum,7),decimalDigit(scoreNum,6),decimalDigit(scoreNum,5),decimalDigit(scoreNum,4),decimalDigit(scoreNum,3),decimalDigit(scoreNum,2),decimalDigit(scoreNum,1),decimalDigit(scoreNum,0));
     DrawStringToHandle(506,59,scoreText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
-    if(difficulty==5) scoreNum=saveData.omniverseScore[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL];
-    else scoreNum=saveData.highScore[difficulty][playerCharacter][playerShot];
+    if(difficulty==RANK_OMNIVERSE) scoreNum=saveData.omniverseScore[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL];
+    else scoreNum=saveData.score[difficulty][playerCharacter][playerShot];
     if(scoreNum>player.score)
     {
         sprintf(scoreText,"%d%d%d%d%d%d%d%d%d",decimalDigit(scoreNum,8),decimalDigit(scoreNum,7),decimalDigit(scoreNum,6),decimalDigit(scoreNum,5),decimalDigit(scoreNum,4),decimalDigit(scoreNum,3),decimalDigit(scoreNum,2),decimalDigit(scoreNum,1),decimalDigit(scoreNum,0));
@@ -1640,22 +1640,22 @@ void drawHud()
     DrawStringToHandle(508,190,grazeText,GetColor(240,240,240),fonts[FONT_SCORE],0,FALSE);
     switch(difficulty)
     {
-    case 0:
+    case RANK_EASY:
         strcpy(difficultyText,"EASY");
         DrawStringToHandle(505,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,196,32),FALSE);break;
-    case 1:
+    case RANK_NORMAL:
         strcpy(difficultyText,"NORMAL");
         DrawStringToHandle(490,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,128,128),FALSE);break;
-    case 2:
+    case RANK_HARD:
         strcpy(difficultyText,"HARD");
         DrawStringToHandle(505,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,32,196),FALSE);break;
-    case 3:
+    case RANK_LUNATIC:
         strcpy(difficultyText,"LUNATIC");
         DrawStringToHandle(485,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(140,32,140),FALSE);break;
-    case 4:
+    case RANK_EXTRA:
         strcpy(difficultyText,"EXTRA");
         DrawStringToHandle(500,13,difficultyText,GetColor(16,16,16),fonts[FONT_DIFFICULTY],GetColor(240,240,240),FALSE);break;
-    case 5:
+    case RANK_OMNIVERSE:
         strcpy(difficultyText,"OMNIVERSE");
         DrawStringToHandle(470,13,difficultyText,GetColor(240,240,240),fonts[FONT_DIFFICULTY],GetColor(32,32,32),FALSE);break;
     }

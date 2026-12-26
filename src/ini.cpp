@@ -80,7 +80,7 @@ void resetStage(int keepStage)
         player.lives = 8;
         player.bombs = 8;
         player.power = 200;
-    } else if (difficulty == 5) {
+    } else if (difficulty == RANK_OMNIVERSE) {
         player.lives = 0;
         player.bombs = 0;
         player.power = 400;

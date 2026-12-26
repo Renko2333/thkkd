@@ -154,12 +154,12 @@ void loadResources(int loadSound)
     titleLetterGraphs[2] = DxLib::LoadGraph("dat/img/menu/title02.png");
     titleLetterGraphs[3] = DxLib::LoadGraph("dat/img/menu/title03.png");
     titleLetterGraphs[4] = DxLib::LoadGraph("dat/img/menu/title04.png");
-    rankGraphs[0] = DxLib::LoadGraph("dat/img/menu/level0.png");
-    rankGraphs[1] = DxLib::LoadGraph("dat/img/menu/level1.png");
-    rankGraphs[2] = DxLib::LoadGraph("dat/img/menu/level2.png");
-    rankGraphs[3] = DxLib::LoadGraph("dat/img/menu/level3.png");
-    rankGraphs[4] = DxLib::LoadGraph("dat/img/menu/level4.png");
-    rankGraphs[5] = DxLib::LoadGraph("dat/img/menu/level5.png");
+    rankGraphs[RANK_EASY] = DxLib::LoadGraph("dat/img/menu/level0.png");
+    rankGraphs[RANK_NORMAL] = DxLib::LoadGraph("dat/img/menu/level1.png");
+    rankGraphs[RANK_HARD] = DxLib::LoadGraph("dat/img/menu/level2.png");
+    rankGraphs[RANK_LUNATIC] = DxLib::LoadGraph("dat/img/menu/level3.png");
+    rankGraphs[RANK_EXTRA] = DxLib::LoadGraph("dat/img/menu/level4.png");
+    rankGraphs[RANK_OMNIVERSE] = DxLib::LoadGraph("dat/img/menu/level5.png");
     if (loadSound)
     {
         soundEffects[0] = DxLib::LoadSoundMem("dat/se/ok.wav");

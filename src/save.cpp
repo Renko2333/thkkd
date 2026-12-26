@@ -20,10 +20,10 @@ void saveSettingsAndScores()
         fwrite(&saveData.effectVolume, sizeof(int), 1, fp);
         fwrite(&saveData.showBackground, sizeof(int), 1, fp);
         fwrite(&saveData.optionValue, sizeof(int), 1, fp);
-        for (i = 0; i <= 4; i++) {
-            for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 2; k++) {
-                    for (l = 0; l <= 6; l++) {
+        for (i = 0; i <= RANK_EXTRA; i++) {
+            for (j = 0; j <= PLAYER_COUNT - 1; j++) {
+                for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
+                    for (l = 0; l <= STAGE_NUM; l++) {
                         fwrite(&saveData.stageProgress[i][j][k][l], sizeof(StageResult), 1, fp);
                     }
                 }
@@ -33,10 +33,10 @@ void saveSettingsAndScores()
     }
     fp = fopen("th_kaikeidou_score00.dat", "wb");
     if (fp != NULL) {
-        for (i = 0; i <= 4; i++) {
-            for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 2; k++) {
-                    fwrite(&saveData.highScore[i][j][k], sizeof(int), 1, fp);
+        for (i = 0; i <= RANK_EXTRA; i++) {
+            for (j = 0; j <= PLAYER_COUNT - 1; j++) {
+                for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
+                    fwrite(&saveData.score[i][j][k], sizeof(int), 1, fp);
                 }
             }
         }
@@ -50,8 +50,8 @@ void saveSpellRecords()
     int i, j, k, l;
     fp = fopen("th_kaikeidou_spell01.dat", "wb");
     if (fp != NULL) {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= SPELL_RECORDS - 1; k++) {
                     for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         fwrite(&saveData.spellRecord[i][j][k][l], sizeof(int), 1, fp);
@@ -63,8 +63,8 @@ void saveSpellRecords()
     }
     fp = fopen("th_kaikeidou_spell10.dat", "wb");
     if (fp != NULL) {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
                     for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         fwrite(&saveData.omniverseSpellRecord[i][j][k][l], sizeof(int), 1, fp);
@@ -96,10 +96,10 @@ void loadSaveData()
         saveData.effectVolume = 80;
         saveData.showBackground = 1;
         saveData.optionValue = 0;
-        for (i = 0; i <= 4; i++) {
-            for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 2; k++) {
-                    for (l = 0; l <= 6; l++) {
+        for (i = 0; i <= RANK_EXTRA; i++) {
+            for (j = 0; j <= PLAYER_COUNT - 1; j++) {
+                for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
+                    for (l = 0; l <= STAGE_NUM; l++) {
                         saveData.stageProgress[i][j][k][l] = STAGE_UNCLEARED;
                     }
                 }
@@ -120,10 +120,10 @@ void loadSaveData()
         fread(&saveData.effectVolume, sizeof(int), 1, fp);
         fread(&saveData.showBackground, sizeof(int), 1, fp);
         fread(&saveData.optionValue, sizeof(int), 1, fp);
-        for (i = 0; i <= 4; i++) {
-            for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 2; k++) {
-                    for (l = 0; l <= 6; l++) {
+        for (i = 0; i <= RANK_EXTRA; i++) {
+            for (j = 0; j <= PLAYER_COUNT - 1; j++) {
+                for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
+                    for (l = 0; l <= STAGE_NUM; l++) {
                         fread(&saveData.stageProgress[i][j][k][l], sizeof(StageResult), 1, fp);
                     }
                 }
@@ -133,18 +133,18 @@ void loadSaveData()
     }
     fp = fopen("th_kaikeidou_score00.dat", "rb");
     if (fp == NULL) {
-        for (i = 0; i <= 4; i++) {
-            for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 2; k++) {
-                    saveData.highScore[i][j][k] = 10000000;
+        for (i = 0; i <= RANK_EXTRA; i++) {
+            for (j = 0; j <= PLAYER_COUNT - 1; j++) {
+                for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
+                    saveData.score[i][j][k] = 10000000;
                 }
             }
         }
     } else {
-        for (i = 0; i <= 4; i++) {
-            for (j = 0; j <= 2; j++) {
-                for (k = 0; k <= 2; k++) {
-                    fread(&saveData.highScore[i][j][k], sizeof(int), 1, fp);
+        for (i = 0; i <= RANK_EXTRA; i++) {
+            for (j = 0; j <= PLAYER_COUNT - 1; j++) {
+                for (k = 0; k <= PLAYER_SHOT_COUNT - 1; k++) {
+                    fread(&saveData.score[i][j][k], sizeof(int), 1, fp);
                 }
             }
         }
@@ -152,16 +152,16 @@ void loadSaveData()
     }
     fp = fopen("th_kaikeidou_score10.dat", "rb");
     if (fp == NULL) {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
                     saveData.omniverseScore[i][j][k] = 10000;
                 }
             }
         }
     } else {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
                     fread(&saveData.omniverseScore[i][j][k], sizeof(int), 1, fp);
                 }
@@ -171,8 +171,8 @@ void loadSaveData()
     }
     fp = fopen("th_kaikeidou_spell01.dat", "rb");
     if (fp == NULL) {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= SPELL_RECORDS - 1; k++) {
                     for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         saveData.spellRecord[i][j][k][l] = 0;
@@ -181,8 +181,8 @@ void loadSaveData()
             }
         }
     } else {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= SPELL_RECORDS - 1; k++) {
                     for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         fread(&saveData.spellRecord[i][j][k][l], sizeof(int), 1, fp);
@@ -194,8 +194,8 @@ void loadSaveData()
     }
     fp = fopen("th_kaikeidou_spell10.dat", "rb");
     if (fp == NULL) {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
                     for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         saveData.omniverseSpellRecord[i][j][k][l] = 0;
@@ -204,8 +204,8 @@ void loadSaveData()
             }
         }
     } else {
-        for (i = 0; i <= 2; i++) {
-            for (j = 0; j <= 2; j++) {
+        for (i = 0; i <= PLAYER_COUNT - 1; i++) {
+            for (j = 0; j <= PLAYER_SHOT_COUNT - 1; j++) {
                 for (k = 0; k <= OMNIVERSE_RECORDS - 1; k++) {
                     for (l = SPELL_ATTEMPTS; l <= SPELL_CAPTURES; l++) {
                         fread(&saveData.omniverseSpellRecord[i][j][k][l], sizeof(int), 1, fp);

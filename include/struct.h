@@ -16,6 +16,25 @@ struct configpad_t {
     int shot, bomb, slow, pause, skip;
 };
 
+enum RankId {
+    RANK_EASY,
+    RANK_NORMAL,
+    RANK_HARD,
+    RANK_LUNATIC,
+    RANK_EXTRA,
+    RANK_OMNIVERSE,
+    RANK_COUNT
+};
+
+enum PlayerId {
+    PLAYER_REIMU,
+    PLAYER_MARISA,
+    PLAYER_SANAE,
+    PLAYER_COUNT
+};
+
+const int PLAYER_SHOT_COUNT = 3;
+
 enum StageResult {
     STAGE_UNCLEARED,
     STAGE_CLEAR_WITH_CONTINUE,
@@ -30,11 +49,11 @@ enum SpellStat {
 
 struct SaveData {
     int matchless, musicVolume, effectVolume, showBackground, optionValue;
-    int highScore[5][3][3];
-    int omniverseScore[3][3][OMNIVERSE_RECORDS];
-    StageResult stageProgress[5][3][3][7];
-    int spellRecord[3][3][SPELL_RECORDS][SPELL_STAT_COUNT];
-    int omniverseSpellRecord[3][3][OMNIVERSE_RECORDS][SPELL_STAT_COUNT];
+    int score[RANK_EXTRA+1][PLAYER_COUNT][PLAYER_SHOT_COUNT];
+    int omniverseScore[PLAYER_COUNT][PLAYER_SHOT_COUNT][OMNIVERSE_RECORDS];
+    StageResult stageProgress[RANK_EXTRA+1][PLAYER_COUNT][PLAYER_SHOT_COUNT][STAGE_NUM+1];
+    int spellRecord[PLAYER_COUNT][PLAYER_SHOT_COUNT][SPELL_RECORDS][SPELL_STAT_COUNT];
+    int omniverseSpellRecord[PLAYER_COUNT][PLAYER_SHOT_COUNT][OMNIVERSE_RECORDS][SPELL_STAT_COUNT];
 };
 
 enum Scene {
@@ -144,13 +163,6 @@ struct CharacterPortrait {
 };
 
 struct ShotChoice { double position,targetPosition,alpha,targetAlpha; };
-
-enum PlayerId {
-    PLAYER_REIMU,
-    PLAYER_MARISA,
-    PLAYER_SANAE,
-    PLAYER_COUNT
-};
 
 enum PlayerState {
     PLAYER_NORMAL,

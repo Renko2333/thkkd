@@ -188,23 +188,23 @@ int extraUnlocked(int character,int shot)
 {
     if(character==-1){
         if(shot==-1){
-            for(int i=0;i<=3;i++){
-                for(int j=0;j<=2;j++){
-                    for(int k=0;k<=2;k++){
-                        if(saveData.stageProgress[i][j][k][5]==STAGE_CLEAR_NO_CONTINUE) return 1;
+            for(int i=0;i<=RANK_LUNATIC;i++){
+                for(int j=0;j<=PLAYER_COUNT-1;j++){
+                    for(int k=0;k<=PLAYER_SHOT_COUNT-1;k++){
+                        if(saveData.stageProgress[i][j][k][STAGE_NUM-1]==STAGE_CLEAR_NO_CONTINUE) return 1;
                     }
                 }
             }
         } else return 0;
     } else if(shot==-1){
-        for(int i=0;i<=3;i++){
-            for(int j=0;j<=2;j++){
-                if(saveData.stageProgress[i][character][j][5]==STAGE_CLEAR_NO_CONTINUE) return 1;
+        for(int i=0;i<=RANK_LUNATIC;i++){
+            for(int j=0;j<=PLAYER_SHOT_COUNT-1;j++){
+                if(saveData.stageProgress[i][character][j][STAGE_NUM-1]==STAGE_CLEAR_NO_CONTINUE) return 1;
             }
         }
     } else {
-        for(int i=0;i<=3;i++){
-            if(saveData.stageProgress[i][character][shot][5]==STAGE_CLEAR_NO_CONTINUE) return 1;
+        for(int i=0;i<=RANK_LUNATIC;i++){
+            if(saveData.stageProgress[i][character][shot][STAGE_NUM-1]==STAGE_CLEAR_NO_CONTINUE) return 1;
         }
     }
     return 0;
@@ -212,9 +212,9 @@ int extraUnlocked(int character,int shot)
 
 int omniverseUnlocked()
 {
-    for(int i=0;i<=2;i++){
-        for(int j=0;j<=2;j++){
-            if(saveData.stageProgress[4][i][j][6]==STAGE_CLEAR_NO_CONTINUE) return 1;
+    for(int i=0;i<=PLAYER_COUNT-1;i++){
+        for(int j=0;j<=PLAYER_SHOT_COUNT-1;j++){
+            if(saveData.stageProgress[RANK_EXTRA][i][j][STAGE_NUM]==STAGE_CLEAR_NO_CONTINUE) return 1;
         }
     }
     return 0;
@@ -318,7 +318,7 @@ void updateCharacterSelect()
     approachValue(&rankTitle[difficulty].position,rankTitle[difficulty].targetPosition,10.0);
     DrawRotaGraphF(512.0f,(float)rankTitle[difficulty].position,0.2,0.0,rankGraphs[difficulty],0);
     SetDrawBlendMode(0,255);
-    if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],-1) && !unlockAllExtraShots){
+    if(difficulty==RANK_EXTRA && !extraUnlocked(menuValues[MENU_CHARACTER],-1) && !unlockAllExtraShots){
         drawCenterText(320.0,50.0,characterDescription(menuValues[MENU_CHARACTER],3,0),GetColor(127,103,0),fonts[FONT_NAME]);
         DrawStringToHandle(192,98,characterDescription(menuValues[MENU_CHARACTER],4,0),GetColor(127,127,111),fonts[FONT_DESCRIPTION]);
         DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(127,127,111),fonts[FONT_DESCRIPTION]);
@@ -328,7 +328,7 @@ void updateCharacterSelect()
         DrawStringToHandle(192,118,characterDescription(menuValues[MENU_CHARACTER],5,0),GetColor(255,255,223),fonts[FONT_DESCRIPTION]);
     }
     approachValue(&shotPanelAlpha,shotPanelTargetAlpha,4.0);
-    if(difficulty==4 && !extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) && !unlockAllExtraShots){
+    if(difficulty==RANK_EXTRA && !extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) && !unlockAllExtraShots){
         for(i=0;i<=2;i++){
             approachValue(&shotChoice[i].position,shotChoice[i].targetPosition,4.0);
             approachValue(&shotChoice[i].alpha,shotChoice[i].targetAlpha,4.0);
@@ -430,8 +430,8 @@ void updateCharacterSelect()
     case 2:
         menuValues[MENU_TIME]++;
         if(menuValues[MENU_TIME]==20){
-            if(difficulty==4) openExtraStart();
-            else if(difficulty==5) openOmniverseStart();
+            if(difficulty==RANK_EXTRA) openExtraStart();
+            else if(difficulty==RANK_OMNIVERSE) openOmniverseStart();
             else openRankSelect();
         }
         break;
@@ -457,11 +457,11 @@ void updateCharacterSelect()
                 menuValues[MENU_STATE]=20; menuValues[MENU_TIME]=0;
                 for(int i=0;i<=2;i++) if(i!=menuValues[MENU_SHOT]) shotChoice[i].targetPosition=640.0;
                 soundRequests[0]=1;
-            } else if(difficulty==5){
+            } else if(difficulty==RANK_OMNIVERSE){
                 menuValues[MENU_STATE]=30; menuValues[MENU_TIME]=0;
                 for(int i=0;i<=2;i++) if(i!=menuValues[MENU_SHOT]) shotChoice[i].targetPosition=640.0;
                 soundRequests[0]=1;
-            } else if(difficulty==4){
+            } else if(difficulty==RANK_EXTRA){
                 if(extraUnlocked(menuValues[MENU_CHARACTER],menuValues[MENU_SHOT]) || unlockAllExtraShots){
                     menuValues[MENU_STATE]=11; menuValues[MENU_TIME]=0;
                     for(int i=0;i<=2;i++) if(i!=menuValues[MENU_SHOT]) shotChoice[i].targetPosition=640.0;
@@ -827,24 +827,24 @@ void drawExtraStartScene()
 
 void updateExtraStart()
 {
-    approachValue(&rankTitle[4].position,rankTitle[4].targetPosition,10.0);
-    approachValue(&rankTitle[4].scale,rankTitle[4].targetScale,10.0);
-    approachValue(&rankTitle[4].alpha,rankTitle[4].targetAlpha,10.0);
-    SetDrawBlendMode(2,(int)rankTitle[4].alpha);
-    DrawRotaGraphF(320.0f,(float)rankTitle[4].position,rankTitle[4].scale,0.0,rankGraphs[4],0);
+    approachValue(&rankTitle[RANK_EXTRA].position,rankTitle[RANK_EXTRA].targetPosition,10.0);
+    approachValue(&rankTitle[RANK_EXTRA].scale,rankTitle[RANK_EXTRA].targetScale,10.0);
+    approachValue(&rankTitle[RANK_EXTRA].alpha,rankTitle[RANK_EXTRA].targetAlpha,10.0);
+    SetDrawBlendMode(2,(int)rankTitle[RANK_EXTRA].alpha);
+    DrawRotaGraphF(320.0f,(float)rankTitle[RANK_EXTRA].position,rankTitle[RANK_EXTRA].scale,0.0,rankGraphs[RANK_EXTRA],0);
     SetDrawBlendMode(0,255);
     switch(menuValues[MENU_STATE]) {
     case 0:
         if (CheckStatePadOrKey(configpad.shot)==1) {
-            menuValues[MENU_STATE]=1; menuValues[MENU_TIME]=0; rankTitle[4].targetAlpha=255.0; soundRequests[0]=1;
+            menuValues[MENU_STATE]=1; menuValues[MENU_TIME]=0; rankTitle[RANK_EXTRA].targetAlpha=255.0; soundRequests[0]=1;
         } else if (CheckStatePadOrKey(configpad.bomb)==1) {
-            menuValues[MENU_STATE]=2; menuValues[MENU_TIME]=0; rankTitle[4].targetAlpha=0.0; soundRequests[1]=1;
+            menuValues[MENU_STATE]=2; menuValues[MENU_TIME]=0; rankTitle[RANK_EXTRA].targetAlpha=0.0; soundRequests[1]=1;
         }
         break;
     case 1:
         menuValues[MENU_TIME]++;
-        if (menuValues[MENU_TIME]==20) rankTitle[4].targetPosition=-160.0;
-        else if (menuValues[MENU_TIME]==40) { difficulty=4; openCharacterSelect(); }
+        if (menuValues[MENU_TIME]==20) rankTitle[RANK_EXTRA].targetPosition=-160.0;
+        else if (menuValues[MENU_TIME]==40) { difficulty=RANK_EXTRA; openCharacterSelect(); }
         break;
     case 2:
         menuValues[MENU_TIME]++;
@@ -862,24 +862,24 @@ void drawOmniverseStartScene()
 
 void updateOmniverseStart()
 {
-    approachValue(&rankTitle[5].position,rankTitle[5].targetPosition,10.0);
-    approachValue(&rankTitle[5].scale,rankTitle[5].targetScale,10.0);
-    approachValue(&rankTitle[5].alpha,rankTitle[5].targetAlpha,10.0);
-    SetDrawBlendMode(2,(int)rankTitle[5].alpha);
-    DrawRotaGraphF(320.0f,(float)rankTitle[5].position,rankTitle[5].scale,0.0,rankGraphs[5],0);
+    approachValue(&rankTitle[RANK_OMNIVERSE].position,rankTitle[RANK_OMNIVERSE].targetPosition,10.0);
+    approachValue(&rankTitle[RANK_OMNIVERSE].scale,rankTitle[RANK_OMNIVERSE].targetScale,10.0);
+    approachValue(&rankTitle[RANK_OMNIVERSE].alpha,rankTitle[RANK_OMNIVERSE].targetAlpha,10.0);
+    SetDrawBlendMode(2,(int)rankTitle[RANK_OMNIVERSE].alpha);
+    DrawRotaGraphF(320.0f,(float)rankTitle[RANK_OMNIVERSE].position,rankTitle[RANK_OMNIVERSE].scale,0.0,rankGraphs[RANK_OMNIVERSE],0);
     SetDrawBlendMode(0,255);
     switch(menuValues[MENU_STATE]) {
     case 0:
         if (CheckStatePadOrKey(configpad.shot)==1) {
-            menuValues[MENU_STATE]=1; menuValues[MENU_TIME]=0; rankTitle[5].targetAlpha=255.0; soundRequests[0]=1;
+            menuValues[MENU_STATE]=1; menuValues[MENU_TIME]=0; rankTitle[RANK_OMNIVERSE].targetAlpha=255.0; soundRequests[0]=1;
         } else if (CheckStatePadOrKey(configpad.bomb)==1) {
-            menuValues[MENU_STATE]=2; menuValues[MENU_TIME]=0; rankTitle[5].targetAlpha=0.0; soundRequests[1]=1;
+            menuValues[MENU_STATE]=2; menuValues[MENU_TIME]=0; rankTitle[RANK_OMNIVERSE].targetAlpha=0.0; soundRequests[1]=1;
         }
         break;
     case 1:
         menuValues[MENU_TIME]++;
-        if (menuValues[MENU_TIME]==20) rankTitle[5].targetPosition=-160.0;
-        else if (menuValues[MENU_TIME]==40) { difficulty=5; openCharacterSelect(); }
+        if (menuValues[MENU_TIME]==20) rankTitle[RANK_OMNIVERSE].targetPosition=-160.0;
+        else if (menuValues[MENU_TIME]==40) { difficulty=RANK_OMNIVERSE; openCharacterSelect(); }
         break;
     case 2:
         menuValues[MENU_TIME]++;
@@ -1128,12 +1128,12 @@ void openExtraStart()
     func_state = SCENE_EXTRA;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
-    rankTitle[4].position = 260.0;
-    rankTitle[4].scale = 0.8;
-    rankTitle[4].alpha = 0.0;
-    rankTitle[4].targetPosition = rankTitle[4].position;
-    rankTitle[4].targetScale = 1.0;
-    rankTitle[4].targetAlpha = 255.0;
+    rankTitle[RANK_EXTRA].position = 260.0;
+    rankTitle[RANK_EXTRA].scale = 0.8;
+    rankTitle[RANK_EXTRA].alpha = 0.0;
+    rankTitle[RANK_EXTRA].targetPosition = rankTitle[RANK_EXTRA].position;
+    rankTitle[RANK_EXTRA].targetScale = 1.0;
+    rankTitle[RANK_EXTRA].targetAlpha = 255.0;
 }
 
 void openOmniverseStart()
@@ -1141,12 +1141,12 @@ void openOmniverseStart()
     func_state = SCENE_OMNIVERSE;
     menuValues[MENU_STATE] = 0;
     menuValues[MENU_TIME] = 0;
-    rankTitle[5].position = 260.0;
-    rankTitle[5].scale = 0.8;
-    rankTitle[5].alpha = 0.0;
-    rankTitle[5].targetPosition = rankTitle[5].position;
-    rankTitle[5].targetScale = 1.0;
-    rankTitle[5].targetAlpha = 255.0;
+    rankTitle[RANK_OMNIVERSE].position = 260.0;
+    rankTitle[RANK_OMNIVERSE].scale = 0.8;
+    rankTitle[RANK_OMNIVERSE].alpha = 0.0;
+    rankTitle[RANK_OMNIVERSE].targetPosition = rankTitle[RANK_OMNIVERSE].position;
+    rankTitle[RANK_OMNIVERSE].targetScale = 1.0;
+    rankTitle[RANK_OMNIVERSE].targetAlpha = 255.0;
 }
 
 void openMusicRoom()

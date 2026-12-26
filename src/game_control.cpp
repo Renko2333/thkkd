@@ -59,7 +59,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 func_state=SCENE_TITLE;
@@ -73,7 +73,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
@@ -100,7 +100,7 @@ int pauseGate()
             {
                 menuValues[MENU_STATE]=1;
                 menuValues[MENU_TIME]=0;
-                saveData.highScore[difficulty][playerCharacter][playerShot]=player.score;
+                saveData.score[difficulty][playerCharacter][playerShot]=player.score;
                 saveSettingsAndScores();
             }
             return 1;
@@ -153,7 +153,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 func_state=SCENE_TITLE;
@@ -167,7 +167,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
@@ -233,7 +233,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 func_state=SCENE_TITLE;
@@ -247,7 +247,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
@@ -315,7 +315,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 resetStage(0);
@@ -328,7 +328,7 @@ int pauseGate()
             {
                 if(bossState.phase==BOSS_PHASE_SPELL)
                 {
-                    if(difficulty==5)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
+                    if(difficulty==RANK_OMNIVERSE)saveData.omniverseSpellRecord[playerCharacter][playerShot][bossState.spellRecordIndex-FIRST_OMNIVERSE_SPELL][SPELL_ATTEMPTS]++;
                     else saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
                 }
                 func_state=SCENE_TITLE;
@@ -355,12 +355,12 @@ int pauseGate()
 double selectDifficulty(double easy, double normal, double hard, double lunatic, double extra, double omniverse)
 {
     switch (difficulty) {
-    case 0: return easy;
-    case 1: return normal;
-    case 2: return hard;
-    case 3: return lunatic;
-    case 4: return extra;
-    case 5: return omniverse;
+    case RANK_EASY: return easy;
+    case RANK_NORMAL: return normal;
+    case RANK_HARD: return hard;
+    case RANK_LUNATIC: return lunatic;
+    case RANK_EXTRA: return extra;
+    case RANK_OMNIVERSE: return omniverse;
     default: return lunatic;
     }
 }
@@ -368,12 +368,12 @@ double selectDifficulty(double easy, double normal, double hard, double lunatic,
 int selectDifficulty(int easy, int normal, int hard, int lunatic, int extra, int omniverse)
 {
     switch (difficulty) {
-    case 0: return easy;
-    case 1: return normal;
-    case 2: return hard;
-    case 3: return lunatic;
-    case 4: return extra;
-    case 5: return omniverse;
+    case RANK_EASY: return easy;
+    case RANK_NORMAL: return normal;
+    case RANK_HARD: return hard;
+    case RANK_LUNATIC: return lunatic;
+    case RANK_EXTRA: return extra;
+    case RANK_OMNIVERSE: return omniverse;
     default: return lunatic;
     }
 }
