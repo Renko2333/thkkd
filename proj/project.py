@@ -1,10 +1,12 @@
 """Windows project layout, input checks and read-only PE32 helpers."""
+import ctypes as ct
 import hashlib
 import json
 import os
 import re
 import struct
 import time
+from ctypes import wintypes as wt
 from pathlib import Path, PurePosixPath
 
 PROJECT = Path(__file__).absolute().parent
@@ -124,6 +126,30 @@ def toolchain(root=TOOLS):
     records = inventory(root / 'native')
     check(len(records) == 2279 and digest(records) == TOOL_SHA, 'Unverified VC9 installation')
     return records
+
+
+def checksum(data):
+    # Two independent computations. The PE value is an output, not a project input.
+    api = ct.WinDLL('imagehlp.dll', use_last_error=True, winmode=0x800)
+    fn = api.CheckSumMappedFile
+    fn.argtypes = [ct.c_void_p, wt.DWORD, ct.POINTER(wt.DWORD), ct.POINTER(wt.DWORD)]
+    fn.restype = ct.c_void_p
+    mem = ct.create_string_buffer(data)
+    old = wt.DWORD()
+    result = wt.DWORD()
+    addr = fn(mem, len(data), ct.byref(old), ct.byref(result))
+    if not addr:
+        raise ct.WinError(ct.get_last_error())
+    image = Image(data)
+    pos = image.opt+64
+    check(addr-ct.addressof(mem) == image.nt and old.value == image.u32(pos)
+          and mem.raw[:len(data)] == data, 'Invalid CheckSumMappedFile call')
+    values = data[:pos] + bytes(4) + data[pos+4:] + bytes(len(data) % 2)
+    total = sum(memoryview(values).cast('H'))
+    while total >> 16:
+        total = (total & 65535) + (total >> 16)
+    check(total+len(data) == result.value, 'PE checksum implementations disagree')
+    return result.value
 
 
 class Image:

@@ -4,17 +4,15 @@ Does not open a reference file. No edits to code, data, icon or manifest payload
 The independent compare.py performs complete file acceptance.
 """
 import argparse
-import ctypes as ct
 import datetime
 import json
 import struct
 import sys
 import uuid
-from ctypes import wintypes as wt
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
-from project import (CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TARGET_SHA, TARGET_SIZE, Image, check, output,
+from project import (CONFIG_SHA, SOURCE_SHA, TOOL_SHA, TARGET_SHA, TARGET_SIZE, Image, check, checksum, output,
                      project, read, save, sha, sources, toolchain, write)
 
 UTC = datetime.datetime(2013, 8, 5, 14, 4, 55, tzinfo=datetime.timezone.utc)
@@ -50,30 +48,6 @@ def pdb_identity(data):
     age = struct.unpack_from('<I', streams[1], 8)[0]
     check(age == struct.unpack_from('<I', streams[3], 8)[0], 'DBI age differs')
     return str(uuid.UUID(bytes_le=streams[1][12:28])), age
-
-
-def checksum(data):
-    # Two independent computations. The PE value is an output, not a project input.
-    api = ct.WinDLL('imagehlp.dll', use_last_error=True, winmode=0x800)
-    fn = api.CheckSumMappedFile
-    fn.argtypes = [ct.c_void_p, wt.DWORD, ct.POINTER(wt.DWORD), ct.POINTER(wt.DWORD)]
-    fn.restype = ct.c_void_p
-    mem = ct.create_string_buffer(data)
-    old = wt.DWORD()
-    result = wt.DWORD()
-    addr = fn(mem, len(data), ct.byref(old), ct.byref(result))
-    if not addr:
-        raise ct.WinError(ct.get_last_error())
-    image = Image(data)
-    pos = image.opt+64
-    check(addr-ct.addressof(mem) == image.nt and old.value == image.u32(pos)
-          and mem.raw[:len(data)] == data, 'Invalid CheckSumMappedFile call')
-    values = data[:pos] + bytes(4) + data[pos+4:] + bytes(len(data) % 2)
-    total = sum(memoryview(values).cast('H'))
-    while total >> 16:
-        total = (total & 65535) + (total >> 16)
-    check(total+len(data) == result.value, 'PE checksum implementations disagree')
-    return result.value
 
 
 def describe(data, path):
@@ -131,6 +105,17 @@ def validate(base, cfg):
                   and sha(report) == failed['log_sha256']
                   and json.loads(read(log.with_suffix('.log.json'))) == failed,
                   'Compiler retry receipt changed')
+    for attempt in record.get('manifest_retries', []):
+        failed = attempt['command']
+        report = read(work/failed['log'])
+        check(failed['exit'] == 31 and failed['error'] is None
+              and any(row['args'] == failed['args'] for row in record['commands'])
+              and (b'c101008d' in report.lower() or
+                   (not report.strip() and attempt['output'] == record['pre_manifest']))
+              and attempt['output'] in (record['pre_manifest'], record['pre_checksum'])
+              and sha(report) == failed['log_sha256']
+              and json.loads(read(work/(failed['log']+'.json'))) == failed,
+              'Manifest retry receipt changed')
     for row in [q['command'] for q in compiled]+record['commands']:
         check(row['exit'] == 0 and row['error'] is None and
               sha(read(work/row['log'])) == row['log_sha256'] and

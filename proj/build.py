@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 from project import (PROJECT, ROOT, TOOLS, CONFIG_SHA, TOOL_SHA, ICON_SHA,
-                     RC_SHA, Image, check, digest, output, project, read, safe, save,
+                     RC_SHA, Image, check, checksum, digest, output, project, read, safe, save,
                      sha, sources, toolchain, write)
 
 
@@ -82,31 +82,49 @@ def ready(path):
     raise TimeoutError('The output is still in use')
 
 
-def add_manifest(exe, xml):
-    check(exe.name == 'game.exe' and exe.parent.name == 'native', 'Unexpected output')
-    root = ET.fromstring(xml)
-    attrs = [v.attrib for v in root.iter() if v.tag.endswith('requestedExecutionLevel')]
+def check_manifest(data, pre, source, icon):
+    before, after = Image(pre), Image(data)
+    for name in ('.text', '.rdata', '.data'):
+        check(after.section(name) == before.section(name), 'Payload changed during manifest update')
+    check(after.resource(3, 1, 1033) == icon[22:], 'Icon mismatch')
+    xml = after.resource(24, 1, 1033)
+    attrs = [v.attrib for v in ET.fromstring(xml).iter() if v.tag.endswith('requestedExecutionLevel')]
     check(attrs == [{'level': 'asInvoker', 'uiAccess': 'false'}], 'Unexpected execution level')
-    kernel = ct.WinDLL('kernel32', use_last_error=True)
-    begin = kernel.BeginUpdateResourceW
-    begin.argtypes = [wt.LPCWSTR, wt.BOOL]
-    begin.restype = wt.HANDLE
-    change = kernel.UpdateResourceW
-    change.argtypes = [wt.HANDLE, ct.c_void_p, ct.c_void_p, wt.WORD, ct.c_void_p, wt.DWORD]
-    change.restype = wt.BOOL
-    end = kernel.EndUpdateResourceW
-    end.argtypes = [wt.HANDLE, wt.BOOL]
-    end.restype = wt.BOOL
-    h = begin(str(exe), False)
-    if not h:
-        raise ct.WinError(ct.get_last_error())
-    data = ct.create_string_buffer(xml)
-    if not change(h, 24, 1, 1033, data, len(xml)):
-        err = ct.get_last_error()
-        end(h, True)
-        raise ct.WinError(err)
-    if not end(h, False):
-        raise ct.WinError(ct.get_last_error())
+    check(ET.canonicalize(xml) == ET.canonicalize(source), 'Embedded manifest differs')
+    return xml
+
+
+def embed_manifest(work, env, mt, pre):
+    exe = work/'game.exe'
+    manifest = work/'game.exe.manifest'
+    source = read(manifest)
+    icon = read(work/'application.ico')
+    args = [mt, '-nologo', '-manifest', manifest.name, '-outputresource:game.exe;#1']
+    failures = []
+    for attempt in range(5):
+        log = 'mt.log' if not attempt else f'mt.retry{attempt}.log'
+        row = run_tool(work, env, log, args)
+        check(read(manifest) == source, 'Linker manifest changed')
+        if row['exit'] == 0:
+            data = read(exe)
+            states = {sha(pre), sha(data)}
+            check(all(f['output'] in states for f in failures),
+                  'Unexpected intermediate manifest output')
+            return row, failures, data, check_manifest(data, pre, source, icon)
+
+        # SDK 6.0A can hit a sharing violation before or after writing the
+        # resource. Retry the same command only on a stable, verified file.
+        report = read(work/log).strip().lower()
+        check(attempt < 4 and row['exit'] == 31 and (not report or b'c101008d' in report),
+              'Manifest tool failed. See ' + str(work/log))
+        print(f'mt.exe: waiting for game.exe, retry {attempt+1}/4 (see {log})', flush=True)
+        time.sleep(1 + attempt)
+        ready(exe)
+        current = read(exe)
+        if current != pre:
+            check(b'c101008d' in report, 'Unexpected manifest retry state')
+            check_manifest(current, pre, source, icon)
+        failures.append(dict(command=row, output=sha(current)))
 
 
 def build(tag, jobs, *, exact=True):
@@ -180,25 +198,21 @@ def build(tag, jobs, *, exact=True):
     pre = read(exe)
     write(base/'before-manifest.exe', pre)
     waits = [ready(exe)]
-    commands.append(invoke(work, env, 'mt.log', [mt, '-nologo', '-manifest', 'game.exe.manifest',
-                                                '-out:merged.xml']))
-    merged = read(work/'merged.xml')
-    head, xml = merged.split(b'\r\n', 1)
-    check(head == b'\xef\xbb\xbf<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
-          'Unexpected SDK manifest declaration')
     check(read(exe) == pre, 'Link output changed')
-    add_manifest(exe, xml)
-    mid = read(exe)
+    command, retries, mid, xml = embed_manifest(work, env, mt, pre)
+    commands.append(command)
     write(base/'before-checksum.exe', mid)
-    check(Image(mid).resource(24, 1, 1033) == xml, 'Embedded manifest differs')
-    check(Image(mid).resource(3, 1, 1033) == read(work/'application.ico')[22:], 'Icon mismatch')
-    for name in ('.text', '.rdata', '.data'):
-        check(Image(mid).section(name) == Image(pre).section(name), 'Payload changed during manifest update')
-    waits.append(ready(exe))
-    commands.append(invoke(work, env, 'release.log', [link, '/edit', '/release', 'game.exe']))
+    # A successful write by mt.exe normally includes the checksum. If a
+    # sharing violation interrupted it, mt.exe can find the correct resource
+    # on retry and leave the original zero checksum in the PE header.
+    image = Image(mid)
+    at = image.opt+64
+    if image.u32(at) == 0:
+        waits.append(ready(exe))
+        commands.append(invoke(work, env, 'release.log', [link, '/edit', '/release', 'game.exe']))
     final = read(exe)
-    at = Image(mid).opt+64
     check(mid[:at] == final[:at] and mid[at+4:] == final[at+4:], 'Unexpected checksum edits')
+    check(Image(final).u32(at) == checksum(final), 'Incorrect native checksum')
     check(sources(base/'source', cfg, exact=exact) == sources(ROOT, cfg, exact=exact) == ids,
           'Sources changed')
     check(all(sha(read(work/r['name'])) == r['sha256'] for r in compiled), 'An object changed')
@@ -206,10 +220,10 @@ def build(tag, jobs, *, exact=True):
     check(sha(read(work/'application.res')) == res and sha(read(work/'application.ico')) == ICON_SHA
           and sha(read(work/'application.rc')) == RC_SHA, 'Resource inputs changed')
     artifacts = {n: sha(read(work/n)) for n in ('game.exe', 'game.map', 'game.pdb', 'game.exe.manifest',
-                 'merged.xml', 'application.res')}
+                 'application.res')}
     rec = dict(project=CONFIG_SHA, source=digest(ids), native_tools=TOOL_SHA, objects=objects,
                commands=commands, inputs=sha(read(base/'inputs.json')), compile=sha(read(base/'compile.json')),
-               pre_manifest=sha(pre), embedded_manifest=sha(xml), api='UpdateResourceW(24, 1, 1033)',
+               pre_manifest=sha(pre), embedded_manifest=sha(xml), manifest_retries=retries,
                pre_checksum=sha(mid), waits=waits, artifacts=artifacts, size=len(final),
                game_executed=False)
     save(base/'native.json', rec)

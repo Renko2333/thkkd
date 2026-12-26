@@ -60,6 +60,8 @@ python -B proj/build.py first
 
 脚本先用 Visual C++ 2008 编译、链接游戏，在 `build/first/native/` 下生成 `game.exe` 和配套的调试符号文件 `game.pdb`。这份 EXE 保留了本次构建的时间戳和 PDB 的唯一标识（GUID），可用于调试。
 
+Windows SDK 6.0A 的 `mt.exe` 直接嵌入链接器生成的应用程序清单。遇到文件占用时，脚本会重试并保留每次的日志。如果清单已嵌入但 PE 校验和仍为零，脚本会调用 VC9 的 `link.exe /edit /release` 计算校验和。
+
 **`Release/` — 最终程序**
 
 脚本再复制一份 `game.exe`，在副本中恢复原版的构建时间戳和 PDB GUID，并重新计算 PE 校验和。这个过程不改变游戏代码。
