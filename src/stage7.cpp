@@ -589,7 +589,7 @@ void updateSpecialChallenge()
                             bullets[n].update=207;
                             bullets[n].clearProtection=1;
                         }
-                        scratchValues[2]-=0.4587989505128286;
+                        scratchValues[2]-=PI/7+0.01;
                     }
                     if(sceneFrame%25==0) {
                         int n=allocateProjectile(9,0,255,0,255,2,255,1);
