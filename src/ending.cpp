@@ -803,14 +803,14 @@ void drawEndingStory()
             scene=102;
             playMusic(16,1);
             ending.frame=0;
-            sceneGraphs[0]=LoadGraph("dat/img/ending/staff00.png",0);
-            sceneGraphs[1]=LoadGraph("dat/img/ending/staff01.png",0);
-            sceneGraphs[2]=LoadGraph("dat/img/ending/staff02.png",0);
-            sceneGraphs[3]=LoadGraph("dat/img/ending/staff03.png",0);
-            sceneGraphs[4]=LoadGraph("dat/img/ending/staff04.png",0);
-            sceneGraphs[5]=LoadGraph("dat/img/ending/staff05.png",0);
-            sceneGraphs[6]=LoadGraph("dat/img/ending/staff06.png",0);
-            sceneGraphs[7]=LoadGraph("dat/img/ending/staff07.png",0);
+            sceneGraphs[0]=LoadGraph("dat/img/ending/staff00.png");
+            sceneGraphs[1]=LoadGraph("dat/img/ending/staff01.png");
+            sceneGraphs[2]=LoadGraph("dat/img/ending/staff02.png");
+            sceneGraphs[3]=LoadGraph("dat/img/ending/staff03.png");
+            sceneGraphs[4]=LoadGraph("dat/img/ending/staff04.png");
+            sceneGraphs[5]=LoadGraph("dat/img/ending/staff05.png");
+            sceneGraphs[6]=LoadGraph("dat/img/ending/staff06.png");
+            sceneGraphs[7]=LoadGraph("dat/img/ending/staff07.png");
         }
     }
 }
@@ -834,8 +834,8 @@ void drawStaffRoll()
         DrawRotaGraphFdF(288.0,576-ending.frame+2000,1.0,0.0,sceneGraphs[4],TRUE);
         if(ending.frame<=2030)
         {
-            sceneGraphs[0]=LoadGraph("dat/img/ending/staff08.png",0);
-            sceneGraphs[1]=LoadGraph("dat/img/ending/staff09.png",0);
+            sceneGraphs[0]=LoadGraph("dat/img/ending/staff08.png");
+            sceneGraphs[1]=LoadGraph("dat/img/ending/staff09.png");
         }
     }
     if(ending.frame>=2400 && ending.frame<3072)

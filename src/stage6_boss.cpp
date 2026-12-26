@@ -2325,9 +2325,9 @@ void updateSpecialStageScript()
                         }
                     }
                     for (int i=1; i<=8; i++)
-                        DrawLine(i*48+FX,FY,i*48+FX,scratchCounters[0]+FY,0xffffff,1);
+                        DrawLine(i*48+FX,FY,i*48+FX,scratchCounters[0]+FY,0xffffff);
                     for (int i=1; i<=10; i++)
-                        DrawLine(FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),scratchCounters[1]+FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),0xffffff,1);
+                        DrawLine(FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),scratchCounters[1]+FX,(int)(FY+bullets[1000].value[9]+0.0+i*48),0xffffff);
                     if (scratchCounters[0] <=448)
                         scratchCounters[0] += 4;
                     if (scratchCounters[1] <=384)
@@ -3857,7 +3857,7 @@ void updateSpecialStageScript()
                         angle = i*(PI2/11.0)-PI/2.0;
                         dirX = cos(angle);
                         dirY = sin(angle);
-                        DrawLine((int)(dirX*scratchValues[10])+224,(int)(dirY*scratchValues[10])+166,(int)(dirX*scratchValues[11])+224,(int)(dirY*scratchValues[11])+166,0xffff,1);
+                        DrawLine((int)(dirX*scratchValues[10])+224,(int)(dirY*scratchValues[10])+166,(int)(dirX*scratchValues[11])+224,(int)(dirY*scratchValues[11])+166,0xffff);
                     }
                 }
                 if (sceneFrame == 1)
@@ -4624,9 +4624,9 @@ void updateSpecialStageScript()
                                 else if (sceneFrame%180 == 0)
                                     soundRequests[44] = 1;
                             }
-                            DrawLine((int)(FX+scratchValues[8]),FY,(int)(FX+scratchValues[8]),scratchCounters[0]+FY,GetColor(255,0,0),1);
-                            DrawLine((int)(FX+scratchValues[9]),FY,(int)(FX+scratchValues[9]),scratchCounters[0]+FY,GetColor(0,0,255),1);
-                            DrawLine((int)(FX+scratchValues[2]),FY,(int)(FX+scratchValues[2]),scratchCounters[0]+FY,GetColor(255,0,255),1);
+                            DrawLine((int)(FX+scratchValues[8]),FY,(int)(FX+scratchValues[8]),scratchCounters[0]+FY,GetColor(255,0,0));
+                            DrawLine((int)(FX+scratchValues[9]),FY,(int)(FX+scratchValues[9]),scratchCounters[0]+FY,GetColor(0,0,255));
+                            DrawLine((int)(FX+scratchValues[2]),FY,(int)(FX+scratchValues[2]),scratchCounters[0]+FY,GetColor(255,0,255));
                             if (scratchCounters[0] < 448)
                                 scratchCounters[0] += 8;
                             if (sceneFrame%2 == 0)

@@ -87,8 +87,8 @@ void drawEnemies()
                 case 5: color=GetColor(255,64,255);break;
                 }
                 int width=(int)((double)enemies[i].health/enemies[i].maxHealth*24.0);
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32),1);
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color,1);
+                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32));
+                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color);
             }
             else if(enemies[i].kind>=10)
             {
@@ -800,8 +800,8 @@ void drawEnemies()
                 case 5: color=GetColor(255,64,255);break;
                 }
                 int width=(int)((double)enemies[i].health/enemies[i].maxHealth*24.0);
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32),1);
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color,1);
+                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32));
+                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color);
             }
         }
     }

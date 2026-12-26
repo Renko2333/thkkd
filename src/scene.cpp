@@ -215,7 +215,7 @@ void updateScenery()
         case 1:
             if(--backgroundCounters[1]==0) {
                 backgroundCounters[0]=2; backgroundCounters[1]=1920;
-                DeleteGraph(sceneGraphs[2],0);
+                DeleteGraph(sceneGraphs[2]);
             }
             break;
         case 2:
@@ -333,56 +333,56 @@ void loadSceneGraphics(int scene)
 {
     int graph;
     for (int i = 0; i <= 7; i++)
-        DeleteGraph(sceneGraphs[i], 0);
+        DeleteGraph(sceneGraphs[i]);
     switch (scene) {
     case -1:
-        sceneGraphs[0] = LoadGraph("dat/img/back/back000.jpg",0);
-        sceneGraphs[1] = LoadGraph("dat/img/back/back001.png",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back002.png",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back000.jpg");
+        sceneGraphs[1] = LoadGraph("dat/img/back/back001.png");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back002.png");
         break;
     case 0:
         backgroundValues[0] = -200.0;
         backgroundValues[1] = 224.0;
-        sceneGraphs[0] = LoadGraph("dat/img/back/back100.wmv",0);
-        sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back111.png",0);
-        sceneGraphs[3] = LoadGraph("dat/img/back/back112.png",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back100.wmv");
+        sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back111.png");
+        sceneGraphs[3] = LoadGraph("dat/img/back/back112.png");
         break;
     case 1:
-        sceneGraphs[0] = LoadGraph("dat/img/back/back210.jpg",0);
-        sceneGraphs[1] = LoadGraph("dat/img/back/back211.png",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back200.wmv",0);
-        sceneGraphs[3] = LoadGraph("dat/img/back/back201.wmv",0);
-        sceneGraphs[4] = LoadGraph("dat/img/back/back201.wmv",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back210.jpg");
+        sceneGraphs[1] = LoadGraph("dat/img/back/back211.png");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back200.wmv");
+        sceneGraphs[3] = LoadGraph("dat/img/back/back201.wmv");
+        sceneGraphs[4] = LoadGraph("dat/img/back/back201.wmv");
         break;
     case 2:
-        sceneGraphs[0] = LoadGraph("dat/img/back/back300.wmv",0);
-        sceneGraphs[1] = LoadGraph("dat/img/back/back310.jpg",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back311.png",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back300.wmv");
+        sceneGraphs[1] = LoadGraph("dat/img/back/back310.jpg");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back311.png");
         break;
     case 3:
-        sceneGraphs[0] = LoadGraph("dat/img/back/back400.jpg",0);
-        sceneGraphs[1] = LoadGraph("dat/img/back/back410.jpg",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back411.jpg",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back400.jpg");
+        sceneGraphs[1] = LoadGraph("dat/img/back/back410.jpg");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back411.jpg");
         backgroundValues[0] = 0.0;
         backgroundValues[1] = 0.0;
         backgroundValues[2] = sin(backgroundValues[1]) * 192.0;
         break;
     case 4:
         backgroundPanelCount = 0;
-        graph = LoadGraph("dat/img/back/back500.jpg",0);
+        graph = LoadGraph("dat/img/back/back500.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,124,40,1);
-        graph = LoadGraph("dat/img/back/back501.jpg",0);
+        graph = LoadGraph("dat/img/back/back501.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,324,40,1);
-        graph = LoadGraph("dat/img/back/back502.jpg",0);
+        graph = LoadGraph("dat/img/back/back502.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,524,40,1);
-        graph = LoadGraph("dat/img/back/back500.jpg",0);
+        graph = LoadGraph("dat/img/back/back500.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,124,440,1);
-        graph = LoadGraph("dat/img/back/back501.jpg",0);
+        graph = LoadGraph("dat/img/back/back501.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,324,440,1);
-        graph = LoadGraph("dat/img/back/back502.jpg",0);
+        graph = LoadGraph("dat/img/back/back502.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,524,440,1);
-        graph = LoadGraph("dat/img/back/back503.jpg",0);
+        graph = LoadGraph("dat/img/back/back503.jpg");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,24,340,1);
         addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,24,140,1);
         addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,624,340,1);
@@ -397,15 +397,15 @@ void loadSceneGraphics(int scene)
         backgroundValues[10] = 1.0;
         backgroundValues[11] = 1.0;
         backgroundValues[12] = 1.0;
-        sceneGraphs[0] = LoadGraph("dat/img/back/back510.jpg",0);
-        sceneGraphs[1] = LoadGraph("dat/img/back/back002.png",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back510.jpg");
+        sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
         break;
     case 5:
         backgroundPanelCount = 0;
-        graph = LoadGraph("dat/img/back/back600.png",0);
+        graph = LoadGraph("dat/img/back/back600.png");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,324,-40,3);
-        graph = LoadGraph("dat/img/back/back601.png",0);
+        graph = LoadGraph("dat/img/back/back601.png");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-476,-40,3);
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-276,-40,3);
         addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-76,-40,3);
@@ -419,37 +419,37 @@ void loadSceneGraphics(int scene)
         backgroundValues[4] = -150.0;
         backgroundValues[2] = backgroundValues[4] - (player.y - 224.0) * 0.02;
         backgroundValues[3] = backgroundValues[2];
-        sceneGraphs[1] = LoadGraph("dat/img/back/back002.png",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp",0);
-        sceneGraphs[3] = LoadGraph("dat/img/back/back610.jpg",0);
-        sceneGraphs[4] = LoadGraph("dat/img/back/back510.jpg",0);
-        sceneGraphs[5] = LoadGraph("dat/img/back/back410.jpg",0);
-        sceneGraphs[6] = LoadGraph("dat/img/back/back411.jpg",0);
+        sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
+        sceneGraphs[3] = LoadGraph("dat/img/back/back610.jpg");
+        sceneGraphs[4] = LoadGraph("dat/img/back/back510.jpg");
+        sceneGraphs[5] = LoadGraph("dat/img/back/back410.jpg");
+        sceneGraphs[6] = LoadGraph("dat/img/back/back411.jpg");
         backgroundValues[1] = 0.0;
         backgroundValues[2] = sin(backgroundValues[1]) * 192.0;
         break;
     case 6:
-        sceneGraphs[0] = LoadGraph("dat/img/back/back700.png",0);
-        sceneGraphs[5] = LoadGraph("dat/img/back/back700.png",0);
+        sceneGraphs[0] = LoadGraph("dat/img/back/back700.png");
+        sceneGraphs[5] = LoadGraph("dat/img/back/back700.png");
         backgroundValues[0] = 0.0;
         backgroundValues[1] = -768.0;
         backgroundCounters[0] = -nextSequenceValue(300);
         backgroundCounters[1] = -nextSequenceValue(300);
         backgroundCounters[2] = 60;
         backgroundCounters[3] = nextSequenceValue(5);
-        sceneGraphs[4] = LoadGraph("dat/img/back/back610.jpg",0);
+        sceneGraphs[4] = LoadGraph("dat/img/back/back610.jpg");
         if (playerCharacter == 0) {
-            sceneGraphs[3] = LoadGraph("dat/img/back/back710.png",0);
+            sceneGraphs[3] = LoadGraph("dat/img/back/back710.png");
             backgroundValues[7] = 0.3;
             backgroundValues[8] = 0.3;
             backgroundValues[9] = 0.3;
         } else if (playerCharacter == 1) {
-            sceneGraphs[3] = LoadGraph("dat/img/back/back712.png",0);
+            sceneGraphs[3] = LoadGraph("dat/img/back/back712.png");
             backgroundValues[7] = 0.7;
             backgroundValues[8] = 0.7;
             backgroundValues[9] = 0.7;
         } else {
-            sceneGraphs[3] = LoadGraph("dat/img/back/back711.png",0);
+            sceneGraphs[3] = LoadGraph("dat/img/back/back711.png");
             backgroundValues[7] = 0.5;
             backgroundValues[8] = 0.5;
             backgroundValues[9] = 0.5;
@@ -457,10 +457,10 @@ void loadSceneGraphics(int scene)
         backgroundValues[4] = GetRand(6283) * 0.001;
         backgroundValues[2] = cos(backgroundValues[4]) * 500.0 + 192.0 - 1075.0;
         backgroundValues[3] = sin(backgroundValues[4]) * 500.0 + 224.0 - 1075.0;
-        sceneGraphs[1] = LoadGraph("dat/img/back/back002.png",0);
-        sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp",0);
+        sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
+        sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
         backgroundPanelCount = 0;
-        graph = LoadGraph("dat/img/back/back701.bmp",0);
+        graph = LoadGraph("dat/img/back/back701.bmp");
         addBackgroundPanel(graph,512,0,0,512,512,100,100,0,200,0,-200,-400,324,234,8);
         backgroundValues[5] = 0.0;
         backgroundValues[6] = 0.0;
@@ -470,29 +470,29 @@ void loadSceneGraphics(int scene)
         case 0:
             backgroundValues[0] = -200.0;
             backgroundValues[1] = 224.0;
-            sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg",0);
-            sceneGraphs[2] = LoadGraph("dat/img/back/back111.png",0);
-            sceneGraphs[3] = LoadGraph("dat/img/back/back112.png",0);
+            sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg");
+            sceneGraphs[2] = LoadGraph("dat/img/back/back111.png");
+            sceneGraphs[3] = LoadGraph("dat/img/back/back112.png");
             break;
         case 1:
             backgroundValues[0] = 0.0;
-            sceneGraphs[0] = LoadGraph("dat/img/back/back210.jpg",0);
-            sceneGraphs[1] = LoadGraph("dat/img/back/back211.png",0);
+            sceneGraphs[0] = LoadGraph("dat/img/back/back210.jpg");
+            sceneGraphs[1] = LoadGraph("dat/img/back/back211.png");
             break;
         case 2:
-            sceneGraphs[1] = LoadGraph("dat/img/back/back310.jpg",0);
+            sceneGraphs[1] = LoadGraph("dat/img/back/back310.jpg");
             break;
         case 3:
-            sceneGraphs[2] = LoadGraph("dat/img/back/back311.png",0);
+            sceneGraphs[2] = LoadGraph("dat/img/back/back311.png");
             break;
         case 4:
-            sceneGraphs[1] = LoadGraph("dat/img/back/back410.jpg",0);
-            sceneGraphs[2] = LoadGraph("dat/img/back/back411.jpg",0);
+            sceneGraphs[1] = LoadGraph("dat/img/back/back410.jpg");
+            sceneGraphs[2] = LoadGraph("dat/img/back/back411.jpg");
             break;
         case 5:
-            sceneGraphs[0] = LoadGraph("dat/img/back/back510.jpg",0);
-            sceneGraphs[1] = LoadGraph("dat/img/back/back002.png",0);
-            sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp",0);
+            sceneGraphs[0] = LoadGraph("dat/img/back/back510.jpg");
+            sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
+            sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
             if (playerCharacter == 0) {
                 backgroundValues[10] = 0.4;
                 backgroundValues[11] = 0.1;
@@ -508,27 +508,27 @@ void loadSceneGraphics(int scene)
             }
             break;
         case 6:
-            sceneGraphs[3] = LoadGraph("dat/img/back/back610.jpg",0);
+            sceneGraphs[3] = LoadGraph("dat/img/back/back610.jpg");
             break;
         case 7:
             if (playerCharacter == 0) {
-                sceneGraphs[3] = LoadGraph("dat/img/back/back710.png",0);
+                sceneGraphs[3] = LoadGraph("dat/img/back/back710.png");
                 backgroundValues[7] = 0.15;
                 backgroundValues[8] = 0.15;
                 backgroundValues[9] = 0.15;
             } else if (playerCharacter == 1) {
-                sceneGraphs[3] = LoadGraph("dat/img/back/back712.png",0);
+                sceneGraphs[3] = LoadGraph("dat/img/back/back712.png");
                 backgroundValues[7] = 0.3;
                 backgroundValues[8] = 0.3;
                 backgroundValues[9] = 0.3;
             } else {
-                sceneGraphs[3] = LoadGraph("dat/img/back/back711.png",0);
+                sceneGraphs[3] = LoadGraph("dat/img/back/back711.png");
                 backgroundValues[7] = 0.15;
                 backgroundValues[8] = 0.15;
                 backgroundValues[9] = 0.15;
             }
-            sceneGraphs[1] = LoadGraph("dat/img/back/back002.png",0);
-            sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp",0);
+            sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
+            sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
             backgroundValues[4] = GetRand(6283) * 0.001;
             backgroundValues[2] = cos(backgroundValues[4]) * 500.0 + 192.0 - 1075.0;
             backgroundValues[3] = sin(backgroundValues[4]) * 500.0 + 224.0 - 1075.0;
