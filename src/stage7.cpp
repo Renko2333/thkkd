@@ -1183,7 +1183,7 @@ void updateSpecialChallenge()
                             enemies[boss].y=-100.0;
                             enemies[boss].value[0]=192.0;
                             enemies[boss].value[1]=192.0;
-                            for(int i=1;i<=scratchCounters[0];i++) enemies[i].counter[0]=0;
+                            for(int j=1;j<=scratchCounters[0];j++) enemies[j].counter[0]=0;
                             i=1;
                             enemies[i].counter[0]=1;
                             enemies[i].counter[1]=0;
@@ -2021,7 +2021,7 @@ void updateSpecialChallenge()
         }
         else if(sceneFrame==140) removeBoss(2);
         else if(sceneFrame==170) {
-            suppressMusicBanner=6;
+            pauseState = PAUSE_OMNIVERSE_CLEAR;
             menuValues[MENU_STATE]=0;
             menuValues[MENU_PAUSE_SELECTION]=0;
         }

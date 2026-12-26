@@ -283,7 +283,7 @@ void drawDialogue()
     drawFieldRotaGraph(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE,FALSE);
     drawFieldRotaGraph(192.0,376.0,1.0,0.0,overlayGraphs[5],TRUE,FALSE);
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-    if(suppressMusicBanner==0 && dialogue.waitFrames!=0)
+    if(pauseState == PAUSE_NONE && dialogue.waitFrames!=0)
     {
         dialogue.waitFrames--;
         if(dialogue.waitFrames==0) dialogue.lineStep++;
@@ -314,7 +314,7 @@ void drawDialogue()
                 strcpy(line2,"この川は泳げるほど深いのかな");
                 break;
             case 2:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=85;
                     enemyIndex=allocateSpecialEnemy(0);
@@ -406,7 +406,7 @@ void drawDialogue()
                 strcpy(line2,"変な奴が潜んでそうだ");
                 break;
             case 2:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=85;
                     enemyIndex=allocateSpecialEnemy(0);
@@ -494,7 +494,7 @@ void drawDialogue()
                 strcpy(line1,"一体何があるというのでしょう");
                 break;
             case 3:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=85;
                     enemyIndex=allocateSpecialEnemy(0);
@@ -642,7 +642,7 @@ void drawDialogue()
                 strcpy(line2,"気持ち良さそうだわ");
                 break;
             case 2:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     enemyIndex=allocateSpecialEnemy(1);
@@ -741,7 +741,7 @@ void drawDialogue()
                 strcpy(line2,"嵐の前の静けさか");
                 break;
             case 2:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     enemyIndex=allocateSpecialEnemy(1);
@@ -832,7 +832,7 @@ void drawDialogue()
                 strcpy(line2,"どんな妖怪が潜んでいるのでしょう");
                 break;
             case 2:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     enemyIndex=allocateSpecialEnemy(1);
@@ -1286,7 +1286,7 @@ void drawDialogue()
                 strcpy(line1,"えっと、ここはどこ？");
                 break;
             case 2:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(4);
@@ -1434,7 +1434,7 @@ void drawDialogue()
                 strcpy(line1,"暗くて何があるのか分からないぜ");
                 break;
             case 3:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(4);
@@ -1577,7 +1577,7 @@ void drawDialogue()
                 strcpy(line2,"もっと強気に！");
                 break;
             case 4:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(4);
@@ -2618,7 +2618,7 @@ void drawDialogue()
                 strcpy(line1,"早く犯人を見つけ出して帰らなきゃ");
                 break;
             case 3:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(6);
@@ -2785,7 +2785,7 @@ void drawDialogue()
                 strcpy(line1,"さすがに地上が恋しくなってきたぜ");
                 break;
             case 3:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(6);
@@ -2951,7 +2951,7 @@ void drawDialogue()
                 strcpy(line1,"ここに犯人がいるんですね！");
                 break;
             case 3:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(6);
@@ -3135,7 +3135,7 @@ void drawDialogue()
                 strcpy(line1,"迷子の迷子の子巫女さん");
                 break;
             case 5:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(7);
@@ -3290,7 +3290,7 @@ void drawDialogue()
                 strcpy(line2,"ないぜ");
                 break;
             case 3:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(7);
@@ -3466,7 +3466,7 @@ void drawDialogue()
                 strcpy(line1,"あ、噂をすれば！");
                 break;
             case 6:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(7);
@@ -3645,7 +3645,7 @@ void drawDialogue()
                 strcpy(line1,"油断しない方が良いよ");
                 break;
             case 4:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     dialogue.speaker=4;
@@ -3654,7 +3654,7 @@ void drawDialogue()
                 }
                 break;
             case 5:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(7);
@@ -3701,7 +3701,7 @@ void drawDialogue()
                 strcpy(line2,"こちら、『現在の私』と『過去の私』です");
                 break;
             case 8:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.enemyIds[0]=8;
                     dialogue.waitFrames=52;
@@ -3709,7 +3709,7 @@ void drawDialogue()
                 }
                 break;
             case 9:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.speaker=2;
@@ -3727,7 +3727,7 @@ void drawDialogue()
                 strcpy(line1,"どうも");
                 break;
             case 11:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.speaker=2;
@@ -3761,7 +3761,7 @@ void drawDialogue()
                 strcpy(line1,"パワーを回復した私からはもう逃げられないよ");
                 break;
             case 16:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     dialogue.playerIds[0]=3;
@@ -3774,7 +3774,7 @@ void drawDialogue()
                 break;
             case 17:
                 {
-                    if(suppressMusicBanner==0)
+                    if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
                         int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
@@ -3809,7 +3809,7 @@ void drawDialogue()
                 }
                 break;
             case 18:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.playerIds[1]=1;
@@ -3829,7 +3829,7 @@ void drawDialogue()
                 strcpy(line1,"間に合ったぜ！");
                 break;
             case 20:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.playerIds[2]=2;
@@ -3870,7 +3870,7 @@ void drawDialogue()
                 break;
             case 25:
                 {
-                    if(suppressMusicBanner==0)
+                    if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=240;
                         dialogue.speaker=4;
@@ -4030,7 +4030,7 @@ void drawDialogue()
                 strcpy(line1,"油断しない方が良いよ");
                 break;
             case 4:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     dialogue.speaker=4;
@@ -4039,7 +4039,7 @@ void drawDialogue()
                 }
                 break;
             case 5:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(7);
@@ -4086,7 +4086,7 @@ void drawDialogue()
                 strcpy(line2,"こちら、『未来の私』と『現在の私』です");
                 break;
             case 8:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.enemyIds[0]=8;
                     dialogue.waitFrames=52;
@@ -4094,7 +4094,7 @@ void drawDialogue()
                 }
                 break;
             case 9:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.speaker=2;
@@ -4112,7 +4112,7 @@ void drawDialogue()
                 strcpy(line1,"お世話になります");
                 break;
             case 11:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.speaker=2;
@@ -4146,7 +4146,7 @@ void drawDialogue()
                 strcpy(line1,"もうすぐ来そうね");
                 break;
             case 16:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     dialogue.playerIds[0]=3;
@@ -4159,7 +4159,7 @@ void drawDialogue()
                 break;
             case 17:
                 {
-                    if(suppressMusicBanner==0)
+                    if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
                         int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
@@ -4194,7 +4194,7 @@ void drawDialogue()
                 }
                 break;
             case 18:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.playerIds[1]=2;
@@ -4214,7 +4214,7 @@ void drawDialogue()
                 strcpy(line1,"いきなり消えたと思ったら、こんなとこに");
                 break;
             case 20:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.playerIds[2]=0;
@@ -4255,7 +4255,7 @@ void drawDialogue()
                 break;
             case 25:
                 {
-                    if(suppressMusicBanner==0)
+                    if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=240;
                         dialogue.speaker=4;
@@ -4416,7 +4416,7 @@ void drawDialogue()
                 strcpy(line1,"油断しない方が良いよ");
                 break;
             case 4:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     dialogue.speaker=4;
@@ -4425,7 +4425,7 @@ void drawDialogue()
                 }
                 break;
             case 5:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=128;
                     enemyIndex=allocateSpecialEnemy(7);
@@ -4472,7 +4472,7 @@ void drawDialogue()
                 strcpy(line2,"『未来の私』と『過去の私』");
                 break;
             case 8:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.enemyIds[0]=8;
                     dialogue.waitFrames=52;
@@ -4480,7 +4480,7 @@ void drawDialogue()
                 }
                 break;
             case 9:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.speaker=2;
@@ -4498,7 +4498,7 @@ void drawDialogue()
                 strcpy(line1,"元気だったー？");
                 break;
             case 11:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.speaker=2;
@@ -4532,7 +4532,7 @@ void drawDialogue()
                 strcpy(line1,"そちらのお仲間もいらっしゃるようですよ");
                 break;
             case 16:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=64;
                     dialogue.playerIds[0]=3;
@@ -4545,7 +4545,7 @@ void drawDialogue()
                 break;
             case 17:
                 {
-                    if(suppressMusicBanner==0)
+                    if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
                         int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0,41);
@@ -4580,7 +4580,7 @@ void drawDialogue()
                 }
                 break;
             case 18:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.playerIds[1]=0;
@@ -4600,7 +4600,7 @@ void drawDialogue()
                 strcpy(line1,"逃げたって無駄なんだから");
                 break;
             case 20:
-                if(suppressMusicBanner==0)
+                if(pauseState == PAUSE_NONE)
                 {
                     dialogue.waitFrames=1;
                     dialogue.playerIds[2]=1;
@@ -4641,7 +4641,7 @@ void drawDialogue()
                 break;
             case 25:
                 {
-                    if(suppressMusicBanner==0)
+                    if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=240;
                         dialogue.speaker=4;
@@ -5080,7 +5080,7 @@ void drawDialogue()
     DrawStringToHandle(56,395,line2,color,dialogueFont,0,FALSE);
     DrawStringToHandle(58,393,line2,color,dialogueFont,0,FALSE);
     DrawStringToHandle(57,394,line2,GetColor(255,255,255),dialogueFont,0,FALSE);
-    if(suppressMusicBanner==0 && dialogue.waitFrames==0)
+    if(pauseState == PAUSE_NONE && dialogue.waitFrames==0)
     {
         if(CheckStatePadOrKey(configpad.shot)==1 || CheckStatePadOrKey(configpad.skip)!=0)
         {

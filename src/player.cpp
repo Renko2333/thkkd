@@ -89,11 +89,11 @@ void updatePlayerLife()
             bossState.phaseMiss=1;
             drawBrightness=255;
             if(difficulty==5) {
-                suppressMusicBanner=5;
+                pauseState = PAUSE_OMNIVERSE_OVER;
                 menuValues[MENU_STATE]=0;
                 menuValues[MENU_PAUSE_SELECTION]=0;
             } else if(player.lives--==0) {
-                suppressMusicBanner=2+(practiceMode!=0);
+                pauseState = practiceMode ? PAUSE_PRACTICE_OVER : PAUSE_GAME_OVER;
                 playMusic(17,1);
                 menuValues[MENU_STATE]=0;
                 menuValues[MENU_PAUSE_SELECTION]=0;
@@ -129,7 +129,7 @@ void updatePlayerLife()
     player.animationFrame++;
     player.animationIndex=(int)(player.stateFrame*0.1)%4;
     if(player.clearBonusFrame!=0 && --player.clearBonusFrame==0 && practiceMode!=0) {
-        suppressMusicBanner=4;
+        pauseState = PAUSE_PRACTICE_CLEAR;
         menuValues[MENU_STATE]=0;
         menuValues[MENU_PAUSE_SELECTION]=0;
     }

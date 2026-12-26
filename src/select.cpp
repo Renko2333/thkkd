@@ -2,12 +2,12 @@
 
 int pauseGate()
 {
-    switch(suppressMusicBanner)
+    switch(pauseState)
     {
-    case 0:
+    case PAUSE_NONE:
         if(CheckStatePadOrKey(configpad.pause)==1)
         {
-            suppressMusicBanner=1;
+            pauseState = PAUSE_MENU;
             menuValues[MENU_STATE]=0;
             menuValues[MENU_PAUSE_SELECTION]=0;
             pauseSceneMovies();
@@ -16,7 +16,7 @@ int pauseGate()
             return 1;
         }
         return 0;
-    case 1:
+    case PAUSE_MENU:
         switch(menuValues[MENU_STATE])
         {
         case 0:
@@ -37,7 +37,7 @@ int pauseGate()
             {
                 startSceneMovies(0);
                 playMusic(currentMusic,0);
-                suppressMusicBanner=0;
+                pauseState = PAUSE_NONE;
             }
             else if(CheckStatePadOrKey(configpad.shot)==1)
             {
@@ -86,7 +86,7 @@ int pauseGate()
         DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
         DrawStringToHandle(100,380,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==2?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
         return 1;
-    case 2:
+    case PAUSE_GAME_OVER:
         switch(menuValues[MENU_STATE])
         {
         case 0:
@@ -183,15 +183,15 @@ int pauseGate()
         DrawStringToHandle(100,340,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
         DrawStringToHandle(100,380,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==2?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
         return 1;
-    case 3:
-    case 4:
+    case PAUSE_PRACTICE_OVER:
+    case PAUSE_PRACTICE_CLEAR:
         switch(menuValues[MENU_STATE])
         {
         case 0:
             pauseSceneMovies();
             drawScene();
             SetDrawBlendMode(3,menuValues[MENU_TIME]*2);
-            DrawBox(0,0,640,480,suppressMusicBanner==3?GetColor(0,255,255):GetColor(255,0,255),TRUE);
+            DrawBox(0,0,640,480,pauseState == PAUSE_PRACTICE_OVER?GetColor(0,255,255):GetColor(255,0,255),TRUE);
             SetDrawBlendMode(0,255);
             menuValues[MENU_TIME]++;
             if(menuValues[MENU_TIME]==90)
@@ -256,17 +256,17 @@ int pauseGate()
         }
         drawScene();
         SetDrawBlendMode(3,180);
-        DrawBox(0,0,640,480,suppressMusicBanner==3?GetColor(0,255,255):GetColor(255,0,255),TRUE);
+        DrawBox(0,0,640,480,pauseState == PAUSE_PRACTICE_OVER?GetColor(0,255,255):GetColor(255,0,255),TRUE);
         SetDrawBlendMode(0,255);
-        if(suppressMusicBanner==3)
+        if(pauseState == PAUSE_PRACTICE_OVER)
             DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),pauseFont,0,FALSE);
         else
             DrawStringToHandle(50,260,"練習終了",GetColor(255,255,255),pauseFont,0,FALSE);
         DrawStringToHandle(100,300,"タイトルへ戻る",menuValues[MENU_PAUSE_SELECTION]==0?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
         DrawStringToHandle(100,340,"最初からやり直す",menuValues[MENU_PAUSE_SELECTION]==1?GetColor(255,255,140):GetColor(130,130,130),pauseFont,0,FALSE);
         return 1;
-    case 5:
-    case 6:
+    case PAUSE_OMNIVERSE_OVER:
+    case PAUSE_OMNIVERSE_CLEAR:
         switch(menuValues[MENU_STATE])
         {
         case 0:
@@ -341,8 +341,7 @@ int pauseGate()
         SetDrawBlendMode(3,180);
         DrawBox(0,0,640,480,GetColor(0,255,255),TRUE);
         SetDrawBlendMode(0,255);
-        // Preserve the original comparison (3 cannot reach this outer case in ordinary control flow).
-        if(suppressMusicBanner==3)
+        if(pauseState == PAUSE_PRACTICE_OVER)
             DrawStringToHandle(50,260,"満身創痍",GetColor(255,255,255),pauseFont,0,FALSE);
         else
             DrawStringToHandle(50,260,"終了",GetColor(255,255,255),pauseFont,0,FALSE);

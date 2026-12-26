@@ -71,7 +71,7 @@ extern int scratchCounters[40];
 extern MenuParticle menuParticles[50];
 extern int fairyGraphs[6][4];
 extern int currentMusic;
-extern int suppressMusicBanner;
+extern PauseState pauseState;
 extern int dialogueTitleAlpha;
 extern int titleLetterGraphs[5];
 extern int soundEffects[100];

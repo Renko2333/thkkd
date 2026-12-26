@@ -139,7 +139,7 @@ void drawStageBackground1()
 
 void drawStageBackground2()
 {
-    if(suppressMusicBanner==0 && GetMovieStateToGraph(sceneGraphs[0])==0)
+    if(pauseState == PAUSE_NONE && GetMovieStateToGraph(sceneGraphs[0])==0)
         startSceneMovies(1);
     setScaledDrawBright(0.8,1.0,1.0);
     drawFieldGraph(0,0,sceneGraphs[0],0);
@@ -735,6 +735,6 @@ void drawScenery()
         }
         SetDrawArea(0,0,640,480);
     }
-    if(suppressMusicBanner==0) updateBossEffects();
+    if(pauseState == PAUSE_NONE) updateBossEffects();
     drawBackgroundOverlay();
 }

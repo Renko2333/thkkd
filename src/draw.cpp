@@ -1839,9 +1839,7 @@ void drawScene()
 {
     if(drawBrightness!=255) SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
     drawScenery();
-    // Original has a real third condition compiled as a literal zero test.
-    // Its historical source spelling and purpose are not recoverable.
-    if(suppressMusicBanner!=1 || practiceMode!=0 || false)
+    if(pauseState != PAUSE_MENU || practiceMode!=0 || false)
     {
         if(drawBrightness!=255) SetDrawBright(drawBrightness,drawBrightness,drawBrightness);
         drawEffectsEarly();

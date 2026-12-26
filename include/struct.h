@@ -24,6 +24,16 @@ struct SaveData {
     int secondarySpellRecord[3][3][40][2];
 };
 
+enum PauseState {
+    PAUSE_NONE,
+    PAUSE_MENU,
+    PAUSE_GAME_OVER,
+    PAUSE_PRACTICE_OVER,
+    PAUSE_PRACTICE_CLEAR,
+    PAUSE_OMNIVERSE_OVER,
+    PAUSE_OMNIVERSE_CLEAR
+};
+
 enum MenuSlot {
     MENU_TITLE,
     MENU_DIFFICULTY,

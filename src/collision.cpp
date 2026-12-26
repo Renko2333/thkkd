@@ -400,7 +400,7 @@ void processPlayerHits()
                     {
                         if (player.lives-- <= 0)
                         {
-                            suppressMusicBanner = 5;
+                            pauseState = PAUSE_OMNIVERSE_OVER;
                             menuValues[MENU_STATE] = 0;
                             menuValues[MENU_PAUSE_SELECTION] = 0;
                         }

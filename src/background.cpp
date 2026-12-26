@@ -121,7 +121,7 @@ void sortBackgroundSlices()
 void drawBackgroundPanels()
 {
     int i,j;
-    if (suppressMusicBanner == 0) {
+    if (pauseState == PAUSE_NONE) {
         updateBackgroundPanels();
         sortBackgroundSlices();
     }

@@ -9,7 +9,7 @@ void setBulletRadius(double *radius, double hit)
 void resetStage(int keepStage)
 {
     sequenceIndex = 0;
-    suppressMusicBanner = 0;
+    pauseState = PAUSE_NONE;
     enemySerial = 0;
     nextBulletSlot[0] = 0;
     nextBulletSlot[1] = 0;
