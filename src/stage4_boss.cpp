@@ -642,7 +642,7 @@ void stageFourFinalEncounter()
         else if(sceneFrame==60) {
             int index, maxColumn;
             for(int i=0;i<=3;i++) {
-                maxColumn=(i%2!=0)+2;
+                maxColumn=(i%2)?3:2;
                 for(int j=0;j<=maxColumn;j++) {
                     index=j+i*4;
                     bubbles[index].active=1;

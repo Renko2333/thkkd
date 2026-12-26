@@ -44,7 +44,7 @@ void stageFiveFinalEncounter()
             scratchCounters[3]=selectDifficulty(220,210,200,190);
             scratchValues[0]=selectDifficulty(2.0,2.3,2.5,2.6);
             beginBossPhase(0,40,sceneMultiplier*15000);
-            enemies[enemy].update=109+(difficulty>1);
+            enemies[enemy].update=difficulty>1?110:109;
             enemies[enemy].counter[0]=1;
         }
         break;
@@ -85,7 +85,7 @@ void stageFiveFinalEncounter()
                     deltaX=player.x-enemyX;
                     deltaY=player.y-enemyY;
                 } while(sqrt(deltaX*deltaX+deltaY*deltaY)<=140.0);
-                int colorIndex=nextSequenceValue(4+(difficulty>2));
+                int colorIndex=nextSequenceValue(difficulty>2?5:4);
                 int effectSlot=createEnemyMarker(14,colorIndex,colorIndex==5?200:30,111,enemyX,enemyY);
                 int n=allocateBasicEnemy();
                 if(n!=-1) {
