@@ -50,7 +50,9 @@ You don't need to install Visual Studio or have a copy of the original game. Sub
 
 If you have Visual C++ 2008 SP1 installed and the DX Library 3.09 include and library directories configured, open [th_kaikeidou.sln](th_kaikeidou.sln) and build `Release | Win32`. The executable and debug symbols go to `proj/Release/`, with the local PDB path in the executable.
 
-The script below builds the same [C++ project](proj/th_kaikeidou.vcproj) with VCBuild. A separate [property sheet](proj/build.vsprops) sets compiler parallelism, the output directory, the map file, and the original PDB path recorded in the executable. The project file controls the source list and link order.
+VCBuild 9.0 saved the [C++ project](proj/th_kaikeidou.vcproj). The reconstructed file names and Solution Explorer groups reflect what each source file does. VCBuild sorts files by name within each group when saving the project and passes object files to the linker in project order.
+
+The script below builds the same project with VCBuild. A separate [property sheet](proj/build.vsprops) sets compiler parallelism, the output directory, the map file, and the original PDB path recorded in the executable.
 
 ## Building and verifying
 

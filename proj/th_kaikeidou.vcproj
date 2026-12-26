@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <VisualStudioProject
 	ProjectType="Visual C++"
 	Version="9.00"
@@ -6,12 +6,15 @@
 	ProjectGUID="{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}"
 	RootNamespace="th_kaikeidou"
 	Keyword="Win32Proj"
-	TargetFrameworkVersion="196613"
+	TargetFrameworkVersion="131072"
 	>
 	<Platforms>
-		<Platform Name="Win32" />
+		<Platform
+			Name="Win32"
+		/>
 	</Platforms>
-	<ToolFiles />
+	<ToolFiles>
+	</ToolFiles>
 	<Configurations>
 		<Configuration
 			Name="Release|Win32"
@@ -21,7 +24,23 @@
 			CharacterSet="2"
 			WholeProgramOptimization="1"
 			>
-			<Tool Name="VCCLCompilerTool"
+			<Tool
+				Name="VCPreBuildEventTool"
+			/>
+			<Tool
+				Name="VCCustomBuildTool"
+			/>
+			<Tool
+				Name="VCXMLDataGeneratorTool"
+			/>
+			<Tool
+				Name="VCWebServiceProxyGeneratorTool"
+			/>
+			<Tool
+				Name="VCMIDLTool"
+			/>
+			<Tool
+				Name="VCCLCompilerTool"
 				Optimization="0"
 				InlineFunctionExpansion="0"
 				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS"
@@ -30,8 +49,17 @@
 				WarningLevel="1"
 				DebugInformationFormat="3"
 			/>
-			<Tool Name="VCResourceCompilerTool" />
-			<Tool Name="VCLinkerTool"
+			<Tool
+				Name="VCManagedResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCResourceCompilerTool"
+			/>
+			<Tool
+				Name="VCPreLinkEventTool"
+			/>
+			<Tool
+				Name="VCLinkerTool"
 				LinkIncremental="1"
 				GenerateDebugInformation="true"
 				SubSystem="2"
@@ -41,77 +69,334 @@
 				DataExecutionPrevention="0"
 				TargetMachine="1"
 			/>
-			<Tool Name="VCManifestTool" />
+			<Tool
+				Name="VCALinkTool"
+			/>
+			<Tool
+				Name="VCManifestTool"
+			/>
+			<Tool
+				Name="VCXDCMakeTool"
+			/>
+			<Tool
+				Name="VCBscMakeTool"
+			/>
+			<Tool
+				Name="VCFxCopTool"
+			/>
+			<Tool
+				Name="VCAppVerifierTool"
+			/>
+			<Tool
+				Name="VCPostBuildEventTool"
+			/>
 		</Configuration>
 	</Configurations>
-	<References />
+	<References>
+	</References>
 	<Files>
-		<Filter Name="Source Files" Filter="cpp;c;cxx">
-			<File RelativePath="..\src\background.cpp" />
-			<File RelativePath="..\src\viewport.cpp" />
-			<File RelativePath="..\src\bomb.cpp" />
-			<File RelativePath="..\src\check_time.cpp" />
-			<File RelativePath="..\src\shake.cpp" />
-			<File RelativePath="..\src\effect.cpp" />
-			<File RelativePath="..\src\ending.cpp" />
-			<File RelativePath="..\src\fps.cpp" />
-			<File RelativePath="..\src\collision.cpp" />
-			<File RelativePath="..\src\point.cpp" />
-			<File RelativePath="..\src\ini.cpp" />
-			<File RelativePath="..\src\key.cpp" />
-			<File RelativePath="..\src\load.cpp" />
-			<File RelativePath="..\src\sequence.cpp" />
-			<File RelativePath="..\src\main.cpp" />
-			<File RelativePath="..\src\music.cpp" />
-			<File RelativePath="..\src\dialogue.cpp" />
-			<File RelativePath="..\src\enemy.cpp" />
-			<File RelativePath="..\src\enemy_move.cpp" />
-			<File RelativePath="..\src\draw.cpp" />
-			<File RelativePath="..\src\scene.cpp" />
-			<File RelativePath="..\src\bullet.cpp" />
-			<File RelativePath="..\src\bullet_move.cpp" />
-			<File RelativePath="..\src\bullet_ini.cpp" />
-			<File RelativePath="..\src\menu.cpp" />
-			<File RelativePath="..\src\save.cpp" />
-			<File RelativePath="..\src\approach.cpp" />
-			<File RelativePath="..\src\select.cpp" />
-			<File RelativePath="..\src\math.cpp" />
-			<File RelativePath="..\src\stage.cpp" />
-			<File RelativePath="..\src\stage0_1.cpp" />
-			<File RelativePath="..\src\stage0_2.cpp" />
-			<File RelativePath="..\src\stage0_boss.cpp" />
-			<File RelativePath="..\src\stage1_1.cpp" />
-			<File RelativePath="..\src\stage1_2.cpp" />
-			<File RelativePath="..\src\stage1_boss.cpp" />
-			<File RelativePath="..\src\stage2_1.cpp" />
-			<File RelativePath="..\src\stage2_2.cpp" />
-			<File RelativePath="..\src\stage2_boss.cpp" />
-			<File RelativePath="..\src\stage3_1.cpp" />
-			<File RelativePath="..\src\stage3_2.cpp" />
-			<File RelativePath="..\src\stage3_boss.cpp" />
-			<File RelativePath="..\src\stage4_1.cpp" />
-			<File RelativePath="..\src\stage4_2.cpp" />
-			<File RelativePath="..\src\stage4_boss.cpp" />
-			<File RelativePath="..\src\stage5_1.cpp" />
-			<File RelativePath="..\src\stage5_2.cpp" />
-			<File RelativePath="..\src\stage5_boss.cpp" />
-			<File RelativePath="..\src\player.cpp" />
-			<File RelativePath="..\src\stage6_1.cpp" />
-			<File RelativePath="..\src\stage6_2.cpp" />
-			<File RelativePath="..\src\stage6_3.cpp" />
-			<File RelativePath="..\src\stage6_boss.cpp" />
-			<File RelativePath="..\src\stage7.cpp" />
-			<File RelativePath="..\src\shot.cpp" />
+		<Filter
+			Name="Source Files"
+			Filter="cpp;c;cxx"
+			>
+			<Filter
+				Name="Background"
+				>
+				<File
+					RelativePath="..\src\background.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\viewport.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Screen"
+				>
+				<File
+					RelativePath="..\src\bomb.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\camera_shake.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\check_time.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\effect.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\ending.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\fps.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Collision"
+				>
+				<File
+					RelativePath="..\src\collision.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\point.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Initialization"
+				>
+				<File
+					RelativePath="..\src\ini.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\key.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\load.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\sequence.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Main"
+				>
+				<File
+					RelativePath="..\src\main.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\music.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\talk.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Enemies"
+				>
+				<File
+					RelativePath="..\src\enemy.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\enemy_move.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Drawing"
+				>
+				<File
+					RelativePath="..\src\draw.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\scene.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Bullets"
+				>
+				<File
+					RelativePath="..\src\bullet.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\bullet_move.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\bullet_setup.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Menu"
+				>
+				<File
+					RelativePath="..\src\menu.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\save.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Common"
+				>
+				<File
+					RelativePath="..\src\approach.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\game_control.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\math.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Stages"
+				>
+				<File
+					RelativePath="..\src\stage.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage0_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage0_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage0_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage1_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage1_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage1_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage2_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage2_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage2_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage3_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage3_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage3_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage4_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage4_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage4_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage5_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage5_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage5_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage6_1.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage6_2.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage6_3.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage6_boss.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\stage7.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="Player"
+				>
+				<File
+					RelativePath="..\src\player.cpp"
+					>
+				</File>
+				<File
+					RelativePath="..\src\shot.cpp"
+					>
+				</File>
+			</Filter>
 		</Filter>
-		<Filter Name="Header Files" Filter="h;hpp;hxx">
-			<File RelativePath="..\include\GV.h" />
-			<File RelativePath="..\include\function.h" />
-			<File RelativePath="..\include\struct.h" />
+		<Filter
+			Name="Header Files"
+			Filter="h;hpp;hxx"
+			>
+			<File
+				RelativePath="..\include\function.h"
+				>
+			</File>
+			<File
+				RelativePath="..\include\GV.h"
+				>
+			</File>
+			<File
+				RelativePath="..\include\struct.h"
+				>
+			</File>
 		</Filter>
-		<Filter Name="Resource Files" Filter="rc;ico">
-			<File RelativePath=".\application.ico" />
-			<File RelativePath=".\application.rc" />
+		<Filter
+			Name="Resource Files"
+			Filter="rc;ico"
+			>
+			<File
+				RelativePath=".\application.ico"
+				>
+			</File>
+			<File
+				RelativePath=".\application.rc"
+				>
+			</File>
 		</Filter>
 	</Files>
-	<Globals />
 </VisualStudioProject>

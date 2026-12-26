@@ -17,12 +17,12 @@ void updateBombState();
 void drawBombCaption();
 void drawBombEffect();
 
-// check_time.cpp
-void recordFunctionTime(const char *label, int finish = 0);
-
-// shake.cpp
+// camera_shake.cpp
 void startScreenShake(int strength, int frames);
 void updateScreenShake();
+
+// check_time.cpp
+void recordFunctionTime(const char *label, int finish = 0);
 
 // effect.cpp
 void updateVisualEffects();
@@ -80,7 +80,7 @@ void playRequestedEffects();
 void stopMusic();
 void playMusic(int index, int fromStart);
 
-// dialogue.cpp
+// talk.cpp
 void initializeDialogue(int event);
 void drawDialogue();
 
@@ -124,7 +124,7 @@ void createProjectileSpread(int kind, int pool, int red, int green, int blue, in
     int blendParam, double x, double y, int count, double spacing, double speed, double angle,
     int useAbsoluteAngle, int movement, int animated, int sound = 41);
 
-// bullet_ini.cpp
+// bullet_setup.cpp
 void initializeProjectileMotion(int index, int movement);
 
 // menu.cpp
@@ -183,7 +183,7 @@ void drawFanworkNotice(int x, int y);
 // approach.cpp
 void approachValue(double *value, double target, double divisor);
 
-// select.cpp
+// game_control.cpp
 int pauseGate();
 double selectDifficulty(double easy, double normal, double hard, double lunatic, double extra = 0.0, double omniverse = 0.0);
 int selectDifficulty(int easy, int normal, int hard, int lunatic, int extra = 0, int omniverse = 0);
@@ -264,10 +264,6 @@ void stageFiveMiddleEncounter();
 int createEnemyMarker(int kind, int colorIndex, int health, int update, double x, double y);
 void stageFiveFinalEncounter();
 
-// player.cpp
-void movePlayer();
-void updatePlayerLife();
-
 // stage6_1.cpp
 void stageSixOpening();
 
@@ -282,6 +278,10 @@ void updateSpecialStageScript();
 
 // stage7.cpp
 void updateSpecialChallenge();
+
+// player.cpp
+void movePlayer();
+void updatePlayerLife();
 
 // shot.cpp
 void updatePlayerAttacks();

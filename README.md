@@ -50,7 +50,9 @@
 
 已安装 Visual C++ 2008 SP1 并配置好 DX Library 3.09 的头文件和库目录时，可打开 [th_kaikeidou.sln](th_kaikeidou.sln)，选择 `Release | Win32` 构建。程序和调试符号位于 `proj/Release/`，使用本机的 PDB 路径。
 
-下方脚本使用 VCBuild 构建同一个 [C++ 工程](proj/th_kaikeidou.vcproj)。[构建属性表](proj/build.vsprops)单独设置并行编译、输出目录、映射文件以及写入 EXE 的原版 PDB 路径。源码文件列表和链接输入顺序由工程文件统一管理。
+[C++ 工程](proj/th_kaikeidou.vcproj)由 VCBuild 9.0 保存。源文件名和解决方案资源管理器中的分组按功能重建。VCBuild 保存时会按名称排列各组内的文件，链接时按工程中的顺序传入目标文件。
+
+下方脚本使用 VCBuild 构建同一个工程。[构建属性表](proj/build.vsprops)单独设置并行编译、输出目录、映射文件以及写入 EXE 的原版 PDB 路径。
 
 ## 构建与验证
 
