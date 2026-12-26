@@ -117,7 +117,7 @@ void stageFiveFinalEncounter()
                     break;
                 }
                 if(difficulty>=2) {
-                    createProjectileSpread(4,2,255,255,255,0,255,nextSequenceValue(4240.0)*0.1+(-20.0),-16.0-nextSequenceValue(400.0)*0.01,1,0.0,nextSequenceValue(200.0)*0.001+1.8,nextSequenceValue(120.0)*0.001+1.5107963267949,1,0,0);
+                    createProjectileSpread(4,2,255,255,255,0,255,nextSequenceValue(4240.0)*0.1+(-20.0),-16.0-nextSequenceValue(400.0)*0.01,1,0.0,nextSequenceValue(200.0)*0.001+1.8,nextSequenceValue(120.0)*0.001+(PI/2-0.06),1,0,0);
                 }
             }
             if(sceneFrame%480==190) {

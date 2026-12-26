@@ -1279,7 +1279,7 @@ void moveDelayedTriggered(int index)
             case 1:
                 bullets[index].moveX = cos(scratchValues[0])*(scratchValues[2]+0.4);
                 bullets[index].moveY = sin(scratchValues[0])*(scratchValues[2]+0.4);
-                scratchValues[0] = scratchValues[0]-3.2415926535898003;
+                scratchValues[0] = scratchValues[0]-(PI+0.1);
                 break;
             case 2:
                 direction = nextSequenceValue(6283.0)*0.001;
@@ -4662,7 +4662,7 @@ void approachScatterThenDrift(int index)
         {
             double angle = nextSequenceValue(6283.0)*0.001;
             double radius = 1.0+nextSequenceValue(3000.0)*0.01;
-            double theta = nextSequenceValue(600.0)*0.001+(-1.8707963267949002);
+            double theta = nextSequenceValue(600.0)*0.001+(-PI/2-0.3);
             double moveSpeed = bullets[index].value[2]+nextSequenceValue(149.0)*0.001;
             int child = allocateProjectile(10,0,bullets[index].red,bullets[index].green,bullets[index].blue,0,255,1);
             if (child != -1)
@@ -5311,9 +5311,9 @@ void updateMultiPhaseRingEmitter(int index)
         if (bullets[index].count >= 60)
         {
             int color = 255-(bullets[index].count*2-120);
-            backgroundValues[7] += 0.0011811023622047244;
-            backgroundValues[8] += 0.00039370078740157496;
-            backgroundValues[9] += 0.00039370078740157496;
+            backgroundValues[7] += (0.3-0.15)/127;
+            backgroundValues[8] += (0.2-0.15)/127;
+            backgroundValues[9] += (0.2-0.15)/127;
             if (bullets[index].count == 187)
             {
                 bullets[index].red = 0;

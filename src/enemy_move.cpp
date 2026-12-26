@@ -1011,7 +1011,7 @@ void enemyBehavior40(int index)
         if(enemies[index].count%10==0) {
             double angle=nextSequenceValue(6283.0)*0.001;
             double radius=nextSequenceValue(64.0);
-            createProjectileSpread(4,2,0,255,255,0,255,enemies[index].x+cos(angle)*radius,enemies[index].y-8.0+sin(angle)*radius,1,0.0,1.1,nextSequenceValue(280.0)*0.001+1.4307963267949,1,0,1);
+            createProjectileSpread(4,2,0,255,255,0,255,enemies[index].x+cos(angle)*radius,enemies[index].y-8.0+sin(angle)*radius,1,0.0,1.1,nextSequenceValue(280.0)*0.001+(PI/2-0.14),1,0,1);
         }
     }
 }
@@ -1131,7 +1131,7 @@ void enemyBehavior45(int index)
         enemies[index].value[2]+=0.025;
     }
     if(enemies[index].count%enemies[index].counter[0]==0) {
-        double angle=enemies[index].y<=player.y?1.3707963267949002:-1.3707963267949002;
+        double angle=enemies[index].y<=player.y?(PI/2-0.2):-(PI/2-0.2);
         if(enemies[index].kind==0)
             createProjectileSpread(0,0,220,0,0,0,255,enemies[index].x,enemies[index].y,1,0.0,selectDifficulty(1.3,1.5,1.6,1.7),angle,1,0,1);
         else if(enemies[index].kind==2)
@@ -1295,7 +1295,7 @@ void enemyBehavior52(int index)
             bullets[slot].update=40;
             bullets[slot].x=enemies[index].x; bullets[slot].y=enemies[index].y;
             bullets[slot].counter[0]=110-enemies[index].count;
-            bullets[slot].value[4]=enemies[index].counter[0]==1?2.8415926535898004:0.3;
+            bullets[slot].value[4]=enemies[index].counter[0]==1?PI-0.3:0.3;
             bullets[slot].value[0]=cos(bullets[slot].value[4])*12.0;
             bullets[slot].value[1]=sin(bullets[slot].value[4])*12.0;
             bullets[slot].value[2]=enemies[index].x+cos(bullets[slot].value[4])*184.0;
@@ -1309,7 +1309,7 @@ void enemyBehavior52(int index)
             bullets[slot].update=40;
             bullets[slot].x=enemies[index].x; bullets[slot].y=enemies[index].y;
             bullets[slot].counter[0]=160-enemies[index].count;
-            bullets[slot].value[4]=enemies[index].counter[0]==1?3.3715926535898:-0.23;
+            bullets[slot].value[4]=enemies[index].counter[0]==1?PI+0.23:-0.23;
             bullets[slot].value[0]=cos(bullets[slot].value[4])*12.0;
             bullets[slot].value[1]=sin(bullets[slot].value[4])*12.0;
             bullets[slot].value[2]=enemies[index].x+cos(bullets[slot].value[4])*184.0;
@@ -1336,7 +1336,7 @@ void enemyBehavior52(int index)
             bullets[slot].update=40;
             bullets[slot].x=enemies[index].x; bullets[slot].y=enemies[index].y;
             bullets[slot].counter[0]=105-enemies[index].count;
-            bullets[slot].value[4]=enemies[index].counter[0]==1?2.5415926535898:0.6;
+            bullets[slot].value[4]=enemies[index].counter[0]==1?PI-0.6:0.6;
             bullets[slot].value[0]=cos(bullets[slot].value[4])*12.0;
             bullets[slot].value[1]=sin(bullets[slot].value[4])*12.0;
             bullets[slot].value[2]=enemies[index].x+cos(bullets[slot].value[4])*184.0;
@@ -1350,7 +1350,7 @@ void enemyBehavior52(int index)
             bullets[slot].update=40;
             bullets[slot].x=enemies[index].x; bullets[slot].y=enemies[index].y;
             bullets[slot].counter[0]=135-enemies[index].count;
-            bullets[slot].value[4]=enemies[index].counter[0]==1?3.0415926535898:-0.1;
+            bullets[slot].value[4]=enemies[index].counter[0]==1?PI-0.1:-0.1;
             bullets[slot].value[0]=cos(bullets[slot].value[4])*12.0;
             bullets[slot].value[1]=sin(bullets[slot].value[4])*12.0;
             bullets[slot].value[2]=enemies[index].x+cos(bullets[slot].value[4])*184.0;
@@ -1364,7 +1364,7 @@ void enemyBehavior52(int index)
             bullets[slot].update=40;
             bullets[slot].x=enemies[index].x; bullets[slot].y=enemies[index].y;
             bullets[slot].counter[0]=165-enemies[index].count;
-            bullets[slot].value[4]=enemies[index].counter[0]==1?3.5415926535898:-0.4;
+            bullets[slot].value[4]=enemies[index].counter[0]==1?PI+0.4:-0.4;
             bullets[slot].value[0]=cos(bullets[slot].value[4])*12.0;
             bullets[slot].value[1]=sin(bullets[slot].value[4])*12.0;
             bullets[slot].value[2]=enemies[index].x+cos(bullets[slot].value[4])*184.0;
@@ -1510,7 +1510,7 @@ void enemyBehavior57(int enemyIndex)
                 angle=0.4-nextSequenceValue(800.0)*0.001;
                 bullets[index].x=-16.0;
             } else {
-                angle=nextSequenceValue(800.0)*0.001+2.7415926535898003;
+                angle=nextSequenceValue(800.0)*0.001+(PI-0.4);
                 bullets[index].x=400.0;
             }
             bullets[index].y=nextSequenceValue(40.0)+130.0;
@@ -3013,11 +3013,11 @@ void enemyBehavior97(int i)
         enemies[i].y+=enemies[i].value[1];
         enemies[i].value[0]+=0.032;
         enemies[i].value[1]+=0.05;
-        createProjectileSpread(4,0,255,0,0,0,255,enemies[i].x,enemies[i].y,1,0.2,1.0+nextSequenceValue(200.0)*0.001,nextSequenceValue(180.0)*0.01+2.2415926535898003,1,0,1);
+        createProjectileSpread(4,0,255,0,0,0,255,enemies[i].x,enemies[i].y,1,0.2,1.0+nextSequenceValue(200.0)*0.001,nextSequenceValue(180.0)*0.01+(PI-0.9),1,0,1);
         if(sceneFrame%4==0)
-            createProjectileSpread(4,0,255,0,0,0,255,enemies[i].x,enemies[i].y,1,0.2,1.0+nextSequenceValue(200.0)*0.001,nextSequenceValue(220.0)*0.01+2.0415926535898,1,0,1);
+            createProjectileSpread(4,0,255,0,0,0,255,enemies[i].x,enemies[i].y,1,0.2,1.0+nextSequenceValue(200.0)*0.001,nextSequenceValue(220.0)*0.01+(PI-1.1),1,0,1);
         else if(sceneFrame%4==2)
-            createProjectileSpread(4,0,255,0,0,0,255,enemies[i].x,enemies[i].y,1,0.2,1.0+nextSequenceValue(200.0)*0.001,nextSequenceValue(140.0)*0.01+2.4415926535898,1,0,1);
+            createProjectileSpread(4,0,255,0,0,0,255,enemies[i].x,enemies[i].y,1,0.2,1.0+nextSequenceValue(200.0)*0.001,nextSequenceValue(140.0)*0.01+(PI-0.7),1,0,1);
         if(enemies[i].x>534.0) {
             enemies[i].counter[0]=3;
             enemies[i].x=192.0;
@@ -3309,8 +3309,8 @@ void enemyBehavior102(int i)
 {
     enemies[i].x-=enemies[i].value[0];
     if(enemies[i].count%enemies[i].counter[0]==0) {
-        createProjectileSpread(0,0,128,128,255,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],nextSequenceValue(450.0)/1000.0+1.4207963267949002,1,0,1);
-        createProjectileSpread(0,0,128,128,255,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],-1.4207963267949002-nextSequenceValue(450.0)/1000.0,1,0,1);
+        createProjectileSpread(0,0,128,128,255,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],nextSequenceValue(450.0)/1000.0+(PI/2-0.15),1,0,1);
+        createProjectileSpread(0,0,128,128,255,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],-(PI/2-0.15)-nextSequenceValue(450.0)/1000.0,1,0,1);
     }
     if(enemies[i].x<-20.0) enemies[i].active=0;
 }
@@ -3319,8 +3319,8 @@ void enemyBehavior103(int i)
 {
     enemies[i].x+=enemies[i].value[0];
     if(enemies[i].count%enemies[i].counter[0]==0) {
-        createProjectileSpread(0,0,255,128,128,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],1.7207963267949-nextSequenceValue(450.0)/1000.0,1,0,1);
-        createProjectileSpread(0,0,255,128,128,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],nextSequenceValue(450.0)/1000.0+(-1.7207963267949),1,0,1);
+        createProjectileSpread(0,0,255,128,128,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],(PI/2+0.15)-nextSequenceValue(450.0)/1000.0,1,0,1);
+        createProjectileSpread(0,0,255,128,128,0,255,enemies[i].x,enemies[i].y,1,0.0,scratchValues[0],nextSequenceValue(450.0)/1000.0+(-PI/2-0.15),1,0,1);
     }
     if(enemies[i].x>404.0) enemies[i].active=0;
 }

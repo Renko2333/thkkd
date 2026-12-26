@@ -176,7 +176,7 @@ void stageSixOpening()
             enemies[n].value[2]=-0.07;
             enemies[n].value[3]=0.0;
             enemies[n].value[4]=0.05;
-            enemies[n].value[5]=4.084070449666741;
+            enemies[n].value[5]=PI*1.3;
             enemies[n].counter[0]=4;
         }
     }
@@ -212,7 +212,7 @@ void stageSixOpening()
                 enemies[n].value[2]=-0.07;
                 enemies[n].value[3]=0.0;
                 enemies[n].value[4]=0.05;
-                enemies[n].value[5]=4.084070449666741;
+                enemies[n].value[5]=PI*1.3;
                 enemies[n].counter[0]=10;
             }
         }

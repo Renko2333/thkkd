@@ -338,8 +338,8 @@ void stageFourFinalEncounter()
         nextSequenceValue(0.0);
         if(sceneFrame==1) {
             enemies[boss].update=90;
-            enemies[boss].value[0]=selectDifficulty(192.0,192.0,cos(-PI/2)*56.0+192.0-cos(-3.6651914291881007)*(-32.0),192.0);
-            enemies[boss].value[1]=selectDifficulty(100.0,44.0,sin(-PI/2)*56.0+112.0-sin(-3.6651914291881007)*(-32.0),100.0);
+            enemies[boss].value[0]=selectDifficulty(192.0,192.0,cos(-PI/2)*56.0+192.0-cos(-PI*(210.0/180.0))*(-32.0),192.0);
+            enemies[boss].value[1]=selectDifficulty(100.0,44.0,sin(-PI/2)*56.0+112.0-sin(-PI*(210.0/180.0))*(-32.0),100.0);
             enemies[boss].value[2]=210.0;
             bossState.damageMode=2;
         }

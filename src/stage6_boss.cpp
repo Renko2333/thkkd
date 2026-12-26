@@ -316,7 +316,7 @@ void updateSpecialStageScript()
                             scratchCounters[4] = 255;
                         }
                         createEffect(12,GetColor(scratchCounters[2],scratchCounters[3],scratchCounters[4]),enemies[boss].x,enemies[boss].y);
-                        scratchValues[0] = nextSequenceValue(1200.0)*0.001+(-2.1707963267949);
+                        scratchValues[0] = nextSequenceValue(1200.0)*0.001+(-PI/2-0.6);
                         scratchValues[1] = scratchValues[0];
                         enemies[boss].value[0] = cos(scratchValues[0])*150.0+192.0;
                         enemies[boss].value[1] = sin(scratchValues[0])*150.0+224.0;
@@ -1260,7 +1260,7 @@ void updateSpecialStageScript()
                             bullets[slot].counter[1] = (scratchCounters[2]-160)/2+40;
                             bullets[slot].value[0] = nextSequenceValue(4240.0)*0.1+(-20.0);
                             bullets[slot].value[1] = 0.0+nextSequenceValue(600.0)*0.1;
-                            bullets[slot].value[2] = nextSequenceValue(60.0)*0.01+1.2707963267949;
+                            bullets[slot].value[2] = nextSequenceValue(60.0)*0.01+(PI/2-0.3);
                             bullets[slot].x = bullets[slot].value[0];
                             bullets[slot].y = bullets[slot].value[1];
                             bullets[slot].moveX = cos(bullets[slot].value[2])*4.8;
@@ -2360,13 +2360,13 @@ void updateSpecialStageScript()
                 {
                     scratchValues[0] = atan2(player.y-enemies[boss].y,player.x-enemies[boss].x);
                     scratchValues[1] = 1.6;
-                    scratchValues[2] = 3.9415926535898;
+                    scratchValues[2] = PI+0.8;
                     scratchValues[3] = 296.0;
                     scratchCounters[0] = -1;
                     int slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 72.8;
+                        bullets[slot].value[0] = 26*2.8;
                         bullets[slot].value[1] = 0.54;
                         bullets[slot].value[2] = -PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2377,7 +2377,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 72.8;
+                        bullets[slot].value[0] = 26*2.8;
                         bullets[slot].value[1] = -0.54;
                         bullets[slot].value[2] = -PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2388,7 +2388,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 80.60000000000001;
+                        bullets[slot].value[0] = 26*3.1;
                         bullets[slot].value[1] = 0.315;
                         bullets[slot].value[2] = -PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2399,7 +2399,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 80.60000000000001;
+                        bullets[slot].value[0] = 26*3.1;
                         bullets[slot].value[1] = -0.315;
                         bullets[slot].value[2] = -PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2410,7 +2410,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 91.0;
+                        bullets[slot].value[0] = 26*3.5;
                         bullets[slot].value[1] = 0.14;
                         bullets[slot].value[2] = -PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2421,7 +2421,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,0,255,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 91.0;
+                        bullets[slot].value[0] = 26*3.5;
                         bullets[slot].value[1] = -0.14;
                         bullets[slot].value[2] = -PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2451,7 +2451,7 @@ void updateSpecialStageScript()
                     int slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 72.8;
+                        bullets[slot].value[0] = 26*2.8;
                         bullets[slot].value[1] = 0.54;
                         bullets[slot].value[2] = 0.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2462,7 +2462,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 72.8;
+                        bullets[slot].value[0] = 26*2.8;
                         bullets[slot].value[1] = -0.54;
                         bullets[slot].value[2] = 0.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2473,7 +2473,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 80.60000000000001;
+                        bullets[slot].value[0] = 26*3.1;
                         bullets[slot].value[1] = 0.315;
                         bullets[slot].value[2] = 0.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2484,7 +2484,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 80.60000000000001;
+                        bullets[slot].value[0] = 26*3.1;
                         bullets[slot].value[1] = -0.315;
                         bullets[slot].value[2] = 0.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2495,7 +2495,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 91.0;
+                        bullets[slot].value[0] = 26*3.5;
                         bullets[slot].value[1] = 0.14;
                         bullets[slot].value[2] = 0.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2506,7 +2506,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,0,255,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 91.0;
+                        bullets[slot].value[0] = 26*3.5;
                         bullets[slot].value[1] = -0.14;
                         bullets[slot].value[2] = 0.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2536,7 +2536,7 @@ void updateSpecialStageScript()
                     int slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 72.8;
+                        bullets[slot].value[0] = 26*2.8;
                         bullets[slot].value[1] = 0.54;
                         bullets[slot].value[2] = PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2547,7 +2547,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 72.8;
+                        bullets[slot].value[0] = 26*2.8;
                         bullets[slot].value[1] = -0.54;
                         bullets[slot].value[2] = PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2558,7 +2558,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 80.60000000000001;
+                        bullets[slot].value[0] = 26*3.1;
                         bullets[slot].value[1] = 0.315;
                         bullets[slot].value[2] = PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2569,7 +2569,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 80.60000000000001;
+                        bullets[slot].value[0] = 26*3.1;
                         bullets[slot].value[1] = -0.315;
                         bullets[slot].value[2] = PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2580,7 +2580,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 91.0;
+                        bullets[slot].value[0] = 26*3.5;
                         bullets[slot].value[1] = 0.14;
                         bullets[slot].value[2] = PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -2591,7 +2591,7 @@ void updateSpecialStageScript()
                     slot = allocateProjectile(11,1,255,0,0,0,255,0);
                     if (slot != -1)
                     {
-                        bullets[slot].value[0] = 91.0;
+                        bullets[slot].value[0] = 26*3.5;
                         bullets[slot].value[1] = -0.14;
                         bullets[slot].value[2] = PI2/3.0;
                         bullets[slot].x = enemies[boss].x+cos(scratchValues[0]+bullets[slot].value[2]+bullets[slot].value[1])*bullets[slot].value[0];
@@ -3043,7 +3043,7 @@ void updateSpecialStageScript()
                     beginBossPhase(1,70,6000,141);
                     bossState.damageDelay = 9;
                     scratchCounters[1] = 0;
-                    scratchValues[0] = 20.4203522483337;
+                    scratchValues[0] = PI/2+PI2*3;
                     scratchCounters[2] = 0;
                     scratchValues[1] = 0.0;
                     scratchCounters[3] = 0;
@@ -3106,7 +3106,7 @@ void updateSpecialStageScript()
                     else
                     {
                         scratchValues[0] += 0.22;
-                        if (scratchValues[0] > 20.4203522483337)
+                        if (scratchValues[0] > PI/2+PI2*3)
                         {
                             scratchCounters[1] = 0;
                             scratchCounters[3] = 6;
@@ -3183,7 +3183,7 @@ void updateSpecialStageScript()
                         soundRequests[18] = 1;
                         for (int i=0; i<=5; i++)
                         {
-                            bubbles[i*4].value[2] -= 3.6651914291881003;
+                            bubbles[i*4].value[2] -= PI/2+PI2/3;
                             bubbles[i*4].value[4] = 590.0;
                         }
                     }
@@ -5498,7 +5498,7 @@ void updateSpecialStageScript()
                             {
                                 bullets[slot].counter[0] = 0;
                                 bullets[slot].counter[1] = 0;
-                                bullets[slot].value[0] = nextSequenceValue(600.0)*0.001+(-1.8707963267949002);
+                                bullets[slot].value[0] = nextSequenceValue(600.0)*0.001+(-PI/2-0.3);
                                 bullets[slot].value[1] = nextSequenceValue(280.0)*0.0001+(-0.014);
                                 bullets[slot].x = enemies[boss].x;
                                 bullets[slot].y = enemies[boss].y;
@@ -5516,7 +5516,7 @@ void updateSpecialStageScript()
                             {
                                 bullets[slot].counter[0] = 0;
                                 bullets[slot].counter[1] = 1;
-                                bullets[slot].value[0] = nextSequenceValue(500.0)*0.001+1.3207963267949;
+                                bullets[slot].value[0] = nextSequenceValue(500.0)*0.001+(PI/2-0.25);
                                 bullets[slot].value[1] = nextSequenceValue(280.0)*0.0001+(-0.014);
                                 bullets[slot].x = enemies[boss].x;
                                 bullets[slot].y = enemies[boss].y;
@@ -5534,7 +5534,7 @@ void updateSpecialStageScript()
                             {
                                 bullets[slot].counter[0] = 0;
                                 bullets[slot].counter[1] = 2;
-                                bullets[slot].value[0] = nextSequenceValue(600.0)*0.001+(-1.8707963267949002);
+                                bullets[slot].value[0] = nextSequenceValue(600.0)*0.001+(-PI/2-0.3);
                                 bullets[slot].value[1] = nextSequenceValue(280.0)*0.0001+(-0.014);
                                 bullets[slot].x = enemies[boss].x;
                                 bullets[slot].y = enemies[boss].y;
@@ -5549,7 +5549,7 @@ void updateSpecialStageScript()
                             {
                                 bullets[slot].counter[0] = 0;
                                 bullets[slot].counter[1] = 2;
-                                bullets[slot].value[0] = nextSequenceValue(600.0)*0.001+1.2707963267949;
+                                bullets[slot].value[0] = nextSequenceValue(600.0)*0.001+(PI/2-0.3);
                                 bullets[slot].value[1] = nextSequenceValue(280.0)*0.0001+(-0.014);
                                 bullets[slot].x = enemies[boss].x;
                                 bullets[slot].y = enemies[boss].y;

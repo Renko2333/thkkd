@@ -108,7 +108,7 @@ void stageFiveMiddleEncounter()
             }
             else if(sceneFrame==180) {
                 enemies[enemy].update=108;
-                scratchValues[0]=3.6415926535898;
+                scratchValues[0]=PI+0.5;
                 scratchValues[1]=0.0;
                 scratchValues[2]=3.0;
                 scratchValues[3]=0.01;
