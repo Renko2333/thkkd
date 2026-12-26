@@ -388,7 +388,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"何色でもいいから、そろそろいくよ！");
-                if(dialogue.frame==0)playMusic(2,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS1);
                 break;
             case 14:
                 dialogue.mode=DIALOGUE_END;
@@ -472,7 +472,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=2;
                 strcpy(line1,"ずいぶん余裕ね");
                 strcpy(line2,"少しは覚悟した方がいいんじゃない？");
-                if(dialogue.frame==0)playMusic(2,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS1);
                 break;
             case 13:
                 dialogue.mode=DIALOGUE_END;
@@ -562,7 +562,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=2;
                 strcpy(line1,"雨のしょぼしょぼ降る昼に…");
-                if(dialogue.frame==0)playMusic(2,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS1);
                 break;
             case 14:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -718,7 +718,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=2;
                 strcpy(line1,"それなら私が手伝ってあげる！");
-                if(dialogue.frame==0)playMusic(4,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS2);
                 break;
             case 14:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -808,7 +808,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=1;
                 strcpy(line1,"そうまで言われたらやるしかないわね");
-                if(dialogue.frame==0)playMusic(4,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS2);
                 break;
             case 13:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -894,7 +894,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"ちょっと、これだけ酷いこと言っておいて");
                 strcpy(line2,"逃げようっていうの？");
-                if(dialogue.frame==0)playMusic(4,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS2);
                 break;
             case 12:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -995,7 +995,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"そこのお前、早く引き返せ");
-                if(dialogue.frame==0)playMusic(6,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS3);
                 dialogueTitleTimer=400;
                 dialogueTitleAlpha=0;
                 break;
@@ -1072,7 +1072,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=1;
                 strcpy(line1,"やめろ");
-                if(dialogue.frame==0)playMusic(6,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS3);
                 break;
             case 3:
                 dialogue.mode=DIALOGUE_PLAYER;
@@ -1146,7 +1146,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=1;
                 strcpy(line1,"海を泳いではいけない");
-                if(dialogue.frame==0)playMusic(6,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS3);
                 dialogueTitleTimer=400;
                 dialogueTitleAlpha=0;
                 break;
@@ -1407,7 +1407,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あなたは御母堂様にはお会いできません");
-                if(dialogue.frame==0)playMusic(8,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS4);
                 break;
             case 22:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -1544,7 +1544,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"御令嬢様が能力を使うまでもない");
                 strcpy(line2,"私があなたを追い返す");
-                if(dialogue.frame==0)playMusic(8,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS4);
                 break;
             case 21:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -1671,7 +1671,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=4;
                 strcpy(line1,"あら怖い");
                 strcpy(line2,"でもね、私の幻の方が恐ろしいわ");
-                if(dialogue.frame==0)playMusic(8,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS4);
                 break;
             case 19:
                 dialogue.mode=DIALOGUE_PLAYER;
@@ -2042,7 +2042,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"命を粗末にし、海を愛せない、そんな人間には");
                 strcpy(line2,"海より冥土がお似合いね");
-                if(dialogue.frame==0)playMusic(10,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS5);
                 break;
             case 22:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -2169,7 +2169,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"遊び半分で海を創ろうだなんて、お母様と私が");
                 strcpy(line2,"絶対に許さないわ！");
-                if(dialogue.frame==0)playMusic(10,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS5);
                 break;
             case 21:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -2304,7 +2304,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"じゃあ私は、あなたの顔を海より麗しい真っ青");
                 strcpy(line2,"にしてあげる");
-                if(dialogue.frame==0)playMusic(10,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS5);
                 break;
             case 22:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -2758,7 +2758,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=2;
                 strcpy(line1,"せっかく今は紫色なのですから、一周して海に");
                 strcpy(line2,"戻るのも良いでしょう。私達は歓迎します");
-                if(dialogue.frame==0)playMusic(12,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS6);
                 break;
             case 26:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -2923,7 +2923,7 @@ void drawDialogue()
                 dialogue.mode=DIALOGUE_ENEMY;
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"あなたが知ったところでどうにもなりません");
-                if(dialogue.frame==0)playMusic(12,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS6);
                 break;
             case 26:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -3085,7 +3085,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=0;
                 strcpy(line1,"命を捨てられれば、海と命が無い世界を作るこ");
                 strcpy(line2,"とも可能でしょう");
-                if(dialogue.frame==0)playMusic(12,1);
+                if(dialogue.frame==0)playMusic(BGM_BOSS6);
                 break;
             case 25:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -3261,7 +3261,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"結果を無くすには、原因を亡くせ");
                 strcpy(line2,"基本中の基本ね！");
-                if(dialogue.frame==0)playMusic(14,1);
+                if(dialogue.frame==0)playMusic(BGM_EXTRA_BOSS);
                 break;
             case 26:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -3422,7 +3422,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"この世界に入り込んだ罰としてあなたの望みを");
                 strcpy(line2,"叶えてあげる！");
-                if(dialogue.frame==0)playMusic(14,1);
+                if(dialogue.frame==0)playMusic(BGM_EXTRA_BOSS);
                 break;
             case 25:
                 dialogue.mode=DIALOGUE_ENEMY;
@@ -3605,7 +3605,7 @@ void drawDialogue()
                 dialogue.enemyExpressions[0]=3;
                 strcpy(line1,"開けてはいけないこの世界を覗いたんだもん");
                 strcpy(line2,"覚悟はできてたってことだよね");
-                if(dialogue.frame==0)playMusic(14,1);
+                if(dialogue.frame==0)playMusic(BGM_EXTRA_BOSS);
                 break;
             case 29:
                 dialogue.mode=DIALOGUE_ENEMY;
