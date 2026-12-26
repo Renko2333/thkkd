@@ -1,9 +1,17 @@
 #include "../include/GV.h"
 
+int nextSequenceValue(int maximum)
+{
+    sequenceIndex++;
+    if (sequenceIndex >= SEQUENCE_LENGTH)
+        sequenceIndex = 0;
+    return (int)(sequenceTable[sequenceIndex] / 10000.0 * (maximum + 1));
+}
+
 double nextSequenceValue(double maximum)
 {
     sequenceIndex++;
-    if (sequenceIndex >= 1024)
+    if (sequenceIndex >= SEQUENCE_LENGTH)
         sequenceIndex = 0;
     return (double)sequenceTable[sequenceIndex] / 10000.0 * (maximum + 1.0);
 }

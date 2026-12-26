@@ -12,6 +12,7 @@
 
 const bool selectPracticePart = false;
 const int SE_MAX = 100;
+const int SEQUENCE_LENGTH = 1024;
 
 extern BombEffect bombEffects[30];
 extern int playerGraphs[3][12];
@@ -51,7 +52,7 @@ extern int whiteFlashFrame;
 extern int whiteFlashMode;
 extern int whiteFlashDuration;
 extern double whiteFlashAlpha;
-extern int sequenceTable[1024];
+extern int sequenceTable[SEQUENCE_LENGTH];
 extern int scratchCounters[40];
 extern MenuParticle menuParticles[50];
 extern int fairyGraphs[6][4];

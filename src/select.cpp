@@ -397,11 +397,3 @@ int selectCharacter(int a, int b, int c)
     default: return a;
     }
 }
-
-int nextSequenceValue(int maximum)
-{
-    sequenceIndex++;
-    if (sequenceIndex >= 1024)
-        sequenceIndex = 0;
-    return (int)(sequenceTable[sequenceIndex] / 10000.0 * (maximum + 1));
-}

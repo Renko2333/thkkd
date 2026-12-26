@@ -189,9 +189,9 @@ double selectDifficulty(double easy, double normal, double hard, double lunatic,
 int selectDifficulty(int easy, int normal, int hard, int lunatic, int extra = 0, int omniverse = 0);
 double selectCharacter(double a, double b, double c);
 int selectCharacter(int a, int b, int c);
-int nextSequenceValue(int maximum);
 
 // math.cpp
+int nextSequenceValue(int maximum);
 double nextSequenceValue(double maximum);
 double radiansToDegrees(double angle);
 double degreesToRadians(double angle);
