@@ -70,7 +70,7 @@ python -B proj/build.py first
 
 编译器使用 `/Zi` 生成类型和行号信息。调试时请使用同一次构建的 `game.exe`、`game.pdb` 和 `build/first/source/` 下的源码快照。含日文的游戏源码使用 CP932 编码。
 
-Windows SDK 6.0A 的 `mt.exe` 嵌入链接器生成的应用程序清单。遇到文件占用时，脚本会重试并保留每次的日志。若 VCBuild 重试时只需完成清单步骤，PE 校验和可能仍为零。脚本会核对日志，在 `native.json` 中记录文件中的校验和及独立计算的值，并原样保留 VCBuild 输出的 EXE。
+Windows SDK 6.0A 的 `mt.exe` 嵌入链接器生成的应用程序清单。如果 VCBuild 暂时无法启动构建工具或写入清单，脚本会重试并保留每次的日志。每次链接请求都必须列出相同顺序的 OBJ，且链接器必须实际启动一次。若 VCBuild 重试时只需完成清单步骤，PE 校验和可能仍为零。脚本在 `native.json` 中记录文件中的校验和及独立计算的值，并原样保留 VCBuild 输出的 EXE。
 
 **`Release/` — 最终程序**
 

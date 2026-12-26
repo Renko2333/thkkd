@@ -18,6 +18,9 @@ BUILDER = TOOLS / 'builder'
 PROJECT_FILE = 'th_kaikeidou.vcproj'
 BUILD_SHEET = 'build.vsprops'
 PROJECT_INPUTS = (PROJECT_FILE, BUILD_SHEET, 'application.rc', 'application.ico')
+TOOL_COMMANDS = (b'cl.exe @', b'rc.exe ', b'link.exe @', b'mt.exe @')
+# Allow a failed launch of each tool in addition to the normal retries.
+VCBUILD_ATTEMPTS = 5 + len(TOOL_COMMANDS)
 TARGET_SIZE = 3208192
 TARGET_SHA = '14547c3d93c24b90563c241dc257b3b17021fd6e3d8f48e4ab009a7b9154fd61'
 CONFIG_SHA = 'a4a3c437255e7173f1f8c42116f4496530f70d213ca5edc294e573673d80508e'
@@ -164,27 +167,52 @@ def command_log(work, row):
     return log
 
 
+def failed_launch(report):
+    match = re.search(rb"(?m)^project : error prj0003 : error spawning '[^\r\n]*"
+                      rb"\\vc9-inputs\\native\\(?:vc|sdk)\\bin\\(cl|rc|link|mt)\.exe'\.\r?$", report)
+    return match[1] + b'.exe' if match else None
+
+
+def retryable(report):
+    return (b'c101008d' in report or (b'd8027' in report and b'c2.dll' in report)
+            or failed_launch(report) is not None)
+
+
 def verify_vcbuild(work, commands, cfg, jobs):
     # /logcommands records the native compiler and linker response files
     # even though VCBuild removes the temporary .rsp files afterwards.
-    check(1 <= len(commands) <= 5 and commands[-1]['exit'] == 0, 'VCBuild did not succeed')
+    check(1 <= len(commands) <= VCBUILD_ATTEMPTS and commands[-1]['exit'] == 0,
+          'VCBuild did not succeed')
     reports = []
+    units = cfg['translation_units']
+    expected = [u['object'].lower().encode('ascii') for u in units]
+    launched = set()
+    links = 0
     for i, row in enumerate(commands):
         check(row['args'] == vcbuild_args(cfg), 'Unexpected project command')
         report = command_log(work, row).lower()
+        failed = failed_launch(report)
         if i != len(commands)-1:
-            check(row['exit'] != 0 and (b'c101008d' in report or
-                  (b'd8027' in report and b'c2.dll' in report)), 'Unexpected retry')
+            check(row['exit'] != 0 and retryable(report), 'Unexpected retry')
+        else:
+            check(failed is None, 'A build tool did not start')
+        # VCBuild logs the response file before starting the tool. Check every
+        # attempted link, but count only commands that actually started.
+        for marker in TOOL_COMMANDS:
+            if marker in report and marker.split()[0] != failed:
+                launched.add(marker)
+        objects = re.findall(rb'"\.\.\\\.\.\\native\\([^"\\]+\.obj)"', report)
+        if objects or b'link.exe @' in report:
+            check(objects == expected and report.count(b'link.exe @') == 1, 'Link inputs differ')
+            if failed != b'link.exe':
+                links += 1
         reports.append(report)
+    check(len(launched) == len(TOOL_COMMANDS) and links == 1,
+          'Incomplete VCBuild log or repeated link')
     log = b'\n'.join(reports)
-    for tool in (b'cl.exe @', b'link.exe @', b'rc.exe ', b'mt.exe @'):
-        check(tool in log, 'Incomplete VCBuild log')
-    units = cfg['translation_units']
     files = re.findall(rb'"\.\.\\(src\\[^"]+\.cpp)"', log)
     check({f.decode('ascii').replace('\\', '/') for f in files} ==
           {u['source'].lower() for u in units}, 'Compile inputs differ')
-    objects = re.findall(rb'"\.\.\\\.\.\\native\\([^"\\]+\.obj)"', log)
-    check(objects == [u['object'].lower().encode('ascii') for u in units], 'Link inputs differ')
     check(f'/mp{jobs}'.encode('ascii') in log, 'Unexpected compiler parallelism')
     return verify_native_image(read(work/'game.exe'), reports)
 

@@ -11,8 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 from project import (BUILDER, BUILDER_SHA, CONFIG_SHA, ICON_SHA, PROJECT, PROJECT_INPUTS,
-                     RC_SHA, ROOT, TOOLS, TOOL_SHA, Image, builder_files, check,
-                     digest, output, project, read, safe, save, sha, sources, toolchain,
+                     RC_SHA, ROOT, TOOLS, TOOL_SHA, VCBUILD_ATTEMPTS, Image, builder_files, check,
+                     digest, output, project, read, retryable, safe, save, sha, sources, toolchain,
                      verify_vcbuild, vcbuild_args, write)
 
 
@@ -53,22 +53,21 @@ def run_tool(work, env, log, argv, *, cwd=None):
 
 
 def build_project(base, cfg, env):
-    # The new output directory starts empty. If Windows holds the executable
-    # during manifest embedding, VCBuild can resume that step on its own.
+    # VCBuild can resume a failed tool launch or manifest step in the same
+    # output directory. Retain the log from every attempt for verification.
     work = base/'native'
     commands = []
-    for attempt in range(5):
+    for attempt in range(VCBUILD_ATTEMPTS):
         log = 'vcbuild.log' if not attempt else f'vcbuild.retry{attempt}.log'
         row = run_tool(work, env, log, vcbuild_args(cfg), cwd=base/'source/proj')
         commands.append(row)
         if row['exit'] == 0:
             return commands
         report = read(work/log).lower()
-        if (attempt == 4 or row['error'] or
-                not (b'c101008d' in report or (b'd8027' in report and b'c2.dll' in report))):
+        if attempt+1 == VCBUILD_ATTEMPTS or row['error'] or not retryable(report):
             raise RuntimeError('VCBuild failed. See ' + str(work/log))
-        print(f'VCBuild: retry {attempt+1}/4 (see {log})', flush=True)
-        time.sleep(2**attempt)
+        print(f'VCBuild: retry {attempt+1}/{VCBUILD_ATTEMPTS-1} (see {log})', flush=True)
+        time.sleep(min(2**attempt, 8))
     raise RuntimeError('VCBuild did not finish')
 
 
