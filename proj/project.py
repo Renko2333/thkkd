@@ -23,7 +23,7 @@ TOOL_COMMANDS = (b'cl.exe @', b'rc.exe ', b'link.exe @', b'mt.exe @')
 VCBUILD_ATTEMPTS = 5 + len(TOOL_COMMANDS)
 TARGET_SIZE = 3208192
 TARGET_SHA = '14547c3d93c24b90563c241dc257b3b17021fd6e3d8f48e4ab009a7b9154fd61'
-CONFIG_SHA = 'a4a3c437255e7173f1f8c42116f4496530f70d213ca5edc294e573673d80508e'
+CONFIG_SHA = 'b830fe7586011f85e474a15c163c011849a037715e2967d58f615a50e67c30b7'
 SOURCE_SHA = '5a2e816488bf5d6a2f6c7a494eb5cbcb3f37bcb4700adfaa6bfccad63a732e5a'
 TOOL_SHA = 'ead5086d5ed56281aa6861ad4bc674bb6969d0730c9c17aa8482b686eab64093'
 BUILDER_SHA = 'b13c2a4bbb06ba060cf9a0e6694afde6a3831fda848e03ced93f53b0762317f7'
@@ -99,7 +99,7 @@ def project(folder=PROJECT):
 
     # VCBuild takes its link inputs in project order. Keep one file list.
     doc = ET.fromstring(files[PROJECT_FILE])
-    [config] = doc.findall('Configurations/Configuration')
+    [config] = doc.findall("Configurations/Configuration[@Name='Release|Win32']")
     units = []
     for entry in doc.iter('File'):
         path = entry.attrib['RelativePath'].replace('\\', '/')

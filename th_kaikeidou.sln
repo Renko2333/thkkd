@@ -4,10 +4,13 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "th_kaikeidou", "proj\th_kai
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
 		Release|Win32 = Release|Win32
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}.Debug|Win32.ActiveCfg = Debug|Win32
 		{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}.Release|Win32.ActiveCfg = Release|Win32
+		{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}.Debug|Win32.Build.0 = Debug|Win32
 		{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}.Release|Win32.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
