@@ -172,60 +172,48 @@
 			Name="Source Files"
 			Filter="cpp;c;cxx"
 			>
-			<Filter
-				Name="Background"
+			<File
+				RelativePath="..\src\3Dbackground.cpp"
 				>
-				<File
-					RelativePath="..\src\3Dbackground.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\viewport.cpp"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Screen"
+			</File>
+			<File
+				RelativePath="..\src\3Dviewport.cpp"
 				>
-				<File
-					RelativePath="..\src\bomb.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\check_time.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\dn.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\effect.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\ending.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\fps.cpp"
-					>
-				</File>
-			</Filter>
-			<Filter
-				Name="Collision"
+			</File>
+			<File
+				RelativePath="..\src\bomb.cpp"
 				>
-				<File
-					RelativePath="..\src\out.cpp"
-					>
-				</File>
-				<File
-					RelativePath="..\src\point.cpp"
-					>
-				</File>
-			</Filter>
+			</File>
+			<File
+				RelativePath="..\src\check_time.cpp"
+				>
+			</File>
+			<File
+				RelativePath="..\src\dn.cpp"
+				>
+			</File>
+			<File
+				RelativePath="..\src\effect.cpp"
+				>
+			</File>
+			<File
+				RelativePath="..\src\ending.cpp"
+				>
+			</File>
+			<File
+				RelativePath="..\src\fps.cpp"
+				>
+			</File>
+			<File
+				RelativePath="..\src\out.cpp"
+				>
+			</File>
+			<File
+				RelativePath="..\src\point.cpp"
+				>
+			</File>
 			<Filter
-				Name="Initialization"
+				Name="init"
 				>
 				<File
 					RelativePath="..\src\ini.cpp"
@@ -245,7 +233,7 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Main"
+				Name="main"
 				>
 				<File
 					RelativePath="..\src\main.cpp"
@@ -261,19 +249,19 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Enemies"
+				Name="enemy"
 				>
 				<File
 					RelativePath="..\src\enemy.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\src\enemy_move.cpp"
+					RelativePath="..\src\enemy_act_pattern.cpp"
 					>
 				</File>
 			</Filter>
 			<Filter
-				Name="Drawing"
+				Name="graph"
 				>
 				<File
 					RelativePath="..\src\graph.cpp"
@@ -285,7 +273,7 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Bullets"
+				Name="shot"
 				>
 				<File
 					RelativePath="..\src\bullet.cpp"
@@ -301,7 +289,7 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Menu"
+				Name="menu"
 				>
 				<File
 					RelativePath="..\src\menu.cpp"
@@ -313,7 +301,7 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Common"
+				Name="common"
 				>
 				<File
 					RelativePath="..\src\approach.cpp"
@@ -329,7 +317,7 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Stages"
+				Name="stage"
 				>
 				<File
 					RelativePath="..\src\calc.cpp"
@@ -429,14 +417,14 @@
 				</File>
 			</Filter>
 			<Filter
-				Name="Player"
+				Name="player"
 				>
 				<File
-					RelativePath="..\src\player.cpp"
+					RelativePath="..\src\char.cpp"
 					>
 				</File>
 				<File
-					RelativePath="..\src\shot.cpp"
+					RelativePath="..\src\cshot.cpp"
 					>
 				</File>
 			</Filter>

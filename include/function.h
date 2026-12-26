@@ -8,7 +8,7 @@ void IniObj(int graph, int textureSize, int left, int top, int right, int bottom
     float back, float x, float y, int slices);
 void Main3Dbackground();
 
-// viewport.cpp
+// 3Dviewport.cpp
 void setFieldViewport(double offsetX, double offsetY);
 
 // bomb.cpp
@@ -245,9 +245,9 @@ void updateSpecialStageScript();
 // stage7.cpp
 void updateSpecialChallenge();
 
-// player.cpp
+// char.cpp
 void movePlayer();
 void updatePlayerLife();
 
-// shot.cpp
+// cshot.cpp
 void updatePlayerAttacks();
