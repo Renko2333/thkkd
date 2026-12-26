@@ -2,11 +2,11 @@
 
 #include "struct.h"
 
-// background.cpp
-void addBackgroundPanel(int graph, int textureSize, int left, int top, int right, int bottom,
+// 3Dbackground.cpp
+void IniObj(int graph, int textureSize, int left, int top, int right, int bottom,
     float halfWidth, float halfHeight, int mode, float front, float frontLimit, float backLimit,
     float back, float x, float y, int slices);
-void drawBackgroundPanels();
+void Main3Dbackground();
 
 // viewport.cpp
 void setFieldViewport(double offsetX, double offsetY);

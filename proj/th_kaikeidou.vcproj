@@ -176,7 +176,7 @@
 				Name="Background"
 				>
 				<File
-					RelativePath="..\src\background.cpp"
+					RelativePath="..\src\3Dbackground.cpp"
 					>
 				</File>
 				<File

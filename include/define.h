@@ -9,6 +9,8 @@
 #define FY 16
 
 #define STAGE_NUM 6
+#define OBJECT_NUM_MAX 11
+#define OBCHILD_MAX 11
 
 #define OPTION_MAX 4
 #define HOMING_LENGTH 20

@@ -438,21 +438,21 @@ struct stage_title_t {
     int active, graph, frame, alpha;
 };
 
-struct BackgroundSlice {
-    VECTOR center;
-    VERTEX_3D vertices[6];
+struct ObChild_t {
+    float x, y, z;
+    VERTEX_3D Vertex[6];
 };
 
-struct BackgroundPanel {
-    int mode;
-    int graph;
-    int textureSize;
-    int left, right, top, bottom;
-    float halfWidth, halfHeight;
-    float step;
-    float front, back, frontLimit, backLimit;
-    int sliceCount;
-    BackgroundSlice slices[11];
+struct Object_t {
+    int Type;
+    int Img;
+    int ImgSize;
+    int ImgX1, ImgX2, ImgY1, ImgY2;
+    float LargeX, LargeY;
+    float Zhaba;
+    float FromZ, ToZ, FadeFromZ, FadeToZ;
+    int ObchindMax;
+    ObChild_t ObChild[OBCHILD_MAX];
 };
 
 struct MusicBanner

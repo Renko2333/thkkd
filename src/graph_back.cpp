@@ -369,24 +369,24 @@ void loadSceneGraphics(int scene)
         backgroundValues[2] = sin(backgroundValues[1]) * 192.0;
         break;
     case 4:
-        backgroundPanelCount = 0;
+        ObjectNum = 0;
         graph = LoadGraph("dat/img/back/back500.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,124,40,1);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,124,40,1);
         graph = LoadGraph("dat/img/back/back501.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,324,40,1);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,324,40,1);
         graph = LoadGraph("dat/img/back/back502.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,524,40,1);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,524,40,1);
         graph = LoadGraph("dat/img/back/back500.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,124,440,1);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,124,440,1);
         graph = LoadGraph("dat/img/back/back501.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,324,440,1);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,324,440,1);
         graph = LoadGraph("dat/img/back/back502.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,524,440,1);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,600,-500,-700,524,440,1);
         graph = LoadGraph("dat/img/back/back503.jpg");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,24,340,1);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,24,140,1);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,624,340,1);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,624,140,1);
+        IniObj(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,24,340,1);
+        IniObj(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,24,140,1);
+        IniObj(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,624,340,1);
+        IniObj(graph,512,0,0,512,512,100,100,1,800,600,-500,-700,624,140,1);
         backgroundValues[0] = 0.0;
         backgroundValues[1] = 0.0;
         backgroundValues[2] = 0.0;
@@ -402,18 +402,18 @@ void loadSceneGraphics(int scene)
         sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
         break;
     case 5:
-        backgroundPanelCount = 0;
+        ObjectNum = 0;
         graph = LoadGraph("dat/img/back/back600.png");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,324,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,324,-40,3);
         graph = LoadGraph("dat/img/back/back601.png");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-476,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-276,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-76,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,124,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,524,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,724,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,924,-40,3);
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,1124,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-476,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-276,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,-76,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,124,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,524,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,724,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,924,-40,3);
+        IniObj(graph,512,0,0,512,512,100,100,2,800,500,-500,-700,1124,-40,3);
         backgroundValues[0] = 192.0 - (player.x - 192.0) * 1.2;
         backgroundValues[1] = backgroundValues[0];
         backgroundValues[4] = -150.0;
@@ -459,9 +459,9 @@ void loadSceneGraphics(int scene)
         backgroundValues[3] = sin(backgroundValues[4]) * 500.0 + 224.0 - 1075.0;
         sceneGraphs[1] = LoadGraph("dat/img/back/back002.png");
         sceneGraphs[2] = LoadGraph("dat/img/back/back520.bmp");
-        backgroundPanelCount = 0;
+        ObjectNum = 0;
         graph = LoadGraph("dat/img/back/back701.bmp");
-        addBackgroundPanel(graph,512,0,0,512,512,100,100,0,200,0,-200,-400,324,234,8);
+        IniObj(graph,512,0,0,512,512,100,100,0,200,0,-200,-400,324,234,8);
         backgroundValues[5] = 0.0;
         backgroundValues[6] = 0.0;
         break;
@@ -650,12 +650,12 @@ void drawBackgroundOverlay()
 
 void drawStageBackground4()
 {
-    drawBackgroundPanels();
+    Main3Dbackground();
 }
 
 void drawStageBackground5()
 {
-    drawBackgroundPanels();
+    Main3Dbackground();
 }
 
 void drawStageBackground6()
@@ -672,7 +672,7 @@ void drawStageBackground6()
         DrawGraphFd(backgroundCounters[0],(int)backgroundValues[0],sceneGraphs[0],0);
         DrawGraphFd(backgroundCounters[1],(int)backgroundValues[1],sceneGraphs[5],0);
         setScaledDrawBright(1.0,1.0,1.0);
-    } else drawBackgroundPanels();
+    } else Main3Dbackground();
 }
 
 void drawScenery()
