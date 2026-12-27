@@ -428,7 +428,8 @@ struct Effect {
 
 struct BombEffect
 {
-    int active, stripeColumn, stripeRow;
+    int active;
+    int param[2];
     double x, y;
     double value[10];
 };

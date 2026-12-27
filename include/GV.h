@@ -13,7 +13,7 @@
 
 const bool selectPracticePart = false;
 
-extern BombEffect bombEffects[30];
+extern BombEffect bombEffects[BOMB_EFFECT_MAX];
 extern int playerGraphs[3][12];
 extern int portraitGraphs[PLAYER_COUNT][8];
 extern DialogueState dialogue;

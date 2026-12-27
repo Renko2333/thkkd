@@ -1,12 +1,12 @@
 #include "../include/GV.h"
 
-int bombDuration[9]={320,280,280,280,280,300,360,340,340};
+int bombDuration[PLAYER_COUNT*PLAYER_SHOT_COUNT]={320,280,280,280,280,300,360,340,340};
 
 void activateBomb()
 {
     player.bombs--;
     player.state=PLAYER_NORMAL;
-    player.bombTimer=bombDuration[playerCharacter*3+playerShot];
+    player.bombTimer=bombDuration[playerCharacter*PLAYER_SHOT_COUNT+playerShot];
     player.bombNameX=-384.0;
     player.bombNameY=128.0;
     bossState.phaseBomb=1;
@@ -74,7 +74,7 @@ void activateBomb()
         bombEffects[0].y=player.y;
         bombEffects[0].value[0]=0.0;
         bombEffects[0].value[1]=0.0;
-        bombEffects[0].stripeColumn=32;
+        bombEffects[0].param[0]=32;
         break;
     }
 }
@@ -98,8 +98,8 @@ void updateBomb()
     } else {
         approachValue(&player.bombNameX,-384.0,20.0);
     }
-    if(player.bombTimer>bombDuration[playerCharacter*3+playerShot]-32)
-        bright_set.brt=(player.bombTimer-(bombDuration[playerCharacter*3+playerShot]-32))*6+63;
+    if(player.bombTimer>bombDuration[playerCharacter*PLAYER_SHOT_COUNT+playerShot]-32)
+        bright_set.brt=(player.bombTimer-(bombDuration[playerCharacter*PLAYER_SHOT_COUNT+playerShot]-32))*6+63;
     else if(player.bombTimer<32)
         bright_set.brt=(32-player.bombTimer)*6+63;
     switch(playerCharacter*10+playerShot) {
@@ -163,7 +163,7 @@ void updateBomb()
         bombEffects[1].value[0]-=0.00714;
         break;
     case 11:
-        for(i=0;i<30;i++) {
+        for(i=0;i<BOMB_EFFECT_MAX;i++) {
             if(bombEffects[i].active==1) {
                 bombEffects[i].y-=32.0;
                 bombEffects[i].value[0]+=bombEffects[i].value[1];
@@ -172,7 +172,7 @@ void updateBomb()
             }
         }
         if(player.bombTimer>=20) {
-            for(i=0;i<30;i++) {
+            for(i=0;i<BOMB_EFFECT_MAX;i++) {
                 if(bombEffects[i].active==0) {
                     bombEffects[i].active=1;
                     bombEffects[i].x=player.x;
@@ -185,11 +185,11 @@ void updateBomb()
         }
         break;
     case 12:
-        bombEffects[0].stripeColumn=(int)floor((player.x+32.0)/64.0);
-        bombEffects[0].stripeRow=(int)floor(player.y/64.0);
+        bombEffects[0].param[0]=(int)floor((player.x+32.0)/64.0);
+        bombEffects[0].param[1]=(int)floor(player.y/64.0);
         break;
     case 20:
-        for(i=0;i<30;i++) {
+        for(i=0;i<BOMB_EFFECT_MAX;i++) {
             if(bombEffects[i].active==1) {
                 bombEffects[i].x+=bombEffects[i].value[1];
                 bombEffects[i].y+=bombEffects[i].value[2];
@@ -197,7 +197,7 @@ void updateBomb()
             }
         }
         if(player.bombTimer>=40) {
-            for(i=0;i<30;i++) {
+            for(i=0;i<BOMB_EFFECT_MAX;i++) {
                 if(bombEffects[i].active==0) {
                     bombEffects[i].active=1;
                     bombEffects[i].x=416.0;
@@ -213,14 +213,14 @@ void updateBomb()
         }
         break;
     case 21:
-        for(i=0;i<30;i++) {
+        for(i=0;i<BOMB_EFFECT_MAX;i++) {
             if(bombEffects[i].active==1) {
                 bombEffects[i].y+=bombEffects[i].value[0];
                 if(bombEffects[i].y< -90.0) bombEffects[i].active=0;
             }
         }
         if(player.bombTimer>=20 && player.bombTimer%4!=0) {
-            for(i=0;i<30;i++) {
+            for(i=0;i<BOMB_EFFECT_MAX;i++) {
                 if(bombEffects[i].active==0) {
                     bombEffects[i].active=1;
                     bombEffects[i].x=nextSequenceValue(400.0)+(-8.0);
@@ -242,9 +242,9 @@ void updateBomb()
                 startScreenShake(4,player.bombTimer);
         } else if(player.bombTimer<=20) {
             bombEffects[0].value[0]*=0.85;
-            if(player.bombTimer==20) bombEffects[0].stripeColumn=16;
+            if(player.bombTimer==20) bombEffects[0].param[0]=16;
         } else if(player.bombTimer==bombDuration[8]-120) {
-            bombEffects[0].stripeColumn=20;
+            bombEffects[0].param[0]=20;
         }
         break;
     }
@@ -348,7 +348,7 @@ void processBombHits()
         }
         break;
     case 11:
-        for(i=0;i<30;i++) {
+        for(i=0;i<BOMB_EFFECT_MAX;i++) {
             for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j) && bombEffects[i].active==1) {
                     double dx=bombEffects[i].x-enemies[j].x;
@@ -371,8 +371,8 @@ void processBombHits()
         break;
     case 12:
         for(i=0;i<=6;i++) {
-            columnDamage[i]=7-abs(bombEffects[0].stripeColumn-i);
-            rowDamage[i]=7-abs(bombEffects[0].stripeRow-i);
+            columnDamage[i]=7-abs(bombEffects[0].param[0]-i);
+            rowDamage[i]=7-abs(bombEffects[0].param[1]-i);
         }
         for(j=0;j<ENEMY_MAX;j++) {
             if(enemies[j].active==1 && enemyInsidePlayfield(j)) {
@@ -384,7 +384,7 @@ void processBombHits()
         clearAllProjectiles(CLEAR_BULLET);
         break;
     case 20:
-        for(i=0;i<30;i++) {
+        for(i=0;i<BOMB_EFFECT_MAX;i++) {
             for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j) && bombEffects[i].active==1) {
                     double dx=bombEffects[i].x-enemies[j].x;
@@ -406,7 +406,7 @@ void processBombHits()
         }
         break;
     case 21:
-        for(i=0;i<30;i++) {
+        for(i=0;i<BOMB_EFFECT_MAX;i++) {
             for(j=0;j<ENEMY_MAX;j++) {
                 if(enemies[j].active==1 && enemyInsidePlayfield(j) && bombEffects[i].active==1) {
                     double dx=bombEffects[i].x-enemies[j].x;
@@ -434,7 +434,7 @@ void processBombHits()
                 double dy=bombEffects[0].y-enemies[j].y;
                 double distance=sqrt(dx*dx+dy*dy);
                 if(distance<=bombEffects[0].value[0]*100.0+enemyCollisionExtent(enemies[j].kind)*0.5)
-                    damageEnemy(j,bombEffects[0].stripeColumn);
+                    damageEnemy(j,bombEffects[0].param[0]);
             }
         }
         for(k=0;k<BULLET_MAX;k++) {
@@ -500,7 +500,7 @@ void drawBombEffect()
             break;
         case 11:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<30;i++)
+            for(i=0;i<BOMB_EFFECT_MAX;i++)
                 if(bombEffects[i].active==1)
                     DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],0.0,bombGraphs[1][1],TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
@@ -514,11 +514,11 @@ void drawBombEffect()
                 SetDrawBlendMode(DX_BLENDMODE_ADD,255);
             for(i=0;i<=6;i++)
             {
-                light=255-abs(bombEffects[0].stripeColumn-i)*64;
+                light=255-abs(bombEffects[0].param[0]-i)*64;
                 if(player.bombTimer%6==0) light*=1.5;
                 if(light<0.0)light=0.0;
                 DrawBox(i*64,FY,i*64+64,FY+FMY,GetColor((int)(light*0.1),(int)(light*0.3),(int)light),TRUE);
-                light=255-abs(bombEffects[0].stripeRow-i)*64;
+                light=255-abs(bombEffects[0].param[1]-i)*64;
                 if(player.bombTimer%6==3) light*=1.5;
                 if(light<0.0)light=0.0;
                 DrawBox(FX,i*64+FY,FX+FMX,i*64+64+FY,GetColor((int)(light*0.3),(int)(light*0.1),(int)light),TRUE);
@@ -527,7 +527,7 @@ void drawBombEffect()
             break;
         case 20:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<30;i++)
+            for(i=0;i<BOMB_EFFECT_MAX;i++)
                 if(bombEffects[i].active==1)
                 {
                     SetDrawBright(32,(int)bombEffects[i].value[3],32);
@@ -538,7 +538,7 @@ void drawBombEffect()
             break;
         case 21:
             SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<30;i++)
+            for(i=0;i<BOMB_EFFECT_MAX;i++)
                 if(bombEffects[i].active==1)
                     DrawCircle((int)bombEffects[i].x+FX,(int)bombEffects[i].y+FY,(int)bombEffects[i].value[1],GetColor(48,221,96),TRUE);
             SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);

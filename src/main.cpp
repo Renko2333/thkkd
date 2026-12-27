@@ -1,6 +1,6 @@
 #include "../include/GV.h"
 
-BombEffect bombEffects[30] = {0};
+BombEffect bombEffects[BOMB_EFFECT_MAX] = {0};
 int playerGraphs[3][12] = {0};
 int portraitGraphs[PLAYER_COUNT][8] = {0};
 DialogueState dialogue = {};
