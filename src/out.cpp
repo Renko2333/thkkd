@@ -197,7 +197,7 @@ void createEnemyDrops(int index)
                 items[slot].moveState = ITEM_FALLING;
                 if (i >= 1) {
                     items[slot].kind = ITEM_LARGE_HYDROGEN;
-                    items[slot].x = i * 48 + x - 72.0;
+                    items[slot].x = x + i * 48 - 72.0;
                     items[slot].y = y + 20.0;
                 } else {
                     items[slot].kind = ITEM_LARGE_OXYGEN;
