@@ -897,7 +897,7 @@ void updateSpecialChallenge()
                             bullets[n].angle=scratchValues[0];
                             if(i==0) {
                                 bullets[n].update=209;
-                                bullets[n].counter[0]=72;
+                                bullets[n].counter[0]=LILITH_SHOT_INTERVAL;
                             }
                             else {
                                 bullets[n].update=210;
@@ -926,7 +926,7 @@ void updateSpecialChallenge()
                             bullets[n].angle=scratchValues[0]+PI2/3;
                             if(i==0) {
                                 bullets[n].update=209;
-                                bullets[n].counter[0]=144;
+                                bullets[n].counter[0]=LILITH_SHOT_INTERVAL*2;
                             }
                             else {
                                 bullets[n].update=210;

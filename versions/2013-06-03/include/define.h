@@ -48,6 +48,7 @@ const int BIWA_COLUMN_SPACING = 30;
 const int ARROW_SPACING = 26;
 const int ORBIT_SHOTS = 12;
 const int SPHERE_DIVISIONS = 10;
+const int LILITH_SHOT_INTERVAL = 72;
 
 #define ENEMY_PATTERN_MAX 170
 #define SHOT_KND_MAX 250

@@ -4948,7 +4948,7 @@ void moveWaveringWrapAndEmit(int index)
         bullets[index].y += 512.0;
     else if (bullets[index].y > 480.0)
         bullets[index].y -= 512.0;
-    if (sceneFrame%216 == bullets[index].counter[0])
+    if (sceneFrame%(LILITH_SHOT_INTERVAL*3) == bullets[index].counter[0])
     {
         double angle = atan2(player.y-bullets[index].y,player.x-bullets[index].x);
         int child = allocateProjectile(1,0,200,0,0,0,255,1);
