@@ -10,8 +10,8 @@ void loadResources(int loadSound)
     frameGraphs[2] = LoadGraph("dat/img/board/frame02.png");
     frameGraphs[3] = LoadGraph("dat/img/board/frame03.png");
     focusGraphs[0] = LoadGraph("dat/img/char/atari.png");
-    overlayGraphs[0] = LoadGraph("dat/img/board/getSpell0.png");
-    overlayGraphs[1] = LoadGraph("dat/img/board/getSpell1.png");
+    overlayGraphs[SPELL_FAILED] = LoadGraph("dat/img/board/getSpell0.png");
+    overlayGraphs[SPELL_CAPTURED] = LoadGraph("dat/img/board/getSpell1.png");
     overlayGraphs[5] = LoadGraph("dat/img/board/talkBack.png");
     overlayGraphs[6] = LoadGraph("dat/img/enemy/enemy.png");
     overlayGraphs[7] = LoadGraph("dat/img/back/back610.jpg");

@@ -152,7 +152,7 @@ void awardStageClearBonus()
 {
     player.clearBonus = (sceneMode + 1 + player.lives) * 1000000;
     player.score += player.clearBonus;
-    player.clearBonusFrame = 180;
+    player.clearBonusFrame = CLEAR_BONUS_TIME;
     if (practiceMode == 0) {
         if (saveData.stageProgress[difficulty][playerCharacter][playerShot][sceneMode] <= STAGE_CLEAR_WITH_CONTINUE)
             saveData.stageProgress[difficulty][playerCharacter][playerShot][sceneMode] =

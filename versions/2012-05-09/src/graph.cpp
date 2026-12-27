@@ -1420,9 +1420,9 @@ void drawBossHud()
     }
     if(bossState.phaseResultTimer!=0)
     {
-        if(bossState.phaseResultTimer>=135)
+        if(bossState.phaseResultTimer>=SPELL_RESULT_TIME-25)
         {
-            SetDrawBlendMode(DX_BLENDMODE_ALPHA,(160-bossState.phaseResultTimer)*10);
+            SetDrawBlendMode(DX_BLENDMODE_ALPHA,(SPELL_RESULT_TIME-bossState.phaseResultTimer)*10);
             DrawModiGraphFdF(0.0,120.0,FMX,120.0,FMX,136.0,0.0,136.0,overlayGraphs[bossState.phaseResult],TRUE);
             if(bossState.phaseResult!=SPELL_FAILED)
             {
@@ -1552,7 +1552,7 @@ void drawStageBanners()
     if(player.clearBonusFrame!=0)
     {
         player.clearBonusFrame--;
-        if(player.clearBonusFrame>=155) SetDrawBlendMode(DX_BLENDMODE_ALPHA,(180-player.clearBonusFrame)*10);
+        if(player.clearBonusFrame>=CLEAR_BONUS_TIME-25) SetDrawBlendMode(DX_BLENDMODE_ALPHA,(CLEAR_BONUS_TIME-player.clearBonusFrame)*10);
         else if(player.clearBonusFrame<=25) SetDrawBlendMode(DX_BLENDMODE_ALPHA,player.clearBonusFrame*10);
         char text[12];
         sprintf(text,"%d",player.clearBonus);

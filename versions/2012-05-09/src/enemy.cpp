@@ -127,7 +127,7 @@ void finishBossPhase(BossPhaseEnd outcome)
     case BOSS_HP_DEPLETED:
         if (bossState.phase == BOSS_PHASE_SPELL) {
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
-            bossState.phaseResultTimer = 160;
+            bossState.phaseResultTimer = SPELL_RESULT_TIME;
             if (bossState.phaseMiss != 0 || bossState.phaseBomb != 0)
                 bossState.phaseResult = SPELL_FAILED;
             else {
@@ -156,10 +156,10 @@ void finishBossPhase(BossPhaseEnd outcome)
         if (bossState.phase == BOSS_PHASE_SPELL) {
                 saveData.spellRecord[playerCharacter][playerShot][bossState.spellRecordIndex][SPELL_ATTEMPTS]++;
             if (enemies[bossState.enemyIndex].maxHealth != 0) {
-                bossState.phaseResultTimer = 160;
+                bossState.phaseResultTimer = SPELL_RESULT_TIME;
                 bossState.phaseResult = SPELL_FAILED;
             } else {
-                bossState.phaseResultTimer = 160;
+                bossState.phaseResultTimer = SPELL_RESULT_TIME;
                 if (bossState.phaseMiss != 0 || bossState.phaseBomb != 0)
                     bossState.phaseResult = SPELL_FAILED;
                 else {
