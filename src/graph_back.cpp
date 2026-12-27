@@ -202,6 +202,7 @@ void drawBossBackground7Sub7()
 }
 
 const int NARUKO_HOLD_FRAMES = 1920;
+const int EXTRA_SCROLL_SPAN = 768;
 
 void updateScenery()
 {
@@ -209,8 +210,8 @@ void updateScenery()
     case 0:
         backgroundValues[0]+=2.5;
         backgroundValues[1]+=2.5;
-        if(backgroundValues[0]>=648.0) backgroundValues[0]-=848.0;
-        if(backgroundValues[1]>=648.0) backgroundValues[1]-=848.0;
+        if(backgroundValues[0]>=FMY+KONOHA_MARGIN) backgroundValues[0]-=FMY+2*KONOHA_MARGIN;
+        if(backgroundValues[1]>=FMY+KONOHA_MARGIN) backgroundValues[1]-=FMY+2*KONOHA_MARGIN;
         break;
     case 1:
         backgroundValues[0]+=0.02;
@@ -282,14 +283,14 @@ void updateScenery()
             backgroundValues[2]=cos(backgroundValues[4])*500.0+192.0-1075.0;
             backgroundValues[3]=sin(backgroundValues[4])*500.0+224.0-1075.0;
         } else if(subMode<=1 && sceneProgress<=3) {
-            if(backgroundValues[0]<768.0) backgroundValues[0]+=1.2;
+            if(backgroundValues[0]<EXTRA_SCROLL_SPAN) backgroundValues[0]+=1.2;
             else {
-                backgroundValues[0]-=1536.0;
+                backgroundValues[0]-=2*EXTRA_SCROLL_SPAN;
                 backgroundCounters[0]=-nextSequenceValue(300);
             }
-            if(backgroundValues[1]<768.0) backgroundValues[1]+=1.2;
+            if(backgroundValues[1]<EXTRA_SCROLL_SPAN) backgroundValues[1]+=1.2;
             else {
-                backgroundValues[1]-=1536.0;
+                backgroundValues[1]-=2*EXTRA_SCROLL_SPAN;
                 backgroundCounters[1]=-nextSequenceValue(300);
             }
             if(--backgroundCounters[2]==0) {
@@ -314,8 +315,8 @@ void updateScenery()
         case BOSS_KONOHA:
             backgroundValues[0]+=2.5;
             backgroundValues[1]+=2.5;
-            if(backgroundValues[0]>=648.0) backgroundValues[0]-=848.0;
-            if(backgroundValues[1]>=648.0) backgroundValues[1]-=848.0;
+            if(backgroundValues[0]>=FMY+KONOHA_MARGIN) backgroundValues[0]-=FMY+2*KONOHA_MARGIN;
+            if(backgroundValues[1]>=FMY+KONOHA_MARGIN) backgroundValues[1]-=FMY+2*KONOHA_MARGIN;
             break;
         case BOSS_NARUKO: backgroundValues[0]+=0.02; break;
         case BOSS_KASUMI:
@@ -344,8 +345,8 @@ void loadSceneGraphics(int stage)
         sceneGraphs[2] = LoadGraph("dat/img/back/back002.png");
         break;
     case 0:
-        backgroundValues[0] = -200.0;
-        backgroundValues[1] = 224.0;
+        backgroundValues[0] = -KONOHA_MARGIN;
+        backgroundValues[1] = FMY/2;
         sceneGraphs[0] = LoadGraph("dat/img/back/back100.wmv");
         sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg");
         sceneGraphs[2] = LoadGraph("dat/img/back/back111.png");
@@ -435,7 +436,7 @@ void loadSceneGraphics(int stage)
         sceneGraphs[0] = LoadGraph("dat/img/back/back700.png");
         sceneGraphs[5] = LoadGraph("dat/img/back/back700.png");
         backgroundValues[0] = 0.0;
-        backgroundValues[1] = -768.0;
+        backgroundValues[1] = -EXTRA_SCROLL_SPAN;
         backgroundCounters[0] = -nextSequenceValue(300);
         backgroundCounters[1] = -nextSequenceValue(300);
         backgroundCounters[2] = 60;
@@ -471,8 +472,8 @@ void loadSceneGraphics(int stage)
     case STAGE_OMNIVERSE:
         switch (subMode) {
         case BOSS_KONOHA:
-            backgroundValues[0] = -200.0;
-            backgroundValues[1] = 224.0;
+            backgroundValues[0] = -KONOHA_MARGIN;
+            backgroundValues[1] = FMY/2;
             sceneGraphs[1] = LoadGraph("dat/img/back/back110.jpg");
             sceneGraphs[2] = LoadGraph("dat/img/back/back111.png");
             sceneGraphs[3] = LoadGraph("dat/img/back/back112.png");
@@ -545,10 +546,10 @@ void drawBossBackground0()
 {
     setScaledDrawBright(0.02,0.1,0.0);
     DrawGraphFd(0,0,sceneGraphs[1],1);
-    double rate=backgroundValues[0]<=0.0?0.0:backgroundValues[0]/648.0;
+    double rate=backgroundValues[0]<=0.0?0.0:backgroundValues[0]/(FMY+KONOHA_MARGIN);
     setScaledDrawBright(rate*0.55,0.3,0.1-rate*0.1);
     DrawRotaGraphFdF(192.0,backgroundValues[0],1.0,0.0,sceneGraphs[2],1);
-    rate=backgroundValues[1]<=0.0?0.0:backgroundValues[1]/648.0;
+    rate=backgroundValues[1]<=0.0?0.0:backgroundValues[1]/(FMY+KONOHA_MARGIN);
     setScaledDrawBright(rate*0.55,0.3,0.1-rate*0.1);
     DrawRotaGraphFdF(192.0,backgroundValues[1],1.0,0.0,sceneGraphs[3],1);
     SetDrawBright(bright_set.brt,bright_set.brt,bright_set.brt);

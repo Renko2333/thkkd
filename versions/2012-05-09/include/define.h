@@ -41,6 +41,7 @@ const int STAGE_EXTRA = STAGE_NUM;
 const int SPELL_RESULT_TIME = 160;
 const int CLEAR_BONUS_TIME = 180;
 
+const int KONOHA_MARGIN = 200;
 const int BIWA_COLUMN_SPACING = 30;
 const int ORBIT_SHOTS = 12;
 const int SPHERE_DIVISIONS = 10;

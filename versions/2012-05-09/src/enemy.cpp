@@ -250,8 +250,8 @@ void beginBossPhase(int spell,int duration,int hp,int record)
     }
     switch (sceneMode) {
     case 0:
-        backgroundValues[0] = -200.0;
-        backgroundValues[1] = 224.0;
+        backgroundValues[0] = -KONOHA_MARGIN;
+        backgroundValues[1] = FMY/2;
         break;
     case 1:
         backgroundValues[0] = 0.0;
