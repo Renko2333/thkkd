@@ -55,8 +55,8 @@ void initializeMenuAndSaveState();
 
 // key.cpp
 int GetHitKeyStateAll_2();
-int CheckStatePadOrKey(unsigned int key);
 void GetHitPadStateAll();
+int CheckStatePadOrKey(unsigned int key);
 
 // load.cpp
 void loadResources(int loadSound);

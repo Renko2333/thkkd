@@ -1,7 +1,6 @@
 #include "../include/GV.h"
 
 unsigned int stateKey[256];
-pad_t pad;
 
 int GetHitKeyStateAll_2()
 {
@@ -21,19 +20,11 @@ int CheckStateKey(unsigned char key)
     return stateKey[key];
 }
 
+pad_t pad;
+
 void input_pad_or_key(int *current, int value)
 {
     *current = *current > value ? *current : value;
-}
-
-int CheckStatePadOrKey(unsigned int key)
-{
-    if (0 <= key && key < PAD_MAX)
-        return pad.key[key];
-    else {
-        printfDx("CheckStatePadOrKey‚É“n‚µ‚½’l‚ª•s³‚Å‚·\n");
-        return -1;
-    }
 }
 
 void GetHitPadStateAll()
@@ -56,4 +47,14 @@ void GetHitPadStateAll()
     input_pad_or_key(&pad.key[configpad.slow], CheckStateKey(KEY_INPUT_LSHIFT));
     input_pad_or_key(&pad.key[configpad.pause], CheckStateKey(KEY_INPUT_ESCAPE));
     input_pad_or_key(&pad.key[configpad.skip], CheckStateKey(KEY_INPUT_LCONTROL));
+}
+
+int CheckStatePadOrKey(unsigned int key)
+{
+    if (0 <= key && key < PAD_MAX)
+        return pad.key[key];
+    else {
+        printfDx("CheckStatePadOrKey‚É“n‚µ‚½’l‚ª•s³‚Å‚·\n");
+        return -1;
+    }
 }
