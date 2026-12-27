@@ -976,8 +976,8 @@ void stageFourFinalEncounter()
                         enemies[boss].bossMotion=BOSS_ATTACK_LOOP;
                         enemies[boss].bossFrameTime=0;
                         enemies[boss].bossFrame=0;
-                        bossState.effectX=192.0;
-                        bossState.effectY=-70.0;
+                        bossState.blueX=192.0;
+                        bossState.blueY=-70.0;
                         bossState.alpha=0;
                         bubbles[10].active=1;
                         bubbles[10].x=enemies[boss].x;

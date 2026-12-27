@@ -3523,7 +3523,7 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 210)
                 {
-                    bossState.introMode = 4;
+                    bossState.redMode = BOSS_RED_DETACHED;
                     scratchValues[0] = enemies[boss].x;
                     scratchValues[1] = enemies[boss].y;
                     scratchValues[2] = 200.0;
@@ -4220,7 +4220,7 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 60)
                 {
-                    bossState.introMode = 4;
+                    bossState.redMode = BOSS_RED_DETACHED;
                     scratchValues[0] = 192.0;
                     scratchValues[1] = 150.0;
                     scratchValues[2] = 1.0;
@@ -4714,7 +4714,7 @@ void updateSpecialStageScript()
                 enemies[boss].x = 90000.0;
                 enemies[boss].y = 90000.0;
                 enemies[boss].update = ENEMY_HOLD;
-                bossState.introMode = 2;
+                bossState.redMode = BOSS_RED_PULSE;
             }
             if (playerCharacter == 0)
             {
@@ -5047,7 +5047,7 @@ void updateSpecialStageScript()
         {
             enemies[boss].x = 192.0;
             enemies[boss].y = 224.0;
-            bossState.introMode = 2;
+            bossState.redMode = BOSS_RED_PULSE;
         }
         else if (sceneFrame == 180)
         {
@@ -5870,7 +5870,7 @@ void updateSpecialStageScript()
         if (sceneFrame == 1)
         {
             beginBossIntro();
-            bossState.introVariant = 1;
+            bossState.redTriple = 1;
         }
         else if (sceneFrame == 30)
         {
@@ -5917,7 +5917,7 @@ void updateSpecialStageScript()
         else if (sceneFrame == 32)
         {
             bossState.active = 0;
-            bossState.introMode = 0;
+            bossState.redMode = BOSS_RED_OFF;
             startScreenShake(10,8);
             for (int i=0; i<ENEMY_MAX; i++)
             {

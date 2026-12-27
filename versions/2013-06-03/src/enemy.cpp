@@ -106,13 +106,13 @@ int countEnemiesInsidePlayfield()
 
 void beginBossIntro()
 {
-    bossState.introMode = 1;
-    bossState.introVelocity = 16.0;
-    bossState.introDamping = 1.0;
-    bossState.introOffset = 0.0;
-    bossState.introAngle = 0.0;
-    bossState.introPercent = 0.0;
-    bossState.introVariant = 0;
+    bossState.redMode = BOSS_RED_GROW;
+    bossState.redSpeed = 16.0;
+    bossState.redDamping = 1.0;
+    bossState.redAngle = 0.0;
+    bossState.redPulseAngle = 0.0;
+    bossState.redPercent = 0.0;
+    bossState.redTriple = 0;
 }
 
 void finishBossPhase(BossPhaseEnd outcome)
@@ -201,7 +201,7 @@ void finishBossPhase(BossPhaseEnd outcome)
         break;
     }
     bossState.phase = BOSS_PHASE_NONE;
-    bossState.effectMode = 0;
+    bossState.blueMode = BOSS_BLUE_OFF;
     for (int k=0;k<ENEMY_MAX;k++)
         if (enemies[k].active == 1)
             if (enemies[k].kind <= 9 || enemies[k].kind >= 100) {
@@ -236,11 +236,11 @@ void beginBossPhase(int spell,int duration,int hp,int record)
         bossState.titleOpacity = 255.0;
         bossState.titleX = FMX;
         bossState.titleY = 424.0;
-        bossState.effectMode = 1;
-        bossState.effectScale = 0.0;
-        bossState.effectX = enemies[i].x;
-        bossState.effectY = enemies[i].y;
-        bossState.effectDecay = 0.84 / (duration * 60.0);
+        bossState.blueMode = BOSS_BLUE_GROW;
+        bossState.blueScale = 0.0;
+        bossState.blueX = enemies[i].x;
+        bossState.blueY = enemies[i].y;
+        bossState.blueDecay = 0.84 / (duration * 60.0);
         bossState.spellRecordIndex = difficulty >= RANK_EXTRA ? record : record + difficulty;
         bossState.bonus = difficulty == RANK_OMNIVERSE ? 8000000 : (sceneMode + difficulty + 1) * 2000000;
         if (enemies[bossState.enemyIndex].maxHealth != 0)
@@ -276,7 +276,7 @@ void removeBoss(BossExit mode)
     case BOSS_DEFEAT:
         bossState.active = 0;
         enemies[i].active = 0;
-        bossState.introMode = 0;
+        bossState.redMode = BOSS_RED_OFF;
         startScreenShake(10,8);
         switch (enemies[i].kind - BOSS_KIND_BASE) {
         case BOSS_KONOHA: createEffect(1,GetColor(0,221,0),enemies[i].x,enemies[i].y);break;
@@ -292,7 +292,7 @@ void removeBoss(BossExit mode)
     case BOSS_RETREAT:
         bossState.active = 0;
         enemies[i].active = 0;
-        bossState.introMode = 0;
+        bossState.redMode = BOSS_RED_OFF;
         break;
     }
 }

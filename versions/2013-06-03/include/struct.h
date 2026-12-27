@@ -485,6 +485,20 @@ enum NarukoBackground {
     NARUKO_FADE_TO_A
 };
 
+enum BossRedMode {
+    BOSS_RED_OFF,
+    BOSS_RED_GROW,
+    BOSS_RED_PULSE,
+    BOSS_RED_SHRINK,
+    BOSS_RED_DETACHED
+};
+
+enum BossBlueMode {
+    BOSS_BLUE_OFF,
+    BOSS_BLUE_GROW,
+    BOSS_BLUE_SHRINK
+};
+
 enum BossPhase {
     BOSS_PHASE_NONE,
     BOSS_PHASE_NORMAL,
@@ -532,18 +546,18 @@ struct BossPhaseState {
     double titleY;
     double titleSlide;
     double titleOpacity;
-    int introMode;
-    int effectMode;
-    int introVariant;
-    double introPercent;
-    double introOffset;
-    double introAngle;
-    double introVelocity;
-    double introDamping;
-    double effectX;
-    double effectY;
-    double effectScale;
-    double effectDecay;
+    BossRedMode redMode;
+    BossBlueMode blueMode;
+    int redTriple;
+    double redPercent;
+    double redAngle;
+    double redPulseAngle;
+    double redSpeed;
+    double redDamping;
+    double blueX;
+    double blueY;
+    double blueScale;
+    double blueDecay;
     SpellResult phaseResult;
     int phaseResultTimer;
     int bonus;

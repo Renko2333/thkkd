@@ -63,7 +63,7 @@ void stageFourMiddleEncounter()
     case 3:
         approachValue(&enemies[boss].x,backgroundValues[5],30.0);
         approachValue(&enemies[boss].y,backgroundValues[6],30.0);
-        if(sceneFrame==1) bossState.introMode=3;
+        if(sceneFrame==1) bossState.redMode=BOSS_RED_SHRINK;
         else if(sceneFrame==160) removeBoss(BOSS_RETREAT);
         else if(sceneFrame==220) {
             subMode++;

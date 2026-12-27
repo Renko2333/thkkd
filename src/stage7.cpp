@@ -675,8 +675,8 @@ void updateSpecialChallenge()
                         }
                         enemies[boss].y=416.0;
                         enemies[boss].value[1]=416.0;
-                        bossState.effectX=enemies[boss].x;
-                        bossState.effectY=enemies[boss].y;
+                        bossState.blueX=enemies[boss].x;
+                        bossState.blueY=enemies[boss].y;
                     }
                     if(sceneFrame%20==0) {
                         int n=findItemSlot();
@@ -1562,8 +1562,8 @@ void updateSpecialChallenge()
                     enemies[boss].y=-200.0;
                     enemies[boss].value[0]=enemies[boss].x;
                     enemies[boss].value[1]=80.0;
-                    bossState.effectX=enemies[boss].x;
-                    bossState.effectY=enemies[boss].y;
+                    bossState.blueX=enemies[boss].x;
+                    bossState.blueY=enemies[boss].y;
                 }
                 else if(sceneFrame==1660) createEffect(12,GetColor(255,0,0),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==1700) {
@@ -1587,8 +1587,8 @@ void updateSpecialChallenge()
                     enemies[boss].y=192.0;
                     enemies[boss].value[0]=enemies[boss].x<=192.0?30:354;
                     enemies[boss].value[1]=enemies[boss].y;
-                    bossState.effectX=enemies[boss].x;
-                    bossState.effectY=enemies[boss].y;
+                    bossState.blueX=enemies[boss].x;
+                    bossState.blueY=enemies[boss].y;
                 }
                 else if(sceneFrame==2960) createEffect(12,GetColor(0,255,0),enemies[boss].x,enemies[boss].y);
                 else if(sceneFrame==3000) {
@@ -1666,7 +1666,7 @@ void updateSpecialChallenge()
                 if(sceneFrame==0) {
                     strcpy(bossState.phaseDisplayName,"「死生有命リボルター」");
                     beginBossPhase(1,60,0,165);
-                    bossState.effectMode=0;
+                    bossState.blueMode=BOSS_BLUE_OFF;
                     scratchCounters[1]=0;
                     scratchCounters[2]=41;
                     scratchCounters[3]=1;

@@ -2,36 +2,36 @@
 
 void updateBossEffects()
 {
-    if (bossState.effectMode == 2) {
-        approachValue(&bossState.effectX,enemies[bossState.enemyIndex].x,20.0);
-        approachValue(&bossState.effectY,enemies[bossState.enemyIndex].y,20.0);
-        bossState.effectScale -= bossState.effectDecay;
-    } else if (bossState.effectMode == 1) {
-        approachValue(&bossState.effectX,enemies[bossState.enemyIndex].x,20.0);
-        approachValue(&bossState.effectY,enemies[bossState.enemyIndex].y,20.0);
-        approachValue(&bossState.effectScale,1.01,24.0);
-        if (bossState.effectScale >= 1.0) {
-            bossState.effectMode = 2;
-            bossState.effectScale = 1.0;
+    if (bossState.blueMode == BOSS_BLUE_SHRINK) {
+        approachValue(&bossState.blueX,enemies[bossState.enemyIndex].x,20.0);
+        approachValue(&bossState.blueY,enemies[bossState.enemyIndex].y,20.0);
+        bossState.blueScale -= bossState.blueDecay;
+    } else if (bossState.blueMode == BOSS_BLUE_GROW) {
+        approachValue(&bossState.blueX,enemies[bossState.enemyIndex].x,20.0);
+        approachValue(&bossState.blueY,enemies[bossState.enemyIndex].y,20.0);
+        approachValue(&bossState.blueScale,1.01,24.0);
+        if (bossState.blueScale >= 1.0) {
+            bossState.blueMode = BOSS_BLUE_SHRINK;
+            bossState.blueScale = 1.0;
         }
     }
-    if (bossState.introMode == 2 || bossState.introMode == 4) {
-        bossState.introOffset -= 6.0;
-        bossState.introAngle += 0.052;
-    } else if (bossState.introMode == 1) {
-        bossState.introPercent += 2.0;
-        bossState.introOffset -= bossState.introVelocity;
-        bossState.introVelocity *= bossState.introDamping;
-        bossState.introDamping -= 0.002;
-        if (bossState.introPercent >= 100.0) {
-            bossState.introMode = 2;
-            bossState.introPercent = 100.0;
-            bossState.introAngle = PI/2;
+    if (bossState.redMode == BOSS_RED_PULSE || bossState.redMode == BOSS_RED_DETACHED) {
+        bossState.redAngle -= 6.0;
+        bossState.redPulseAngle += 0.052;
+    } else if (bossState.redMode == BOSS_RED_GROW) {
+        bossState.redPercent += 2.0;
+        bossState.redAngle -= bossState.redSpeed;
+        bossState.redSpeed *= bossState.redDamping;
+        bossState.redDamping -= 0.002;
+        if (bossState.redPercent >= 100.0) {
+            bossState.redMode = BOSS_RED_PULSE;
+            bossState.redPercent = 100.0;
+            bossState.redPulseAngle = PI/2;
         }
-    } else if (bossState.introMode == 3) {
-        approachValue(&bossState.introPercent,0.0,40.0);
-        bossState.introOffset -= 6.0;
-        bossState.introAngle += 0.052;
+    } else if (bossState.redMode == BOSS_RED_SHRINK) {
+        approachValue(&bossState.redPercent,0.0,40.0);
+        bossState.redAngle -= 6.0;
+        bossState.redPulseAngle += 0.052;
     }
 }
 
@@ -622,31 +622,31 @@ void drawBossBackground6Default()
 void drawBackgroundOverlay()
 {
     SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-    if(bossState.effectMode!=0) {
-        DrawRotaGraphFdF(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1);
-        DrawRotaGraphFdF(bossState.effectX,bossState.effectY,bossState.effectScale,sceneFrame*0.5,bossColorGraphs[1],1);
+    if(bossState.blueMode!=BOSS_BLUE_OFF) {
+        DrawRotaGraphFdF(bossState.blueX,bossState.blueY,bossState.blueScale,sceneFrame*0.5,bossColorGraphs[1],1);
+        DrawRotaGraphFdF(bossState.blueX,bossState.blueY,bossState.blueScale,sceneFrame*0.5,bossColorGraphs[1],1);
     }
-    if(bossState.introMode==2) {
-        if(bossState.introVariant==0)
-            DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+    if(bossState.redMode==BOSS_RED_PULSE) {
+        if(bossState.redTriple==0)
+            DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,1.0+sin(bossState.redPulseAngle)*0.14,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
         else {
             for(int i=2;i<=4;i++) {
                 if(enemies[scratchCounters[i]].active==1)
-                    DrawRotaGraphFdF(enemies[scratchCounters[i]].x,enemies[scratchCounters[i]].y,1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+                    DrawRotaGraphFdF(enemies[scratchCounters[i]].x,enemies[scratchCounters[i]].y,1.0+sin(bossState.redPulseAngle)*0.14,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
             }
         }
-    } else if(bossState.introMode==1) {
-        if(bossState.introVariant==0)
-            DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+    } else if(bossState.redMode==BOSS_RED_GROW) {
+        if(bossState.redTriple==0)
+            DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.redPercent*0.01+0.0014*bossState.redPercent,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
         else {
-            DrawRotaGraphFdF(enemies[scratchCounters[2]].x,enemies[scratchCounters[2]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
-            DrawRotaGraphFdF(enemies[scratchCounters[3]].x,enemies[scratchCounters[3]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
-            DrawRotaGraphFdF(enemies[scratchCounters[4]].x,enemies[scratchCounters[4]].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+            DrawRotaGraphFdF(enemies[scratchCounters[2]].x,enemies[scratchCounters[2]].y,bossState.redPercent*0.01+0.0014*bossState.redPercent,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
+            DrawRotaGraphFdF(enemies[scratchCounters[3]].x,enemies[scratchCounters[3]].y,bossState.redPercent*0.01+0.0014*bossState.redPercent,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
+            DrawRotaGraphFdF(enemies[scratchCounters[4]].x,enemies[scratchCounters[4]].y,bossState.redPercent*0.01+0.0014*bossState.redPercent,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
         }
-    } else if(bossState.introMode==4) {
-        DrawRotaGraphFdF(scratchValues[0],scratchValues[1],1.0+sin(bossState.introAngle)*0.14,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
-    } else if(bossState.introMode==3) {
-        DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.introPercent*0.01+0.0014*bossState.introPercent,degreesToRadians(bossState.introOffset),bossColorGraphs[0],1);
+    } else if(bossState.redMode==BOSS_RED_DETACHED) {
+        DrawRotaGraphFdF(scratchValues[0],scratchValues[1],1.0+sin(bossState.redPulseAngle)*0.14,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
+    } else if(bossState.redMode==BOSS_RED_SHRINK) {
+        DrawRotaGraphFdF(enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y,bossState.redPercent*0.01+0.0014*bossState.redPercent,degreesToRadians(bossState.redAngle),bossColorGraphs[0],1);
     }
     SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
 }
