@@ -18,6 +18,8 @@ int createEnemyMarker(int kind,int colorIndex,int health,int update,double x,dou
     return slot;
 }
 
+const int FAIRY_RING_INTERVAL = 42;
+
 void stageFiveFinalEncounter()
 {
     int enemy=bossState.enemyIndex;
@@ -1120,7 +1122,7 @@ void stageFiveFinalEncounter()
             if(scratchCounters[0]==0) {
                 bubbles[0].targetRadius-=0.006;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
-                if(sceneFrame%42==0) {
+                if(sceneFrame%FAIRY_RING_INTERVAL==0) {
                     int markerIndex=createEnemyMarker(14,FAIRY_RED,160,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1132,10 +1134,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                 }
-                else if(sceneFrame%42==14) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_BLUE,160,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1147,10 +1149,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                 }
-                else if(sceneFrame%42==28) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL*2/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_GREEN,160,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1162,7 +1164,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                 }
                 if(scratchCounters[1]!=0) {
@@ -1185,7 +1187,7 @@ void stageFiveFinalEncounter()
             else if(scratchCounters[0]==1) {
                 bubbles[0].targetRadius-=0.032;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
-                if(sceneFrame%42==0) {
+                if(sceneFrame%FAIRY_RING_INTERVAL==0) {
                     int markerIndex=createEnemyMarker(14,FAIRY_RED,120,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1197,7 +1199,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                     markerIndex=createEnemyMarker(14,FAIRY_CYAN,320,117,192.0,60.0);
                     enemyIndex=allocateBasicEnemy();
@@ -1210,10 +1212,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=100.0;
-                        enemies[enemyIndex].counter[0]=420;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*10;
                     }
                 }
-                else if(sceneFrame%42==14) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_BLUE,120,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1225,10 +1227,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                 }
-                else if(sceneFrame%42==28) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL*2/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_GREEN,120,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1240,7 +1242,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                 }
                 if(scratchCounters[1]!=0) {
@@ -1263,7 +1265,7 @@ void stageFiveFinalEncounter()
             else if(scratchCounters[0]==2) {
                 bubbles[0].targetRadius-=0.11;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
-                if(sceneFrame%42==0) {
+                if(sceneFrame%FAIRY_RING_INTERVAL==0) {
                     int markerIndex=createEnemyMarker(14,FAIRY_RED,80,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1275,7 +1277,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                     markerIndex=createEnemyMarker(14,FAIRY_CYAN,160,117,192.0,60.0);
                     enemyIndex=allocateBasicEnemy();
@@ -1288,10 +1290,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=100.0;
-                        enemies[enemyIndex].counter[0]=420;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*10;
                     }
                 }
-                else if(sceneFrame%42==14) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_BLUE,80,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1303,7 +1305,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                     markerIndex=createEnemyMarker(14,FAIRY_YELLOW,320,116,192.0,40.0);
                     enemyIndex=allocateBasicEnemy();
@@ -1316,10 +1318,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=120.0;
-                        enemies[enemyIndex].counter[0]=462;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*11;
                     }
                 }
-                else if(sceneFrame%42==28) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL*2/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_GREEN,80,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1331,7 +1333,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                 }
                 if(scratchCounters[1]!=0) {
@@ -1354,7 +1356,7 @@ void stageFiveFinalEncounter()
             else if(scratchCounters[0]==3) {
                 bubbles[0].targetRadius-=0.18;
                 if(bubbles[0].targetRadius<0.0) bubbles[0].targetRadius=0.0;
-                if(sceneFrame%42==0) {
+                if(sceneFrame%FAIRY_RING_INTERVAL==0) {
                     int markerIndex=createEnemyMarker(14,FAIRY_RED,20,116,192.0,120.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1366,7 +1368,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=40.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                     markerIndex=createEnemyMarker(14,FAIRY_CYAN,40,117,192.0,60.0);
                     enemyIndex=allocateBasicEnemy();
@@ -1379,10 +1381,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=100.0;
-                        enemies[enemyIndex].counter[0]=420;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*10;
                     }
                 }
-                else if(sceneFrame%42==14) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_BLUE,20,117,192.0,100.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1394,7 +1396,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=60.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                     markerIndex=createEnemyMarker(14,FAIRY_YELLOW,60,116,192.0,40.0);
                     enemyIndex=allocateBasicEnemy();
@@ -1407,10 +1409,10 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=120.0;
-                        enemies[enemyIndex].counter[0]=462;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*11;
                     }
                 }
-                else if(sceneFrame%42==28) {
+                else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL*2/3) {
                     int markerIndex=createEnemyMarker(14,FAIRY_GREEN,20,116,192.0,80.0);
                     int enemyIndex=allocateBasicEnemy();
                     if(enemyIndex!=-1) {
@@ -1422,7 +1424,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=80.0;
-                        enemies[enemyIndex].counter[0]=336;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                     }
                     markerIndex=createEnemyMarker(14,FAIRY_MAGENTA,330,117,192.0,20.0);
                     enemyIndex=allocateBasicEnemy();
@@ -1435,7 +1437,7 @@ void stageFiveFinalEncounter()
                         enemies[enemyIndex].y=effects[markerIndex].y;
                         enemies[enemyIndex].value[0]=-PI/2;
                         enemies[enemyIndex].value[1]=140.0;
-                        enemies[enemyIndex].counter[0]=504;
+                        enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*12;
                     }
                 }
             }
@@ -1453,7 +1455,7 @@ void stageFiveFinalEncounter()
                     else if(sceneFrame%360==240) {
                         createProjectileSpread(11,0,255,0,0,0,255,enemies[enemy].x,enemies[enemy].y,9,0.08,5.0,0.0,0,0,1);
                     }
-                    if(sceneFrame%42==0) {
+                    if(sceneFrame%FAIRY_RING_INTERVAL==0) {
                         int markerIndex=createEnemyMarker(14,FAIRY_RED,40,116,192.0,120.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
@@ -1465,7 +1467,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].y=effects[markerIndex].y;
                             enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=40.0;
-                            enemies[enemyIndex].counter[0]=336;
+                            enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                         }
                         markerIndex=createEnemyMarker(14,FAIRY_CYAN,100,117,192.0,60.0);
                         enemyIndex=allocateBasicEnemy();
@@ -1478,10 +1480,10 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].y=effects[markerIndex].y;
                             enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=100.0;
-                            enemies[enemyIndex].counter[0]=420;
+                            enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*10;
                         }
                     }
-                    else if(sceneFrame%42==14) {
+                    else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL/3) {
                         int markerIndex=createEnemyMarker(14,FAIRY_BLUE,40,117,192.0,100.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
@@ -1493,7 +1495,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].y=effects[markerIndex].y;
                             enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=60.0;
-                            enemies[enemyIndex].counter[0]=336;
+                            enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                         }
                         markerIndex=createEnemyMarker(14,FAIRY_YELLOW,200,116,192.0,40.0);
                         enemyIndex=allocateBasicEnemy();
@@ -1506,10 +1508,10 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].y=effects[markerIndex].y;
                             enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=120.0;
-                            enemies[enemyIndex].counter[0]=462;
+                            enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*11;
                         }
                     }
-                    else if(sceneFrame%42==28) {
+                    else if(sceneFrame%FAIRY_RING_INTERVAL==FAIRY_RING_INTERVAL*2/3) {
                         int markerIndex=createEnemyMarker(14,FAIRY_GREEN,40,116,192.0,80.0);
                         int enemyIndex=allocateBasicEnemy();
                         if(enemyIndex!=-1) {
@@ -1521,7 +1523,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].y=effects[markerIndex].y;
                             enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=80.0;
-                            enemies[enemyIndex].counter[0]=336;
+                            enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*8;
                         }
                         markerIndex=createEnemyMarker(14,FAIRY_MAGENTA,500,117,192.0,20.0);
                         enemyIndex=allocateBasicEnemy();
@@ -1534,7 +1536,7 @@ void stageFiveFinalEncounter()
                             enemies[enemyIndex].y=effects[markerIndex].y;
                             enemies[enemyIndex].value[0]=-PI/2;
                             enemies[enemyIndex].value[1]=140.0;
-                            enemies[enemyIndex].counter[0]=504;
+                            enemies[enemyIndex].counter[0]=FAIRY_RING_INTERVAL*12;
                         }
                     }
                 }
