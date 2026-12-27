@@ -320,6 +320,13 @@ const int FIRST_TRACK_BULLET = 100;
 const int TRACK_SPACING = 40;
 const int INNER_TRACK_RADIUS = 80;
 
+enum AllyCounter {
+    ALLY_PLAYER,
+    ALLY_FOLLOW
+};
+
+const int ALLY_RADIUS = 50;
+
 enum BulletState {
     BULLET_FREE,
     BULLET_ACTIVE,

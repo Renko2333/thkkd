@@ -5903,8 +5903,8 @@ void updateSpecialStageScript()
                 enemies[scratchCounters[i]].value[3] = i*0.0042+0.021+PI;
                 enemies[scratchCounters[i]].count = (i==2?0:60);
             }
-            bullets[scratchCounters[0]].counter[1] = 1;
-            bullets[scratchCounters[1]].counter[1] = 1;
+            bullets[scratchCounters[0]].counter[ALLY_FOLLOW] = 1;
+            bullets[scratchCounters[1]].counter[ALLY_FOLLOW] = 1;
         }
         break;
     case 23:

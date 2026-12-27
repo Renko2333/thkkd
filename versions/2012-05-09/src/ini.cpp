@@ -142,7 +142,7 @@ void initializeMenuAndSaveState()
     setBulletRadius(&bulletRadius[BULLET_TRANSFER_RING], 0.0);
     setBulletRadius(&bulletRadius[30], 53.0);
     setBulletRadius(&bulletRadius[31], 0.0);
-    setBulletRadius(&bulletRadius[32], 0.0);
+    setBulletRadius(&bulletRadius[BULLET_ALLY], 0.0);
     setBulletRadius(&bulletRadius[33], 7.5);
     menuValues[MENU_TITLE] = 0;
     menuValues[MENU_DIFFICULTY] = 1;

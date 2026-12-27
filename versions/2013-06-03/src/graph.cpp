@@ -1142,8 +1142,8 @@ void drawLiveBullet(int i)
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[18][0],TRUE);
         break;
-    case 32:
-        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,playerGraphs[bullets[i].counter[0]][0],TRUE);
+    case BULLET_ALLY:
+        DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,0.0,playerGraphs[bullets[i].counter[ALLY_PLAYER]][0],TRUE);
         break;
     case 33:
         SetDrawBright(254,254,254);

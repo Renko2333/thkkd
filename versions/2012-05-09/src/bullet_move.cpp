@@ -4500,31 +4500,31 @@ void moveDelayedOrbitSweep(int index)
 
 void moveSeekingConversionCircle(int index)
 {
-    if (bullets[index].counter[1] == 0)
+    if (bullets[index].counter[ALLY_FOLLOW] == 0)
     {
         approachValue(&bullets[index].x,bullets[index].value[0],20.0);
         approachValue(&bullets[index].y,bullets[index].value[1],20.0);
     }
     else
     {
-        if (bullets[index].count%300 == bullets[index].counter[0]*100+90)
+        if (bullets[index].count%(PLAYER_COUNT*100) == bullets[index].counter[ALLY_PLAYER]*100+90)
         {
             bullets[index].value[0] = player.x;
             bullets[index].value[1] = player.y;
         }
         approachValue(&bullets[index].x,bullets[index].value[0],80.0);
         approachValue(&bullets[index].y,bullets[index].value[1],80.0);
-        DrawCircle((int)bullets[index].x+FX,(int)bullets[index].y+FY,50,0xeeeeee,0);
+        DrawCircle((int)bullets[index].x+FX,(int)bullets[index].y+FY,ALLY_RADIUS,0xeeeeee,FALSE);
         for (int i=0; i<BULLET_MAX; i++)
         {
             if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 1)
             {
                 double dx = bullets[i].x-bullets[index].x;
                 double dy = bullets[i].y-bullets[index].y;
-                if (sqrt(dx*dx+dy*dy) <= 50.0)
+                if (sqrt(dx*dx+dy*dy) <= ALLY_RADIUS)
                 {
                     bullets[i].kind = 4;
-                    bullets[i].blendMode = 0;
+                    bullets[i].blendMode = DX_BLENDMODE_NOBLEND;
                 }
             }
         }

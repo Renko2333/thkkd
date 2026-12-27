@@ -165,7 +165,7 @@ void initializeMenuAndSaveState()
     setBulletRadius(&bulletRadius[BULLET_TRANSFER_RING], 0.0);
     setBulletRadius(&bulletRadius[30], 53.0);
     setBulletRadius(&bulletRadius[31], 0.0);
-    setBulletRadius(&bulletRadius[32], 0.0);
+    setBulletRadius(&bulletRadius[BULLET_ALLY], 0.0);
     setBulletRadius(&bulletRadius[33], 7.5);
     setBulletRadius(&bulletRadius[BULLET_OXYGEN_DRAIN], 5.0);
     setBulletRadius(&bulletRadius[35], 5.0);

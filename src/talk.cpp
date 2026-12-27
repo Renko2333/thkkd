@@ -3777,11 +3777,11 @@ void drawDialogue()
                     if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
-                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
+                        int bulletIndex=allocateProjectile(BULLET_ALLY,1,0,0,0,DX_BLENDMODE_NOBLEND,255,0);
                         if(bulletIndex!=-1)
                         {
-                            bullets[bulletIndex].counter[0]=1;
-                            bullets[bulletIndex].counter[1]=0;
+                            bullets[bulletIndex].counter[ALLY_PLAYER]=PLAYER_MARISA;
+                            bullets[bulletIndex].counter[ALLY_FOLLOW]=0;
                             bullets[bulletIndex].x=232.0;
                             bullets[bulletIndex].y=478.0;
                             bullets[bulletIndex].value[0]=272.0;
@@ -3791,11 +3791,11 @@ void drawDialogue()
                             bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
-                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
+                        bulletIndex=allocateProjectile(BULLET_ALLY,1,0,0,0,DX_BLENDMODE_NOBLEND,255,0);
                         if(bulletIndex!=-1)
                         {
-                            bullets[bulletIndex].counter[0]=2;
-                            bullets[bulletIndex].counter[1]=0;
+                            bullets[bulletIndex].counter[ALLY_PLAYER]=PLAYER_SANAE;
+                            bullets[bulletIndex].counter[ALLY_FOLLOW]=0;
                             bullets[bulletIndex].x=152.0;
                             bullets[bulletIndex].y=478.0;
                             bullets[bulletIndex].value[0]=112.0;
@@ -4162,11 +4162,11 @@ void drawDialogue()
                     if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
-                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
+                        int bulletIndex=allocateProjectile(BULLET_ALLY,1,0,0,0,DX_BLENDMODE_NOBLEND,255,0);
                         if(bulletIndex!=-1)
                         {
-                            bullets[bulletIndex].counter[0]=2;
-                            bullets[bulletIndex].counter[1]=0;
+                            bullets[bulletIndex].counter[ALLY_PLAYER]=PLAYER_SANAE;
+                            bullets[bulletIndex].counter[ALLY_FOLLOW]=0;
                             bullets[bulletIndex].x=232.0;
                             bullets[bulletIndex].y=478.0;
                             bullets[bulletIndex].value[0]=272.0;
@@ -4176,11 +4176,11 @@ void drawDialogue()
                             bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
-                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
+                        bulletIndex=allocateProjectile(BULLET_ALLY,1,0,0,0,DX_BLENDMODE_NOBLEND,255,0);
                         if(bulletIndex!=-1)
                         {
-                            bullets[bulletIndex].counter[0]=0;
-                            bullets[bulletIndex].counter[1]=0;
+                            bullets[bulletIndex].counter[ALLY_PLAYER]=PLAYER_REIMU;
+                            bullets[bulletIndex].counter[ALLY_FOLLOW]=0;
                             bullets[bulletIndex].x=152.0;
                             bullets[bulletIndex].y=478.0;
                             bullets[bulletIndex].value[0]=112.0;
@@ -4548,11 +4548,11 @@ void drawDialogue()
                     if(pauseState == PAUSE_NONE)
                     {
                         dialogue.waitFrames=128;
-                        int bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
+                        int bulletIndex=allocateProjectile(BULLET_ALLY,1,0,0,0,DX_BLENDMODE_NOBLEND,255,0);
                         if(bulletIndex!=-1)
                         {
-                            bullets[bulletIndex].counter[0]=0;
-                            bullets[bulletIndex].counter[1]=0;
+                            bullets[bulletIndex].counter[ALLY_PLAYER]=PLAYER_REIMU;
+                            bullets[bulletIndex].counter[ALLY_FOLLOW]=0;
                             bullets[bulletIndex].x=232.0;
                             bullets[bulletIndex].y=478.0;
                             bullets[bulletIndex].value[0]=272.0;
@@ -4562,11 +4562,11 @@ void drawDialogue()
                             bullets[bulletIndex].noCollision=1;
                             scratchCounters[0]=bulletIndex;
                         }
-                        bulletIndex=allocateProjectile(32,1,0,0,0,0,255,0);
+                        bulletIndex=allocateProjectile(BULLET_ALLY,1,0,0,0,DX_BLENDMODE_NOBLEND,255,0);
                         if(bulletIndex!=-1)
                         {
-                            bullets[bulletIndex].counter[0]=1;
-                            bullets[bulletIndex].counter[1]=0;
+                            bullets[bulletIndex].counter[ALLY_PLAYER]=PLAYER_MARISA;
+                            bullets[bulletIndex].counter[ALLY_FOLLOW]=0;
                             bullets[bulletIndex].x=152.0;
                             bullets[bulletIndex].y=478.0;
                             bullets[bulletIndex].value[0]=112.0;
