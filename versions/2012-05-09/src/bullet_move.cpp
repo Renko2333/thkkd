@@ -3578,44 +3578,44 @@ void updateBubbleApproachOrbit(int index)
 
 void moveAndRestoreCapturedVertical(int index)
 {
-    if (bullets[index].counter[0] == 0)
+    if (bullets[index].counter[0] == TRANSFER_MOVING)
     {
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
         if (bullets[index].y > 456.0)
             bullets[index].state = BULLET_FREE;
     }
-    else if (bullets[index].counter[0] == 1)
+    else if (bullets[index].counter[0] == TRANSFER_FADE_OUT)
     {
         bullets[index].blendParam -= 25;
         if (bullets[index].count == 10)
         {
-            bullets[index].counter[0] = 2;
+            bullets[index].counter[0] = TRANSFER_HIDDEN;
             bullets[index].x = 9000.0;
             bullets[index].y = 9000.0;
             bullets[index].blendParam = 0;
         }
     }
-    else if (bullets[index].counter[0] == 2)
+    else if (bullets[index].counter[0] == TRANSFER_HIDDEN)
     {
         int parent = bullets[index].counter[1];
-        if (bullets[parent].counter[0] == 2 && bullets[parent].count == bullets[index].counter[2])
+        if (bullets[parent].counter[0] == RING_RELEASE && bullets[parent].count == bullets[index].counter[2])
         {
-            bullets[index].counter[0] = 3;
+            bullets[index].counter[0] = TRANSFER_FADE_IN;
             bullets[index].x = bullets[parent].x+bullets[index].value[0];
             bullets[index].y = bullets[parent].y+bullets[index].value[1];
             bullets[index].count = 0;
         }
     }
-    else if (bullets[index].counter[0] == 3)
+    else if (bullets[index].counter[0] == TRANSFER_FADE_IN)
     {
         bullets[index].blendParam += 25;
         if (bullets[index].count == 10)
         {
-            bullets[index].counter[0] = 0;
+            bullets[index].counter[0] = TRANSFER_MOVING;
             bullets[index].noCollision = 0;
             bullets[index].clearProtection = 0;
-            bullets[index].blendMode = 0;
+            bullets[index].blendMode = DX_BLENDMODE_NOBLEND;
             bullets[index].blendParam = 255;
         }
     }
@@ -3623,7 +3623,7 @@ void moveAndRestoreCapturedVertical(int index)
 
 void captureAndRelocateProjectiles(int index)
 {
-    if (bullets[index].counter[0] == 0)
+    if (bullets[index].counter[0] == RING_CAPTURE)
     {
         if (bullets[index].count >= 30)
         {
@@ -3631,13 +3631,14 @@ void captureAndRelocateProjectiles(int index)
             double distanceX, distanceY;
             for (int i=0; i<BULLET_MAX; i++)
             {
-                if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind != 29 && bullets[i].counter[0] == 0)
+                if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind != BULLET_TRANSFER_RING &&
+                    bullets[i].counter[0] == TRANSFER_MOVING)
                 {
                     distanceX = bullets[index].x-bullets[i].x;
                     distanceY = bullets[index].y-bullets[i].y;
                     if (distanceX*distanceX+distanceY*distanceY <= radius*radius)
                     {
-                        bullets[i].counter[0] = 1;
+                        bullets[i].counter[0] = TRANSFER_FADE_OUT;
                         bullets[i].counter[1] = index;
                         bullets[i].counter[2] = bullets[index].count;
                         bullets[i].value[0] = bullets[i].x-bullets[index].x;
@@ -3645,25 +3646,25 @@ void captureAndRelocateProjectiles(int index)
                         bullets[i].noCollision = 1;
                         bullets[i].clearProtection = 1;
                         bullets[i].count = 0;
-                        bullets[i].blendMode = 1;
+                        bullets[i].blendMode = DX_BLENDMODE_ALPHA;
                     }
                 }
             }
             if (bullets[index].count == 59)
             {
-                bullets[index].counter[0] = 1;
+                bullets[index].counter[0] = RING_WAIT;
                 bullets[index].count = 0;
             }
         }
     }
-    else if (bullets[index].counter[0] == 2)
+    else if (bullets[index].counter[0] == RING_RELEASE)
     {
         if (bullets[index].count == 59)
             bullets[index].state = BULLET_FREE;
     }
     else if (bullets[index].count == 39)
     {
-        bullets[index].counter[0] = 2;
+        bullets[index].counter[0] = RING_RELEASE;
         bullets[index].count = 0;
         if (bullets[index].counter[1] == 0)
             bullets[index].state = BULLET_FREE;
@@ -3679,7 +3680,7 @@ void captureAndRelocateProjectiles(int index)
 
 void moveAndRestoreCapturedDirectional(int index)
 {
-    if (bullets[index].counter[0] == 0)
+    if (bullets[index].counter[0] == TRANSFER_MOVING)
     {
         bullets[index].x = bullets[index].x+bullets[index].moveX;
         bullets[index].y = bullets[index].y+bullets[index].moveY;
@@ -3698,37 +3699,37 @@ void moveAndRestoreCapturedDirectional(int index)
         else if (bullets[index].x < -16.0)
             bullets[index].state = BULLET_FREE;
     }
-    else if (bullets[index].counter[0] == 1)
+    else if (bullets[index].counter[0] == TRANSFER_FADE_OUT)
     {
         bullets[index].blendParam -= 25;
         if (bullets[index].count == 10)
         {
-            bullets[index].counter[0] = 2;
+            bullets[index].counter[0] = TRANSFER_HIDDEN;
             bullets[index].x = 9000.0;
             bullets[index].y = 9000.0;
             bullets[index].blendParam = 0;
         }
     }
-    else if (bullets[index].counter[0] == 2)
+    else if (bullets[index].counter[0] == TRANSFER_HIDDEN)
     {
         int parent = bullets[index].counter[1];
-        if (bullets[parent].counter[0] == 2 && bullets[parent].count == bullets[index].counter[2])
+        if (bullets[parent].counter[0] == RING_RELEASE && bullets[parent].count == bullets[index].counter[2])
         {
-            bullets[index].counter[0] = 3;
+            bullets[index].counter[0] = TRANSFER_FADE_IN;
             bullets[index].x = bullets[parent].x+bullets[index].value[0];
             bullets[index].y = bullets[parent].y+bullets[index].value[1];
             bullets[index].count = 0;
         }
     }
-    else if (bullets[index].counter[0] == 3)
+    else if (bullets[index].counter[0] == TRANSFER_FADE_IN)
     {
         bullets[index].blendParam += 25;
         if (bullets[index].count == 10)
         {
-            bullets[index].counter[0] = 0;
+            bullets[index].counter[0] = TRANSFER_MOVING;
             bullets[index].noCollision = 0;
             bullets[index].clearProtection = 0;
-            bullets[index].blendMode = 0;
+            bullets[index].blendMode = DX_BLENDMODE_NOBLEND;
             bullets[index].blendParam = 255;
         }
     }

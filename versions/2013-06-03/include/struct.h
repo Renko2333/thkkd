@@ -299,6 +299,19 @@ enum ReversiCell {
 const int REVERSI_CELL = 48;
 const int WHITE_STONE_BASE = 200;
 
+enum TransferRingPhase {
+    RING_CAPTURE,
+    RING_WAIT,
+    RING_RELEASE
+};
+
+enum TransferPhase {
+    TRANSFER_MOVING,
+    TRANSFER_FADE_OUT,
+    TRANSFER_HIDDEN,
+    TRANSFER_FADE_IN
+};
+
 enum TrackCounter {
     TRACK_RING,
     TRACK_TARGET,

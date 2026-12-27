@@ -3473,10 +3473,10 @@ void updateSpecialStageScript()
                 }
                 else if (sceneFrame == 150)
                 {
-                    int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                    int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                     if (slot != -1)
                     {
-                        bullets[slot].counter[0] = 0;
+                        bullets[slot].counter[0] = RING_CAPTURE;
                         bullets[slot].counter[1] = 0;
                         bullets[slot].value[0] = 80.0;
                         bullets[slot].x = 192.0;
@@ -3517,7 +3517,7 @@ void updateSpecialStageScript()
                         int slot = allocateProjectile(0,0,255,127,0,0,255,0);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = TRANSFER_MOVING;
                             bullets[slot].moveX = nextSequenceValue(200.0)*0.001+(-0.1);
                             bullets[slot].moveY = nextSequenceValue(500.0)*0.001+2.0;
                             bullets[slot].x = nextSequenceValue(4240.0)*0.1+(-20.0);
@@ -3527,10 +3527,10 @@ void updateSpecialStageScript()
                     }
                     if (sceneFrame == 600)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 80.0;
                             bullets[slot].x = scratchValues[0];
@@ -3542,10 +3542,10 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 800)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 100.0;
                             bullets[slot].x = scratchValues[0];
@@ -3557,10 +3557,10 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1000)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 120.0;
                             bullets[slot].x = scratchValues[0];
@@ -3572,10 +3572,10 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1200)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 140.0;
                             bullets[slot].x = scratchValues[0];
@@ -3587,10 +3587,10 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1400)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 160.0;
                             bullets[slot].x = scratchValues[0];
@@ -3602,10 +3602,10 @@ void updateSpecialStageScript()
                     }
                     else if (sceneFrame == 1600)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 250.0;
                             bullets[slot].x = scratchValues[0];
@@ -3640,7 +3640,7 @@ void updateSpecialStageScript()
                         int slot = allocateProjectile(16,0,0,200,40,0,255,0);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = TRANSFER_MOVING;
                             bullets[slot].moveX = 0.0;
                             bullets[slot].moveY = 1.4;
                             bullets[slot].x = scratchValues[10];
@@ -3651,7 +3651,7 @@ void updateSpecialStageScript()
                         slot = allocateProjectile(16,0,230,0,0,0,255,0);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = TRANSFER_MOVING;
                             bullets[slot].moveX = 0.0;
                             bullets[slot].moveY = 1.9;
                             bullets[slot].x = scratchValues[11];
@@ -3668,10 +3668,10 @@ void updateSpecialStageScript()
                         scratchValues[11] += 504.0;
                     if (sceneFrame%200 == 100 && sceneFrame <=3860)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 1;
                             bullets[slot].value[0] = 140.0;
                             bullets[slot].x = scratchValues[0];
@@ -3722,7 +3722,7 @@ void updateSpecialStageScript()
                                     bulletIndex = allocateProjectile(12,0,0,0,255,0,255,0);
                                     if (bulletIndex != -1)
                                     {
-                                        bullets[bulletIndex].counter[0] = 0;
+                                        bullets[bulletIndex].counter[0] = TRANSFER_MOVING;
                                         bullets[bulletIndex].moveX = cos(angle)*1.1;
                                         bullets[bulletIndex].moveY = sin(angle)*1.1;
                                         bullets[bulletIndex].x = cos(angle+PI)*310.0+192.0;
@@ -3740,7 +3740,7 @@ void updateSpecialStageScript()
                                     bulletIndex = allocateProjectile(12,0,255,255,0,0,255,0);
                                     if (bulletIndex != -1)
                                     {
-                                        bullets[bulletIndex].counter[0] = 0;
+                                        bullets[bulletIndex].counter[0] = TRANSFER_MOVING;
                                         bullets[bulletIndex].moveX = cos(angle)*1.1;
                                         bullets[bulletIndex].moveY = sin(angle)*1.1;
                                         bullets[bulletIndex].x = cos(angle+PI)*310.0+192.0;
@@ -3775,7 +3775,7 @@ void updateSpecialStageScript()
                                     bulletIndex = allocateProjectile(12,0,255,0,255,0,255,0);
                                     if (bulletIndex != -1)
                                     {
-                                        bullets[bulletIndex].counter[0] = 0;
+                                        bullets[bulletIndex].counter[0] = TRANSFER_MOVING;
                                         bullets[bulletIndex].moveX = cos(angle)*1.415;
                                         bullets[bulletIndex].moveY = sin(angle)*1.415;
                                         bullets[bulletIndex].x = cos(angle+PI)*(i*10+310)+192.0;
@@ -3794,7 +3794,7 @@ void updateSpecialStageScript()
                                     bulletIndex = allocateProjectile(12,0,255,0,255,0,255,0);
                                     if (bulletIndex != -1)
                                     {
-                                        bullets[bulletIndex].counter[0] = 0;
+                                        bullets[bulletIndex].counter[0] = TRANSFER_MOVING;
                                         bullets[bulletIndex].moveX = cos(angle)*1.415;
                                         bullets[bulletIndex].moveY = sin(angle)*1.415;
                                         bullets[bulletIndex].x = cos(angle+PI)*(i*10+310)+192.0;
@@ -3808,10 +3808,10 @@ void updateSpecialStageScript()
                     }
                     if (sceneFrame%200 == 100)
                     {
-                        int slot = allocateProjectile(29,3,255,255,255,0,255,1);
+                        int slot = allocateProjectile(BULLET_TRANSFER_RING,3,255,255,255,0,255,1);
                         if (slot != -1)
                         {
-                            bullets[slot].counter[0] = 0;
+                            bullets[slot].counter[0] = RING_CAPTURE;
                             bullets[slot].counter[1] = 2;
                             bullets[slot].value[0] = 100.0;
                             bullets[slot].x = scratchValues[0];

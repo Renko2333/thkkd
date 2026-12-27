@@ -1113,16 +1113,16 @@ void drawLiveBullet(int i)
         SetDrawBright(254,254,254);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
-    case 29:
+    case BULLET_TRANSFER_RING:
     {
-        if(bullets[i].counter[0]==0)
+        if(bullets[i].counter[0]==RING_CAPTURE)
         {
             if(bullets[i].count<=29) radius=bullets[i].value[0]*bullets[i].count/30.0;
             else radius=bullets[i].value[0]*(60-bullets[i].count)/30.0;
             for(int j=-7;j<=7;j++)
                 DrawCircle((int)bullets[i].x+FX,(int)bullets[i].y+FY,(int)(j+radius),0x00ffff,FALSE);
         }
-        else if(bullets[i].counter[0]==2)
+        else if(bullets[i].counter[0]==RING_RELEASE)
         {
             if(bullets[i].count<=29) radius=bullets[i].value[0]*bullets[i].count/30.0;
             else radius=bullets[i].value[0]*(60-bullets[i].count)/30.0;
@@ -1259,7 +1259,7 @@ void drawAppearingBullet(int i)
         SetDrawBright(254,254,254);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale*0.9,bullets[i].angle,bulletGraphs[2][1],TRUE);
         break;
-    case 29:
+    case BULLET_TRANSFER_RING:
         break;
     case 30:
         scale=bullets[i].lifecycleCount*0.06667;
@@ -1388,7 +1388,7 @@ void drawDisappearingBullet(int i)
         SetDrawBright(254,254,254);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.9*scale,0.0,bulletGraphs[2][1],TRUE);
         break;
-    case 29:
+    case BULLET_TRANSFER_RING:
         break;
     case 33:
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));

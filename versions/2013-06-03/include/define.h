@@ -48,6 +48,7 @@ const int BULLET_ILLUSION = 22;
 const int BULLET_HOLD = 25;
 const int BULLET_BLACK_STONE = 27;
 const int BULLET_WHITE_STONE = 28;
+const int BULLET_TRANSFER_RING = 29;
 const int BULLET_OXYGEN_DRAIN = 34;
 
 #define PAD_MAX 16
