@@ -20,7 +20,7 @@ void stageTwoOpening()
                 enemies[enemy].update=43;
                 enemies[enemy].x=192.0;
                 enemies[enemy].y=-20.0;
-                enemies[enemy].value[0]=i%2!=0?9.0-floor(i*0.5)*2.0:floor(i*0.5)*2.0+(-9.0);
+                enemies[enemy].value[0]=i%2!=0?9.0-floor(i*0.5)*2.0:-9.0+floor(i*0.5)*2.0;
                 enemies[enemy].value[1]=enemies[enemy].value[0];
             }
         }

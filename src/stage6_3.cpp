@@ -88,8 +88,8 @@ void stageSixLaterWaves()
                 enemies[n].health=enemies[n].maxHealth;
                 enemies[n].dropCount=1;
                 enemies[n].update=129;
-                enemies[n].x=nextSequenceValue(100.0)*0.1+(-30.0);
-                enemies[n].y=nextSequenceValue(300.0)*0.1+(-20.0);
+                enemies[n].x=-30.0+nextSequenceValue(100.0)*0.1;
+                enemies[n].y=-20.0+nextSequenceValue(300.0)*0.1;
                 enemies[n].value[0]=1.3;
             }
         }
@@ -104,7 +104,7 @@ void stageSixLaterWaves()
                 enemies[n].dropCount=1;
                 enemies[n].update=130;
                 enemies[n].x=414.0-nextSequenceValue(100.0)*0.1;
-                enemies[n].y=nextSequenceValue(300.0)*0.1+70.0;
+                enemies[n].y=70.0+nextSequenceValue(300.0)*0.1;
                 enemies[n].value[0]=-1.6;
             }
         }

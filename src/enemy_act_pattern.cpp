@@ -480,7 +480,7 @@ void enemyBehavior26(int index)
     enemies[index].value[0]+=enemies[index].value[1];
     double angle=degreesToRadians(enemies[index].value[0]);
     enemies[index].x=enemies[index].value[2]+cos(angle)*128.0;
-    enemies[index].y=sin(angle)*128.0+(-10.0);
+    enemies[index].y=-10.0+sin(angle)*128.0;
     if(enemies[index].count==28 || (difficulty>=2 && enemies[index].count==56)) {
         for(int i=0;i<=selectDifficulty(0,2,3,4);i++) {
             scratchCounters[0]=0; scratchCounters[1]=10;
@@ -495,7 +495,7 @@ void enemyBehavior27(int index)
     enemies[index].value[0]+=enemies[index].value[1];
     double angle=degreesToRadians(enemies[index].value[0]);
     enemies[index].x=enemies[index].value[2]+cos(angle)*128.0;
-    enemies[index].y=sin(angle)*128.0+(-10.0);
+    enemies[index].y=-10.0+sin(angle)*128.0;
     if(enemies[index].count==68 || (difficulty>=2 && enemies[index].count==120)) {
         for(int i=0;i<=selectDifficulty(0,2,3,4);i++) {
             scratchCounters[0]=0; scratchCounters[1]=10;
@@ -3489,7 +3489,7 @@ void enemyBehavior107(int i)
     if(enemies[i].count%140==0) {
         scratchCounters[0]=1-scratchCounters[0];
         if(scratchCounters[0]==0) {
-            for(double x=nextSequenceValue(1600.0)/100.0+(-16.0);x<=400.0;x+=12.0) {
+            for(double x=-16.0+nextSequenceValue(1600.0)/100.0;x<=400.0;x+=12.0) {
                 bullet=allocateProjectile(21,0,255,0,0,0,255,0);
                 if(bullet!=-1) {
                     bullets[bullet].counter[1]=1;
@@ -3517,7 +3517,7 @@ void enemyBehavior107(int i)
             }
         }
         if(scratchCounters[0]==1) {
-            for(double x=nextSequenceValue(1600.0)/100.0+(-16.0);x<=400.0;x+=12.0) {
+            for(double x=-16.0+nextSequenceValue(1600.0)/100.0;x<=400.0;x+=12.0) {
                 bullet=allocateProjectile(21,0,255,0,0,0,255,0);
                 if(bullet!=-1) {
                     bullets[bullet].counter[1]=1;

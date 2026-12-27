@@ -68,11 +68,11 @@ void stageOneOpening()
                 enemies[enemy].dropCount=2;
                 enemies[enemy].update=26;
                 enemies[enemy].value[0]=120-i*60;
-                enemies[enemy].value[1]=i*2.5+(-1.25);
+                enemies[enemy].value[1]=-1.25+i*2.5;
                 enemies[enemy].value[2]=i*300+42;
                 double angle=degreesToRadians(enemies[enemy].value[0]);
                 enemies[enemy].x=enemies[enemy].value[2]+cos(angle)*128.0;
-                enemies[enemy].y=sin(angle)*128.0+(-10.0);
+                enemies[enemy].y=-10.0+sin(angle)*128.0;
             }
         }
     }
@@ -90,7 +90,7 @@ void stageOneOpening()
                 enemies[enemy].value[2]=i*240+72;
                 double angle=degreesToRadians(enemies[enemy].value[0]);
                 enemies[enemy].x=enemies[enemy].value[2]+cos(angle)*128.0;
-                enemies[enemy].y=sin(angle)*128.0+(-10.0);
+                enemies[enemy].y=-10.0+sin(angle)*128.0;
             }
         }
     }
