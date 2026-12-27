@@ -1060,16 +1060,16 @@ void moveOrbitsCombined(int index)
     if (difficulty <= 1)
     {
         bullets[index].x = 192.0 + scratchValues[2] + cos(scratchValues[0])*(bullets[index].counter[0]*scratchValues[1])
-                            + cos(bullets[index].value[0] + scratchValues[10+0])*(bullets[index].value[1]+scratchValues[10+2]);
+                            + cos(bullets[index].value[0] + scratchValues[10])*(bullets[index].value[1]+scratchValues[12]);
         bullets[index].y = 224.0 + scratchValues[3] + sin(scratchValues[0])*(bullets[index].counter[0]*scratchValues[1]*0.0001)
-                            + sin(bullets[index].value[0] + scratchValues[10+0])*(bullets[index].value[1]+scratchValues[10+2]);
+                            + sin(bullets[index].value[0] + scratchValues[10])*(bullets[index].value[1]+scratchValues[12]);
     }
     else
     {
         bullets[index].x = 192.0 + scratchValues[2] + cos(bullets[index].counter[0]*scratchValues[0]*2.0)*(bullets[index].counter[0]*scratchValues[1])
-                            + cos(bullets[index].value[0] + scratchValues[10+0])*(bullets[index].value[1]+scratchValues[10+2]);
+                            + cos(bullets[index].value[0] + scratchValues[10])*(bullets[index].value[1]+scratchValues[12]);
         bullets[index].y = 224.0 + scratchValues[3] + sin(bullets[index].counter[0]*scratchValues[0]*2.0)*(bullets[index].counter[0]*scratchValues[1])
-                            + sin(bullets[index].value[0] + scratchValues[10+0])*(bullets[index].value[1]+scratchValues[10+2]);
+                            + sin(bullets[index].value[0] + scratchValues[10])*(bullets[index].value[1]+scratchValues[12]);
     }
 }
 
