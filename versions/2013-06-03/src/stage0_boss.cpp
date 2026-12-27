@@ -1,5 +1,7 @@
 #include "../include/GV.h"
 
+const int TANUKI_HALF_PERIOD = 240;
+
 void stageZeroFinalEncounter()
 {
     int i,index,patternFrame,bulletMode;
@@ -352,7 +354,7 @@ void stageZeroFinalEncounter()
             enemies[bossSlot].value[0]=192.0;
             enemies[bossSlot].value[1]=60.0;
             enemies[bossSlot].update=difficulty==3?14:23;
-            scratchCounters[1]=selectDifficulty(660,660,380,380);
+            scratchCounters[1]=selectDifficulty(700-CHARGE_TIME,700-CHARGE_TIME,420-CHARGE_TIME,420-CHARGE_TIME);
         }
         if(difficulty==0)
         {
@@ -368,7 +370,7 @@ void stageZeroFinalEncounter()
                     index=allocateProjectile(2,1,0,255,0,2,255,0);
                     bullets[index].value[0]=PI;
                     bullets[index].value[1]=92.0;
-                    bullets[index].value[2]=PI/240;
+                    bullets[index].value[2]=PI/TANUKI_HALF_PERIOD;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
                     bullets[index].y=(sceneFrame-170)*3.4;
                     bullets[index].clearProtection=1;
@@ -379,28 +381,28 @@ void stageZeroFinalEncounter()
                     index=allocateProjectile(2,1,255,0,0,2,255,0);
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=292.0;
-                    bullets[index].value[2]=PI/240;
+                    bullets[index].value[2]=PI/TANUKI_HALF_PERIOD;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
                     bullets[index].y=(sceneFrame-170)*3.4;
                     bullets[index].clearProtection=1;
                     bullets[index].update=160;
                 }
             }
-            if(sceneFrame>=370 && sceneFrame<=500)
+            if(sceneFrame>=130+TANUKI_HALF_PERIOD && sceneFrame<=260+TANUKI_HALF_PERIOD)
             {
-                if(sceneFrame%20==10)createEffect(10,GetColor(0,255,0),0.0,(sceneFrame-370)*3.4);
-                else if(sceneFrame%20==0)createEffect(10,GetColor(255,0,0),384.0,(sceneFrame-370)*3.4);
+                if(sceneFrame%20==10)createEffect(10,GetColor(0,255,0),0.0,(sceneFrame-(130+TANUKI_HALF_PERIOD))*3.4);
+                else if(sceneFrame%20==0)createEffect(10,GetColor(255,0,0),384.0,(sceneFrame-(130+TANUKI_HALF_PERIOD))*3.4);
             }
-            if(sceneFrame>=410 && sceneFrame<=540)
+            if(sceneFrame>=170+TANUKI_HALF_PERIOD && sceneFrame<=300+TANUKI_HALF_PERIOD)
             {
                 if(sceneFrame%20==10)
                 {
                     index=allocateProjectile(2,1,0,255,0,2,255,0);
                     bullets[index].value[0]=PI;
                     bullets[index].value[1]=92.0;
-                    bullets[index].value[2]=PI/240;
+                    bullets[index].value[2]=PI/TANUKI_HALF_PERIOD;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
-                    bullets[index].y=(sceneFrame-410)*3.4;
+                    bullets[index].y=(sceneFrame-(170+TANUKI_HALF_PERIOD))*3.4;
                     bullets[index].clearProtection=1;
                     bullets[index].update=160;
                 }
@@ -409,9 +411,9 @@ void stageZeroFinalEncounter()
                     index=allocateProjectile(2,1,255,0,0,2,255,0);
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=292.0;
-                    bullets[index].value[2]=PI/240;
+                    bullets[index].value[2]=PI/TANUKI_HALF_PERIOD;
                     bullets[index].x=bullets[index].value[1]+cos(bullets[index].value[0])*92.0;
-                    bullets[index].y=(sceneFrame-410)*3.4;
+                    bullets[index].y=(sceneFrame-(170+TANUKI_HALF_PERIOD))*3.4;
                     bullets[index].clearProtection=1;
                     bullets[index].update=160;
                 }

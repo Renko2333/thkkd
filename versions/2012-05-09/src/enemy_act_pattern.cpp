@@ -429,8 +429,8 @@ void enemyBehavior22(int index)
 
 void enemyBehavior23(int index)
 {
-    if(enemies[index].count>=scratchCounters[1]+40) {
-        if(enemies[index].count==scratchCounters[1]+40) enemies[index].bossMotion=BOSS_IDLE;
+    if(enemies[index].count>=scratchCounters[1]+CHARGE_TIME) {
+        if(enemies[index].count==scratchCounters[1]+CHARGE_TIME) enemies[index].bossMotion=BOSS_IDLE;
         int frame=enemies[index].count%140;
         if(frame==0 || frame==12 || frame==24 || (difficulty>=2 && (frame==36 || frame==48))) {
             if(frame==0) enemies[index].value[2]=atan2(player.y-enemies[index].y,player.x-enemies[index].x);
