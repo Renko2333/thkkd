@@ -1707,7 +1707,7 @@ void drawEffectsLate()
         case 10:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
             DrawCircle((int)effects[i].x + FX, (int)effects[i].y + FY,
-                       256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
+                       256 - (int)(effects[i].frame * (256.0/CHARGE_TIME)), effects[i].color, TRUE);
             break;
         case 11:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, 255 - effects[i].frame * 10);
@@ -1717,12 +1717,12 @@ void drawEffectsLate()
         case 12:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
             DrawCircle((int)enemies[bossState.enemyIndex].x + FX, (int)enemies[bossState.enemyIndex].y + FY,
-                       256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
+                       256 - (int)(effects[i].frame * (256.0/CHARGE_TIME)), effects[i].color, TRUE);
             break;
         case 13:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
             DrawCircle((int)player.x + FX, (int)player.y + FY,
-                       256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
+                       256 - (int)(effects[i].frame * (256.0/CHARGE_TIME)), effects[i].color, TRUE);
             break;
         case 14:
             SetDrawBlendMode(DX_BLENDMODE_ADD, 255 - effects[i].frame * 4);
@@ -1732,7 +1732,7 @@ void drawEffectsLate()
         case 15:
             SetDrawBlendMode(DX_BLENDMODE_ALPHA, effects[i].frame * 3);
             DrawCircle((int)bubbles[0].x + FX, (int)bubbles[0].y + FY,
-                       256 - (int)(effects[i].frame * 6.4), effects[i].color, TRUE);
+                       256 - (int)(effects[i].frame * (256.0/CHARGE_TIME)), effects[i].color, TRUE);
             break;
         }
     }

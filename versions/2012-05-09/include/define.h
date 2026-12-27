@@ -38,6 +38,7 @@ const int STAGE_EXTRA = STAGE_NUM;
 #define EFFECT_MAX 50
 #define BOMB_EFFECT_MAX 30
 
+const int CHARGE_TIME = 40;
 const int SPELL_RESULT_TIME = 160;
 const int CLEAR_BONUS_TIME = 180;
 

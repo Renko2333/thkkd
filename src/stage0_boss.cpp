@@ -419,16 +419,16 @@ void stageZeroFinalEncounter()
         }
         else if(difficulty==1 || difficulty==2)
         {
-            if(sceneFrame==88 || sceneFrame==scratchCounters[0]-40)
+            if(sceneFrame==128-CHARGE_TIME || sceneFrame==scratchCounters[0]-CHARGE_TIME)
             {
                 for(i=0;i<=13;i++)
                 {
                     if(difficulty==1)
                     {
-                        if(sceneFrame==88){if(i%2!=0)continue;}
+                        if(sceneFrame==128-CHARGE_TIME){if(i%2!=0)continue;}
                         else if(i%2==0)continue;
                     }
-                    else if(sceneFrame==88){if(i>=8)continue;}
+                    else if(sceneFrame==128-CHARGE_TIME){if(i>=8)continue;}
                     else if(i<=7)continue;
                     createEffect(10,GetColor(255,0,0),0.0,i*34);
                     createEffect(10,GetColor(0,255,0),384.0,i*34);
@@ -503,7 +503,7 @@ void stageZeroFinalEncounter()
             if(sceneFrame>=400)
             {
                 if(sceneFrame%300==100)createEffect(10,GetColor(0,255,0),enemies[bossSlot].x,enemies[bossSlot].y);
-                else if(sceneFrame%300==140)
+                else if(sceneFrame%300==100+CHARGE_TIME)
                     createProjectileSpread(2,1,0,255,0,2,255,enemies[bossSlot].x,enemies[bossSlot].y,1,0.0,3.4,0.0,0,0,1);
             }
         }

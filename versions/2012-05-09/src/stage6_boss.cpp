@@ -1819,7 +1819,7 @@ void updateSpecialStageScript()
                     if (scratchCounters[2] >=1)
                     {
                         scratchCounters[2]--;
-                        if (scratchCounters[2] == 40)
+                        if (scratchCounters[2] == CHARGE_TIME)
                             createEffect(15,GetColor(255,0,255),bubbles[0].x,bubbles[0].y);
                         else if (scratchCounters[2] == 0)
                         {

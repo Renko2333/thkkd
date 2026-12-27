@@ -48,7 +48,7 @@ void updateEffectLifetimes()
                     effects[i].active = 0;
                 break;
             case 10:
-                if (effects[i].frame == 40)
+                if (effects[i].frame == CHARGE_TIME)
                     effects[i].active = 0;
                 break;
             case 11:
@@ -56,11 +56,11 @@ void updateEffectLifetimes()
                     effects[i].active = 0;
                 break;
             case 12:
-                if (effects[i].frame == 40)
+                if (effects[i].frame == CHARGE_TIME)
                     effects[i].active = 0;
                 break;
             case 13:
-                if (effects[i].frame == 40)
+                if (effects[i].frame == CHARGE_TIME)
                     effects[i].active = 0;
                 break;
             case 14:
@@ -68,7 +68,7 @@ void updateEffectLifetimes()
                     effects[i].active = 0;
                 break;
             case 15:
-                if (effects[i].frame == 40)
+                if (effects[i].frame == CHARGE_TIME)
                     effects[i].active = 0;
                 break;
             }

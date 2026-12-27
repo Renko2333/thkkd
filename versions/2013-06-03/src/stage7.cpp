@@ -1501,7 +1501,7 @@ void updateSpecialChallenge()
                         createEffect(10,GetColor(0,0,255),376.0,8.0);
                         createEffect(10,GetColor(0,0,255),376.0,440.0);
                     }
-                    else if(sceneFrame%180==80) {
+                    else if(sceneFrame%180==40+CHARGE_TIME) {
                         createProjectileSpread(2,0,0,0,255,2,255,8.0,8.0,1,0.0,2.0,0.0,0,0,1);
                         createProjectileSpread(2,0,0,0,255,2,255,8.0,440.0,1,0.0,2.0,0.0,0,0,1);
                         createProjectileSpread(2,0,0,0,255,2,255,376.0,8.0,1,0.0,2.0,0.0,0,0,1);
@@ -1652,7 +1652,7 @@ void updateSpecialChallenge()
                     beginBossPhase(1,60,0,165);
                     bossState.blueMode=BOSS_BLUE_OFF;
                     scratchCounters[1]=0;
-                    scratchCounters[2]=41;
+                    scratchCounters[2]=CHARGE_TIME+1;
                     scratchCounters[3]=1;
                 }
                 else if(sceneFrame==100) createEffect(10,GetColor(255,255,255),192.0,140.0);
@@ -1670,7 +1670,7 @@ void updateSpecialChallenge()
                 else if(sceneFrame==300) createEffect(10,GetColor(255,255,255),192.0,140.0);
                 if(sceneFrame>=200 && scratchCounters[2]>=1) {
                     scratchCounters[2]--;
-                    if(scratchCounters[2]==40) createEffect(10,GetColor(0,0,0),192.0,140.0);
+                    if(scratchCounters[2]==CHARGE_TIME) createEffect(10,GetColor(0,0,0),192.0,140.0);
                     else if(scratchCounters[2]==0) {
                         createEffect(14,GetColor(0,0,0),192.0,140.0);
                         int n=allocateSpecialEnemy(BOSS_OTOHIME);
