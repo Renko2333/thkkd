@@ -1168,7 +1168,7 @@ void drawAppearingBullet(int i)
     SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(bullets[i].lifecycleCount/10.0)));
     switch(bullets[i].kind)
     {
-    case 0: goto drawFirstGraphPair;
+    case 0:
     case 3: goto drawFirstGraphPair;
     case 10: goto drawFirstGraphPair;
     case 12: goto drawFirstGraphPair;
