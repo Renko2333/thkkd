@@ -284,6 +284,7 @@ struct BulletRadius {
 
 enum IllusionCounter {
     ILLUSION_PLAYER,
+    ILLUSION_COLOR,
     ILLUSION_TIMER = 8,
     ILLUSION_FRAME
 };

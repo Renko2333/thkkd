@@ -55,7 +55,7 @@ void stageThreeFinalEncounter()
                 index=allocateProjectile(BULLET_ILLUSION,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_MARISA,PLAYER_SANAE,PLAYER_REIMU);
-                    bullets[index].counter[1]=0;
+                    bullets[index].counter[ILLUSION_COLOR]=0;
                     bullets[index].counter[2]=-1;
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=0.0;
@@ -69,7 +69,7 @@ void stageThreeFinalEncounter()
                 index=allocateProjectile(BULLET_ILLUSION,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_SANAE,PLAYER_REIMU,PLAYER_MARISA);
-                    bullets[index].counter[1]=1;
+                    bullets[index].counter[ILLUSION_COLOR]=1;
                     bullets[index].counter[2]=-2;
                     bullets[index].value[0]=PI;
                     bullets[index].value[1]=0.0;
@@ -85,7 +85,7 @@ void stageThreeFinalEncounter()
                 index=allocateProjectile(BULLET_ILLUSION,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_MARISA,PLAYER_SANAE,PLAYER_REIMU);
-                    bullets[index].counter[1]=0;
+                    bullets[index].counter[ILLUSION_COLOR]=0;
                     bullets[index].counter[2]=-1;
                     bullets[index].value[0]=PI;
                     bullets[index].value[1]=0.0;
@@ -101,7 +101,7 @@ void stageThreeFinalEncounter()
                 index=allocateProjectile(BULLET_ILLUSION,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
                 if(index!=-1) {
                     bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_SANAE,PLAYER_REIMU,PLAYER_MARISA);
-                    bullets[index].counter[1]=1;
+                    bullets[index].counter[ILLUSION_COLOR]=1;
                     bullets[index].counter[2]=-1;
                     bullets[index].value[0]=0.0;
                     bullets[index].value[1]=0.0;
@@ -192,7 +192,7 @@ void stageThreeFinalEncounter()
             int index=allocateProjectile(BULLET_ILLUSION,1,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_MARISA,PLAYER_SANAE,PLAYER_REIMU);
-                bullets[index].counter[1]=0;
+                bullets[index].counter[ILLUSION_COLOR]=0;
                 bullets[index].x=282.0;
                 bullets[index].y=224.0;
                 bullets[index].update=57;
@@ -215,7 +215,7 @@ void stageThreeFinalEncounter()
             index=allocateProjectile(BULLET_ILLUSION,1,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_SANAE,PLAYER_REIMU,PLAYER_MARISA);
-                bullets[index].counter[1]=1;
+                bullets[index].counter[ILLUSION_COLOR]=1;
                 bullets[index].x=102.0;
                 bullets[index].y=224.0;
                 bullets[index].update=57;
@@ -345,7 +345,7 @@ void stageThreeFinalEncounter()
             int index=allocateProjectile(BULLET_ILLUSION,3,scratchCounters[10],scratchCounters[11],scratchCounters[12],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_MARISA,PLAYER_SANAE,PLAYER_REIMU);
-                bullets[index].counter[1]=0;
+                bullets[index].counter[ILLUSION_COLOR]=0;
                 bullets[index].value[0]=92.0;
                 bullets[index].value[1]=100.0;
                 bullets[index].value[2]=bullets[index].value[0];
@@ -360,7 +360,7 @@ void stageThreeFinalEncounter()
             index=allocateProjectile(BULLET_ILLUSION,3,scratchCounters[20],scratchCounters[21],scratchCounters[22],0,255,1);
             if(index!=-1) {
                 bullets[index].counter[ILLUSION_PLAYER]=selectCharacter(PLAYER_SANAE,PLAYER_REIMU,PLAYER_MARISA);
-                bullets[index].counter[1]=1;
+                bullets[index].counter[ILLUSION_COLOR]=1;
                 bullets[index].value[0]=292.0;
                 bullets[index].value[1]=100.0;
                 bullets[index].value[2]=bullets[index].value[0];

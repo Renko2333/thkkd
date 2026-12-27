@@ -1204,7 +1204,7 @@ void drawAppearingBullet(int i)
     case 10: goto drawFirstGraphPair;
     case 12: goto drawFirstGraphPair;
     case 16: goto drawFirstGraphPair;
-    case 21: goto drawFirstGraphPair;
+    case 21:
     case 23:
     case 24:
     drawFirstGraphPair:

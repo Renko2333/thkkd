@@ -1227,7 +1227,11 @@ void moveOscillatingEmitter(int index)
         int child;
         if (difficulty <= 1)
         {
-            child = allocateProjectile(21,2,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1);
+            child = allocateProjectile(21,2,
+                scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                0,255,1);
             if (child != -1)
             {
                 bullets[child].x = bullets[index].x + cos(bullets[index].value[0])*bullets[index].value[1];
@@ -1235,14 +1239,18 @@ void moveOscillatingEmitter(int index)
                 bullets[child].update = 56;
                 bullets[child].noCollision = 1;
                 bullets[child].counter[ILLUSION_PLAYER] = bullets[index].counter[ILLUSION_PLAYER];
-                bullets[child].counter[1] = bullets[index].counter[1];
+                bullets[child].counter[1] = bullets[index].counter[ILLUSION_COLOR];
                 bullets[child].value[0] = bullets[index].x;
                 bullets[child].value[1] = bullets[index].y;
             }
         }
         else
         {
-            child = allocateProjectile(21,2,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1);
+            child = allocateProjectile(21,2,
+                scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                0,255,1);
             if (child != -1)
             {
                 bullets[child].x = 192.0 + cos(bullets[index].value[0])*bullets[index].value[1];
@@ -1250,7 +1258,7 @@ void moveOscillatingEmitter(int index)
                 bullets[child].update = 56;
                 bullets[child].noCollision = 1;
                 bullets[child].counter[ILLUSION_PLAYER] = bullets[index].counter[ILLUSION_PLAYER];
-                bullets[child].counter[1] = bullets[index].counter[1];
+                bullets[child].counter[1] = bullets[index].counter[ILLUSION_COLOR];
                 bullets[child].value[0] = 192.0;
                 bullets[child].value[1] = bullets[index].y;
             }
@@ -1305,7 +1313,11 @@ void moveReflectingTrailEmitter(int index)
 {
     if (bullets[index].count % scratchCounters[3] == 0)
     {
-        int child = allocateProjectile(21,3,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,1);
+        int child = allocateProjectile(21,3,
+            scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+            scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+            scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+            0,255,1);
         if (child != -1)
         {
             bullets[child].x = bullets[index].x;
@@ -1316,7 +1328,7 @@ void moveReflectingTrailEmitter(int index)
             double dy = bullets[child].y - 224.0;
             bullets[child].value[0] = atan2(dy,dx);
             bullets[child].value[1] = sqrt(dx*dx+dy*dy);
-            bullets[child].counter[1] = bullets[index].counter[1];
+            bullets[child].counter[1] = bullets[index].counter[ILLUSION_COLOR];
         }
     }
     if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_REIMU)
@@ -1402,14 +1414,26 @@ void moveApproachAndEmit(int index)
         if (bullets[index].count % scratchCounters[3] == 0)
         {
             if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_REIMU)
-                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,2,nextSequenceValue(300.0)*0.01,scratchValues[1],0.0,0,60,0);
+                createProjectileSpread(23,1,
+                    scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                    0,255,bullets[index].x,bullets[index].y,2,nextSequenceValue(300.0)*0.01,scratchValues[1],0.0,0,60,0);
             else if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_MARISA)
             {
-                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,PI2/5,scratchValues[1],scratchValues[2],1,60,0);
+                createProjectileSpread(23,1,
+                    scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                    0,255,bullets[index].x,bullets[index].y,5,PI2/5,scratchValues[1],scratchValues[2],1,60,0);
                 scratchValues[2] = scratchValues[2] + 0.111;
             }
             else
-                createProjectileSpread(23,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,4,PI/2,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,60,0);
+                createProjectileSpread(23,1,
+                    scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                    0,255,bullets[index].x,bullets[index].y,4,PI/2,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,60,0);
         }
     }
 }
@@ -1448,14 +1472,26 @@ void moveApproachAndEmitWide(int index)
         if (bullets[index].count % scratchCounters[3] == 0)
         {
             if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_REIMU)
-                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,3,nextSequenceValue(300.0)*0.01,scratchValues[1],nextSequenceValue(240.0)*0.01 + -1.2,0,62,0);
+                createProjectileSpread(24,1,
+                    scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                    0,255,bullets[index].x,bullets[index].y,3,nextSequenceValue(300.0)*0.01,scratchValues[1],nextSequenceValue(240.0)*0.01 + -1.2,0,62,0);
             else if (bullets[index].counter[ILLUSION_PLAYER] == PLAYER_MARISA)
             {
-                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,6,PI/3,scratchValues[1],scratchValues[2],1,62,0);
+                createProjectileSpread(24,1,
+                    scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                    0,255,bullets[index].x,bullets[index].y,6,PI/3,scratchValues[1],scratchValues[2],1,62,0);
                 scratchValues[2] = scratchValues[2] + 0.111;
             }
             else
-                createProjectileSpread(24,1,scratchCounters[10+bullets[index].counter[1]*10],scratchCounters[10+bullets[index].counter[1]*10+1],scratchCounters[10+bullets[index].counter[1]*10+2],0,255,bullets[index].x,bullets[index].y,5,PI2/5,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,62,0);
+                createProjectileSpread(24,1,
+                    scratchCounters[10+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[11+bullets[index].counter[ILLUSION_COLOR]*10],
+                    scratchCounters[12+bullets[index].counter[ILLUSION_COLOR]*10],
+                    0,255,bullets[index].x,bullets[index].y,5,PI2/5,scratchValues[1],nextSequenceValue(6283.0)*0.001,1,62,0);
         }
     }
 }
