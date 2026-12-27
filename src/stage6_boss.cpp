@@ -1657,21 +1657,22 @@ void updateSpecialStageScript()
                     bubbles[0].update = 147;
                     bubbles[0].value[0] = 0.0;
                     int slot;
-                    for (int i=1; i<=9; i++)
+                    // Slots 0 and 1 are the poles. The latitude rings start at slot 10.
+                    for (int i=1; i<=SPHERE_DIVISIONS-1; i++)
                     {
-                        for (int j=0; j<=9; j++)
+                        for (int j=0; j<=SPHERE_DIVISIONS-1; j++)
                         {
                             slot = allocateProjectile(9,0,255-i*25,0,i*25,2,255,1);
                             if (slot != -1)
                             {
-                                spherePoints[i*10+j].x = (float)(cos(j*(PI2/10.0))*sin(i*(PI/10.0)));
-                                spherePoints[i*10+j].y = (float)(sin(j*(PI2/10.0))*sin(i*(PI/10.0)));
-                                spherePoints[i*10+j].z = (float)cos(i*(PI/10.0));
+                                spherePoints[i*SPHERE_DIVISIONS+j].x = (float)(cos(j*(PI2/SPHERE_DIVISIONS))*sin(i*(PI/SPHERE_DIVISIONS)));
+                                spherePoints[i*SPHERE_DIVISIONS+j].y = (float)(sin(j*(PI2/SPHERE_DIVISIONS))*sin(i*(PI/SPHERE_DIVISIONS)));
+                                spherePoints[i*SPHERE_DIVISIONS+j].z = (float)cos(i*(PI/SPHERE_DIVISIONS));
                                 bullets[slot].x = spherePoints[j].x*scratchValues[5]+bubbles[0].x;
                                 bullets[slot].y = spherePoints[j].y*scratchValues[5]+bubbles[0].y;
                                 bullets[slot].update = BULLET_HOLD;
                                 bullets[slot].clearProtection = 1;
-                                bullets[i*10+j].counter[9] = slot;
+                                bullets[i*SPHERE_DIVISIONS+j].counter[9] = slot;
                             }
                         }
                     }
@@ -1702,17 +1703,17 @@ void updateSpecialStageScript()
                     approachValue(&scratchValues[5],scratchValues[6],150.0);
                     approachValue(&scratchValues[6],180.0,150.0);
                     int slot;
-                    for (int i=1; i<=9; i++)
+                    for (int i=1; i<=SPHERE_DIVISIONS-1; i++)
                     {
-                        for (int j=0; j<=9; j++)
+                        for (int j=0; j<=SPHERE_DIVISIONS-1; j++)
                         {
-                            VectorRotationX(&spherePoints[i*10+j],&spherePoints[i*10+j],sin(scratchValues[0])*0.0025+scratchValues[10]);
-                            VectorRotationY(&spherePoints[i*10+j],&spherePoints[i*10+j],sin(scratchValues[1])*0.0025+scratchValues[11]);
-                            VectorRotationZ(&spherePoints[i*10+j],&spherePoints[i*10+j],sin(scratchValues[2])*0.0025+scratchValues[12]);
-                            slot = bullets[i*10+j].counter[9];
-                            bullets[slot].x = spherePoints[i*10+j].x*scratchValues[5]+bubbles[0].x;
-                            bullets[slot].y = spherePoints[i*10+j].y*scratchValues[5]+bubbles[0].y;
-                            bullets[slot].blendParam = (int)(spherePoints[i*10+j].z*86.5/1.732)+168;
+                            VectorRotationX(&spherePoints[i*SPHERE_DIVISIONS+j],&spherePoints[i*SPHERE_DIVISIONS+j],sin(scratchValues[0])*0.0025+scratchValues[10]);
+                            VectorRotationY(&spherePoints[i*SPHERE_DIVISIONS+j],&spherePoints[i*SPHERE_DIVISIONS+j],sin(scratchValues[1])*0.0025+scratchValues[11]);
+                            VectorRotationZ(&spherePoints[i*SPHERE_DIVISIONS+j],&spherePoints[i*SPHERE_DIVISIONS+j],sin(scratchValues[2])*0.0025+scratchValues[12]);
+                            slot = bullets[i*SPHERE_DIVISIONS+j].counter[9];
+                            bullets[slot].x = spherePoints[i*SPHERE_DIVISIONS+j].x*scratchValues[5]+bubbles[0].x;
+                            bullets[slot].y = spherePoints[i*SPHERE_DIVISIONS+j].y*scratchValues[5]+bubbles[0].y;
+                            bullets[slot].blendParam = (int)(spherePoints[i*SPHERE_DIVISIONS+j].z*86.5/1.732)+168;
                         }
                     }
                     for (int i=0; i<=1; i++)

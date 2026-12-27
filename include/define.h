@@ -37,6 +37,9 @@ const int STAGE_OMNIVERSE = STAGE_NUM + 1;
 #define ITEM_MAX 100
 #define EFFECT_MAX 50
 
+const int ORBIT_SHOTS = 12;
+const int SPHERE_DIVISIONS = 10;
+
 #define ENEMY_PATTERN_MAX 170
 #define SHOT_KND_MAX 250
 const int ENEMY_HOLD = 0;

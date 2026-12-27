@@ -751,7 +751,7 @@ void stageFiveFinalEncounter()
                 scratchValues[4]=selectDifficulty(2.1,2.1,2.1,2.2);
                 double angle=0.0;
                 int bulletIndex;
-                for(int i=0;i<=11;i++) {
+                for(int i=0;i<=ORBIT_SHOTS-1;i++) {
                     bulletIndex=allocateProjectile(1,0,255,0,0,2,255,1);
                     if(bulletIndex!=-1) {
                         bullets[bulletIndex].update=102;
@@ -761,17 +761,17 @@ void stageFiveFinalEncounter()
                         bullets[bulletIndex].value[1]=angle;
                         scratchCounters[3+i]=bulletIndex;
                     }
-                    stageVectors[i].x=cos(angle);
-                    stageVectors[i].y=sin(angle);
+                    stageVectors[i].x=(float)cos(angle);
+                    stageVectors[i].y=(float)sin(angle);
                     stageVectors[i].z=0.0f;
-                    angle+=PI/6;
+                    angle+=PI2/ORBIT_SHOTS;
                 }
                 enemies[enemy].bossMotion=BOSS_IDLE;
             }
             if(sceneFrame>=200) {
                 approachValue(&scratchValues[3],160.0,90.0);
                 int bulletIndex;
-                for(int i=0;i<=11;i++) {
+                for(int i=0;i<=ORBIT_SHOTS-1;i++) {
                     VectorRotationY(&stageVectors[i],&stageVectors[i],0.008);
                     VectorRotationZ(&stageVectors[i],&stageVectors[i],0.013);
                     bulletIndex=scratchCounters[3+i];
@@ -828,6 +828,7 @@ void stageFiveFinalEncounter()
                         scratchCounters[i]=bulletIndex;
                     }
                 }
+                // The low three bits of each corner number select the signs of z, y and x.
                 stageVectors[0].x=1.0f;
                 stageVectors[0].y=1.0f;
                 stageVectors[0].z=1.0f;

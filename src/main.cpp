@@ -84,8 +84,8 @@ double shotPanelTargetAlpha = 0.0;
 int sceneFrame = 0;
 int sceneMode = 0;
 ShotChoice shotChoice[PLAYER_SHOT_COUNT] = {0};
-VECTOR stageVectors[12] = {0};
-VECTOR spherePoints[100] = {0};
+VECTOR stageVectors[ORBIT_SHOTS] = {0};
+VECTOR spherePoints[SPHERE_DIVISIONS*SPHERE_DIVISIONS] = {0};
 
 void applyDisplayConfig()
 {
