@@ -11,28 +11,28 @@ void playRequestedEffects()
     {
         if (soundRequests[i] == 1)
         {
-            if (DxLib::CheckSoundMem(soundEffects[i]))
-                DxLib::StopSoundMem(soundEffects[i]);
-            DxLib::PlaySoundMem(soundEffects[i], DX_PLAYTYPE_BACK);
+            if (CheckSoundMem(soundEffects[i]))
+                StopSoundMem(soundEffects[i]);
+            PlaySoundMem(soundEffects[i], DX_PLAYTYPE_BACK);
         }
     }
 }
 
 void stopMusic()
 {
-    DxLib::StopSoundMem(musicHandle);
+    StopSoundMem(musicHandle);
 }
 
 void playMusic(int index, int fromStart)
 {
     char filename[32];
-    DxLib::SetCreateSoundDataType(DX_SOUNDDATATYPE_MEMPRESS);
-    DxLib::StopSoundMem(musicHandle);
+    SetCreateSoundDataType(DX_SOUNDDATATYPE_MEMPRESS);
+    StopSoundMem(musicHandle);
     if (index != currentMusic)
     {
         if (fromStart)
         {
-            DxLib::DeleteSoundMem(musicHandle);
+            DeleteSoundMem(musicHandle);
             if (func_state == SCENE_GAME && pauseState == PAUSE_NONE)
             {
                 musicBanner.frames = 420;
@@ -41,14 +41,14 @@ void playMusic(int index, int fromStart)
             }
         }
         if (index == BGM_TITLE)
-            musicHandle = DxLib::LoadSoundMem("bgm/bgm00.mp3");
+            musicHandle = LoadSoundMem("bgm/bgm00.mp3");
         else
         {
             sprintf(filename, "bgm/bgm%d%d.mp3", (int)floor((index + 1) / 2.0), 1 - index % 2);
-            musicHandle = DxLib::LoadSoundMem(filename);
+            musicHandle = LoadSoundMem(filename);
         }
         setMusicVolume(saveData.musicVolume);
     }
-    DxLib::PlaySoundMem(musicHandle, DX_PLAYTYPE_LOOP, fromStart);
+    PlaySoundMem(musicHandle, DX_PLAYTYPE_LOOP, fromStart);
     currentMusic = index;
 }

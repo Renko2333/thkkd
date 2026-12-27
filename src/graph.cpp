@@ -2,12 +2,12 @@
 
 int DrawRotaGraphF(double x, double y, double scale, double angle, int graph, int trans, int turn = FALSE)
 {
-    return DxLib::DrawRotaGraphF((float)x, (float)y, scale, angle, graph, trans, turn);
+    return DrawRotaGraphF((float)x, (float)y, scale, angle, graph, trans, turn);
 }
 
 int DrawModiGraphF(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
 {
-    return DxLib::DrawModiGraphF((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3, (float)x4, (float)y4, graph, trans);
+    return DrawModiGraphF((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3, (float)x4, (float)y4, graph, trans);
 }
 
 int DrawGraphFd(int x, int y, int graph, int trans)

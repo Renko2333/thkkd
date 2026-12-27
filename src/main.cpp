@@ -133,21 +133,21 @@ void applyDisplayConfig()
     else if (text0[4] == '1') useDirectDraw = 0;
     else useDirectDraw = 1;
 
-    DxLib::SetGraphMode(graphWidth, graphHeight, colorDepth);
+    SetGraphMode(graphWidth, graphHeight, colorDepth);
     if (windowedMode)
     {
-        DxLib::ChangeWindowMode(TRUE);
-        DxLib::SetWindowSizeExtendRate(rate);
-        DxLib::SetWindowInitPosition(16, 16);
+        ChangeWindowMode(TRUE);
+        SetWindowSizeExtendRate(rate);
+        SetWindowInitPosition(16, 16);
     }
-    if (!useDirectDraw) DxLib::SetUseDirectDrawFlag(FALSE);
+    if (!useDirectDraw) SetUseDirectDrawFlag(FALSE);
 }
 
 int ProcessLoop()
 {
-    if (DxLib::ProcessMessage() != 0)
+    if (ProcessMessage() != 0)
         return -1;
-    if (DxLib::ClearDrawScreen() != 0)
+    if (ClearDrawScreen() != 0)
         return -1;
     GetHitKeyStateAll_2();
     GetHitPadStateAll();
@@ -158,19 +158,19 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
                    LPSTR commandLine, int showCommand)
 {
     applyDisplayConfig();
-    DxLib::SetAlwaysRunFlag(TRUE);
-    DxLib::SetMainWindowText("ìåï˚äCåbì∞Å@Å` Marine Benefit.");
-    if (DxLib::DxLib_Init() == -1 || DxLib::SetDrawScreen(DX_SCREEN_BACK) != 0)
+    SetAlwaysRunFlag(TRUE);
+    SetMainWindowText("ìåï˚äCåbì∞Å@Å` Marine Benefit.");
+    if (DxLib_Init() == -1 || SetDrawScreen(DX_SCREEN_BACK) != 0)
         return -1;
-    DxLib::SetDrawArea(0, 0, 640, 480);
-    DxLib::SetDrawMode(DX_DRAWMODE_BILINEAR);
+    SetDrawArea(0, 0, 640, 480);
+    SetDrawMode(DX_DRAWMODE_BILINEAR);
     while (ProcessLoop() == 0)
     {
         clearSoundRequests();
         switch (func_state)
         {
         case SCENE_LOAD:
-            DxLib::SetUseDXArchiveFlag(TRUE);
+            SetUseDXArchiveFlag(TRUE);
             loadSaveData();
             loadResources(1);
             initializeSequenceTable();
@@ -182,7 +182,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
         case SCENE_TITLE:
             if (drawTitleScene())
             {
-                DxLib::DxLib_End();
+                DxLib_End();
                 return 0;
             }
             drawProjectWebsite(2, 2);
@@ -248,9 +248,9 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previousInstance,
         playRequestedEffects();
         drawFanworkNotice(534, 2);
         fps_wait();
-        DxLib::ScreenFlip();
+        ScreenFlip();
         totalFrames++;
     }
-    DxLib::DxLib_End();
+    DxLib_End();
     return 0;
 }

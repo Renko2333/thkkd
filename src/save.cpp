@@ -222,13 +222,13 @@ void loadSaveData()
 
 void setMusicVolume(int percent)
 {
-    DxLib::ChangeVolumeSoundMem((int)(percent / 100.0 * 255.0), musicHandle);
+    ChangeVolumeSoundMem((int)(percent / 100.0 * 255.0), musicHandle);
 }
 
 void setEffectVolume(int percent)
 {
     for (int i = 0; i < SE_MAX; i++)
-        DxLib::ChangeVolumeSoundMem((int)(percent / 100.0 * 255.0), soundEffects[i]);
+        ChangeVolumeSoundMem((int)(percent / 100.0 * 255.0), soundEffects[i]);
 }
 
 const char *musicTitle(int index)
@@ -347,14 +347,14 @@ const char *bossName(int index)
 
 void drawProjectWebsite(int x, int y)
 {
-    DxLib::SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
-    DxLib::DrawFormatString(x, y, DxLib::GetColor(255, 255, 255), "http://rgbxyz.org/th_kaikeidou/top.html");
-    DxLib::SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
+    SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+    DrawFormatString(x, y, GetColor(255, 255, 255), "http://rgbxyz.org/th_kaikeidou/top.html");
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
 }
 
 void drawFanworkNotice(int x, int y)
 {
-    DxLib::SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
-    DxLib::DrawFormatString(x, y, DxLib::GetColor(255, 255, 255), "“Œ•û“ñŽŸ‘nì");
-    DxLib::SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
+    SetDrawBlendMode(DX_BLENDMODE_ALPHA, 128);
+    DrawFormatString(x, y, GetColor(255, 255, 255), "“Œ•û“ñŽŸ‘nì");
+    SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 255);
 }

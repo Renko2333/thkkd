@@ -2854,10 +2854,10 @@ void convergeAndScatter(int index)
     approachValue(&bullets[index].x,192.0,15.0);
     approachValue(&bullets[index].y,224.0,15.0);
     if (bullets[index].count == 60)
-        createEffect(10,DxLib::GetColor(255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4]),192.0,224.0);
+        createEffect(10,GetColor(255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4]),192.0,224.0);
     else if (bullets[index].count == 100)
     {
-        createEffect(14,DxLib::GetColor(255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4]),192.0,224.0);
+        createEffect(14,GetColor(255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4]),192.0,224.0);
         for (int i=0; i<=29; i++)
         {
             createProjectileSpread(11,1,255-scratchCounters[2],255-scratchCounters[3],255-scratchCounters[4],2,255,192.0,224.0,1,0.0,nextSequenceValue(100.0)*0.01+2.0,nextSequenceValue(6283.0)*0.001,1,0,0);
@@ -3021,7 +3021,7 @@ void approachEdgeAndEmitArcs(int index)
         approachValue(&bullets[index].x,RECORD_X,20.0);
         approachValue(&bullets[index].y,RECORD_Y,20.0);
         if (bullets[index].count == 160)
-            createEffect(12,DxLib::GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
+            createEffect(12,GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
         else if (bullets[index].count == 200)
         {
             bullets[index].x = RECORD_X;
@@ -3759,27 +3759,27 @@ void updateConcentricTrack(int unused)
             if (bullets[0].value[i] < i*TRACK_SPACING+INNER_TRACK_RADIUS)
             {
                 bullets[0].value[i] += 1.0;
-                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
-                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
+                DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
+                DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
             }
             else
             {
-                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0x00ffff,0);
-                DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0x00ffff,0);
+                DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0x00ffff,0);
+                DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0x00ffff,0);
             }
         }
         else if (bullets[0].counter[i] == 2)
         {
-            DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
-            DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
-            DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]-1.0),0xff00ff,0);
+            DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
+            DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]+1.0),0xff00ff,0);
+            DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)(bullets[0].value[i]-1.0),0xff00ff,0);
         }
         if (bullets[1].counter[i] == 1)
         {
             r1 = i*TRACK_SPACING+(INNER_TRACK_RADIUS-TRACK_SPACING);
             r2 = i*TRACK_SPACING+INNER_TRACK_RADIUS;
             angle = degreesToRadians(bullets[1].value[i]);
-            DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
+            DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
                             (int)(cos(angle)*r2+bullets[0].x)+FX,(int)(sin(angle)*r2+bullets[0].y)+FY,0x00ffff);
             switch (i)
             {
@@ -3795,7 +3795,7 @@ void updateConcentricTrack(int unused)
             else if (bullets[1].value[i] < 0.0)
                 bullets[1].value[i] += 360.0;
             angle = degreesToRadians(bullets[1].value[i]);
-            DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
+            DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
                             (int)(cos(angle)*r2+bullets[0].x)+FX,(int)(sin(angle)*r2+bullets[0].y)+FY,0x00ffff);
         }
     }
@@ -3873,11 +3873,11 @@ void updateDWeaponEmitter(int index)
 {
     if (bullets[index].counter[0] == DW_COLUMN)
     {
-        DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+        DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
         if (bullets[index].counter[8] < 448)
             bullets[index].counter[8] += 12;
         if (bullets[index].count == 0)
-            createEffect(10,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
+            createEffect(10,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
         else if (bullets[index].count >= 40 && bullets[index].count <= bullets[index].counter[5]+40)
         {
             switch (bullets[index].counter[3])
@@ -3957,11 +3957,11 @@ void updateDWeaponEmitter(int index)
     }
     else if (bullets[index].counter[0] == DW_MIX_COLUMNS)
     {
-        DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+        DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
         if (bullets[index].counter[8] < 448)
             bullets[index].counter[8] += 12;
         if (bullets[index].count == 150)
-            createEffect(10,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
+            createEffect(10,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
         else if (bullets[index].count >= 190)
         {
             int slot = bullets[index].count-190+bullets[index].counter[1];
@@ -3993,18 +3993,18 @@ void updateDWeaponEmitter(int index)
     {
         if (bullets[index].counter[3] > 0)
         {
-            DxLib::DrawLine(FX,bullets[index].counter[9]+FY,bullets[index].counter[8]+FX,bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+            DrawLine(FX,bullets[index].counter[9]+FY,bullets[index].counter[8]+FX,bullets[index].counter[9]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
         else
         {
-            DxLib::DrawLine(FX+FMX,bullets[index].counter[9]+FY,FX+FMX-bullets[index].counter[8],bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+            DrawLine(FX+FMX,bullets[index].counter[9]+FY,FX+FMX-bullets[index].counter[8],bullets[index].counter[9]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
         if (bullets[index].count == 0)
-            createEffect(10,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
+            createEffect(10,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
         else if (bullets[index].count >= 40 && bullets[index].count <= bullets[index].counter[5]+40)
         {
             switch (bullets[index].counter[3])
@@ -4070,18 +4070,18 @@ void updateDWeaponEmitter(int index)
     {
         if (bullets[index].counter[3] > 0)
         {
-            DxLib::DrawLine(FX,bullets[index].counter[9]+FY,bullets[index].counter[8]+FX,bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+            DrawLine(FX,bullets[index].counter[9]+FY,bullets[index].counter[8]+FX,bullets[index].counter[9]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
         else
         {
-            DxLib::DrawLine(FX+FMX,bullets[index].counter[9]+FY,FX+FMX-bullets[index].counter[8],bullets[index].counter[9]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+            DrawLine(FX+FMX,bullets[index].counter[9]+FY,FX+FMX-bullets[index].counter[8],bullets[index].counter[9]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
             if (bullets[index].counter[8] < 384)
                 bullets[index].counter[8] += 12;
         }
         if (bullets[index].count == 0)
-            createEffect(10,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
+            createEffect(10,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
         else if (bullets[index].count >= 40)
         {
             int slot;
@@ -4116,11 +4116,11 @@ void updateDWeaponEmitter(int index)
     }
     else if (bullets[index].counter[0] == DW_SWING)
     {
-        DxLib::DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
+        DrawLine(bullets[index].counter[9]+FX,FY,bullets[index].counter[9]+FX,bullets[index].counter[8]+FY,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue));
         if (bullets[index].counter[8] < 448)
             bullets[index].counter[8] += 12;
         if (bullets[index].count == 0)
-            createEffect(10,DxLib::GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
+            createEffect(10,GetColor(bullets[index].red,bullets[index].green,bullets[index].blue),bullets[index].x,bullets[index].y);
         else if (bullets[index].count >= 40 && bullets[index].count <= bullets[index].counter[5]+40)
         {
             bullets[index].y += 4.8;
@@ -4491,7 +4491,7 @@ void moveSeekingConversionCircle(int index)
         }
         approachValue(&bullets[index].x,bullets[index].value[0],80.0);
         approachValue(&bullets[index].y,bullets[index].value[1],80.0);
-        DxLib::DrawCircle((int)bullets[index].x+FX,(int)bullets[index].y+FY,50,0xeeeeee,0);
+        DrawCircle((int)bullets[index].x+FX,(int)bullets[index].y+FY,50,0xeeeeee,0);
         for (int i=0; i<BULLET_MAX; i++)
         {
             if (bullets[i].state == BULLET_ACTIVE && bullets[i].kind == 1)
