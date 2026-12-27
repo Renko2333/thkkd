@@ -8,7 +8,16 @@
 
 跨平台支持、录像回放和练习器等功能见增强版 [thkkd-plus](https://github.com/Renko2333/thkkd-plus)。
 
-## 完成度
+## 版本
+
+仓库根目录是 2013 年 8 月 5 日的主工程。每个版本都包含完整的源码、Visual Studio 解决方案和构建验证工具，可以单独复制使用。两版的目标程序均为 Windows x86 版 `th_kaikeidou.exe`，大小均为 3,208,192 字节。
+
+| 日文原版 | 工程目录 | 目标程序 SHA-256 |
+|---|---|---|
+| 2013-08-05 | [根目录](./) | `14547c3d93c24b90563c241dc257b3b17021fd6e3d8f48e4ab009a7b9154fd61` |
+| 2013-06-03 | [versions/2013-06-03/](versions/2013-06-03/) | `9940c6950fcd69bb0015d8af1413b6255cea5e1487ea5293122e09c479986146` |
+
+## 主工程完成度
 
 | 项目 | 结果 |
 |---|---:|
@@ -22,16 +31,6 @@
 | 可复现构建 | 已验证 |
 
 指令字节统计包括 639 个游戏函数和 3 个由 VC++ 生成的数学辅助函数。
-
-## 目标程序
-
-日文原版 `th_kaikeidou.exe`（Windows x86）
-
-**SHA-256**
-
-```text
-14547c3d93c24b90563c241dc257b3b17021fd6e3d8f48e4ab009a7b9154fd61
-```
 
 ## 构建依赖
 
@@ -58,7 +57,7 @@
 
 ## 构建与验证
 
-在仓库根目录打开 PowerShell，执行以下命令。
+在所选版本的工程目录打开 PowerShell。构建六月版时，先从仓库根目录执行 `Set-Location versions/2013-06-03`。以下命令和路径均相对于所选工程，各版本分别使用自己的依赖缓存和输出目录。
 
 ```powershell
 python -B proj/build.py first
@@ -86,9 +85,10 @@ Windows SDK 6.0A 的 `mt.exe` 嵌入链接器生成的应用程序清单。如�
 
 最终生成的 `build/first/Release/th_kaikeidou.exe` 与日文原版逐字节一致。脚本会自动核对文件大小和 SHA-256。
 
-如有日文原版，可将示例中的原版程序路径替换为实际路径，直接逐字节比较。
+如有相同日期的日文原版，可将示例中的原版程序路径替换为实际路径，直接逐字节比较。`compare.py` 会先核对原版文件的大小和 SHA-256，避免混用版本。
 
 ```powershell
+python -B proj/compare.py "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 ```
 

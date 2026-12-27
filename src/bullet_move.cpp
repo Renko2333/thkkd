@@ -4895,7 +4895,7 @@ void moveWaveringWrapAndEmit(int index)
     bullets[index].value[7] = bullets[index].x;
     bullets[index].value[8] = bullets[index].y;
     bullets[index].value[9] = bullets[index].angle;
-    
+
     bullets[index].angle = scratchValues[0]+bullets[index].value[1]+sin(bullets[index].value[0])*bullets[index].value[2]*bullets[index].speed/bullets[index].value[3];
     if (bullets[index].count >= 0)
     {

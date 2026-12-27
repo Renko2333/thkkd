@@ -1825,7 +1825,7 @@ void updateSpecialChallenge()
                         distanceY=player.y-bullets[i].y;
                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                         if(distance<=96.0) bullets[i].blendParam-=192-(int)distance;
-                    
+
                     }
                     if(playerShot==0) {
                         if(CheckStatePadOrKey(configpad.shot)!=0) {
@@ -1840,7 +1840,7 @@ void updateSpecialChallenge()
                                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                                         if(distance<=50.0) bullets[j].blendParam-=255;
                                         else if(distance<=255.0) bullets[j].blendParam-=255-(int)((distance-50.0)/175.0*255.0);
-                                    
+
                                     }
                                 }
                             }
@@ -1854,7 +1854,7 @@ void updateSpecialChallenge()
                                         distanceY=originY-bullets[j].y;
                                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                                         if(distance<=250.0) bullets[j].blendParam-=250-(int)distance;
-                                    
+
                                     }
                                     for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
                                         if(bullets[j].state!=BULLET_ACTIVE) continue;
@@ -1862,7 +1862,7 @@ void updateSpecialChallenge()
                                         distanceY=originY-bullets[j].y;
                                         distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                                         if(distance<=250.0) bullets[j].blendParam-=90-(int)(distance/25.0*9.0);
-                                    
+
                                     }
                                 }
                             }
@@ -1880,7 +1880,7 @@ void updateSpecialChallenge()
                                     bullets[j].blendParam-=20-(int)(distance/5.0);
                                     if(weaponShots[i].y-player.y<=60.0) bullets[j].blendParam-=15;
                                 }
-                            
+
                             }
                             for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
                                 if(bullets[j].state!=BULLET_ACTIVE) continue;
@@ -1891,9 +1891,9 @@ void updateSpecialChallenge()
                                     bullets[j].blendParam-=20-(int)(distance/5.0);
                                     if(weaponShots[i].y-player.y<=60.0) bullets[j].blendParam-=15;
                                 }
-                            
+
                             }
-                        
+
                         }
                     }
                     else if(playerShot==1) {
@@ -1910,7 +1910,7 @@ void updateSpecialChallenge()
                                     distance=abs(options[i].offset.y-sqrt(distanceX*distanceX+distanceY*distanceY));
                                     if(distance<=15.0) bullets[j].blendParam-=255;
                                     else if(distance<=30.0) bullets[j].blendParam-=255-(int)((distance-15.0)/15.0*255.0);
-                                
+
                                 }
                             }
                         }
@@ -1926,7 +1926,7 @@ void updateSpecialChallenge()
                                 distanceY=originY-bullets[j].y;
                                 distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                                 if(distance<=weaponShots[i].scale*60.0) bullets[j].blendParam-=(int)((weaponShots[i].scale*60.0-distance)*0.3);
-                            
+
                             }
                             for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
                                 if(bullets[j].state!=BULLET_ACTIVE) continue;
@@ -1935,9 +1935,9 @@ void updateSpecialChallenge()
                                 distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                                 if(distance<=weaponShots[i].scale*50.0) bullets[j].blendParam-=255;
                                 else if(distance<=weaponShots[i].scale*100.0) bullets[j].blendParam-=255-(int)((distance-weaponShots[i].scale*50.0)/(weaponShots[i].scale*50.0)*255.0);
-                            
+
                             }
-                        
+
                         }
                     }
                     for(int i=0;i<EFFECT_MAX;i++) {
@@ -1950,9 +1950,9 @@ void updateSpecialChallenge()
                             distanceY=originY-bullets[j].y;
                             distance=sqrt(distanceX*distanceX+distanceY*distanceY);
                             if(distance<=effects[i].frame*6) bullets[j].blendParam-=255;
-                        
+
                         }
-                    
+
                     }
                 }
             }
