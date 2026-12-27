@@ -5169,16 +5169,14 @@ void moveDelayedFanShot(int index)
 {
     if (bullets[index].count < 0)
         return;
-    {
-        bullets[index].x = bullets[index].x+bullets[index].moveX*bullets[index].speed;
-        bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].speed;
-        if (bullets[index].count <= 59)
-            bullets[index].speed *= 0.95;
-        else if (bullets[index].count <= 109)
-            bullets[index].speed = bullets[index].speed+(0.02*bullets[index].value[0]+0.08);
-        if (bullets[index].y > 468.0 || bullets[index].x < -20.0 || bullets[index].x > 404.0 || bullets[index].y < -20.0)
-            bullets[index].state = BULLET_FREE;
-    }
+    bullets[index].x = bullets[index].x+bullets[index].moveX*bullets[index].speed;
+    bullets[index].y = bullets[index].y+bullets[index].moveY*bullets[index].speed;
+    if (bullets[index].count <= 59)
+        bullets[index].speed *= 0.95;
+    else if (bullets[index].count <= 109)
+        bullets[index].speed = bullets[index].speed+(0.02*bullets[index].value[0]+0.08);
+    if (bullets[index].y > 468.0 || bullets[index].x < -20.0 || bullets[index].x > 404.0 || bullets[index].y < -20.0)
+        bullets[index].state = BULLET_FREE;
 }
 
 void moveSlowlyTowardPlayer(int index)

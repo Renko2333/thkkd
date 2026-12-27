@@ -457,97 +457,93 @@ void updateBombState()
 
 void drawBombCaption()
 {
-    if(player.bombTimer==0)return;
-    {
-        DrawStringToHandle((int)player.bombNameX+33,(int)player.bombNameY+17,player.bombName,GetColor(0,0,0),fonts[FONT_BOMB_NAME],0,FALSE);
-        DrawStringToHandle((int)player.bombNameX+FX,(int)player.bombNameY+FY,player.bombName,GetColor(240,240,240),fonts[FONT_BOMB_NAME],0,FALSE);
-    }
+    if(player.bombTimer==0) return;
+    DrawStringToHandle((int)player.bombNameX+33,(int)player.bombNameY+17,player.bombName,GetColor(0,0,0),fonts[FONT_BOMB_NAME],0,FALSE);
+    DrawStringToHandle((int)player.bombNameX+FX,(int)player.bombNameY+FY,player.bombName,GetColor(240,240,240),fonts[FONT_BOMB_NAME],0,FALSE);
 }
 
 void drawBombEffect()
 {
     int i;
     double light;
-    if(player.bombTimer==0)return;
+    if(player.bombTimer==0) return;
+    switch(playerCharacter*10+playerShot)
     {
-        switch(playerCharacter*10+playerShot)
+    case 0:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,(int)bombEffects[0].value[4]);
+        DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],bombEffects[0].value[5],bombGraphs[0][0],TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 1:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        for(i=0;i<=7;i++)
+            DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[0].value[6],0.0,bombGraphs[0][1],TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 2:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[1],bombEffects[0].value[0],bombGraphs[0][2],TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 10:
+        for(i=0;i<=1;i++)
         {
-        case 0:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,(int)bombEffects[0].value[4]);
-            DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],bombEffects[0].value[5],bombGraphs[0][0],TRUE);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 1:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<=7;i++)
-                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[0].value[6],0.0,bombGraphs[0][1],TRUE);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 2:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[1],bombEffects[0].value[0],bombGraphs[0][2],TRUE);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 10:
-            for(i=0;i<=1;i++)
-            {
-                SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.3));
-                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0]*1.4,-player.bombTimer*0.1,bombGraphs[1][0],TRUE);
-                SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.6));
-                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],-player.bombTimer*0.1,bombGraphs[1][0],TRUE);
-            }
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 11:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<BOMB_EFFECT_MAX;i++)
-                if(bombEffects[i].active==1)
-                    DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],0.0,bombGraphs[1][1],TRUE);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 12:
-            if(player.bombTimer>bombDuration[5]-25)
-                SetDrawBlendMode(DX_BLENDMODE_ADD,(bombDuration[5]-player.bombTimer)*10);
-            else if(player.bombTimer<25)
-                SetDrawBlendMode(DX_BLENDMODE_ADD,player.bombTimer*10);
-            else
-                SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<=6;i++)
-            {
-                light=255-abs(bombEffects[0].param[0]-i)*64;
-                if(player.bombTimer%6==0) light*=1.5;
-                if(light<0.0)light=0.0;
-                DrawBox(i*64,FY,i*64+64,FY+FMY,GetColor((int)(light*0.1),(int)(light*0.3),(int)light),TRUE);
-                light=255-abs(bombEffects[0].param[1]-i)*64;
-                if(player.bombTimer%6==3) light*=1.5;
-                if(light<0.0)light=0.0;
-                DrawBox(FX,i*64+FY,FX+FMX,i*64+64+FY,GetColor((int)(light*0.3),(int)(light*0.1),(int)light),TRUE);
-            }
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 20:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<BOMB_EFFECT_MAX;i++)
-                if(bombEffects[i].active==1)
-                {
-                    SetDrawBright(32,(int)bombEffects[i].value[3],32);
-                    DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,1.0,bombEffects[i].value[0],bombGraphs[2][0],TRUE);
-                }
-            SetDrawBright(254,254,254);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 21:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            for(i=0;i<BOMB_EFFECT_MAX;i++)
-                if(bombEffects[i].active==1)
-                    DrawCircle((int)bombEffects[i].x+FX,(int)bombEffects[i].y+FY,(int)bombEffects[i].value[1],GetColor(48,221,96),TRUE);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
-        case 22:
-            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
-            DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],player.animationFrame*0.1,bombGraphs[2][2],TRUE);
-            SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
-            break;
+            SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.3));
+            DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0]*1.4,-player.bombTimer*0.1,bombGraphs[1][0],TRUE);
+            SetDrawBlendMode(DX_BLENDMODE_ADD,(int)(bombEffects[0].value[2]*0.6));
+            DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],-player.bombTimer*0.1,bombGraphs[1][0],TRUE);
         }
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 11:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        for(i=0;i<BOMB_EFFECT_MAX;i++)
+            if(bombEffects[i].active==1)
+                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,bombEffects[i].value[0],0.0,bombGraphs[1][1],TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 12:
+        if(player.bombTimer>bombDuration[5]-25)
+            SetDrawBlendMode(DX_BLENDMODE_ADD,(bombDuration[5]-player.bombTimer)*10);
+        else if(player.bombTimer<25)
+            SetDrawBlendMode(DX_BLENDMODE_ADD,player.bombTimer*10);
+        else
+            SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        for(i=0;i<=6;i++)
+        {
+            light=255-abs(bombEffects[0].param[0]-i)*64;
+            if(player.bombTimer%6==0) light*=1.5;
+            if(light<0.0)light=0.0;
+            DrawBox(i*64,FY,i*64+64,FY+FMY,GetColor((int)(light*0.1),(int)(light*0.3),(int)light),TRUE);
+            light=255-abs(bombEffects[0].param[1]-i)*64;
+            if(player.bombTimer%6==3) light*=1.5;
+            if(light<0.0)light=0.0;
+            DrawBox(FX,i*64+FY,FX+FMX,i*64+64+FY,GetColor((int)(light*0.3),(int)(light*0.1),(int)light),TRUE);
+        }
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 20:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        for(i=0;i<BOMB_EFFECT_MAX;i++)
+            if(bombEffects[i].active==1)
+            {
+                SetDrawBright(32,(int)bombEffects[i].value[3],32);
+                DrawRotaGraphFdF(bombEffects[i].x,bombEffects[i].y,1.0,bombEffects[i].value[0],bombGraphs[2][0],TRUE);
+            }
+        SetDrawBright(254,254,254);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 21:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        for(i=0;i<BOMB_EFFECT_MAX;i++)
+            if(bombEffects[i].active==1)
+                DrawCircle((int)bombEffects[i].x+FX,(int)bombEffects[i].y+FY,(int)bombEffects[i].value[1],GetColor(48,221,96),TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
+    case 22:
+        SetDrawBlendMode(DX_BLENDMODE_ADD,255);
+        DrawRotaGraphFdF(bombEffects[0].x,bombEffects[0].y,bombEffects[0].value[0],player.animationFrame*0.1,bombGraphs[2][2],TRUE);
+        SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
+        break;
     }
 }
