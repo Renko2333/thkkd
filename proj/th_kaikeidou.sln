@@ -1,6 +1,6 @@
 ﻿Microsoft Visual Studio Solution File, Format Version 10.00
 # Visual C++ Express 2008
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "th_kaikeidou", "proj\th_kaikeidou.vcproj", "{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "th_kaikeidou", "th_kaikeidou.vcproj", "{31CBFD11-19B4-48A2-BF0D-2F06BADD4B5E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -15,15 +15,16 @@ ROOT = PROJECT.parent
 BUILD = ROOT / 'build'
 TOOLS = BUILD / 'vc9-inputs'
 BUILDER = TOOLS / 'builder'
+SOLUTION_FILE = 'th_kaikeidou.sln'
 PROJECT_FILE = 'th_kaikeidou.vcproj'
 BUILD_SHEET = 'build.vsprops'
-PROJECT_INPUTS = (PROJECT_FILE, BUILD_SHEET, 'application.rc', 'application.ico')
+PROJECT_INPUTS = (SOLUTION_FILE, PROJECT_FILE, BUILD_SHEET, 'application.rc', 'application.ico')
 TOOL_COMMANDS = (b'cl.exe @', b'rc.exe ', b'link.exe @', b'mt.exe @')
 # Allow a failed launch of each tool in addition to the normal retries.
 VCBUILD_ATTEMPTS = 5 + len(TOOL_COMMANDS)
 TARGET_SIZE = 3208192
 TARGET_SHA = '9940c6950fcd69bb0015d8af1413b6255cea5e1487ea5293122e09c479986146'
-CONFIG_SHA = '36c2dbe86df71679a6be89c59151204712907853ad05f1b78b8d381b8e3f5407'
+CONFIG_SHA = '14f677466540fc7c8108e3018c04f781a797f406e11d68eb80a7216fbacac0f8'
 SOURCE_SHA = '4c77fc7e918a6829562d50f4e728156a1e79d2724ef4b5afa9f711a3ee54f590'
 TOOL_SHA = 'ead5086d5ed56281aa6861ad4bc674bb6969d0730c9c17aa8482b686eab64093'
 BUILDER_SHA = 'b13c2a4bbb06ba060cf9a0e6694afde6a3831fda848e03ced93f53b0762317f7'
@@ -92,7 +93,7 @@ def save(path, record):
 
 def project(folder=PROJECT):
     files = {name: read(safe(folder/name)) for name in PROJECT_INPUTS}
-    check(digest({k: sha(files[k]) for k in (PROJECT_FILE, BUILD_SHEET)}) == CONFIG_SHA,
+    check(digest({k: sha(files[k]) for k in (SOLUTION_FILE, PROJECT_FILE, BUILD_SHEET)}) == CONFIG_SHA,
           'Project options changed')
     check(sha(files['application.rc']) == RC_SHA, 'Resource source changed')
     check(sha(files['application.ico']) == ICON_SHA, 'Application icon mismatch')
@@ -157,7 +158,7 @@ def builder_files(root=BUILDER):
 
 def vcbuild_args(cfg):
     return [str(BUILDER/'vc/vcpackages/vcbuild.exe'), '/useenv', '/logcommands', '/nocolor',
-            '/override:'+BUILD_SHEET, PROJECT_FILE, cfg['configuration']]
+            '/override:'+BUILD_SHEET, SOLUTION_FILE, cfg['configuration']]
 
 
 def command_log(work, row):

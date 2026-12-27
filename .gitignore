@@ -3,7 +3,7 @@
 __pycache__/
 *.py[cod]
 /.venv/
-/.vs/
+.vs/
 /proj/Release/
 /proj/Debug/
 *.ncb

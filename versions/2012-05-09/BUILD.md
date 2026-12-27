@@ -1,6 +1,6 @@
 # 《东方海惠堂》构建指南 · 2012-05-09
 
-本工程还原的是 2012 年 5 月 9 日发布的日文版 `th_kaikeidou.exe`（Windows x86）。单独复制本目录即可构建，无需其他版本的源码、脚本或缓存。以下命令都在包含 [th_kaikeidou.sln](th_kaikeidou.sln) 的目录中用 PowerShell 执行。
+本工程还原的是 2012 年 5 月 9 日发布的日文版 `th_kaikeidou.exe`（Windows x86）。单独复制本目录即可构建，无需其他版本的源码、脚本或缓存。以下命令都在本文件所在的工程根目录中用 PowerShell 执行。
 
 ## 构建游戏
 
@@ -93,12 +93,12 @@ DX Library 2.24c 使用 DGCA 自解压包。脚本读取其中的压缩数据，
 
 ## Visual Studio 工程
 
-如已在 Visual C++ 2008 SP1 中按上述顺序配置头文件和库目录，可直接打开本目录的解决方案。
+如已在 Visual C++ 2008 SP1 中按上述顺序配置头文件和库目录，可直接打开 [proj/th_kaikeidou.sln](proj/th_kaikeidou.sln)。
 
 - `Release | Win32` 输出到 `proj/Release/`，EXE 记录本机的 PDB 路径。
 - `Debug | Win32` 输出到 `proj/Debug/`，使用 `/MTd` 和 2.24c 原包中的调试库，支持增量链接。
 
-脚本用 VCBuild 构建同一个 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。各单元共用相同的编译设置。工程显式启用 `/MT /GL`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，按工程顺序传入 OBJ。[属性表](proj/build.vsprops) 指定并行编译、输出目录、映射文件和原版 PDB 路径。进行整文件比较时请使用脚本生成的 Release 副本。
+脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。各单元共用相同的编译设置。工程显式启用 `/MT /GL`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，按工程顺序传入 OBJ。[属性表](proj/build.vsprops) 指定并行编译、输出目录、映射文件和原版 PDB 路径。进行整文件比较时请使用脚本生成的 Release 副本。
 
 ## 常见问题
 

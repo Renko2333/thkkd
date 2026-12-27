@@ -1,6 +1,6 @@
 # 《东方海惠堂》构建指南 · 2013-08-05
 
-本工程还原的是 2013 年 8 月 5 日发布的日文版 `th_kaikeidou.exe`（Windows x86）。以下命令都在包含 [th_kaikeidou.sln](th_kaikeidou.sln) 的目录中用 PowerShell 执行。
+本工程还原的是 2013 年 8 月 5 日发布的日文版 `th_kaikeidou.exe`（Windows x86）。以下命令都在本文件所在的工程根目录中用 PowerShell 执行。
 
 ## 构建游戏
 
@@ -74,12 +74,12 @@ python -B proj/identity.py local --check-edits
 
 ## Visual Studio 工程
 
-如已安装 Visual C++ 2008 SP1 并配置好 DX Library 3.09 的头文件和库目录，可直接打开解决方案。参见 [DX Library 的 VC++ 2008 Express 设置说明](https://dxlib.xsrv.jp/use/dxuse_vc2008express.html)。
+如已安装 Visual C++ 2008 SP1 并配置好 DX Library 3.09 的头文件和库目录，可直接打开 [proj/th_kaikeidou.sln](proj/th_kaikeidou.sln)。参见 [DX Library 的 VC++ 2008 Express 设置说明](https://dxlib.xsrv.jp/use/dxuse_vc2008express.html)。
 
 - `Release | Win32` 输出到 `proj/Release/`，EXE 记录本机的 PDB 路径。
 - `Debug | Win32` 输出到 `proj/Debug/`，使用 `/MTd` 和 3.09 完整开发包中的 x86 调试库（`*_d.lib`），支持增量链接，在画面左上角显示关卡帧数。脚本只准备和验证 Release 配置。
 
-脚本用 VCBuild 构建同一个 [C++ 工程](proj/th_kaikeidou.vcproj)。所有编译单元共用 Release 设置。工程显式启用 `/MT /GL`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，OBJ 按工程中的顺序传入。[属性表](proj/build.vsprops) 设置并行编译、输出目录、映射文件和写入 EXE 的原版 PDB 路径。复现原版时请使用脚本生成的 Release 副本。
+脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。所有编译单元共用 Release 设置。工程显式启用 `/MT /GL`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，OBJ 按工程中的顺序传入。[属性表](proj/build.vsprops) 设置并行编译、输出目录、映射文件和写入 EXE 的原版 PDB 路径。复现原版时请使用脚本生成的 Release 副本。
 
 ## 常见问题
 
