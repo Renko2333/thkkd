@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<VisualStudioPropertySheet ProjectType="Visual C++" Version="8.00" Name="Release"
+  OutputDirectory="..\..\native" IntermediateDirectory="..\..\native">
+ <Tool Name="VCCLCompilerTool" AdditionalOptions="/MP$(BuildJobs)" />
+ <Tool Name="VCLinkerTool"
+  OutputFile="$(OutDir)\game.exe" ProgramDatabaseFile="$(OutDir)\game.pdb"
+  GenerateMapFile="true" MapFileName="$(OutDir)\game.map" AdditionalOptions="/PDBALTPATH:&quot;C:\Documents and Settings\user1\デスクトップ\東方海恵堂\proj\Release\th_kaikeidou.pdb&quot;" />
+</VisualStudioPropertySheet>

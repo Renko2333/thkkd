@@ -52,6 +52,7 @@ See the [build guide](BUILD.md) (in Chinese) for the Visual Studio project, buil
 ## Earlier releases
 
 - [versions/2013-06-03/](versions/2013-06-03/)
+- [versions/2012-05-09/](versions/2012-05-09/)
 
 ## Running the game
 
