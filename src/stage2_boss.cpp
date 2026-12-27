@@ -306,12 +306,12 @@ void stageTwoFinalEncounter()
         {
             if(sceneFrame%5==0)
             {
-                createProjectileSpread(14,2,255,255,255,0,255,192.0-scratchValues[1]-30.0,-8.0,1,0.0,5.5,PI/2,1,0,0);
+                createProjectileSpread(14,2,255,255,255,0,255,192.0-scratchValues[1]-BIWA_COLUMN_SPACING,-8.0,1,0.0,5.5,PI/2,1,0,0);
                 createProjectileSpread(14,2,255,255,255,0,255,192.0-scratchValues[1],-8.0,1,0.0,5.5,PI/2,1,0,0);
-                createProjectileSpread(14,2,255,255,255,0,255,192.0-scratchValues[1]+30.0,-8.0,1,0.0,5.5,PI/2,1,0,0);
-                createProjectileSpread(14,2,255,255,255,0,255,192.0+scratchValues[1]-30.0,-8.0,1,0.0,5.5,PI/2,1,0,0);
+                createProjectileSpread(14,2,255,255,255,0,255,192.0-scratchValues[1]+BIWA_COLUMN_SPACING,-8.0,1,0.0,5.5,PI/2,1,0,0);
+                createProjectileSpread(14,2,255,255,255,0,255,192.0+scratchValues[1]-BIWA_COLUMN_SPACING,-8.0,1,0.0,5.5,PI/2,1,0,0);
                 createProjectileSpread(14,2,255,255,255,0,255,192.0+scratchValues[1],-8.0,1,0.0,5.5,PI/2,1,0,0);
-                createProjectileSpread(14,2,255,255,255,0,255,192.0+scratchValues[1]+30.0,-8.0,1,0.0,5.5,PI/2,1,0,0);
+                createProjectileSpread(14,2,255,255,255,0,255,192.0+scratchValues[1]+BIWA_COLUMN_SPACING,-8.0,1,0.0,5.5,PI/2,1,0,0);
             }
             if(sceneFrame%20==0)scratchCounters[2]=nextSequenceValue(255);
             if(sceneFrame==200)

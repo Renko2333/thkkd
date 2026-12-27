@@ -37,6 +37,7 @@ const int STAGE_EXTRA = STAGE_NUM;
 #define EFFECT_MAX 50
 #define BOMB_EFFECT_MAX 30
 
+const int BIWA_COLUMN_SPACING = 30;
 const int ORBIT_SHOTS = 12;
 const int SPHERE_DIVISIONS = 10;
 

@@ -38,6 +38,7 @@ const int STAGE_OMNIVERSE = STAGE_NUM + 1;
 #define EFFECT_MAX 50
 #define BOMB_EFFECT_MAX 30
 
+const int BIWA_COLUMN_SPACING = 30;
 const int ORBIT_SHOTS = 12;
 const int SPHERE_DIVISIONS = 10;
 

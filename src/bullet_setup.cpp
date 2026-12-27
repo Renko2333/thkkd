@@ -113,7 +113,7 @@ void initializeProjectileMotion(int index, int movement)
         bullets[index].update = 36;
         break;
     case 50:
-        bullets[index].counter[0] = nextSequenceValue(2) * 30 - 30;
+        bullets[index].counter[0] = nextSequenceValue(2) * BIWA_COLUMN_SPACING - BIWA_COLUMN_SPACING;
         bullets[index].update = 50;
         break;
     case 51:
