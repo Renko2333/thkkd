@@ -214,7 +214,15 @@ def verify_vcbuild(work, commands, cfg, jobs):
     check({f.decode('ascii').replace('\\', '/') for f in files} ==
           {u['source'].lower() for u in units}, 'Compile inputs differ')
     check(f'/mp{jobs}'.encode('ascii') in log, 'Unexpected compiler parallelism')
-    return verify_native_image(read(work/'game.exe'), reports)
+    data = read(work/'game.exe')
+    native = verify_native_image(data, reports)
+    if native['checksum'] == 0:
+        # A successful retry that skips an identical manifest leaves the
+        # entire executable in the state observed on the failed attempt.
+        check(commands[-2].get('manifest_error_image') ==
+              dict(size=len(data), sha256=native['sha256']),
+              'Cannot confirm unchanged EXE after manifest retry')
+    return native
 
 
 def verify_native_image(data, reports):

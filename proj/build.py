@@ -48,7 +48,12 @@ def run_tool(work, env, log, argv, *, cwd=None):
         rec['error'] = str(exc)
     rec['seconds'] = round(time.monotonic()-started, 4)
     if (work/log).exists():
-        rec['log_sha256'] = sha(read(work/log))
+        report = read(work/log)
+        rec['log_sha256'] = sha(report)
+        # mt.exe can report a sharing error after replacing the executable.
+        if rec['exit'] and b'c101008d' in report.lower() and (work/'game.exe').is_file():
+            image = read(work/'game.exe')
+            rec['manifest_error_image'] = dict(size=len(image), sha256=sha(image))
     save(work/(log+'.json'), rec)
     return rec
 
