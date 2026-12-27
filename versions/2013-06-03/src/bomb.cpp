@@ -255,11 +255,9 @@ void processBombHits()
     int i, j, k;
     if(player.bombTimer==0) return;
     switch(playerCharacter*10+playerShot) {
-        int x, y;
+    case 0:
         double theta, rad;
         pt_t center, corners[4];
-        int columnDamage[7], rowDamage[7];
-    case 0:
         for(i=0;i<=3;i++) {
             theta=i*PI/2.0+bombEffects[0].value[5]+PI/4.0;
             rad=bombEffects[0].value[0]*50.0*sqrt(2.0);
@@ -370,6 +368,8 @@ void processBombHits()
         }
         break;
     case 12:
+        int x, y;
+        int columnDamage[7], rowDamage[7];
         for(i=0;i<=6;i++) {
             columnDamage[i]=7-abs(bombEffects[0].param[0]-i);
             rowDamage[i]=7-abs(bombEffects[0].param[1]-i);

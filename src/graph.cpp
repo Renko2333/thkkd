@@ -1318,7 +1318,6 @@ void drawDisappearingBullet(int i)
     double scale, angle;
     switch(bullets[i].kind)
     {
-        double x, y, radius;
     case 1:
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         SetDrawBright(0,0,0);
@@ -1392,6 +1391,7 @@ void drawDisappearingBullet(int i)
         break;
     case BULLET_HEXAGRAM:
     {
+        double x, y, radius;
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         x=bullets[i].x+FX; y=bullets[i].y+FY;
         angle=bullets[i].value[0];
