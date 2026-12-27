@@ -15,8 +15,8 @@ void movePlayer()
         upDuration=0;
         downDuration=0;
     }
-    if(leftDuration>0) player.animationIndex+=8;
-    else if(rightDuration>0) player.animationIndex+=4;
+    if(leftDuration>0) player.animationIndex+=PLAYER_FRAMES*2;
+    else if(rightDuration>0) player.animationIndex+=PLAYER_FRAMES;
     if(CheckStatePadOrKey(configpad.slow)>0) {
         if(leftDuration) {
             if(upDuration) {
@@ -123,7 +123,7 @@ void updatePlayerLife()
     }
     player.stateFrame++;
     player.animationFrame++;
-    player.animationIndex=(int)(player.stateFrame*0.1)%4;
+    player.animationIndex=(int)(player.stateFrame*0.1)%PLAYER_FRAMES;
     if(player.clearBonusFrame!=0 && --player.clearBonusFrame==0 && practiceMode!=0) {
         pauseState = PAUSE_PRACTICE_CLEAR;
         menuValues[MENU_STATE]=0;

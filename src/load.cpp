@@ -46,9 +46,9 @@ void loadResources(int loadSound)
     bulletGraphs[17][0] = LoadGraph("dat/img/tama/tama17_0.bmp");
     bulletGraphs[17][1] = LoadGraph("dat/img/tama/tama17_1.bmp");
     bulletGraphs[18][0] = LoadGraph("dat/img/tama/tama31_0.bmp");
-    LoadDivGraph("dat/img/char/p0.png", 12, 4, 3, 48, 48, &playerGraphs[0][0]);
-    LoadDivGraph("dat/img/char/p1.png", 12, 4, 3, 48, 48, &playerGraphs[1][0]);
-    LoadDivGraph("dat/img/char/p2.png", 12, 4, 3, 48, 48, &playerGraphs[2][0]);
+    LoadDivGraph("dat/img/char/p0.png", PLAYER_FRAMES*3, PLAYER_FRAMES, 3, 48, 48, playerGraphs[0]);
+    LoadDivGraph("dat/img/char/p1.png", PLAYER_FRAMES*3, PLAYER_FRAMES, 3, 48, 48, playerGraphs[1]);
+    LoadDivGraph("dat/img/char/p2.png", PLAYER_FRAMES*3, PLAYER_FRAMES, 3, 48, 48, playerGraphs[2]);
     mainShotGraphs[0] = LoadGraph("dat/img/shot/main0.png");
     mainShotGraphs[1] = LoadGraph("dat/img/shot/main1.png");
     mainShotGraphs[2] = LoadGraph("dat/img/shot/main2.png");
@@ -83,16 +83,16 @@ void loadResources(int loadSound)
             fairyGraphs[i][j] = LoadGraph(filename);
         }
     }
-    LoadDivGraph("dat/img/enemy/b0.png", 16, 4, 4, 83, 119, &bossGraphs[0][0]);
-    LoadDivGraph("dat/img/enemy/b1.png", 16, 4, 4, 91, 110, &bossGraphs[1][0]);
-    LoadDivGraph("dat/img/enemy/b2.png", 4, 4, 1, 67, 100, &bossGraphs[2][0]);
-    LoadDivGraph("dat/img/enemy/b3.png", 16, 4, 4, 86, 100, &bossGraphs[3][0]);
-    LoadDivGraph("dat/img/enemy/b4.png", 16, 4, 4, 84, 107, &bossGraphs[4][0]);
-    LoadDivGraph("dat/img/enemy/b5.png", 16, 4, 4, 93, 111, &bossGraphs[5][0]);
-    LoadDivGraph("dat/img/enemy/b6.png", 16, 4, 4, 114, 125, &bossGraphs[6][0]);
-    LoadDivGraph("dat/img/enemy/b7.png", 16, 4, 4, 126, 96, &bossGraphs[7][0]);
+    LoadDivGraph("dat/img/enemy/b0.png", 16, 4, 4, 83, 119, bossGraphs[0]);
+    LoadDivGraph("dat/img/enemy/b1.png", 16, 4, 4, 91, 110, bossGraphs[1]);
+    LoadDivGraph("dat/img/enemy/b2.png", 4, 4, 1, 67, 100, bossGraphs[2]);
+    LoadDivGraph("dat/img/enemy/b3.png", 16, 4, 4, 86, 100, bossGraphs[3]);
+    LoadDivGraph("dat/img/enemy/b4.png", 16, 4, 4, 84, 107, bossGraphs[4]);
+    LoadDivGraph("dat/img/enemy/b5.png", 16, 4, 4, 93, 111, bossGraphs[5]);
+    LoadDivGraph("dat/img/enemy/b6.png", 16, 4, 4, 114, 125, bossGraphs[6]);
+    LoadDivGraph("dat/img/enemy/b7.png", 16, 4, 4, 126, 96, bossGraphs[7]);
     LoadDivGraph("dat/img/enemy/b10.png", PLAYER_COUNT*ILLUSION_FRAMES, ILLUSION_FRAMES, PLAYER_COUNT,
-                       63, 115, &bossGraphs[ILLUSION_GRAPH][0]);
+                       63, 115, bossGraphs[ILLUSION_GRAPH]);
     for (i = 0; i <= 7; i++)
     {
         switch (i)

@@ -33,6 +33,7 @@ enum PlayerId {
 };
 
 const int PLAYER_SHOT_COUNT = 3;
+const int PLAYER_FRAMES = 4;
 
 enum StageResult {
     STAGE_UNCLEARED,
