@@ -1179,7 +1179,7 @@ void drawLiveBullet(int i)
         SetDrawBright(0,0,0);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[4][1],TRUE);
         break;
-    case 37:
+    case BULLET_DARKNESS:
         SetDrawBright(0,0,0);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,1.0,bullets[i].angle,bulletGraphs[18][0],TRUE);
         bullets[i].blendParam=255;

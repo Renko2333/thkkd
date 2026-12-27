@@ -1715,7 +1715,7 @@ void updateSpecialChallenge()
                         int n;
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<30;i++) {
-                            n=allocateProjectile(37,3,0,0,0,1,255,0);
+                            n=allocateProjectile(BULLET_DARKNESS,3,0,0,0,DX_BLENDMODE_ALPHA,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+i*(PI2/30);
                                 bullets[n].update=226;
@@ -1731,7 +1731,7 @@ void updateSpecialChallenge()
                         }
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<30;i++) {
-                            n=allocateProjectile(37,2,0,0,0,1,255,0);
+                            n=allocateProjectile(BULLET_DARKNESS,2,0,0,0,DX_BLENDMODE_ALPHA,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+i*(PI2/30);
                                 bullets[n].update=226;
@@ -1781,7 +1781,7 @@ void updateSpecialChallenge()
                         int n;
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<scratchCounters[0];i++) {
-                            n=allocateProjectile(37,3,0,0,0,1,255,0);
+                            n=allocateProjectile(BULLET_DARKNESS,3,0,0,0,DX_BLENDMODE_ALPHA,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+PI2/scratchCounters[0]*i;
                                 bullets[n].update=226;
@@ -1802,7 +1802,7 @@ void updateSpecialChallenge()
                         int n;
                         enemies[boss].value[0]=nextSequenceValue(6283.0)*0.001;
                         for(int i=0;i<scratchCounters[1];i++) {
-                            n=allocateProjectile(37,2,0,0,0,1,255,0);
+                            n=allocateProjectile(BULLET_DARKNESS,2,0,0,0,DX_BLENDMODE_ALPHA,255,0);
                             if(n!=-1) {
                                 angle=enemies[boss].value[0]+PI2/scratchCounters[1]*i;
                                 bullets[n].update=226;
@@ -1831,8 +1831,8 @@ void updateSpecialChallenge()
                         if(CheckStatePadOrKey(configpad.shot)!=0) {
                             if(CheckStatePadOrKey(configpad.slow)==0) {
                                 for(int i=0;i<=2;i++) {
-                                    originX=options[i].x-32.0;
-                                    originY=options[i].y-16.0;
+                                    originX=options[i].x-FX;
+                                    originY=options[i].y-FY;
                                     for(int j=BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
                                         if(bullets[j].state!=BULLET_ACTIVE) continue;
                                         distanceX=originX-bullets[j].x;
@@ -1846,8 +1846,8 @@ void updateSpecialChallenge()
                             }
                             else {
                                 for(int i=0;i<=2;i++) {
-                                    originX=options[i].x-32.0;
-                                    originY=options[i].y-16.0;
+                                    originX=options[i].x-FX;
+                                    originY=options[i].y-FY;
                                     for(int j=BULLET_GROUP_SIZE;j<2*BULLET_GROUP_SIZE;j++) {
                                         if(bullets[j].state!=BULLET_ACTIVE) continue;
                                         distanceX=originX-bullets[j].x;
@@ -1901,8 +1901,8 @@ void updateSpecialChallenge()
                             double dx=player.x-enemies[boss].x,dy=player.y-enemies[boss].y;
                             double distance=sqrt(dx*dx+dy*dy);
                             for(int i=0;i<=3;i++) {
-                                originX=options[i].x-32.0;
-                                originY=options[i].y-16.0;
+                                originX=options[i].x-FX;
+                                originY=options[i].y-FY;
                                 for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
                                     if(bullets[j].state!=BULLET_ACTIVE) continue;
                                     distanceX=player.x-bullets[j].x;
@@ -1916,7 +1916,7 @@ void updateSpecialChallenge()
                         }
                     }
                     else {
-                        for(int i=0;i<16;i++) {
+                        for(int i=0;i<SHOT22_MAX;i++) {
                             if(weaponShots[i].active!=1) continue;
                             originX=weaponShots[i].x;
                             originY=weaponShots[i].y;
@@ -1942,8 +1942,8 @@ void updateSpecialChallenge()
                     }
                     for(int i=0;i<EFFECT_MAX;i++) {
                         if(effects[i].active!=1) continue;
-                        originX=effects[i].x-32.0;
-                        originY=effects[i].y-16.0;
+                        originX=effects[i].x-FX;
+                        originY=effects[i].y-FY;
                         for(int j=2*BULLET_GROUP_SIZE;j<BULLET_MAX;j++) {
                             if(bullets[j].state!=BULLET_ACTIVE) continue;
                             distanceX=originX-bullets[j].x;

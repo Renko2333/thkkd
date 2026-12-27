@@ -399,8 +399,8 @@ void updateOptionPositions()
         radius=sin(options[0].historyAngle[1])*256.0;
         for(i=0;i<=2;i++) {
             double angle=i*PI*2.0/3.0+options[0].historyAngle[0];
-            options[i].x=32.0+player.x+cos(angle)*radius;
-            options[i].y=16.0+player.y+sin(angle)*radius;
+            options[i].x=FX+player.x+cos(angle)*radius;
+            options[i].y=FY+player.y+sin(angle)*radius;
         }
         break;
     case 21:
