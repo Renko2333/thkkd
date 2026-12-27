@@ -72,7 +72,7 @@ void stageZeroFinalEncounter()
             }
             else
             {
-                bulletSpeed=(patternFrame*2-25)*0.5;
+                bulletSpeed=((patternFrame-14)*2+3)*0.5;
                 bulletMode=1;
             }
             for(i=0;i<=scratchCounters[2];i++)
@@ -303,7 +303,7 @@ void stageZeroFinalEncounter()
             double positionAngle=degreesToRadians(scratchValues[0]-90.0);
             int shotFrame;
             if(patternFrame<=7){bulletSpeed=(patternFrame*2+3)*0.5;bulletMode=2;shotFrame=patternFrame;}
-            else{bulletSpeed=(patternFrame*2-25)*0.5;bulletMode=1;shotFrame=patternFrame-14;}
+            else{bulletSpeed=((patternFrame-14)*2+3)*0.5;bulletMode=1;shotFrame=patternFrame-14;}
             for(i=0;i<=scratchCounters[2];i++)
             {
                 index=allocateProjectile(10,0,0,255,10,0,255,1);

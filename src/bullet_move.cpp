@@ -5354,7 +5354,7 @@ void updateMultiPhaseRingEmitter(int index)
         }
         if (bullets[index].count >= 60)
         {
-            int color = 255-(bullets[index].count*2-120);
+            int color = 255-(bullets[index].count-60)*2;
             backgroundValues[7] += (0.3-0.15)/127;
             backgroundValues[8] += (0.2-0.15)/127;
             backgroundValues[9] += (0.2-0.15)/127;
