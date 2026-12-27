@@ -60,7 +60,7 @@ void stageSixMiddleEncounter()
                 enemies[boss].value[1]=nextSequenceValue(500.0)*0.1+70.0;
                 if(enemies[boss].value[0]<130.0) enemies[boss].value[0]=130.0;
                 else if(enemies[boss].value[0]>254.0) enemies[boss].value[0]=254.0;
-                enemies[boss].value[0]+=nextSequenceValue(60.0)+(-30.0);
+                enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
             }
         }
         break;
@@ -104,7 +104,7 @@ void stageSixMiddleEncounter()
             enemies[boss].value[1]=nextSequenceValue(500.0)*0.1+70.0;
             if(enemies[boss].value[0]<130.0) enemies[boss].value[0]=130.0;
             else if(enemies[boss].value[0]>254.0) enemies[boss].value[0]=254.0;
-            enemies[boss].value[0]+=nextSequenceValue(60.0)+(-30.0);
+            enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
         }
         break;
     case 3:

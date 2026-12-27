@@ -264,7 +264,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }
@@ -595,7 +595,7 @@ void updateSpecialStageScript()
                             enemies[boss].value[0] = 130.0;
                         else if (enemies[boss].value[0] > 254.0)
                             enemies[boss].value[0] = 254.0;
-                        enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                        enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                     }
                 }
             }
@@ -712,7 +712,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }
@@ -1132,7 +1132,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }
@@ -1482,7 +1482,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }
@@ -1984,7 +1984,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }
@@ -2761,7 +2761,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }
@@ -3476,7 +3476,7 @@ void updateSpecialStageScript()
                         enemies[boss].value[0] = 130.0;
                     else if (enemies[boss].value[0] > 254.0)
                         enemies[boss].value[0] = 254.0;
-                    enemies[boss].value[0] = enemies[boss].value[0]+(nextSequenceValue(60.0)+(-30.0));
+                    enemies[boss].value[0] += -30.0 + nextSequenceValue(60.0);
                 }
             }
         }

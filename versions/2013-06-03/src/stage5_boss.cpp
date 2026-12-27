@@ -125,7 +125,7 @@ void stageFiveFinalEncounter()
                 enemies[enemy].value[1]=nextSequenceValue(600.0)*0.1+90.0;
                 if(enemies[enemy].value[0]<120.0) enemies[enemy].value[0]=120.0;
                 else if(enemies[enemy].value[0]>264.0) enemies[enemy].value[0]=264.0;
-                enemies[enemy].value[0]+=nextSequenceValue(20.0)+(-10.0);
+                enemies[enemy].value[0] += -10.0 + nextSequenceValue(20.0);
             }
         }
         break;
