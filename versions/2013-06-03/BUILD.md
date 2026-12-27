@@ -1,6 +1,8 @@
 # 《东方海惠堂》构建指南 · 2013-06-03
 
-本工程还原的是 2013 年 6 月 3 日发布的日文版 `th_kaikeidou.exe`（Windows x86）。单独复制本目录即可构建，不依赖其他版本的工程文件。以下命令都在包含 [th_kaikeidou.sln](th_kaikeidou.sln) 的目录中用 PowerShell 执行。
+本工程还原的是日文版 `th_kaikeidou.exe`（Windows x86）。目录名 `2013-06-03` 取自原版 EXE 的 UTC 链接日期。换算成日本时间，链接时间是 2013 年 6 月 4 日 00:13:07，与[作者更新履历](https://web.archive.org/web/20131024123337id_/http://rgbxyz.org/history.htm)中的 6 月 4 日更新对应。
+
+单独复制本目录即可构建，不依赖其他版本的工程文件。以下命令都在包含 [th_kaikeidou.sln](th_kaikeidou.sln) 的目录中用 PowerShell 执行。
 
 ## 构建游戏
 
@@ -22,7 +24,7 @@ python -B proj/build.py first
 9940c6950fcd69bb0015d8af1413b6255cea5e1487ea5293122e09c479986146
 ```
 
-脚本会自动核对最终文件的长度和完整 SHA-256。要逐字节对照，请把下列命令中的 `original\th_kaikeidou.exe` 换成手头的 2013 年 6 月 3 日原版程序路径。
+脚本会自动核对最终文件的长度和完整 SHA-256。要逐字节对照，请把下列命令中的 `original\th_kaikeidou.exe` 换成与上述散列一致的日文原版程序路径。
 
 ```powershell
 python -B proj/compare.py "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
