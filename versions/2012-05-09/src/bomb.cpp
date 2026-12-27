@@ -99,9 +99,9 @@ void updateBomb()
         approachValue(&player.bombNameX,-384.0,20.0);
     }
     if(player.bombTimer>bombDuration[playerCharacter*PLAYER_SHOT_COUNT+playerShot]-32)
-        bright_set.brt=(player.bombTimer-(bombDuration[playerCharacter*PLAYER_SHOT_COUNT+playerShot]-32))*6+63;
+        bright_set.brt=255-32*6+(player.bombTimer-(bombDuration[playerCharacter*PLAYER_SHOT_COUNT+playerShot]-32))*6;
     else if(player.bombTimer<32)
-        bright_set.brt=(32-player.bombTimer)*6+63;
+        bright_set.brt=255-32*6+(32-player.bombTimer)*6;
     switch(playerCharacter*10+playerShot) {
         double y,x;
     case 0:
