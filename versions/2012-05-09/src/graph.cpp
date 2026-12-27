@@ -87,8 +87,8 @@ void drawEnemies()
                 case FAIRY_MAGENTA: color=GetColor(255,64,255);break;
                 }
                 int width=(int)((double)enemies[i].health/enemies[i].maxHealth*24.0);
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32));
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color);
+                DrawLine((int)enemies[i].x+FX-12,(int)enemies[i].y+FY-25,(int)enemies[i].x+FX-12+width,(int)enemies[i].y+FY-25,GetColor(32,32,32));
+                DrawLine((int)enemies[i].x+FX-12,(int)enemies[i].y+FY-26,(int)enemies[i].x+FX-12+width,(int)enemies[i].y+FY-26,color);
             }
             else if(enemies[i].kind>=BOSS_KIND_BASE)
             {
@@ -800,8 +800,8 @@ void drawEnemies()
                 case FAIRY_MAGENTA: color=GetColor(255,64,255);break;
                 }
                 int width=(int)((double)enemies[i].health/enemies[i].maxHealth*24.0);
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-9,(int)enemies[i].x+width+20,(int)enemies[i].y-9,GetColor(32,32,32));
-                DrawLine((int)enemies[i].x+20,(int)enemies[i].y-10,(int)enemies[i].x+width+20,(int)enemies[i].y-10,color);
+                DrawLine((int)enemies[i].x+FX-12,(int)enemies[i].y+FY-25,(int)enemies[i].x+FX-12+width,(int)enemies[i].y+FY-25,GetColor(32,32,32));
+                DrawLine((int)enemies[i].x+FX-12,(int)enemies[i].y+FY-26,(int)enemies[i].x+FX-12+width,(int)enemies[i].y+FY-26,color);
             }
         }
     }

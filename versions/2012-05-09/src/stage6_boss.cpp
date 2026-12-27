@@ -3842,7 +3842,7 @@ void updateSpecialStageScript()
                         angle = i*(PI2/11.0)-PI/2.0;
                         dirX = cos(angle);
                         dirY = sin(angle);
-                        DrawLine((int)(dirX*scratchValues[10])+224,(int)(dirY*scratchValues[10])+166,(int)(dirX*scratchValues[11])+224,(int)(dirY*scratchValues[11])+166,0xffff);
+                        DrawLine((int)(dirX*scratchValues[10])+192+FX,(int)(dirY*scratchValues[10])+150+FY,(int)(dirX*scratchValues[11])+192+FX,(int)(dirY*scratchValues[11])+150+FY,0xffff);
                     }
                 }
                 if (sceneFrame == 1)
