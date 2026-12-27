@@ -123,7 +123,7 @@ int pauseGate()
                 {
                     resetStage(1);
                     player.continueCount++;
-                    player.power=sceneMode==0?200:400;
+                    player.power=sceneMode==0?200:POWER_MAX;
                     if(sceneMode==STAGE_EXTRA)
                     {
                         player.lives=2;

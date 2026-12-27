@@ -8,6 +8,7 @@
 #define FX 32
 #define FY 16
 
+#define POWER_MAX 400
 #define OXYGEN_MAX 64
 #define HYDROGEN_MAX 384
 

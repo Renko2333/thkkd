@@ -83,7 +83,7 @@ void resetStage(int keepStage)
     } else if (difficulty == RANK_OMNIVERSE) {
         player.lives = 0;
         player.bombs = 0;
-        player.power = 400;
+        player.power = POWER_MAX;
         // The last three encounters have a different spell for each character.
         if (menuValues[MENU_STAGE] <= BOSS_KASUMI)
             bossState.spellRecordIndex = menuValues[MENU_STAGE] + FIRST_OMNIVERSE_SPELL;
@@ -96,7 +96,7 @@ void resetStage(int keepStage)
         player.power = 200;
     }
     if (startAtFullPower)
-        player.power = 400;
+        player.power = POWER_MAX;
     initializeOptions(0, (int)floor(player.power * 0.01));
     switch (playerCharacter * 10 + playerShot) {
     case 0: strcpy(player.bombName, "Ô•„uÔŠOŒ‹ŠEv"); break;

@@ -282,7 +282,7 @@ void createEnemyDrops(int index)
     } else {
         switch (enemies[index].kind) {
         case FAIRY_RED:
-            type = sceneMode == 5 && subMode == 3 && sceneProgress == 11 ? ITEM_POWER : (player.power < 400 ? ITEM_POWER : ITEM_HYDROGEN);
+            type = sceneMode == 5 && subMode == 3 && sceneProgress == 11 ? ITEM_POWER : (player.power < POWER_MAX ? ITEM_POWER : ITEM_HYDROGEN);
             break;
         case FAIRY_BLUE: type = ITEM_POINT; break;
         case FAIRY_GREEN: type = ITEM_HYDROGEN; break;
@@ -322,6 +322,9 @@ void createEnemyDrops(int index)
     }
 }
 
+const int SMALL_POWER = 5;
+const int LARGE_POWER = 100;
+
 void scatterPlayerPowerItems()
 {
     double direction = radiansToDegrees(atan2(-128.0,192.0-player.x));
@@ -329,19 +332,19 @@ void scatterPlayerPowerItems()
     int slot;
     double angle;
     for (int i=0;i<=6;i++) {
-        if (playerCharacter == 2) {
-            if (player.power >= 400)
+        if (playerCharacter == PLAYER_SANAE) {
+            if (player.power >= POWER_MAX)
                 type = i==3 ? ITEM_FULL_POWER : (i==1 || i==5 ? ITEM_LARGE_POWER : ITEM_POWER);
-            else if (player.power >= 320)
+            else if (player.power >= 3*LARGE_POWER + 4*SMALL_POWER)
                 type = i==1 || i==3 || i==5 ? ITEM_LARGE_POWER : ITEM_POWER;
-            else if (player.power >= 225)
+            else if (player.power >= 2*LARGE_POWER + 5*SMALL_POWER)
                 type = i==2 || i==4 ? ITEM_LARGE_POWER : ITEM_POWER;
-            else if (player.power >= 130)
+            else if (player.power >= LARGE_POWER + 6*SMALL_POWER)
                 type = i==3 ? ITEM_LARGE_POWER : ITEM_POWER;
             else
                 type = ITEM_POWER;
         } else {
-            if (player.power >= 400)
+            if (player.power >= POWER_MAX)
                 type = i==1 || i==3 || i==5 ? ITEM_LARGE_POWER : ITEM_POWER;
             else if (player.power >= 300)
                 type = i==2 || i==4 ? ITEM_LARGE_POWER : ITEM_POWER;
@@ -840,7 +843,7 @@ void collectItems()
                             bubbles[0].targetRadius += 1.15;
                             scratchCounters[1]++;
                         } else if (items[i].collectState == ITEM_BUBBLE_POWER) {
-                            player.power += 5;
+                            player.power += SMALL_POWER;
                             bubbles[0].targetRadius += 1.0;
                             if (bubbles[0].targetRadius > 140.0)
                                 bubbles[0].targetRadius = 140.0;
@@ -851,7 +854,7 @@ void collectItems()
                                 bubbles[0].targetRadius = 140.0;
                         }
                     } else {
-                        player.power += 5;
+                        player.power += SMALL_POWER;
                     }
                     break;
                 case ITEM_LARGE_POWER:
@@ -861,7 +864,7 @@ void collectItems()
                             bubbles[0].targetRadius += 3.0;
                             scratchCounters[1] += 3;
                         } else if (items[i].collectState == ITEM_BUBBLE_POWER) {
-                            player.power += 100;
+                            player.power += LARGE_POWER;
                             bubbles[0].targetRadius += 6.0;
                             if (bubbles[0].targetRadius > 140.0)
                                 bubbles[0].targetRadius = 140.0;
@@ -872,7 +875,7 @@ void collectItems()
                                 bubbles[0].targetRadius = 140.0;
                         }
                     } else {
-                        player.power += 100;
+                        player.power += LARGE_POWER;
                     }
                     break;
                 case ITEM_FULL_POWER:
@@ -882,7 +885,7 @@ void collectItems()
                         if (bubbles[0].targetRadius > 140.0)
                             bubbles[0].targetRadius = 140.0;
                     } else {
-                        player.power += 400;
+                        player.power += POWER_MAX;
                     }
                     break;
                 case ITEM_POINT:
@@ -968,8 +971,8 @@ void collectItems()
             }
         }
     }
-    if (player.power > 400)
-        player.power = 400;
+    if (player.power > POWER_MAX)
+        player.power = POWER_MAX;
     int level2 = (int)floor(player.power * 0.01);
     if (level2 - level1 >= 1) {
         initializeOptions(level1,level2);
