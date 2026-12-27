@@ -67,7 +67,12 @@ python -B proj/identity.py local --check-edits
 - [Windows Server 2003 SP1 Platform SDK](https://www.microsoft.com/en-us/download/details.aspx?id=15656)，使用其 Win32 和 CRT 头文件、x86 导入库。资源编译器和清单工具取自 VC++ 2008 随附的 Windows SDK 6.0A。
 - [DX Library 2.24c](https://dxlib.xsrv.jp/dxolddload.html)，使用原包中供 Visual C++ 工程使用的头文件和库。
 
-[build.py](proj/build.py) 将 SDK 的 `include`、`include/crt` 放在 VC++ 和 DX Library 头文件之前。库目录顺序为 VC++、Platform SDK、DX Library。这个顺序会影响 `math.h` 中的整数幂重载以及链接器选用的导入库。上述组合已验证可以复现原版，无法据此唯一确定作者电脑上安装的全部软件。
+[build.py](proj/build.py) 使用以下搜索顺序。若在 Visual C++ 2008 中手动配置，可在“工具 → 选项 → 项目和解决方案 → VC++ 目录”中选择 Win32，分别设置这两项。
+
+- **包含文件**　Platform SDK 的 `Include`、`Include\crt`，然后是 VC++ 和 DX Library 的头文件目录。若 [graph.cpp](src/graph.cpp) 中的 `pow(10, place)` 报 C2668（重载调用不明确），请检查 `Include\crt` 是否排在 VC++ 头文件目录之前。这里需要旧版 `math.h` 的 `pow(int, int)` 重载，改成 `pow(10.0, place)` 会改变生成的代码。
+- **库文件**　VC++、Platform SDK、DX Library。若同时保留 Windows SDK 6.0A 的库目录，请把 Platform SDK 的 Win32 `Lib` 放在它之前。用 6.0A 的导入库也能成功链接，但会改变 EXE 的文件头和导入表。
+
+上述组合已验证可以复现原版，无法据此唯一确定作者电脑上安装的全部软件。
 
 ## 初次下载与离线构建
 
