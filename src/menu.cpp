@@ -220,6 +220,25 @@ int omniverseUnlocked()
     return 0;
 }
 
+void drawTitleLetters()
+{
+    SetDrawBlendMode(2,255);
+    for(int i=0;i<=4;i++){
+        titleLetters[i].angle=titleLetters[i].angle+titleLetters[i].angleStep;
+        if(titleLetters[i].settled==0){
+            titleLetters[i].y=titleLetters[i].y+titleLetters[i].velocity;
+            titleLetters[i].velocity=titleLetters[i].velocity+titleLetters[i].acceleration;
+            if(titleLetters[i].velocity<=0.0){
+                titleLetters[i].acceleration=titleLetters[i].acceleration*0.92;
+                titleLetters[i].velocity=titleLetters[i].velocity*0.9;
+                if(titleLetters[i].y<=100.0) titleLetters[i].settled=1;
+            }
+        }
+        DrawRotaGraphF((float)titleLetters[i].x,(float)titleLetters[i].y,1.0,sin(titleLetters[i].angle)/8.0,titleLetterGraphs[i],0);
+    }
+    SetDrawBlendMode(0,255);
+}
+
 const char *titleMenuLabel(int index)
 {
     switch(index){
@@ -584,25 +603,6 @@ void updateCharacterSelect()
         break;
     }
     updatePortraits();
-}
-
-void drawTitleLetters()
-{
-    SetDrawBlendMode(2,255);
-    for(int i=0;i<=4;i++){
-        titleLetters[i].angle=titleLetters[i].angle+titleLetters[i].angleStep;
-        if(titleLetters[i].settled==0){
-            titleLetters[i].y=titleLetters[i].y+titleLetters[i].velocity;
-            titleLetters[i].velocity=titleLetters[i].velocity+titleLetters[i].acceleration;
-            if(titleLetters[i].velocity<=0.0){
-                titleLetters[i].acceleration=titleLetters[i].acceleration*0.92;
-                titleLetters[i].velocity=titleLetters[i].velocity*0.9;
-                if(titleLetters[i].y<=100.0) titleLetters[i].settled=1;
-            }
-        }
-        DrawRotaGraphF((float)titleLetters[i].x,(float)titleLetters[i].y,1.0,sin(titleLetters[i].angle)/8.0,titleLetterGraphs[i],0);
-    }
-    SetDrawBlendMode(0,255);
 }
 
 void openRankSelect()

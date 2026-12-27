@@ -26,6 +26,16 @@ int circlesOverlap(double x1, double y1, double x2, double y2, double radius1, d
     return 0;
 }
 
+int attackOverlapsEnemy(int attack,int enemy,int left,int right,int top,int bottom)
+{
+    if (weaponShots[attack].x-left > enemies[enemy].x+enemyCollisionExtent(enemies[enemy].kind) ||
+        weaponShots[attack].x+right < enemies[enemy].x-enemyCollisionExtent(enemies[enemy].kind) ||
+        weaponShots[attack].y-top > enemies[enemy].y+enemyCollisionExtent(enemies[enemy].kind) ||
+        weaponShots[attack].y+bottom < enemies[enemy].y-enemyCollisionExtent(enemies[enemy].kind))
+        return 0;
+    return 1;
+}
+
 int findItemSlot()
 {
     for (int i = 0; i < ITEM_MAX; i++)
@@ -151,16 +161,6 @@ void checkEnemyDeath(int index)
         }
     }
 }
-}
-
-int attackOverlapsEnemy(int attack,int enemy,int left,int right,int top,int bottom)
-{
-    if (weaponShots[attack].x-left > enemies[enemy].x+enemyCollisionExtent(enemies[enemy].kind) ||
-        weaponShots[attack].x+right < enemies[enemy].x-enemyCollisionExtent(enemies[enemy].kind) ||
-        weaponShots[attack].y-top > enemies[enemy].y+enemyCollisionExtent(enemies[enemy].kind) ||
-        weaponShots[attack].y+bottom < enemies[enemy].y-enemyCollisionExtent(enemies[enemy].kind))
-        return 0;
-    return 1;
 }
 
 void createEnemyDrops(int index)
