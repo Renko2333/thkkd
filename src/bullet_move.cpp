@@ -5597,6 +5597,9 @@ void moveExpandingEllipse(int index)
         bullets[index].state = BULLET_FREE;
 }
 
+const int REVOLTER_GROUP_SIZE = 10;
+const int REVOLTER_RING_SIZE = 13 * REVOLTER_GROUP_SIZE;
+
 void emitColoredEnemyRing(int index)
 {
     if (sceneFrame >= 340 && sceneFrame%300 == 40)
@@ -5614,9 +5617,9 @@ void emitColoredEnemyRing(int index)
         int markerSlot = createEnemyMarker(14,color,100,145,192.0,140.0);
         double rotationAngle = nextSequenceValue(6283.0)*0.001;
         int bulletIndex, summonIndex;
-        for (int i=0; i<=129; i++)
+        for (int i=0; i<=REVOLTER_RING_SIZE-1; i++)
         {
-            if (i%10 >= 3)
+            if (i%REVOLTER_GROUP_SIZE >= 3)
             {
                 bulletIndex = allocateProjectile(1,1,r,g,b,2,255,0);
                 if (bulletIndex != -1)
@@ -5650,7 +5653,7 @@ void emitColoredEnemyRing(int index)
                     enemies[summonIndex].y = enemies[summonIndex].value[1]+sin(enemies[summonIndex].value[2])*enemies[summonIndex].value[3]*0.9;
                 }
             }
-            rotationAngle += PI2/130.0;
+            rotationAngle += PI2/REVOLTER_RING_SIZE;
         }
         scratchCounters[3] *= -1;
     }

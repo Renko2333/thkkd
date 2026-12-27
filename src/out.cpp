@@ -54,6 +54,8 @@ void setOptionParameters(Option *option, double slowX, double slowY, double norm
     option->normal.y = normalY;
 }
 
+const int REVOLTER_SHOTS_PER_KIND = 5;
+
 void checkEnemyDeath(int index)
 {
     if (enemies[index].health <= 0) {
@@ -106,10 +108,10 @@ void checkEnemyDeath(int index)
         } else if (sceneMode == STAGE_OMNIVERSE && subMode == BOSS_OTOHIME && playerCharacter == PLAYER_MARISA) {
             int n;
             double angle,radius;
-            for (int i=0;i<=9;i++) {
+            for (int i=0;i<=2*REVOLTER_SHOTS_PER_KIND-1;i++) {
                 angle = nextSequenceValue(6283.0) * 0.001;
                 radius = nextSequenceValue(1) ? nextSequenceValue(500.0) * 0.1 : nextSequenceValue(300.0) * 0.1 + 20.0;
-                n = allocateProjectile(i > 4 ? 36 : 35,3,255,255,255,0,255,0);
+                n = allocateProjectile(i > REVOLTER_SHOTS_PER_KIND-1 ? 36 : 35,3,255,255,255,0,255,0);
                 if (n != -1) {
                     bullets[n].x = enemies[index].x + cos(angle) * radius;
                     bullets[n].y = enemies[index].y + sin(angle) * radius;
