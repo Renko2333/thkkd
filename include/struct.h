@@ -299,6 +299,18 @@ enum ReversiCell {
 const int REVERSI_CELL = 48;
 const int WHITE_STONE_BASE = 200;
 
+enum TrackCounter {
+    TRACK_RING,
+    TRACK_TARGET,
+    TRACK_STEP,
+    TRACK_DIRECTION,
+    TRACK_REVERSE_DELAY
+};
+
+const int FIRST_TRACK_BULLET = 100;
+const int TRACK_SPACING = 40;
+const int INNER_TRACK_RADIUS = 80;
+
 enum BulletState {
     BULLET_FREE,
     BULLET_ACTIVE,

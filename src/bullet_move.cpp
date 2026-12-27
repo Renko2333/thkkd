@@ -3747,11 +3747,12 @@ void moveAndRestoreCapturedDirectional(int index)
 void updateConcentricTrack(int unused)
 {
     double r1, r2, angle;
+    // Slot 0 holds the ring radii and slot 1 holds the angles of the links between rings.
     for (int i=0; i<=5; i++)
     {
         if (bullets[0].counter[i] == 1)
         {
-            if (bullets[0].value[i] < i*40+80)
+            if (bullets[0].value[i] < i*TRACK_SPACING+INNER_TRACK_RADIUS)
             {
                 bullets[0].value[i] += 1.0;
                 DxLib::DrawCircle((int)bullets[0].x+FX,(int)bullets[0].y+FY,(int)bullets[0].value[i],0xff00ff,0);
@@ -3771,8 +3772,8 @@ void updateConcentricTrack(int unused)
         }
         if (bullets[1].counter[i] == 1)
         {
-            r1 = i*40+40;
-            r2 = i*40+80;
+            r1 = i*TRACK_SPACING+(INNER_TRACK_RADIUS-TRACK_SPACING);
+            r2 = i*TRACK_SPACING+INNER_TRACK_RADIUS;
             angle = degreesToRadians(bullets[1].value[i]);
             DxLib::DrawLine((int)(cos(angle)*r1+bullets[0].x)+FX,(int)(sin(angle)*r1+bullets[0].y)+FY,
                             (int)(cos(angle)*r2+bullets[0].x)+FX,(int)(sin(angle)*r2+bullets[0].y)+FY,0x00ffff);
@@ -3794,44 +3795,44 @@ void updateConcentricTrack(int unused)
                             (int)(cos(angle)*r2+bullets[0].x)+FX,(int)(sin(angle)*r2+bullets[0].y)+FY,0x00ffff);
         }
     }
-    if (scratchCounters[0] >= 100)
+    if (scratchCounters[0] >= FIRST_TRACK_BULLET)
     {
-        for (int i=100; i<=scratchCounters[0]; i++)
+        for (int i=FIRST_TRACK_BULLET; i<=scratchCounters[0]; i++)
         {
-            if (bullets[i].kind == 1 && bullets[i].counter[0] == -1)
+            if (bullets[i].kind == 1 && bullets[i].counter[TRACK_RING] == -1)
             {
                 bullets[i].x = bullets[i].x+bullets[i].moveX;
                 bullets[i].y = bullets[i].y+bullets[i].moveY;
-                if (sqrt((scratchValues[0]-bullets[i].x)*(scratchValues[0]-bullets[i].x)+(scratchValues[1]-bullets[i].y)*(scratchValues[1]-bullets[i].y)) >= bullets[i].counter[1]*40+80)
+                if (sqrt((scratchValues[0]-bullets[i].x)*(scratchValues[0]-bullets[i].x)+(scratchValues[1]-bullets[i].y)*(scratchValues[1]-bullets[i].y)) >= bullets[i].counter[TRACK_TARGET]*TRACK_SPACING+INNER_TRACK_RADIUS)
                 {
-                    bullets[i].counter[0] = bullets[i].counter[1];
+                    bullets[i].counter[TRACK_RING] = bullets[i].counter[TRACK_TARGET];
                     setBulletColor(i,255,0,255);
                     for (int j=0; j<=5; j++)
                         bullets[0].counter[j] = 1;
                 }
             }
-            else if (bullets[i].counter[2] >= 1)
+            else if (bullets[i].counter[TRACK_STEP] >= 1)
             {
-                if (bullets[i].counter[1] > bullets[i].counter[0])
+                if (bullets[i].counter[TRACK_TARGET] > bullets[i].counter[TRACK_RING])
                 {
-                    bullets[i].value[0] = bullets[1].value[bullets[i].counter[1]];
-                    r1 = (double)(bullets[i].counter[0]*40+80)+bullets[i].counter[2]*1.5;
+                    bullets[i].value[0] = bullets[1].value[bullets[i].counter[TRACK_TARGET]];
+                    r1 = (double)(bullets[i].counter[TRACK_RING]*TRACK_SPACING+INNER_TRACK_RADIUS)+bullets[i].counter[TRACK_STEP]*1.5;
                 }
                 else
                 {
-                    bullets[i].value[0] = bullets[1].value[bullets[i].counter[0]];
-                    r1 = (double)(bullets[i].counter[0]*40+80)-bullets[i].counter[2]*1.5;
+                    bullets[i].value[0] = bullets[1].value[bullets[i].counter[TRACK_RING]];
+                    r1 = (double)(bullets[i].counter[TRACK_RING]*TRACK_SPACING+INNER_TRACK_RADIUS)-bullets[i].counter[TRACK_STEP]*1.5;
                 }
                 angle = degreesToRadians(bullets[i].value[0]);
                 bullets[i].x = cos(angle)*r1+scratchValues[0];
                 bullets[i].y = sin(angle)*r1+scratchValues[1];
-                bullets[i].counter[2]++;
-                if (bullets[i].counter[2] == 30)
+                bullets[i].counter[TRACK_STEP]++;
+                if (bullets[i].counter[TRACK_STEP] == 30)
                 {
-                    bullets[i].counter[3] = bullets[i].counter[1]-bullets[i].counter[0];
-                    bullets[i].counter[0] = bullets[i].counter[1];
-                    bullets[i].counter[2] = 0;
-                    bullets[i].counter[4] = 30;
+                    bullets[i].counter[TRACK_DIRECTION] = bullets[i].counter[TRACK_TARGET]-bullets[i].counter[TRACK_RING];
+                    bullets[i].counter[TRACK_RING] = bullets[i].counter[TRACK_TARGET];
+                    bullets[i].counter[TRACK_STEP] = 0;
+                    bullets[i].counter[TRACK_REVERSE_DELAY] = 30;
                 }
             }
             else
@@ -3842,23 +3843,23 @@ void updateConcentricTrack(int unused)
                 else if (bullets[i].value[0] < 0.0)
                     bullets[i].value[0] += 360.0;
                 angle = degreesToRadians(bullets[i].value[0]);
-                r1 = bullets[i].counter[0]*40+80;
+                r1 = bullets[i].counter[TRACK_RING]*TRACK_SPACING+INNER_TRACK_RADIUS;
                 bullets[i].x = cos(angle)*r1+scratchValues[0];
                 bullets[i].y = sin(angle)*r1+scratchValues[1];
-                if (bullets[i].counter[0] <= 4 && (bullets[i].counter[3] == 1 || bullets[i].counter[4] == 0) &&
-                    abs(bullets[i].value[0]-bullets[1].value[bullets[i].counter[0]+1]) <= 2.0)
+                if (bullets[i].counter[TRACK_RING] <= 4 && (bullets[i].counter[TRACK_DIRECTION] == 1 || bullets[i].counter[TRACK_REVERSE_DELAY] == 0) &&
+                    abs(bullets[i].value[0]-bullets[1].value[bullets[i].counter[TRACK_RING]+1]) <= 2.0)
                 {
-                    bullets[i].counter[2] = 1;
-                    bullets[i].counter[1] = bullets[i].counter[0]+1;
+                    bullets[i].counter[TRACK_STEP] = 1;
+                    bullets[i].counter[TRACK_TARGET] = bullets[i].counter[TRACK_RING]+1;
                 }
-                if (bullets[i].counter[0] >= 1 && (bullets[i].counter[3] == -1 || bullets[i].counter[4] == 0) &&
-                    abs(bullets[i].value[0]-bullets[1].value[bullets[i].counter[0]]) <= 2.0)
+                if (bullets[i].counter[TRACK_RING] >= 1 && (bullets[i].counter[TRACK_DIRECTION] == -1 || bullets[i].counter[TRACK_REVERSE_DELAY] == 0) &&
+                    abs(bullets[i].value[0]-bullets[1].value[bullets[i].counter[TRACK_RING]]) <= 2.0)
                 {
-                    bullets[i].counter[2] = 1;
-                    bullets[i].counter[1] = bullets[i].counter[0]-1;
+                    bullets[i].counter[TRACK_STEP] = 1;
+                    bullets[i].counter[TRACK_TARGET] = bullets[i].counter[TRACK_RING]-1;
                 }
-                if (bullets[i].counter[4] > 0)
-                    bullets[i].counter[4]--;
+                if (bullets[i].counter[TRACK_REVERSE_DELAY] > 0)
+                    bullets[i].counter[TRACK_REVERSE_DELAY]--;
             }
         }
     }

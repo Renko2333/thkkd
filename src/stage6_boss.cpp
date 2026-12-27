@@ -3977,7 +3977,7 @@ void updateSpecialStageScript()
                     else if (sceneFrame == 760)
                     {
                         createEffect(10,GetColor(64,255,0),scratchValues[0],scratchValues[1]);
-                        scratchCounters[0] = 99;
+                        scratchCounters[0] = FIRST_TRACK_BULLET-1;
                     }
                     else if (sceneFrame >= 800 && sceneFrame <= 1150)
                     {
@@ -3998,12 +3998,13 @@ void updateSpecialStageScript()
                             bullets[slot].slot = slot;
                             setBulletColor(slot,32,200,0);
                             soundRequests[41] = 1;
-                            bullets[slot].counter[0] = -1;
-                            bullets[slot].counter[1] = 0;
-                            bullets[slot].counter[2] = 1;
-                            bullets[slot].counter[3] = 1;
-                            bullets[slot].counter[4] = 0;
-                            bullets[slot].value[0] = bullets[1].value[scratchCounters[0]-100];
+                            bullets[slot].counter[TRACK_RING] = -1;
+                            bullets[slot].counter[TRACK_TARGET] = 0;
+                            bullets[slot].counter[TRACK_STEP] = 1;
+                            bullets[slot].counter[TRACK_DIRECTION] = 1;
+                            bullets[slot].counter[TRACK_REVERSE_DELAY] = 0;
+                            // The link angle replaces this value on the first update.
+                            bullets[slot].value[0] = bullets[1].value[scratchCounters[0]-FIRST_TRACK_BULLET];
                             switch (sceneFrame)
                             {
                             case 800: bullets[slot].value[1] = 60.0; break;
@@ -4043,12 +4044,12 @@ void updateSpecialStageScript()
                                 bullets[slot].slot = slot;
                                 setBulletColor(slot,255,0,0);
                                 soundRequests[41] = 1;
-                                bullets[slot].counter[0] = -1;
-                                bullets[slot].counter[1] = 0;
-                                bullets[slot].counter[2] = 1;
-                                bullets[slot].counter[3] = 1;
-                                bullets[slot].counter[4] = 0;
-                                bullets[slot].value[0] = bullets[1].value[scratchCounters[0]-100];
+                                bullets[slot].counter[TRACK_RING] = -1;
+                                bullets[slot].counter[TRACK_TARGET] = 0;
+                                bullets[slot].counter[TRACK_STEP] = 1;
+                                bullets[slot].counter[TRACK_DIRECTION] = 1;
+                                bullets[slot].counter[TRACK_REVERSE_DELAY] = 0;
+                                bullets[slot].value[0] = bullets[1].value[scratchCounters[0]-FIRST_TRACK_BULLET];
                                 bullets[slot].value[1] = -100.0;
                                 bullets[slot].x = scratchValues[0];
                                 bullets[slot].y = scratchValues[1];
@@ -4074,12 +4075,12 @@ void updateSpecialStageScript()
                             bullets[slot].slot = slot;
                             setBulletColor(slot,0,0,255);
                             soundRequests[41] = 1;
-                            bullets[slot].counter[0] = -1;
-                            bullets[slot].counter[1] = 0;
-                            bullets[slot].counter[2] = 1;
-                            bullets[slot].counter[3] = 1;
-                            bullets[slot].counter[4] = 0;
-                            bullets[slot].value[0] = bullets[1].value[scratchCounters[0]-100];
+                            bullets[slot].counter[TRACK_RING] = -1;
+                            bullets[slot].counter[TRACK_TARGET] = 0;
+                            bullets[slot].counter[TRACK_STEP] = 1;
+                            bullets[slot].counter[TRACK_DIRECTION] = 1;
+                            bullets[slot].counter[TRACK_REVERSE_DELAY] = 0;
+                            bullets[slot].value[0] = bullets[1].value[scratchCounters[0]-FIRST_TRACK_BULLET];
                             bullets[slot].value[1] = 120.0;
                             bullets[slot].x = scratchValues[0];
                             bullets[slot].y = scratchValues[1];
@@ -4134,11 +4135,11 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,127,0,127);
                             soundRequests[41] = 1;
-                            bullets[bulletIndex].counter[0] = -1;
-                            bullets[bulletIndex].counter[1] = ringIndex;
-                            bullets[bulletIndex].counter[2] = 0;
-                            bullets[bulletIndex].counter[3] = 1;
-                            bullets[bulletIndex].counter[4] = 0;
+                            bullets[bulletIndex].counter[TRACK_RING] = -1;
+                            bullets[bulletIndex].counter[TRACK_TARGET] = ringIndex;
+                            bullets[bulletIndex].counter[TRACK_STEP] = 0;
+                            bullets[bulletIndex].counter[TRACK_DIRECTION] = 1;
+                            bullets[bulletIndex].counter[TRACK_REVERSE_DELAY] = 0;
                             bullets[bulletIndex].value[0] = radiansToDegrees(angle);
                             bullets[bulletIndex].value[1] = spreadOffset;
                             bullets[bulletIndex].x = scratchValues[0];
@@ -4162,11 +4163,11 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,127,0,127);
                             soundRequests[41] = 1;
-                            bullets[bulletIndex].counter[0] = -1;
-                            bullets[bulletIndex].counter[1] = ringIndex;
-                            bullets[bulletIndex].counter[2] = 0;
-                            bullets[bulletIndex].counter[3] = 1;
-                            bullets[bulletIndex].counter[4] = 0;
+                            bullets[bulletIndex].counter[TRACK_RING] = -1;
+                            bullets[bulletIndex].counter[TRACK_TARGET] = ringIndex;
+                            bullets[bulletIndex].counter[TRACK_STEP] = 0;
+                            bullets[bulletIndex].counter[TRACK_DIRECTION] = 1;
+                            bullets[bulletIndex].counter[TRACK_REVERSE_DELAY] = 0;
                             bullets[bulletIndex].value[0] = radiansToDegrees(angle);
                             bullets[bulletIndex].value[1] = spreadOffset;
                             bullets[bulletIndex].x = scratchValues[0];
@@ -4190,11 +4191,11 @@ void updateSpecialStageScript()
                             bullets[bulletIndex].slot = bulletIndex;
                             setBulletColor(bulletIndex,127,0,127);
                             soundRequests[41] = 1;
-                            bullets[bulletIndex].counter[0] = -1;
-                            bullets[bulletIndex].counter[1] = ringIndex;
-                            bullets[bulletIndex].counter[2] = 0;
-                            bullets[bulletIndex].counter[3] = 1;
-                            bullets[bulletIndex].counter[4] = 0;
+                            bullets[bulletIndex].counter[TRACK_RING] = -1;
+                            bullets[bulletIndex].counter[TRACK_TARGET] = ringIndex;
+                            bullets[bulletIndex].counter[TRACK_STEP] = 0;
+                            bullets[bulletIndex].counter[TRACK_DIRECTION] = 1;
+                            bullets[bulletIndex].counter[TRACK_REVERSE_DELAY] = 0;
                             bullets[bulletIndex].value[0] = radiansToDegrees(angle);
                             bullets[bulletIndex].value[1] = spreadOffset;
                             bullets[bulletIndex].x = scratchValues[0];
