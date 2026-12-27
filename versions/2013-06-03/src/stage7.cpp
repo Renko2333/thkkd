@@ -779,7 +779,7 @@ void updateSpecialChallenge()
                         else {r=255;g=0;b=127;angle=PI2/3;}
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
-                            bullets[n].value[0]=26*2.8;
+                            bullets[n].value[0]=ARROW_SPACING*2.8;
                             bullets[n].value[1]=0.54;
                             bullets[n].value[2]=angle;
                             bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
@@ -789,7 +789,7 @@ void updateSpecialChallenge()
                         }
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
-                            bullets[n].value[0]=26*2.8;
+                            bullets[n].value[0]=ARROW_SPACING*2.8;
                             bullets[n].value[1]=-0.54;
                             bullets[n].value[2]=angle;
                             bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
@@ -799,7 +799,7 @@ void updateSpecialChallenge()
                         }
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
-                            bullets[n].value[0]=26*3.1;
+                            bullets[n].value[0]=ARROW_SPACING*3.1;
                             bullets[n].value[1]=0.315;
                             bullets[n].value[2]=angle;
                             bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
@@ -809,7 +809,7 @@ void updateSpecialChallenge()
                         }
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
-                            bullets[n].value[0]=26*3.1;
+                            bullets[n].value[0]=ARROW_SPACING*3.1;
                             bullets[n].value[1]=-0.315;
                             bullets[n].value[2]=angle;
                             bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
@@ -819,7 +819,7 @@ void updateSpecialChallenge()
                         }
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
-                            bullets[n].value[0]=26*3.5;
+                            bullets[n].value[0]=ARROW_SPACING*3.5;
                             bullets[n].value[1]=0.14;
                             bullets[n].value[2]=angle;
                             bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
@@ -829,7 +829,7 @@ void updateSpecialChallenge()
                         }
                         n=allocateProjectile(11,1,r,g,b,0,255,0);
                         if(n!=-1) {
-                            bullets[n].value[0]=26*3.5;
+                            bullets[n].value[0]=ARROW_SPACING*3.5;
                             bullets[n].value[1]=-0.14;
                             bullets[n].value[2]=angle;
                             bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
@@ -840,7 +840,7 @@ void updateSpecialChallenge()
                         for(int j=1;j<=4;j++) {
                             n=allocateProjectile(11,1,r,g,b,0,255,0);
                             if(n!=-1) {
-                                bullets[n].value[0]=j*26;
+                                bullets[n].value[0]=j*ARROW_SPACING;
                                 bullets[n].value[1]=0.0;
                                 bullets[n].value[2]=angle;
                                 bullets[n].x=enemies[boss].x+cos(scratchValues[0]+bullets[n].value[2]+bullets[n].value[1])*bullets[n].value[0];
