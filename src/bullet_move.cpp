@@ -3005,23 +3005,27 @@ void movePeriodicLowerRight(int index)
     }
 }
 
+const int RECORD_X = -20;
+const int RECORD_Y = FMY/2;
+const int RECORD_RADIUS = 460;
+
 void approachEdgeAndEmitArcs(int index)
 {
     if (bullets[index].count <= 120)
     {
-        approachValue(&bullets[index].x,-20.0,40.0);
+        approachValue(&bullets[index].x,RECORD_X,40.0);
         approachValue(&bullets[index].y,50.0,40.0);
     }
     else if (bullets[index].count <= 200)
     {
-        approachValue(&bullets[index].x,-20.0,20.0);
-        approachValue(&bullets[index].y,224.0,20.0);
+        approachValue(&bullets[index].x,RECORD_X,20.0);
+        approachValue(&bullets[index].y,RECORD_Y,20.0);
         if (bullets[index].count == 160)
             createEffect(12,DxLib::GetColor(255,255,255),enemies[bossState.enemyIndex].x,enemies[bossState.enemyIndex].y);
         else if (bullets[index].count == 200)
         {
-            bullets[index].x = -20.0;
-            bullets[index].y = 224.0;
+            bullets[index].x = RECORD_X;
+            bullets[index].y = RECORD_Y;
         }
     }
     else
@@ -3032,7 +3036,7 @@ void approachEdgeAndEmitArcs(int index)
         if (bullets[index].count%6 == 0)
         {
             int child;
-            double radius = nextSequenceValue(380.0)+80.0;
+            double radius = nextSequenceValue(RECORD_RADIUS-80.0)+80.0;
             for (int i=0; i<=5; i++)
             {
                 child = allocateProjectile(10,0,0,255,255,0,255,0);
@@ -3040,9 +3044,9 @@ void approachEdgeAndEmitArcs(int index)
                 {
                     bullets[child].update = 141;
                     bullets[child].value[0] = radius;
-                    bullets[child].value[1] = -PI/2-i*((211600.0-radius*radius)*0.0000003+0.01);
-                    bullets[child].x = cos(bullets[child].value[1])*bullets[child].value[0]+(-20.0);
-                    bullets[child].y = sin(bullets[child].value[1])*bullets[child].value[0]+224.0;
+                    bullets[child].value[1] = -PI/2-i*((RECORD_RADIUS*RECORD_RADIUS-radius*radius)*0.0000003+0.01);
+                    bullets[child].x = RECORD_X+cos(bullets[child].value[1])*bullets[child].value[0];
+                    bullets[child].y = RECORD_Y+sin(bullets[child].value[1])*bullets[child].value[0];
                     bullets[child].angle = bullets[child].value[1]+PI/2;
                 }
             }
@@ -3050,9 +3054,9 @@ void approachEdgeAndEmitArcs(int index)
         if (bullets[index].count%36 == 0)
         {
             int child;
-            double radius = sqrt((player.x-(-20.0))*(player.x-(-20.0))+(player.y-224.0)*(player.y-224.0));
+            double radius = sqrt((player.x-RECORD_X)*(player.x-RECORD_X)+(player.y-RECORD_Y)*(player.y-RECORD_Y));
             if (radius < 80.0)
-                radius = nextSequenceValue(380.0)+80.0;
+                radius = nextSequenceValue(RECORD_RADIUS-80.0)+80.0;
             for (int i=0; i<=5; i++)
             {
                 child = allocateProjectile(10,0,255,0,0,0,255,0);
@@ -3060,9 +3064,9 @@ void approachEdgeAndEmitArcs(int index)
                 {
                     bullets[child].update = 141;
                     bullets[child].value[0] = radius;
-                    bullets[child].value[1] = -PI/2-i*((211600.0-radius*radius)*0.0000003+0.01);
-                    bullets[child].x = cos(bullets[child].value[1])*bullets[child].value[0]+(-20.0);
-                    bullets[child].y = sin(bullets[child].value[1])*bullets[child].value[0]+224.0;
+                    bullets[child].value[1] = -PI/2-i*((RECORD_RADIUS*RECORD_RADIUS-radius*radius)*0.0000003+0.01);
+                    bullets[child].x = RECORD_X+cos(bullets[child].value[1])*bullets[child].value[0];
+                    bullets[child].y = RECORD_Y+sin(bullets[child].value[1])*bullets[child].value[0];
                     bullets[child].angle = bullets[child].value[1]+PI/2;
                 }
             }
@@ -3072,8 +3076,8 @@ void approachEdgeAndEmitArcs(int index)
 
 void moveEdgeArc(int index)
 {
-    bullets[index].x = cos(bullets[index].value[1])*bullets[index].value[0]+(-20.0);
-    bullets[index].y = sin(bullets[index].value[1])*bullets[index].value[0]+224.0;
+    bullets[index].x = RECORD_X+cos(bullets[index].value[1])*bullets[index].value[0];
+    bullets[index].y = RECORD_Y+sin(bullets[index].value[1])*bullets[index].value[0];
     bullets[index].angle = bullets[index].value[1]+PI/2;
     bullets[index].value[1] = bullets[index].value[1]+scratchValues[0];
     if (bullets[index].value[1] > PI/2)
