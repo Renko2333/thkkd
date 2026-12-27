@@ -43,8 +43,10 @@ const int SPHERE_DIVISIONS = 10;
 #define ENEMY_PATTERN_MAX 150
 #define SHOT_KND_MAX 200
 const int ENEMY_HOLD = 0;
-const int BULLET_ILLUSION = 22;
 const int BULLET_HOLD = 25;
+
+const int BULLET_ILLUSION = 22;
+const int BULLET_HEXAGRAM = 25;
 const int BULLET_BLACK_STONE = 27;
 const int BULLET_WHITE_STONE = 28;
 const int BULLET_TRANSFER_RING = 29;

@@ -1488,7 +1488,7 @@ void moveGradualHoming(int index)
     if (bullets[index].count >= 60 && bullets[index].count <= 280)
     {
         if (bullets[index].count == 60)
-            bullets[index].blendMode = 0;
+            bullets[index].blendMode = DX_BLENDMODE_NOBLEND;
         double direction = atan2(player.y-bullets[index].y,player.x-bullets[index].x);
         bullets[index].moveX = bullets[index].moveX+cos(direction)*0.01;
         bullets[index].moveY = bullets[index].moveY+sin(direction)*0.01;

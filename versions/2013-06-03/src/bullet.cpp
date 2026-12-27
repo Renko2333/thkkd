@@ -20,8 +20,8 @@ void clearProjectile(int index, ClearCommand command)
             bullets[index].state = BULLET_DISAPPEARING;
             bullets[index].lifecycleCount = 0;
             bullets[index].update = 0;
-            if (bullets[index].blendMode == 0)
-                bullets[index].blendMode = 1;
+            if (bullets[index].blendMode == DX_BLENDMODE_NOBLEND)
+                bullets[index].blendMode = DX_BLENDMODE_ALPHA;
         }
         break;
     case CLEAR_BUBBLE:

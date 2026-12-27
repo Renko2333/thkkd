@@ -554,7 +554,7 @@ void stageThreeFinalEncounter()
                     case 4:r=0;g=255;b=255;break;
                     case 5:r=0;g=0;b=255;break;
                     }
-                    index=allocateProjectile(25,2,r,g,b,0,255,1);
+                    index=allocateProjectile(BULLET_HEXAGRAM,2,r,g,b,DX_BLENDMODE_NOBLEND,255,1);
                     if(index!=-1) {
                         scratchCounters[5+i]=index;
                         bullets[index].value[0]=192.0;
@@ -613,7 +613,7 @@ void stageThreeFinalEncounter()
                             case 4:r=0;g=255;b=255;break;
                             case 5:r=0;g=0;b=255;break;
                             }
-                            other=allocateProjectile(25,2,r,g,b,1,128,1);
+                            other=allocateProjectile(BULLET_HEXAGRAM,2,r,g,b,DX_BLENDMODE_ALPHA,128,1);
                             if(other!=-1) {
                                 bullets[other].x=bullets[scratchCounters[5+i]].x;
                                 bullets[other].y=bullets[scratchCounters[5+i]].y;
@@ -673,7 +673,7 @@ void stageThreeFinalEncounter()
                             case 4:r=0;g=255;b=255;break;
                             case 5:r=0;g=0;b=255;break;
                             }
-                            other=allocateProjectile(25,2,r,g,b,1,128,1);
+                            other=allocateProjectile(BULLET_HEXAGRAM,2,r,g,b,DX_BLENDMODE_ALPHA,128,1);
                             if(other!=-1) {
                                 bullets[other].x=bullets[scratchCounters[5+i]].x;
                                 bullets[other].y=bullets[scratchCounters[5+i]].y;

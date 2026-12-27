@@ -1080,7 +1080,7 @@ void drawLiveBullet(int i)
             SetDrawBright(254,254,254);
         }
         break;
-    case 25:
+    case BULLET_HEXAGRAM:
     {
         x=bullets[i].x+FX; y=bullets[i].y+FY;
         angle=bullets[i].value[0];
@@ -1215,7 +1215,7 @@ void drawAppearingBullet(int i)
         break;
     case 1: goto drawSecondGraphPair;
     case 11: goto drawSecondGraphPair;
-    case 25:
+    case BULLET_HEXAGRAM:
     drawSecondGraphPair:
         SetDrawBright(bullets[i].red,bullets[i].green,bullets[i].blue);
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,scale,bullets[i].angle,bulletGraphs[1][1],TRUE);
@@ -1390,7 +1390,7 @@ void drawDisappearingBullet(int i)
         DrawRotaGraphFdF(bullets[i].x,bullets[i].y,0.125,0.0,bulletGraphs[2][1],TRUE);
         SetDrawBright(254,254,254);
         break;
-    case 25:
+    case BULLET_HEXAGRAM:
     {
         SetDrawBlendMode(bullets[i].blendMode,(int)(bullets[i].blendParam*(1.0-bullets[i].lifecycleCount/10.0)));
         x=bullets[i].x+FX; y=bullets[i].y+FY;
@@ -1766,14 +1766,15 @@ void drawBullets()
         begin=group*BULLET_GROUP_SIZE; end=begin+BULLET_GROUP_SIZE;
         SetDrawBlendMode(DX_BLENDMODE_NOBLEND,255);
         for(i=begin;i<end;i++)
-            if(bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode==0) drawLiveBullet(i);
+            if(bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode==DX_BLENDMODE_NOBLEND) drawLiveBullet(i);
         SetDrawBlendMode(DX_BLENDMODE_ADD,255);
         for(i=begin;i<end;i++)
-            if(bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode==2 && bullets[i].blendParam==255) drawLiveBullet(i);
+            if(bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode==DX_BLENDMODE_ADD &&
+               bullets[i].blendParam==255) drawLiveBullet(i);
         for(i=begin;i<end;i++)
             if(bullets[i].state==BULLET_APPEARING || bullets[i].state==BULLET_DISAPPEARING ||
-               (bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode!=0 &&
-               (bullets[i].blendMode!=2 || bullets[i].blendParam!=255)))
+               (bullets[i].state==BULLET_ACTIVE && bullets[i].blendMode!=DX_BLENDMODE_NOBLEND &&
+                (bullets[i].blendMode!=DX_BLENDMODE_ADD || bullets[i].blendParam!=255)))
             {
                 if(bullets[i].state==BULLET_ACTIVE)
                 {
