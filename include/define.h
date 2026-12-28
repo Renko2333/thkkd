@@ -70,3 +70,5 @@ const int SPELL_RECORDS = 160;
 const int OMNIVERSE_RECORDS = 40;
 const int FIRST_OMNIVERSE_SPELL = 153;
 const int FIRST_OMNIVERSE_VARIANT = 158;
+
+#include "struct.h"

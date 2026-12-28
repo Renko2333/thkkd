@@ -48,6 +48,8 @@ fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 
 ## 修改源码后验证
 
+游戏各编译单元都从 [GV.h](include/GV.h) 引入公共声明。单独检查结构体时，请包含 [define.h](include/define.h)。它先定义数组容量，再在末尾引入 [struct.h](include/struct.h)。
+
 含日文的 C++ 源码使用 CP932 编码。保存时请保留文件的原编码和行尾。常规构建校验 `src/` 和 `include/` 中各文件的路径及内容，哪怕只改注释也会改变源码散列。
 
 修改源码后，可以先生成原生程序，再单独验证这次构建。

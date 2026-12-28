@@ -8,7 +8,6 @@
 #include <limits.h>
 
 #include "define.h"
-#include "struct.h"
 #include "function.h"
 
 const bool selectPracticePart = false;

@@ -63,3 +63,5 @@ const int BULLET_ALLY = 32;
 const int SEQUENCE_LENGTH = 1024;
 
 const int SPELL_RECORDS = 160;
+
+#include "struct.h"

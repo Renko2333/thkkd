@@ -1,6 +1,6 @@
 #pragma once
 
-#include "struct.h"
+#include "define.h"
 
 // 3Dbackground.cpp
 void IniObj(int graph, int textureSize, int left, int top, int right, int bottom,
