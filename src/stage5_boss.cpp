@@ -20,6 +20,9 @@ int createEnemyMarker(int kind,int colorIndex,int health,int update,double x,dou
 
 const int FAIRY_RING_INTERVAL = 42;
 
+const int ORBIT_SHOTS = 12;
+VECTOR stageVectors[ORBIT_SHOTS] = {0};
+
 void stageFiveFinalEncounter()
 {
     int enemy=bossState.enemyIndex;

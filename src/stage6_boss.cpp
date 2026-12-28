@@ -88,6 +88,9 @@ const int DW_RED_BASE = 0;
 const int DW_GREEN_BASE = DW_LINE_SIZE;
 const int DW_BLUE_BASE = 2*DW_LINE_SIZE;
 
+const int SPHERE_DIVISIONS = 10;
+VECTOR spherePoints[SPHERE_DIVISIONS*SPHERE_DIVISIONS] = {0};
+
 void updateSpecialStageScript()
 {
     int boss = bossState.enemyIndex;

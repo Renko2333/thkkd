@@ -97,8 +97,6 @@ extern double shotPanelTargetAlpha;
 extern int sceneFrame;
 extern ShotChoice shotChoice[PLAYER_SHOT_COUNT];
 extern int sceneMode;
-extern VECTOR stageVectors[ORBIT_SHOTS];
-extern VECTOR spherePoints[SPHERE_DIVISIONS*SPHERE_DIVISIONS];
 
 extern int enemy_range[20];
 extern void (*enemy_pattern[ENEMY_PATTERN_MAX])(int);
