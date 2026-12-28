@@ -22,18 +22,20 @@ double Vector2OuterProduct(const Vector2_t *a, const Vector2_t *b)
 
 double get_distance(double x, double y, double x1, double y1, double x2, double y2)
 {
-    double dx = x2 - x1;
-    double dy = y2 - y1;
-    double a = dx * dx + dy * dy;
-    double b = dx * (x1 - x) + dy * (y1 - y);
-    double t = -b / a;
+    double dx, dy, a, b, t, tx, ty;
+    double distance;
+    dx = x2 - x1;
+    dy = y2 - y1;
+    a = dx * dx + dy * dy;
+    b = dx * (x1 - x) + dy * (y1 - y);
+    t = -b / a;
     if (t < 0.0)
         t = 0.0;
     else if (t > 1.0)
         t = 1.0;
-    double tx = x1 + dx * t;
-    double ty = y1 + dy * t;
-    double distance = sqrt((x - tx) * (x - tx) + (y - ty) * (y - ty));
+    tx = x1 + dx * t;
+    ty = y1 + dy * t;
+    distance = sqrt((x - tx) * (x - tx) + (y - ty) * (y - ty));
     return distance;
 }
 
@@ -49,19 +51,20 @@ double question_point_and_circle(pt_t a, pt_t b, double radius)
 
 double get_sita(pt_t originPoint, pt_t firstPoint, pt_t secondPoint)
 {
-    Vector2_t origin, first, second;
-    Vector2_t vA, vB;
-    origin.x = originPoint.x;
-    origin.y = originPoint.y;
-    first.x = firstPoint.x;
-    first.y = firstPoint.y;
-    second.x = secondPoint.x;
-    second.y = secondPoint.y;
-    Vector2Diff(&vA, &first, &origin);
-    Vector2Diff(&vB, &second, &origin);
-    double crossZ = Vector2OuterProduct(&vA, &vB);
-    double dotValue = Vector2InnerProduct(&vA, &vB);
-    double theta = atan2(crossZ, dotValue);
+    Vector2_t c, p, q;
+    Vector2_t cp, cq;
+    double s, t, theta;
+    c.x = originPoint.x;
+    c.y = originPoint.y;
+    p.x = firstPoint.x;
+    p.y = firstPoint.y;
+    q.x = secondPoint.x;
+    q.y = secondPoint.y;
+    Vector2Diff(&cp, &p, &c);
+    Vector2Diff(&cq, &q, &c);
+    s = Vector2OuterProduct(&cp, &cq);
+    t = Vector2InnerProduct(&cp, &cq);
+    theta = atan2(s, t);
     return theta;
 }
 
