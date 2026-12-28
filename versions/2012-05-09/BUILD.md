@@ -50,7 +50,7 @@ fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 
 游戏各编译单元都从 [GV.h](include/GV.h) 引入公共声明。单独检查结构体时，请包含 [define.h](include/define.h)。它先定义数组容量，再在末尾引入 [struct.h](include/struct.h)。
 
-含日文的 C++ 源码使用 CP932 编码。保存时请保留文件的原编码和行尾。常规构建校验 `src/` 和 `include/` 中各文件的路径及内容，哪怕只改注释也会改变源码散列。
+含日文的 C++ 源码和 `.vcproj` 工程文件使用 CP932 编码，工程 XML 声明为 `shift_jis`。`.sln` 解决方案使用带 BOM 的 UTF-8。保存时请保留文件的原编码和行尾。常规构建校验 `src/` 和 `include/` 中各文件的路径及内容，哪怕只改注释也会改变源码散列。
 
 修改源码后，可以先生成原生程序，再单独验证这次构建。
 
@@ -100,7 +100,7 @@ DX Library 2.24c 使用 DGCA 自解压包。脚本读取其中的压缩数据，
 - `Release | Win32` 输出到 `proj/Release/`，EXE 记录本机的 PDB 路径。
 - `Debug | Win32` 输出到 `proj/Debug/`，使用 `/MTd` 和 2.24c 原包中的调试库，支持增量链接。
 
-脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。各单元共用相同的编译设置。工程显式启用 `/MT /GL`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，按工程顺序传入 OBJ。[属性表](proj/build.vsprops) 指定并行编译、输出目录、映射文件和原版 PDB 路径。进行整文件比较时请使用脚本生成的 Release 副本。
+脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。各单元共用相同的编译设置。工程显式设置 `/MT /GL /W3`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，按工程顺序传入 OBJ。[属性表](proj/build.vsprops) 指定并行编译、输出目录、映射文件和原版 PDB 路径。进行整文件比较时请使用脚本生成的 Release 副本。
 
 ## 常见问题
 

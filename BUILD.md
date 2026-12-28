@@ -50,7 +50,7 @@ fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 
 游戏各编译单元都从 [GV.h](include/GV.h) 引入公共声明。单独检查结构体时，请包含 [define.h](include/define.h)。它先定义数组容量，再在末尾引入 [struct.h](include/struct.h)。
 
-含日文的 C++ 源码使用 CP932 编码。保存时请保留文件的原编码和行尾。常规构建校验 `src/` 和 `include/` 中各文件的路径及内容，哪怕只改注释也会改变源码散列。
+含日文的 C++ 源码和 `.vcproj` 工程文件使用 CP932 编码，工程 XML 声明为 `shift_jis`。`.sln` 解决方案使用带 BOM 的 UTF-8。保存时请保留文件的原编码和行尾。常规构建校验 `src/` 和 `include/` 中各文件的路径及内容，哪怕只改注释也会改变源码散列。
 
 修改源码后，可以先生成原生程序，再单独验证这次构建。
 
@@ -81,10 +81,11 @@ python -B proj/identity.py local --check-edits
 - `Release | Win32` 输出到 `proj/Release/`，EXE 记录本机的 PDB 路径。
 - `Debug | Win32` 输出到 `proj/Debug/`，使用 `/MTd` 和 3.09 完整开发包中的 x86 调试库（`*_d.lib`），支持增量链接，在画面左上角显示关卡帧数。脚本只准备和验证 Release 配置。
 
-脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。所有编译单元共用 Release 设置。工程显式启用 `/MT /GL`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，OBJ 按工程中的顺序传入。[属性表](proj/build.vsprops) 设置并行编译、输出目录、映射文件和写入 EXE 的原版 PDB 路径。复现原版时请使用脚本生成的 Release 副本。
+脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。所有编译单元共用 Release 设置。工程显式设置 `/MT /GL /W3`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，OBJ 按工程中的顺序传入。[属性表](proj/build.vsprops) 设置并行编译、输出目录、映射文件和写入 EXE 的原版 PDB 路径。复现原版时请使用脚本生成的 Release 副本。
 
 ## 常见问题
 
+- **编译警告**　使用 `/W3` 时，VC9 会对 `strcpy`、`sprintf` 和 `fopen` 等调用报告 C4996，`stage7.cpp` 中两处传参还会触发常量截断警告 C4305 和 C4309。可在 `native/vcbuild*.log` 中查看具体位置。原版一致性以最终文件的完整比较结果为准。
 - **输出目录已存在**　每次新构建换一个名称。`build.py` 和 `identity.py` 分步执行时，两条命令使用同一个名称。
 - **PDB 源码校验提示**　VC9 有时会在 28 KiB 读取块的边界切开日文双字节字符。先确认源码编码及快照，再查看 `native.json`。此提示不改写 PDB，也不改变最终 EXE 的验收条件。
 - **VCBuild 重试**　旧版工具偶尔启动失败，`mt.exe` 也可能在嵌入清单后报告 `C101008D`。脚本保留各次日志，检查链接输入次序，并要求链接器仅实际启动一次。若原生 PE 校验和为零，还须确认重试成功且清单报错时与重试后的 EXE 长度和 SHA-256 相同。旧输出缺少相应记录时请重新构建。

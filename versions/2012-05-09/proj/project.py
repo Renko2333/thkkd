@@ -24,7 +24,7 @@ TOOL_COMMANDS = (b'cl.exe @', b'rc.exe ', b'link.exe @', b'mt.exe @')
 VCBUILD_ATTEMPTS = 5 + len(TOOL_COMMANDS)
 TARGET_SIZE = 2400256
 TARGET_SHA = 'b0930fa7700bbd36e4c1ca6b158766f5dc994e5fb0caaa979cd3864016ef4642'
-CONFIG_SHA = '10b59737d994e8b75050021ddabce71e2573ecb90a06f348bec4a81509d4ca60'
+CONFIG_SHA = '8c67b2f5106be80f9c843a2595c1daaaadf98a4f4c2e2df0820a40fb44712a8b'
 SOURCE_SHA = 'c72ede83f99a2392ca3351b602e1d2875833d53f50686dae9686da8f039ee3f7'
 TOOL_SHA = '4795cee4ceee1353a3578cc4796ec8828628c7a06b2d17929dc235e14d7c016b'
 BUILDER_SHA = 'b13c2a4bbb06ba060cf9a0e6694afde6a3831fda848e03ced93f53b0762317f7'
@@ -99,7 +99,7 @@ def project(folder=PROJECT):
     check(sha(files['application.ico']) == ICON_SHA, 'Application icon mismatch')
 
     # VCBuild takes its link inputs in project order. Keep one file list.
-    doc = ET.fromstring(files[PROJECT_FILE])
+    doc = ET.fromstring(files[PROJECT_FILE].decode('cp932'))
     [config] = doc.findall("Configurations/Configuration[@Name='Release|Win32']")
     units = []
     for entry in doc.iter('File'):
