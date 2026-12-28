@@ -1039,7 +1039,7 @@ void drawOptionsScene()
 
 void updateOptions()
 {
-    int mask=1; // Original has an otherwise unread initialized dword. Name/purpose not recovered.
+    int mul=1;
     SetFontSize(30);
     DrawFormatString(140,90,menuValues[MENU_OPTION]==0 ? GetColor(255,255,255) : GetColor(128,128,128), " BGM Volume");
     DrawFormatString(335,90,menuValues[MENU_OPTION]==0 ? GetColor(255,255,128) : GetColor(128,128,64), "%d", editData.musicVolume);
