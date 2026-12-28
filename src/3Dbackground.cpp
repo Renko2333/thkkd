@@ -10,7 +10,6 @@ VtPm_t VtPm[6]={{-1,1,0,0},{1,1,1,0},{-1,-1,0,1},{1,-1,1,1},{-1,-1,0,1},{1,1,1,0
 void IniObj(int graph,int textureSize,int left,int top,int right,int bottom,float halfWidth,float halfHeight,int mode,float front,float frontLimit,float backLimit,float back,float x,float y,int slices)
 {
     int i;
-    float uOffset, vOffset, scaleU, scaleV;
     if (ObjectNum >= OBJECT_NUM_MAX - 1) {
 #ifndef NDEBUG
         printfDx("オブジェクトの登録数が上限を超えました\n");
@@ -41,10 +40,8 @@ void IniObj(int graph,int textureSize,int left,int top,int right,int bottom,floa
         return;
     }
     Object[i].Zhaba = (Object[i].FromZ - Object[i].ToZ) / (Object[i].ObchindMax - 1);
-    uOffset = (float)Object[i].ImgX1 / Object[i].ImgSize;
-    scaleU = (float)(Object[i].ImgX2 - Object[i].ImgX1) / Object[i].ImgSize;
-    vOffset = (float)Object[i].ImgY1 / Object[i].ImgSize;
-    scaleV = (float)(Object[i].ImgY2 - Object[i].ImgY1) / Object[i].ImgSize;
+    float ou1 = (float)Object[i].ImgX1 / Object[i].ImgSize, ou2 = (float)(Object[i].ImgX2 - Object[i].ImgX1) / Object[i].ImgSize;
+    float ov1 = (float)Object[i].ImgY1 / Object[i].ImgSize, ov2 = (float)(Object[i].ImgY2 - Object[i].ImgY1) / Object[i].ImgSize;
     for (int j = 0; j < Object[i].ObchindMax; j++) {
         Object[i].ObChild[j].x = x;
         Object[i].ObChild[j].y = y;
@@ -54,8 +51,8 @@ void IniObj(int graph,int textureSize,int left,int top,int right,int bottom,floa
             Object[i].ObChild[j].Vertex[k].b = 255;
             Object[i].ObChild[j].Vertex[k].g = 255;
             Object[i].ObChild[j].Vertex[k].r = 255;
-            Object[i].ObChild[j].Vertex[k].u = scaleU * VtPm[k].u + uOffset;
-            Object[i].ObChild[j].Vertex[k].v = scaleV * VtPm[k].v + vOffset;
+            Object[i].ObChild[j].Vertex[k].u = ou2 * VtPm[k].u + ou1;
+            Object[i].ObChild[j].Vertex[k].v = ov2 * VtPm[k].v + ov1;
         }
     }
 }
@@ -63,59 +60,59 @@ void IniObj(int graph,int textureSize,int left,int top,int right,int bottom,floa
 
 void ClacObject()
 {
-    int j, k;
-    for (int i = 0; i < ObjectNum; i++) {
-        for (j = 0; j < Object[i].ObchindMax; j++) {
-            Object[i].ObChild[j].z -= 3.0;
-            for (k = 0; k < 6; k++) {
-                switch (Object[i].Type) {
+    int t, s, i;
+    for (t = 0; t < ObjectNum; t++) {
+        for (s = 0; s < Object[t].ObchindMax; s++) {
+            Object[t].ObChild[s].z -= 3.0;
+            for (i = 0; i < 6; i++) {
+                switch (Object[t].Type) {
                 case 0:
-                    Object[i].ObChild[j].Vertex[k].pos.x = Object[i].ObChild[j].x + Object[i].LargeX * VtPm[k].x;
-                    Object[i].ObChild[j].Vertex[k].pos.y = Object[i].ObChild[j].y + Object[i].LargeY * VtPm[k].y;
-                    Object[i].ObChild[j].Vertex[k].pos.z = Object[i].ObChild[j].z;
+                    Object[t].ObChild[s].Vertex[i].pos.x = Object[t].ObChild[s].x + Object[t].LargeX * VtPm[i].x;
+                    Object[t].ObChild[s].Vertex[i].pos.y = Object[t].ObChild[s].y + Object[t].LargeY * VtPm[i].y;
+                    Object[t].ObChild[s].Vertex[i].pos.z = Object[t].ObChild[s].z;
                     break;
                 case 1:
-                    Object[i].ObChild[j].Vertex[k].pos.x = Object[i].ObChild[j].x;
-                    Object[i].ObChild[j].Vertex[k].pos.y = Object[i].ObChild[j].y + Object[i].LargeY * VtPm[k].y;
-                    Object[i].ObChild[j].Vertex[k].pos.z = Object[i].ObChild[j].z + Object[i].Zhaba / 2 * VtPm[k].x;
+                    Object[t].ObChild[s].Vertex[i].pos.x = Object[t].ObChild[s].x;
+                    Object[t].ObChild[s].Vertex[i].pos.y = Object[t].ObChild[s].y + Object[t].LargeY * VtPm[i].y;
+                    Object[t].ObChild[s].Vertex[i].pos.z = Object[t].ObChild[s].z + Object[t].Zhaba / 2 * VtPm[i].x;
                     break;
                 case 2:
-                    Object[i].ObChild[j].Vertex[k].pos.x = Object[i].ObChild[j].x + Object[i].LargeX * VtPm[k].x;
-                    Object[i].ObChild[j].Vertex[k].pos.y = Object[i].ObChild[j].y;
-                    Object[i].ObChild[j].Vertex[k].pos.z = Object[i].ObChild[j].z + Object[i].Zhaba / 2 * VtPm[k].y;
+                    Object[t].ObChild[s].Vertex[i].pos.x = Object[t].ObChild[s].x + Object[t].LargeX * VtPm[i].x;
+                    Object[t].ObChild[s].Vertex[i].pos.y = Object[t].ObChild[s].y;
+                    Object[t].ObChild[s].Vertex[i].pos.z = Object[t].ObChild[s].z + Object[t].Zhaba / 2 * VtPm[i].y;
                     break;
                 }
             }
         }
-        if (Object[i].FromZ - Object[i].FadeFromZ <= 0.0) {
+        if (Object[t].FromZ - Object[t].FadeFromZ <= 0.0) {
 #ifndef NDEBUG
-            printfDx("Object[%d] のFromZの範囲が不正です\n",i);
+            printfDx("Object[%d] のFromZの範囲が不正です\n",t);
 #endif
-        } else if (Object[i].FadeToZ - Object[i].ToZ <= 0.0) {
+        } else if (Object[t].FadeToZ - Object[t].ToZ <= 0.0) {
 #ifndef NDEBUG
-            printfDx("Object[%d] のToZの範囲が不正です\n",i);
+            printfDx("Object[%d] のToZの範囲が不正です\n",t);
 #endif
         } else {
-            for (j = 0; j < Object[i].ObchindMax; j++) {
-                if (Object[i].ObChild[j].z < Object[i].ToZ - Object[i].Zhaba * 0.5f) {
-                    float under = Object[i].ToZ - Object[i].Zhaba * 0.5f - Object[i].ObChild[j].z;
-                    Object[i].ObChild[j].z = Object[i].FromZ + Object[i].Zhaba * 0.5f - under;
-                } else if (Object[i].ObChild[j].z > Object[i].FromZ + Object[i].Zhaba * 0.5f) {
-                    float over = Object[i].ObChild[j].z - (Object[i].FromZ + Object[i].Zhaba * 0.5f);
-                    Object[i].ObChild[j].z = Object[i].ToZ - Object[i].Zhaba * 0.5f + over;
+            for (s = 0; s < Object[t].ObchindMax; s++) {
+                if (Object[t].ObChild[s].z < Object[t].ToZ - Object[t].Zhaba * 0.5f) {
+                    float under = Object[t].ToZ - Object[t].Zhaba * 0.5f - Object[t].ObChild[s].z;
+                    Object[t].ObChild[s].z = Object[t].FromZ + Object[t].Zhaba * 0.5f - under;
+                } else if (Object[t].ObChild[s].z > Object[t].FromZ + Object[t].Zhaba * 0.5f) {
+                    float over = Object[t].ObChild[s].z - (Object[t].FromZ + Object[t].Zhaba * 0.5f);
+                    Object[t].ObChild[s].z = Object[t].ToZ - Object[t].Zhaba * 0.5f + over;
                 }
-                for (k = 0; k < 6; k++) {
-                    float z = Object[i].ObChild[j].Vertex[k].pos.z;
-                    if (z <= Object[i].ToZ)
-                        Object[i].ObChild[j].Vertex[k].a = 0;
-                    else if (Object[i].ToZ < z && z < Object[i].FadeToZ)
-                        Object[i].ObChild[j].Vertex[k].a = (unsigned char)(255.0 / (Object[i].FadeToZ - Object[i].ToZ) * (z - Object[i].ToZ));
-                    else if (Object[i].FadeToZ <= z && z <= Object[i].FadeFromZ)
-                        Object[i].ObChild[j].Vertex[k].a = 255;
-                    else if (Object[i].FadeFromZ < z && z < Object[i].FromZ)
-                        Object[i].ObChild[j].Vertex[k].a = (unsigned char)(255.0 / (Object[i].FromZ - Object[i].FadeFromZ) * (Object[i].FromZ - z));
-                    else if (Object[i].FromZ <= z)
-                        Object[i].ObChild[j].Vertex[k].a = 0;
+                for (i = 0; i < 6; i++) {
+                    float z = Object[t].ObChild[s].Vertex[i].pos.z;
+                    if (z <= Object[t].ToZ)
+                        Object[t].ObChild[s].Vertex[i].a = 0;
+                    else if (Object[t].ToZ < z && z < Object[t].FadeToZ)
+                        Object[t].ObChild[s].Vertex[i].a = (unsigned char)(255.0 / (Object[t].FadeToZ - Object[t].ToZ) * (z - Object[t].ToZ));
+                    else if (Object[t].FadeToZ <= z && z <= Object[t].FadeFromZ)
+                        Object[t].ObChild[s].Vertex[i].a = 255;
+                    else if (Object[t].FadeFromZ < z && z < Object[t].FromZ)
+                        Object[t].ObChild[s].Vertex[i].a = (unsigned char)(255.0 / (Object[t].FromZ - Object[t].FadeFromZ) * (Object[t].FromZ - z));
+                    else if (Object[t].FromZ <= z)
+                        Object[t].ObChild[s].Vertex[i].a = 0;
                 }
             }
         }
@@ -131,12 +128,12 @@ void SwapObChild(ObChild_t *a, ObChild_t *b)
 
 void SortObject()
 {
-    int j;
-    for(int i=0;i<ObjectNum;i++)
-        for(j=0;j<Object[i].ObchindMax;j++)
-            for(int k=j+1;k<Object[i].ObchindMax;k++)
-                if(Object[i].ObChild[j].z < Object[i].ObChild[k].z)
-                    SwapObChild(&Object[i].ObChild[j],&Object[i].ObChild[k]);
+    int i, j, t;
+    for(t=0;t<ObjectNum;t++)
+        for(i=0;i<Object[t].ObchindMax;i++)
+            for(j=i+1;j<Object[t].ObchindMax;j++)
+                if(Object[t].ObChild[i].z < Object[t].ObChild[j].z)
+                    SwapObChild(&Object[t].ObChild[i],&Object[t].ObChild[j]);
 }
 
 void Main3Dbackground()
