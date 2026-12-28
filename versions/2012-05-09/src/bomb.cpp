@@ -115,8 +115,8 @@ void updateBomb()
         }
         bombEffects[0].value[5]=sin(bombEffects[0].value[2])*bombEffects[0].value[3];
         break;
-    case 1: {
-        double angle,rad,theta;
+    case 1:
+        double angle,theta,rad;
         if(player.bombTimer<=bombDuration[1]-10) {
             bombEffects[0].value[5]+=0.0001;
             if(player.bombTimer<=19) bombEffects[0].value[6]-=0.05;
@@ -138,7 +138,6 @@ void updateBomb()
         bombEffects[0].value[0]+=bombEffects[0].value[5];
         bombEffects[0].value[3]+=0.05;
         break;
-    }
     case 2:
         bombEffects[0].y-=2.0;
         bombEffects[0].value[0]-=0.07;
