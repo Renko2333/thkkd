@@ -69,6 +69,8 @@ python -B proj/identity.py local --check-edits
 - [Windows Server 2003 SP1 Platform SDK](https://www.microsoft.com/en-us/download/details.aspx?id=15656)，使用其 Win32 和 CRT 头文件、x86 导入库。资源编译器和清单工具取自 VC++ 2008 随附的 Windows SDK 6.0A。
 - [DX Library 2.24c](https://dxlib.xsrv.jp/dxolddload.html)，使用原包中供 Visual C++ 工程使用的头文件和库。
 
+游戏的 Release 配置用 [`/MT`](https://learn.microsoft.com/en-us/cpp/build/reference/md-mt-ld-use-run-time-library) 静态链接 `LIBCMT.lib`。VCBuild、`cl.exe` 和 `link.exe` 本身依赖 `MSVCR90.dll`。Windows [优先查找已安装的并行程序集](https://learn.microsoft.com/en-us/windows/win32/sbscs/assembly-searching-sequence)，因此构建工具实际加载的 DLL 版本可能与 `build/vc9-inputs/` 中的副本不同。
+
 [build.py](proj/build.py) 使用以下搜索顺序。若在 Visual C++ 2008 中手动配置，可在“工具 → 选项 → 项目和解决方案 → VC++ 目录”中选择 Win32，分别设置这两项。
 
 - **包含文件**　Platform SDK 的 `Include`、`Include\crt`，然后是 VC++ 和 DX Library 的头文件目录。若 [graph.cpp](src/graph.cpp) 中的 `pow(10, place)` 报 C2668（重载调用不明确），请检查 `Include\crt` 是否排在 VC++ 头文件目录之前。这里需要旧版 `math.h` 的 `pow(int, int)` 重载，改成 `pow(10.0, place)` 会改变生成的代码。
@@ -107,6 +109,7 @@ DX Library 2.24c 使用 DGCA 自解压包。脚本读取其中的压缩数据，
 - **输出目录已存在**　每次新构建换一个名称。`build.py` 和 `identity.py` 分步执行时，两条命令使用同一个名称。
 - **PDB 源码校验提示**　VC9 有时会在 28 KiB 读取块的边界切开日文双字节字符。先确认源码编码及快照，再查看 `native.json`。此提示不改写 PDB，也不改变最终 EXE 的验收条件。
 - **VCBuild 重试**　旧版工具偶尔启动失败，`mt.exe` 也可能在嵌入清单后报告 `C101008D`。脚本保留各次日志，检查链接输入次序，并要求链接器仅实际启动一次。若原生 PE 校验和为零，还须确认重试成功且清单报错时与重试后的 EXE 长度和 SHA-256 相同。旧输出缺少相应记录时请重新构建。
+- **链接日志**　手动排查库搜索路径时可用 `/VERBOSE:LIB`。Release 配置启用 [`/OPT:ICF`](https://learn.microsoft.com/en-us/cpp/build/reference/opt-optimizations) 合并内容相同的函数或数据。额外指定 `/VERBOSE`、`/VERBOSE:REF` 或 `/VERBOSE:ICF` 可能使 VC9 链接器保留另一份副本，从而改变地址和最终文件。核对原版前请恢复原有链接选项并重新构建。
 - **验证失败**　先确认原版程序的日期，再核对源码、依赖和日志。脚本保留已完成的原生构建，方便定位差异。
 
 运行游戏时还需自行提供本版的 `dat.dxa` 和 `bgm.dxa`，这两个文件不参与构建和验证。
