@@ -65,90 +65,6 @@ int findRisingSlot() {
     return -1;
 }
 
-void updateMainShots() {
-    for (int i = 0; i < MAIN_SHOT_MAX; i++) {
-        if (mainShots[i].active == 1) {
-            mainShots[i].y -= 24.0;
-            if (mainShots[i].y < -56.0) {
-                mainShots[i].active = 0;
-            }
-        }
-    }
-}
-
-void updateInfraredShots() {
-    for (int i = 0; i < SHOT00_MAX; i++) {
-        if (weaponShots[i].active == 1) {
-            weaponShots[i].y -= 24.0;
-            if (weaponShots[i].y < -56.0) {
-                weaponShots[i].active = 0;
-            }
-        }
-    }
-}
-
-void updateScarletFlameShots() {
-    for (int i = 0; i < SHOT02_MAX; i++) {
-        if (weaponShots[i].active == 1) {
-            weaponShots[i].y -= 24.0;
-            if (weaponShots[i].y < -40.0) {
-                weaponShots[i].active = 0;
-            }
-        }
-    }
-}
-
-void updateStarShots() {
-    for (int i = 0; i < SHOT10_MAX; i++) {
-        if (weaponShots[i].active == 1) {
-            weaponShots[i].y -= 24.0;
-            if (weaponShots[i].y < -32.0) {
-                weaponShots[i].active = 0;
-            }
-        }
-    }
-}
-
-void updateAngled() {
-    for (int i = 0; i < SHOT12_MAX; i++) {
-        if (weaponShots[i].active == 1) {
-            weaponShots[i].x += cos(weaponShots[i].angle) * 24.0;
-            weaponShots[i].y += sin(weaponShots[i].angle) * 24.0;
-            if (weaponShots[i].y < -48.0 || weaponShots[i].x < -48.0 || weaponShots[i].x > 432.0) {
-                weaponShots[i].active = 0;
-            }
-        }
-    }
-}
-
-void updateDrifting() {
-    for (int i = 0; i < WEAPON_SHOT_MAX; i++) {
-        if (weaponShots[i].active == 1) {
-            weaponShots[i].x += weaponShots[i].move;
-            weaponShots[i].y -= 24.0;
-            if (weaponShots[i].y < -46.0) {
-                weaponShots[i].active = 0;
-            }
-        }
-    }
-}
-
-void updateRising() {
-    for (int i = 0; i < SHOT22_MAX; i++) {
-        if (weaponShots[i].active == 1) {
-            weaponShots[i].y -= weaponShots[i].move;
-            if (weaponShots[i].count++ <= 7) {
-                weaponShots[i].scale += 0.24;
-            } else {
-                weaponShots[i].scale -= 0.04;
-            }
-            if (weaponShots[i].scale < 0.04) {
-                weaponShots[i].active = 0;
-            }
-        }
-    }
-}
-
 void fireMainShots()
 {
     player.shotFrame++;
@@ -179,6 +95,72 @@ void fireInfraredShots()
             weaponShots[index].x=options[i].x;
             weaponShots[index].y=options[i].y-24.0;
             weaponShots[index].damage=6;
+        }
+    }
+    soundRequests[10]=1;
+}
+
+void fireHomingShots()
+{
+    if(player.animationFrame%20!=0) return;
+    int index,n,totalCount;
+    int enemyCounter=0;
+    int powerLevel=(int)floor(player.power*0.01);
+    int i=(int)floor((player.animationFrame%80)/20.0);
+    if(i>=powerLevel) return;
+    for(index=i*HOMING_LENGTH;index<i*HOMING_LENGTH+HOMING_LENGTH;index++)
+        if(weaponShots[index].active!=0) return;
+    for(index=i*HOMING_LENGTH;index<i*HOMING_LENGTH+HOMING_LENGTH;index++) {
+        weaponShots[index].active=1;
+        weaponShots[index].damage=6;
+        weaponShots[index].move=8.0;
+        weaponShots[index].count=index-i*HOMING_LENGTH;
+        if(index==i*HOMING_LENGTH) {
+            switch(i) {
+            case 0:
+                for(n=0;n<ENEMY_MAX;n++)
+                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
+                break;
+            case 1:
+                for(n=ENEMY_MAX-1;n>=0;n--)
+                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
+                break;
+            case 2:
+                totalCount=countEnemiesInsidePlayfield();
+                for(n=0;n<ENEMY_MAX;n++) {
+                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) {
+                        enemyCounter++;
+                        if(enemyCounter>=(int)floor(totalCount/2.0)) break;
+                    }
+                }
+                break;
+            case 3:
+                totalCount=countEnemiesInsidePlayfield();
+                for(n=ENEMY_MAX-1;n>=0;n--) {
+                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) {
+                        enemyCounter++;
+                        if(enemyCounter>=(int)floor(totalCount/2.0)) break;
+                    }
+                }
+                break;
+            }
+            weaponShots[index].x=options[i].x;
+            weaponShots[index].y=options[i].y;
+            if(n>=0 && n<ENEMY_MAX) {
+                weaponShots[index].angle=atan2(enemies[n].y-weaponShots[index].y,enemies[n].x-weaponShots[index].x);
+                options[i].targetSerial=enemies[n].serial;
+            } else {
+                weaponShots[index].angle=-PI/2.0;
+                options[i].targetSerial=-1;
+            }
+            options[i].targetEnemy=n;
+            options[i].historyX[0]=weaponShots[index].x;
+            options[i].historyY[0]=weaponShots[index].y;
+            options[i].historyAngle[0]=weaponShots[index].angle;
+        } else {
+            weaponShots[index].x=options[i].historyX[0];
+            weaponShots[index].y=options[i].historyY[0];
+            weaponShots[index].angle=options[i].historyAngle[0];
         }
     }
     soundRequests[10]=1;
@@ -299,6 +281,26 @@ void fireRisingShots()
         }
     }
     soundRequests[10]=1;
+}
+
+void firePlayerShots()
+{
+    if(CheckStatePadOrKey(configpad.shot)==0 || dialogue.lineStep!=0) {
+        player.shotFrame=0;
+    } else {
+        fireMainShots();
+        switch(playerCharacter*10+playerShot) {
+        case 0: fireInfraredShots(); break;
+        case 1: fireHomingShots(); break;
+        case 2: fireScarletFlameShots(); break;
+        case 10: fireStarShots(); break;
+        case 11: break;
+        case 12: fireAngledShots(); break;
+        case 20: fireDriftingShots(); break;
+        case 21: break;
+        case 22: fireRisingShots(); break;
+        }
+    }
 }
 
 void updateOptionPositions()
@@ -432,6 +434,28 @@ void updateOptionPositions()
     }
 }
 
+void updateMainShots() {
+    for (int i = 0; i < MAIN_SHOT_MAX; i++) {
+        if (mainShots[i].active == 1) {
+            mainShots[i].y -= 24.0;
+            if (mainShots[i].y < -56.0) {
+                mainShots[i].active = 0;
+            }
+        }
+    }
+}
+
+void updateInfraredShots() {
+    for (int i = 0; i < SHOT00_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -56.0) {
+                weaponShots[i].active = 0;
+            }
+        }
+    }
+}
+
 void updateHomingShots()
 {
     for(int i=0;i<=OPTION_MAX-1;i++) {
@@ -471,70 +495,66 @@ void updateHomingShots()
     }
 }
 
-void fireHomingShots()
-{
-    if(player.animationFrame%20!=0) return;
-    int index,n,totalCount;
-    int enemyCounter=0;
-    int powerLevel=(int)floor(player.power*0.01);
-    int i=(int)floor((player.animationFrame%80)/20.0);
-    if(i>=powerLevel) return;
-    for(index=i*HOMING_LENGTH;index<i*HOMING_LENGTH+HOMING_LENGTH;index++)
-        if(weaponShots[index].active!=0) return;
-    for(index=i*HOMING_LENGTH;index<i*HOMING_LENGTH+HOMING_LENGTH;index++) {
-        weaponShots[index].active=1;
-        weaponShots[index].damage=6;
-        weaponShots[index].move=8.0;
-        weaponShots[index].count=index-i*HOMING_LENGTH;
-        if(index==i*HOMING_LENGTH) {
-            switch(i) {
-            case 0:
-                for(n=0;n<ENEMY_MAX;n++)
-                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
-                break;
-            case 1:
-                for(n=ENEMY_MAX-1;n>=0;n--)
-                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) break;
-                break;
-            case 2:
-                totalCount=countEnemiesInsidePlayfield();
-                for(n=0;n<ENEMY_MAX;n++) {
-                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) {
-                        enemyCounter++;
-                        if(enemyCounter>=(int)floor(totalCount/2.0)) break;
-                    }
-                }
-                break;
-            case 3:
-                totalCount=countEnemiesInsidePlayfield();
-                for(n=ENEMY_MAX-1;n>=0;n--) {
-                    if(enemies[n].active==1 && enemyInsidePlayfield(n)) {
-                        enemyCounter++;
-                        if(enemyCounter>=(int)floor(totalCount/2.0)) break;
-                    }
-                }
-                break;
+void updateScarletFlameShots() {
+    for (int i = 0; i < SHOT02_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -40.0) {
+                weaponShots[i].active = 0;
             }
-            weaponShots[index].x=options[i].x;
-            weaponShots[index].y=options[i].y;
-            if(n>=0 && n<ENEMY_MAX) {
-                weaponShots[index].angle=atan2(enemies[n].y-weaponShots[index].y,enemies[n].x-weaponShots[index].x);
-                options[i].targetSerial=enemies[n].serial;
-            } else {
-                weaponShots[index].angle=-PI/2.0;
-                options[i].targetSerial=-1;
-            }
-            options[i].targetEnemy=n;
-            options[i].historyX[0]=weaponShots[index].x;
-            options[i].historyY[0]=weaponShots[index].y;
-            options[i].historyAngle[0]=weaponShots[index].angle;
-        } else {
-            weaponShots[index].x=options[i].historyX[0];
-            weaponShots[index].y=options[i].historyY[0];
-            weaponShots[index].angle=options[i].historyAngle[0];
         }
     }
-    soundRequests[10]=1;
+}
+
+void updateStarShots() {
+    for (int i = 0; i < SHOT10_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -32.0) {
+                weaponShots[i].active = 0;
+            }
+        }
+    }
+}
+
+void updateAngled() {
+    for (int i = 0; i < SHOT12_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].x += cos(weaponShots[i].angle) * 24.0;
+            weaponShots[i].y += sin(weaponShots[i].angle) * 24.0;
+            if (weaponShots[i].y < -48.0 || weaponShots[i].x < -48.0 || weaponShots[i].x > 432.0) {
+                weaponShots[i].active = 0;
+            }
+        }
+    }
+}
+
+void updateDrifting() {
+    for (int i = 0; i < WEAPON_SHOT_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].x += weaponShots[i].move;
+            weaponShots[i].y -= 24.0;
+            if (weaponShots[i].y < -46.0) {
+                weaponShots[i].active = 0;
+            }
+        }
+    }
+}
+
+void updateRising() {
+    for (int i = 0; i < SHOT22_MAX; i++) {
+        if (weaponShots[i].active == 1) {
+            weaponShots[i].y -= weaponShots[i].move;
+            if (weaponShots[i].count++ <= 7) {
+                weaponShots[i].scale += 0.24;
+            } else {
+                weaponShots[i].scale -= 0.04;
+            }
+            if (weaponShots[i].scale < 0.04) {
+                weaponShots[i].active = 0;
+            }
+        }
+    }
 }
 
 void updatePlayerShots()
@@ -548,26 +568,6 @@ void updatePlayerShots()
     case 12: updateAngled(); break;
     case 20: updateDrifting(); break;
     case 22: updateRising(); break;
-    }
-}
-
-void firePlayerShots()
-{
-    if(CheckStatePadOrKey(configpad.shot)==0 || dialogue.lineStep!=0) {
-        player.shotFrame=0;
-    } else {
-        fireMainShots();
-        switch(playerCharacter*10+playerShot) {
-        case 0: fireInfraredShots(); break;
-        case 1: fireHomingShots(); break;
-        case 2: fireScarletFlameShots(); break;
-        case 10: fireStarShots(); break;
-        case 11: break;
-        case 12: fireAngledShots(); break;
-        case 20: fireDriftingShots(); break;
-        case 21: break;
-        case 22: fireRisingShots(); break;
-        }
     }
 }
 
