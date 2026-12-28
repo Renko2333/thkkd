@@ -3901,26 +3901,25 @@ void drawDialogue()
                                 }
                             }
                         }
+                        itemSlot=findItemSlot();
+                        if(itemSlot!=-1)
                         {
-                            itemSlot=findItemSlot();
-                            if(itemSlot!=-1)
-                            {
-                                items[itemSlot].active=1;
-                                items[itemSlot].collectState=ITEM_NORMAL;
-                                items[itemSlot].kind=ITEM_FULL_POWER;
-                                items[itemSlot].count=0;
-                                items[itemSlot].moveState=ITEM_FALLING;
-                                items[itemSlot].x=bullets[scratchCounters[0]].x;
-                                if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
-                                else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
-                                items[itemSlot].y=bullets[scratchCounters[0]].y;
-                                angle=0.0;
-                                speed=0.0;
-                                items[itemSlot].moveX=cos(angle)*speed;
-                                items[itemSlot].moveY=sin(angle)*speed;
-                                items[itemSlot].fallSpeed=-3.0;
-                            }
+                            items[itemSlot].active=1;
+                            items[itemSlot].collectState=ITEM_NORMAL;
+                            items[itemSlot].kind=ITEM_FULL_POWER;
+                            items[itemSlot].count=0;
+                            items[itemSlot].moveState=ITEM_FALLING;
+                            items[itemSlot].x=bullets[scratchCounters[0]].x;
+                            if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
+                            else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
+                            items[itemSlot].y=bullets[scratchCounters[0]].y;
+                            angle=0.0;
+                            speed=0.0;
+                            items[itemSlot].moveX=cos(angle)*speed;
+                            items[itemSlot].moveY=sin(angle)*speed;
+                            items[itemSlot].fallSpeed=-3.0;
                         }
+
                         for(int i=0;i<=1;i++)
                         {
                             theta=nextSequenceValue(6283.0)*0.001;
@@ -3946,25 +3945,23 @@ void drawDialogue()
                                 }
                             }
                         }
+                        itemSlot=findItemSlot();
+                        if(itemSlot!=-1)
                         {
-                            itemSlot=findItemSlot();
-                            if(itemSlot!=-1)
-                            {
-                                items[itemSlot].active=1;
-                                items[itemSlot].collectState=ITEM_NORMAL;
-                                items[itemSlot].kind=ITEM_LARGE_OXYGEN;
-                                items[itemSlot].count=0;
-                                items[itemSlot].moveState=ITEM_FALLING;
-                                items[itemSlot].x=bullets[scratchCounters[1]].x;
-                                if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
-                                else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
-                                items[itemSlot].y=bullets[scratchCounters[1]].y;
-                                angle=0.0;
-                                speed=0.0;
-                                items[itemSlot].moveX=cos(angle)*speed;
-                                items[itemSlot].moveY=sin(angle)*speed;
-                                items[itemSlot].fallSpeed=-3.0;
-                            }
+                            items[itemSlot].active=1;
+                            items[itemSlot].collectState=ITEM_NORMAL;
+                            items[itemSlot].kind=ITEM_LARGE_OXYGEN;
+                            items[itemSlot].count=0;
+                            items[itemSlot].moveState=ITEM_FALLING;
+                            items[itemSlot].x=bullets[scratchCounters[1]].x;
+                            if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
+                            else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
+                            items[itemSlot].y=bullets[scratchCounters[1]].y;
+                            angle=0.0;
+                            speed=0.0;
+                            items[itemSlot].moveX=cos(angle)*speed;
+                            items[itemSlot].moveY=sin(angle)*speed;
+                            items[itemSlot].fallSpeed=-3.0;
                         }
                     }
                 }
@@ -4286,26 +4283,25 @@ void drawDialogue()
                                 }
                             }
                         }
+                        itemSlot=findItemSlot();
+                        if(itemSlot!=-1)
                         {
-                            itemSlot=findItemSlot();
-                            if(itemSlot!=-1)
-                            {
-                                items[itemSlot].active=1;
-                                items[itemSlot].collectState=ITEM_NORMAL;
-                                items[itemSlot].kind=ITEM_FULL_POWER;
-                                items[itemSlot].count=0;
-                                items[itemSlot].moveState=ITEM_FALLING;
-                                items[itemSlot].x=bullets[scratchCounters[0]].x;
-                                if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
-                                else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
-                                items[itemSlot].y=bullets[scratchCounters[0]].y;
-                                angle=0.0;
-                                speed=0.0;
-                                items[itemSlot].moveX=cos(angle)*speed;
-                                items[itemSlot].moveY=sin(angle)*speed;
-                                items[itemSlot].fallSpeed=-3.0;
-                            }
+                            items[itemSlot].active=1;
+                            items[itemSlot].collectState=ITEM_NORMAL;
+                            items[itemSlot].kind=ITEM_FULL_POWER;
+                            items[itemSlot].count=0;
+                            items[itemSlot].moveState=ITEM_FALLING;
+                            items[itemSlot].x=bullets[scratchCounters[0]].x;
+                            if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
+                            else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
+                            items[itemSlot].y=bullets[scratchCounters[0]].y;
+                            angle=0.0;
+                            speed=0.0;
+                            items[itemSlot].moveX=cos(angle)*speed;
+                            items[itemSlot].moveY=sin(angle)*speed;
+                            items[itemSlot].fallSpeed=-3.0;
                         }
+
                         for(int i=0;i<=1;i++)
                         {
                             theta=nextSequenceValue(6283.0)*0.001;
@@ -4331,25 +4327,23 @@ void drawDialogue()
                                 }
                             }
                         }
+                        itemSlot=findItemSlot();
+                        if(itemSlot!=-1)
                         {
-                            itemSlot=findItemSlot();
-                            if(itemSlot!=-1)
-                            {
-                                items[itemSlot].active=1;
-                                items[itemSlot].collectState=ITEM_NORMAL;
-                                items[itemSlot].kind=ITEM_LARGE_OXYGEN;
-                                items[itemSlot].count=0;
-                                items[itemSlot].moveState=ITEM_FALLING;
-                                items[itemSlot].x=bullets[scratchCounters[1]].x;
-                                if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
-                                else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
-                                items[itemSlot].y=bullets[scratchCounters[1]].y;
-                                angle=0.0;
-                                speed=0.0;
-                                items[itemSlot].moveX=cos(angle)*speed;
-                                items[itemSlot].moveY=sin(angle)*speed;
-                                items[itemSlot].fallSpeed=-3.0;
-                            }
+                            items[itemSlot].active=1;
+                            items[itemSlot].collectState=ITEM_NORMAL;
+                            items[itemSlot].kind=ITEM_LARGE_OXYGEN;
+                            items[itemSlot].count=0;
+                            items[itemSlot].moveState=ITEM_FALLING;
+                            items[itemSlot].x=bullets[scratchCounters[1]].x;
+                            if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
+                            else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
+                            items[itemSlot].y=bullets[scratchCounters[1]].y;
+                            angle=0.0;
+                            speed=0.0;
+                            items[itemSlot].moveX=cos(angle)*speed;
+                            items[itemSlot].moveY=sin(angle)*speed;
+                            items[itemSlot].fallSpeed=-3.0;
                         }
                     }
                 }
@@ -4672,26 +4666,25 @@ void drawDialogue()
                                 }
                             }
                         }
+                        itemSlot=findItemSlot();
+                        if(itemSlot!=-1)
                         {
-                            itemSlot=findItemSlot();
-                            if(itemSlot!=-1)
-                            {
-                                items[itemSlot].active=1;
-                                items[itemSlot].collectState=ITEM_NORMAL;
-                                items[itemSlot].kind=ITEM_FULL_POWER;
-                                items[itemSlot].count=0;
-                                items[itemSlot].moveState=ITEM_FALLING;
-                                items[itemSlot].x=bullets[scratchCounters[0]].x;
-                                if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
-                                else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
-                                items[itemSlot].y=bullets[scratchCounters[0]].y;
-                                angle=0.0;
-                                speed=0.0;
-                                items[itemSlot].moveX=cos(angle)*speed;
-                                items[itemSlot].moveY=sin(angle)*speed;
-                                items[itemSlot].fallSpeed=-3.0;
-                            }
+                            items[itemSlot].active=1;
+                            items[itemSlot].collectState=ITEM_NORMAL;
+                            items[itemSlot].kind=ITEM_FULL_POWER;
+                            items[itemSlot].count=0;
+                            items[itemSlot].moveState=ITEM_FALLING;
+                            items[itemSlot].x=bullets[scratchCounters[0]].x;
+                            if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
+                            else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
+                            items[itemSlot].y=bullets[scratchCounters[0]].y;
+                            angle=0.0;
+                            speed=0.0;
+                            items[itemSlot].moveX=cos(angle)*speed;
+                            items[itemSlot].moveY=sin(angle)*speed;
+                            items[itemSlot].fallSpeed=-3.0;
                         }
+
                         for(int i=0;i<=1;i++)
                         {
                             theta=nextSequenceValue(6283.0)*0.001;
@@ -4717,25 +4710,23 @@ void drawDialogue()
                                 }
                             }
                         }
+                        itemSlot=findItemSlot();
+                        if(itemSlot!=-1)
                         {
-                            itemSlot=findItemSlot();
-                            if(itemSlot!=-1)
-                            {
-                                items[itemSlot].active=1;
-                                items[itemSlot].collectState=ITEM_NORMAL;
-                                items[itemSlot].kind=ITEM_LARGE_OXYGEN;
-                                items[itemSlot].count=0;
-                                items[itemSlot].moveState=ITEM_FALLING;
-                                items[itemSlot].x=bullets[scratchCounters[1]].x;
-                                if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
-                                else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
-                                items[itemSlot].y=bullets[scratchCounters[1]].y;
-                                angle=0.0;
-                                speed=0.0;
-                                items[itemSlot].moveX=cos(angle)*speed;
-                                items[itemSlot].moveY=sin(angle)*speed;
-                                items[itemSlot].fallSpeed=-3.0;
-                            }
+                            items[itemSlot].active=1;
+                            items[itemSlot].collectState=ITEM_NORMAL;
+                            items[itemSlot].kind=ITEM_LARGE_OXYGEN;
+                            items[itemSlot].count=0;
+                            items[itemSlot].moveState=ITEM_FALLING;
+                            items[itemSlot].x=bullets[scratchCounters[1]].x;
+                            if(items[itemSlot].x<0.0)items[itemSlot].x=0.0;
+                            else if(items[itemSlot].x>384.0)items[itemSlot].x=384.0;
+                            items[itemSlot].y=bullets[scratchCounters[1]].y;
+                            angle=0.0;
+                            speed=0.0;
+                            items[itemSlot].moveX=cos(angle)*speed;
+                            items[itemSlot].moveY=sin(angle)*speed;
+                            items[itemSlot].fallSpeed=-3.0;
                         }
                     }
                 }
