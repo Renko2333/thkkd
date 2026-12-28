@@ -10,6 +10,20 @@ int DrawModiGraphF(double x1, double y1, double x2, double y2, double x3, double
     return DrawModiGraphF((float)x1, (float)y1, (float)x2, (float)y2, (float)x3, (float)y3, (float)x4, (float)y4, graph, trans);
 }
 
+int DrawRotaGraphFdF(double x, double y, double scale, double angle, int graph, int trans, int turn)
+{
+    return DrawRotaGraphF((float)x + FX + dn.x, (float)y + FY + dn.y,
+                        scale, angle, graph, trans, turn);
+}
+
+int DrawModiGraphFdF(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
+{
+    return DrawModiGraphF((float)x1 + FX + dn.x, (float)y1 + FY + dn.y,
+                        (float)x2 + FX + dn.x, (float)y2 + FY + dn.y,
+                        (float)x3 + FX + dn.x, (float)y3 + FY + dn.y,
+                        (float)x4 + FX + dn.x, (float)y4 + FY + dn.y, graph, trans);
+}
+
 int DrawGraphFd(int x, int y, int graph, int trans)
 {
     return DrawGraph(x + (int)dn.x + FX, y + (int)dn.y + FY, graph, trans);
@@ -35,20 +49,6 @@ void drawRightText(double x, double y, const char *text, int color, int font)
 void setScaledDrawBright(double r, double g, double b)
 {
     SetDrawBright((int)(bright_set.brt * r), (int)(bright_set.brt * g), (int)(bright_set.brt * b));
-}
-
-int DrawRotaGraphFdF(double x, double y, double scale, double angle, int graph, int trans, int turn)
-{
-    return DrawRotaGraphF((float)x + FX + dn.x, (float)y + FY + dn.y,
-                        scale, angle, graph, trans, turn);
-}
-
-int DrawModiGraphFdF(double x1, double y1, double x2, double y2, double x3, double y3, double x4, double y4, int graph, int trans)
-{
-    return DrawModiGraphF((float)x1 + FX + dn.x, (float)y1 + FY + dn.y,
-                        (float)x2 + FX + dn.x, (float)y2 + FY + dn.y,
-                        (float)x3 + FX + dn.x, (float)y3 + FY + dn.y,
-                        (float)x4 + FX + dn.x, (float)y4 + FY + dn.y, graph, trans);
 }
 
 int decimalDigit(int number, int place)
