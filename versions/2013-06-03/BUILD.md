@@ -6,43 +6,69 @@
 
 ## 构建游戏
 
-已在 Windows 11 x64、[64 位 Python 3.14](https://www.python.org/downloads/windows/) 和系统自带的 `tar.exe` 上验证。使用脚本构建时，无需安装 Visual Studio，也无需原版 EXE、游戏数据或音乐文件。
+已在 Windows 11 x64、[64 位 Python 3.14](https://www.python.org/downloads/windows/) 和系统自带的 `tar.exe` 上验证。脚本不要求安装 Visual Studio。两种模式均使用原版工具链原生编译、资源编译和链接，无需游戏数据或音乐文件。
 
 ```powershell
 python -B proj/build.py first
 ```
 
-`first` 是本次构建的名称。脚本在 `build/first/` 中保存结果，不覆盖已有目录。下次构建时改用新名称，例如 `python -B proj/build.py second`。默认并行编译数为 4，可用 `--jobs` 指定 1 到 8。
+`first` 是本次构建的名称。脚本在 `build/first/` 中保存结果，不覆盖已有目录。下次构建时改用新名称。默认并行编译数为 4，可用 `--jobs` 指定 1 到 8。
 
-首次构建会下载约 799 MB 的文件，核验 SHA-256，解出工具链，然后用 VCBuild 9.0 编译并链接 55 个 C++ 编译单元。看到 `Verified` 和目标程序的 SHA-256 后，最终程序位于 `build/first/Release/th_kaikeidou.exe`。
+首次构建会下载约 799 MB 的文件，核验 SHA-256，解出工具链，然后用 VCBuild 9.0 编译并链接 55 个 C++ 编译单元。工具链缓存完整时，后续构建可直接复用。
 
-## 核对原版
+### 公开版
 
-本版的目标大小为 **3,208,192 字节**。请核对以下 SHA-256。
-
-```text
-9940c6950fcd69bb0015d8af1413b6255cea5e1487ea5293122e09c479986146
-```
-
-脚本会自动核对最终文件的长度和完整 SHA-256。要逐字节对照，请把下列命令中的 `original\th_kaikeidou.exe` 换成与上述散列一致的日文原版程序路径。
+没有原版程序时，上面的命令使用工程自带的纯黑占位图标，生成 `build/first/Public/th_kaikeidou.exe`。公开版可以独立构建和验证。若本工程下已有原版程序，可用 `--public` 强制使用占位图标。
 
 ```powershell
-python -B proj/compare.py "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
-fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
+python -B proj/build.py public --public
 ```
 
-[compare.py](proj/compare.py) 先核对第一个文件的大小和散列，再比较两个独立文件的全部字节。`equal` 应为 `true`，`different_positions` 应为 `0`，`ignored_ranges` 应为空。六月版与八月版的文件大小相同，请以本页的散列区分。只有比较时需要提供原版程序。
+### 原版匹配
+
+将本版原件放在本工程的 `original/th_kaikeidou.exe`，脚本就会自动选择匹配构建。也可用 `--original` 指定其他位置的文件。以下命令中的路径可换成自己的原件路径。
+
+```powershell
+python -B proj/build.py matched --original ".\original\th_kaikeidou.exe"
+```
+
+脚本只自动查找当前版本工程下的上述路径。`--original` 与 `--public` 互斥。指定的文件不存在，或找到的原件大小、SHA-256 不符时，构建会报错，不能自动转为公开版。六月版与八月版大小相同，请按散列区分。
+
+原件通过整文件校验后，脚本只读取 `MAINICON` 图标组及对应的图标作为构建输入。在临时工程目录中，由原有的 [application.rc](proj/application.rc) 引用临时 ICO，交给 `rc.exe` 编译和 `link.exe` 链接。构建结束后清除临时工程目录。仓库和源码快照中的图标始终是占位图标，链接后不替换任何资源。
+
+## 验证结果
+
+两种验收副本均为 **3,208,192 字节**。看到 `Verified` 后，按本次选择的模式核对输出位置和完整文件 SHA-256。
+
+| 副本 | SHA-256 |
+|---|---|
+| 公开版 | `07478724e15c0aa76c4aefd5acfb35a6894b9cc1e346ef57395a76e48e2fbf73` |
+| 原版匹配（同时用于核验原件） | `9940c6950fcd69bb0015d8af1413b6255cea5e1487ea5293122e09c479986146` |
+
+与本版原件相比，公开版只有图标调色板的 732 字节、像素索引的 1,023 字节及 PE 校验和的 2 字节不同，共 1,757 字节。公开版使用自身的完整散列验收。匹配副本还须与原件逐字节相同，两种验证都不跳过任何区域。
+
+匹配构建已自动执行完整比较。可用以下命令单独复核磁盘上的文件。
+
+```powershell
+python -B proj/compare.py ".\original\th_kaikeidou.exe" "build\matched\Release\th_kaikeidou.exe"
+fc.exe /B ".\original\th_kaikeidou.exe" "build\matched\Release\th_kaikeidou.exe"
+```
+
+[compare.py](proj/compare.py) 先核对第一个文件的大小和散列，再比较两个独立文件的全部字节。`equal` 应为 `true`，`different_positions` 应为 `0`，`ignored_ranges` 应为空。
 
 ## 产物和调试
 
-| `build/first/` 下的路径 | 用途 |
+每次构建只生成所选模式的验收副本。将下表的 `<名称>` 换成本次构建名，如 `first`、`public` 或 `matched`。
+
+| `build/<名称>/` 下的路径 | 用途 |
 |---|---|
 | `native/game.exe`、`native/game.pdb` | 本次 VCBuild 的原生程序和配套调试符号 |
 | `native/game.map`、`native/vcbuild*.log` | 链接映射和各次构建日志 |
-| `source/` | 参与本次构建的源码、头文件、工程和资源快照 |
-| `Release/th_kaikeidou.exe` | 用于与原版比较的最终程序 |
-| `inputs.json`、`compile.json`、`native.json` | 构建环境、输入散列、编译记录和原生产物信息 |
-| `identity.json` | 本机与原版的构建标识，以及副本中实际改变的每个字节 |
+| `source/` | 源码、头文件和含占位图标的工程快照 |
+| `Public/th_kaikeidou.exe` | 公开版验收副本 |
+| `Release/th_kaikeidou.exe` | 原版匹配验收副本 |
+| `inputs.json`、`compile.json`、`native.json` | 构建模式、实际图标散列、环境、输入、编译记录和原生产物信息 |
+| `identity.json` | 验收基准、比较方式、构建标识及副本中实际改变的每个字节 |
 
 调试时请配套使用同一次构建的 `native/game.exe`、`native/game.pdb` 和 `source/`。编译器使用 `/Zi` 生成类型和行号信息。`native.json` 中的 `pdb_sources` 列出匹配数、校验不符和缺少记录的源码。
 
@@ -54,16 +80,19 @@ fc.exe /B "original\th_kaikeidou.exe" "build\first\Release\th_kaikeidou.exe"
 
 含日文的 C++ 源码和 `.vcproj` 工程文件使用 CP932 编码，工程 XML 声明为 `shift_jis`。`.sln` 解决方案使用带 BOM 的 UTF-8。保存时请保留文件的原编码和行尾。常规构建校验 `src/` 和 `include/` 中各文件的路径及内容，哪怕只改注释也会改变源码散列。
 
-修改源码后，可以先生成原生程序，再单独验证这次构建。
+修改源码后，可先生成原生程序，再按构建时记录的模式验证。下面分别给出两种模式的命令。如果使用默认位置的原件，匹配构建的两条命令均可省略 `--original` 及其路径。
 
 ```powershell
-python -B proj/build.py local --native-only
+python -B proj/build.py local --native-only --public
 python -B proj/identity.py local --check-edits
+
+python -B proj/build.py localmatch --native-only --original ".\original\th_kaikeidou.exe"
+python -B proj/identity.py localmatch --check-edits --original ".\original\th_kaikeidou.exe"
 ```
 
-第一条命令允许源码散列变化，仍核对工具链、工程配置和编译单元。第二条命令检查当前源码与编译快照是否一致，重新核对 OBJ、EXE、PDB 和构建日志。如果两条命令之间又改过源码，请用新名称重新编译。
+`--native-only` 允许源码散列变化，仍核对工具链、工程配置和编译单元，并在生成原生 EXE 和 PDB 后停止。`--check-edits` 检查当前源码与编译快照是否一致，重新核对 OBJ、EXE、PDB 和构建日志，再执行本模式的完整文件验证。此时不能更换图标或切换模式。若两条命令之间改过源码，请换新名称重新编译。
 
-只有最终文件的大小和完整 SHA-256 均符合本版原程序，才会生成 `build/local/Release/th_kaikeidou.exe` 并打印 `Verified SOURCE_SHA`。两条命令都不会修改源码或登记的散列。如要正式更新 [project.py](proj/project.py) 中的 `SOURCE_SHA`，先将上文比较命令中的 `first` 换成 `local`，用本版原程序逐字节比较，更新后再换新名称执行常规构建并复核。`TARGET_SHA` 和 `TARGET_SIZE` 始终对应原版。
+通过验证后才会写入对应的验收副本并打印 `Verified SOURCE_SHA`。脚本不会修改源码或登记的散列。正式更新 [project.py](proj/project.py) 中的 `SOURCE_SHA` 前，两种模式应给出相同的源码散列，并用上文的比较命令复核匹配副本（将 `matched` 换成 `localmatch`）。更新后用新名称分别执行两种常规构建并复核。保持 `TARGET_SIZE`、`TARGET_SHA` 和 `PUBLIC_SHA` 不变。
 
 ## 依赖和离线准备
 
@@ -80,12 +109,14 @@ python -B proj/identity.py local --check-edits
 
 ## Visual Studio 工程
 
+直接在 IDE 中构建时使用工程内的占位图标。自动查找原件、按模式验证及生成独立副本均由脚本完成。
+
 如已安装 Visual C++ 2008 SP1 并配置好 DX Library 3.09 的头文件和库目录，可直接打开 [proj/th_kaikeidou.sln](proj/th_kaikeidou.sln)。参见 [DX Library 的 VC++ 2008 Express 设置说明](https://dxlib.xsrv.jp/use/dxuse_vc2008express.html)。
 
 - `Release | Win32` 输出到 `proj/Release/`，EXE 记录本机的 PDB 路径。
 - `Debug | Win32` 输出到 `proj/Debug/`，使用 `/MTd` 和 3.09 完整开发包中的 x86 调试库（`*_d.lib`），支持增量链接，在画面左上角显示关卡帧数。脚本只准备和验证 Release 配置。
 
-脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。所有编译单元共用 Release 设置。工程显式设置 `/MT /GL /W3`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，OBJ 按工程中的顺序传入。[属性表](proj/build.vsprops) 设置并行编译、输出目录、映射文件和写入 EXE 的原版 PDB 路径。复现原版时请使用脚本生成的 Release 副本。
+脚本用 VCBuild 构建该解决方案中 [C++ 工程](proj/th_kaikeidou.vcproj) 的 Release 配置。所有编译单元共用 Release 设置。工程显式设置 `/MT /GL /W3`，`/Od /Ob0 /GS /fp:precise` 采用 VC9 的默认值，因此编译日志中不会逐项列出。链接时启用 `/LTCG`，OBJ 按工程中的顺序传入。[属性表](proj/build.vsprops) 设置并行编译、输出目录、映射文件和写入 EXE 的原版 PDB 路径。复现原版时请使用脚本生成的 `Release/` 原版匹配副本。
 
 ## 常见问题
 

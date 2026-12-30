@@ -12,6 +12,7 @@ from pathlib import Path, PurePosixPath
 
 PROJECT = Path(__file__).absolute().parent
 ROOT = PROJECT.parent
+DEFAULT_ORIGINAL = ROOT / 'original' / 'th_kaikeidou.exe'
 BUILD = ROOT / 'build'
 TOOLS = BUILD / 'vc9-inputs'
 BUILDER = TOOLS / 'builder'
@@ -24,12 +25,14 @@ TOOL_COMMANDS = (b'cl.exe @', b'rc.exe ', b'link.exe @', b'mt.exe @')
 VCBUILD_ATTEMPTS = 5 + len(TOOL_COMMANDS)
 TARGET_SIZE = 2400256
 TARGET_SHA = 'b0930fa7700bbd36e4c1ca6b158766f5dc994e5fb0caaa979cd3864016ef4642'
+PUBLIC_SHA = 'fbea0dcf8f99025e551b108d290739a30747a1e08f9132f1a5b4184f90daddbe'
 CONFIG_SHA = '8c67b2f5106be80f9c843a2595c1daaaadf98a4f4c2e2df0820a40fb44712a8b'
 SOURCE_SHA = '7b66ae824ac21bf024fcd65546901e25ce6eacc996f48dee5a3c07fac02715c9'
 TOOL_SHA = '4795cee4ceee1353a3578cc4796ec8828628c7a06b2d17929dc235e14d7c016b'
 BUILDER_SHA = 'b13c2a4bbb06ba060cf9a0e6694afde6a3831fda848e03ced93f53b0762317f7'
 RC_SHA = '32539d149717b92675080014042ee0444f534cadd6262747035ea1324a80d217'
-ICON_SHA = 'bc81d88ceb2a2daa1452236dcf3ceb50d4570b3c8902fb86b5fefddebd8da57e'
+ICON_SHA = 'ed2ca284a747ebc225e9d0d282b6126519c96547eacaa6d5818b0d46cd0a2658'
+ORIGINAL_ICON_SHA = 'bc81d88ceb2a2daa1452236dcf3ceb50d4570b3c8902fb86b5fefddebd8da57e'
 
 
 def check(condition, message):
@@ -91,12 +94,30 @@ def save(path, record):
     write(path, (json.dumps(record, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
 
 
-def project(folder=PROJECT):
+def read_original(path):
+    check(path.is_file(), f'Original EXE not found: {path}')
+    check(path.stat().st_size == TARGET_SIZE, f'Wrong original EXE size: {path}')
+    data = read(path)
+    check(len(data) == TARGET_SIZE and sha(data) == TARGET_SHA,
+          f'Wrong original EXE for this version: {path} (expected SHA-256 {TARGET_SHA})')
+    return data
+
+
+def image_icon(image):
+    # A single 32x32, 8-bit MAINICON. The ICO directory uses a file offset
+    # in place of the group's 16-bit RT_ICON resource ID.
+    group = image.resource(14, 'MAINICON', 1033)
+    check(group == struct.pack('<HHHBBBBHHIH', 0, 1, 1, 32, 32, 0, 0, 1, 8, 2216, 1),
+          'Unexpected MAINICON group')
+    return group[:-2] + struct.pack('<I', 22) + image.resource(3, 1, 1033)
+
+
+def project(folder=PROJECT, *, icon_sha=ICON_SHA):
     files = {name: read(safe(folder/name)) for name in PROJECT_INPUTS}
     check(digest({k: sha(files[k]) for k in (SOLUTION_FILE, PROJECT_FILE, BUILD_SHEET)}) == CONFIG_SHA,
           'Project options changed')
     check(sha(files['application.rc']) == RC_SHA, 'Resource source changed')
-    check(sha(files['application.ico']) == ICON_SHA, 'Application icon mismatch')
+    check(sha(files['application.ico']) == icon_sha, 'Application icon mismatch')
 
     # VCBuild takes its link inputs in project order. Keep one file list.
     doc = ET.fromstring(files[PROJECT_FILE].decode('cp932'))

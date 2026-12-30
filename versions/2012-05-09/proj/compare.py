@@ -1,4 +1,4 @@
-"""Read-only complete byte comparison. This is the only step that opens the May target."""
+"""Independently compare an original EXE and a candidate, byte for byte."""
 import argparse
 import json
 from pathlib import Path

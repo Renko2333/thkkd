@@ -1,8 +1,4 @@
-"""Reissue a native build with the known release time and CodeView record on a separate copy.
-
-Does not open a reference file. No edits to code, data, icon or manifest payloads.
-The independent compare.py performs complete file acceptance.
-"""
+"""Restore release metadata on a separate copy and verify the entire file for its build mode."""
 import argparse
 import datetime
 import json
@@ -13,9 +9,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).absolute().parent))
 from pdbinfo import pdb_identity
-from project import (BUILDER_SHA, CONFIG_SHA, ROOT, SOURCE_SHA, TOOL_SHA, TARGET_SHA,
-                     TARGET_SIZE, Image, builder_files, check, checksum, digest, output,
-                     project, read, save, sha, sources, toolchain, verify_vcbuild, write)
+from project import (BUILDER_SHA, CONFIG_SHA, DEFAULT_ORIGINAL, ICON_SHA, ORIGINAL_ICON_SHA,
+                     PUBLIC_SHA, ROOT, SOURCE_SHA, TOOL_SHA, TARGET_SHA, TARGET_SIZE,
+                     Image, builder_files, check, checksum, digest, image_icon, output,
+                     project, read, read_original, save, sha, sources, toolchain, verify_vcbuild, write)
 
 
 UTC = datetime.datetime(2012, 5, 9, 14, 6, 43, tzinfo=datetime.timezone.utc)
@@ -62,11 +59,16 @@ def validate(base, cfg, *, check_edits=False):
           and record['game_executed'] is False, 'Unexpected build profile')
     check(sha(read(base/'inputs.json')) == record['inputs'] and
           sha(read(base/'compile.json')) == record['compile'], 'Build records changed')
-    original = json.loads(read(base/'inputs.json'))
-    check(original['tools'] == toolchain() and original['builder'] == builder_files()
+    inputs = json.loads(read(base/'inputs.json'))
+    mode = inputs.get('mode')
+    check(mode in ('public', 'matched') and record.get('mode') == mode,
+          'Missing or inconsistent build mode. Rebuild the native project.')
+    check(inputs['icon'] == (ORIGINAL_ICON_SHA if mode == 'matched' else ICON_SHA),
+          'Unexpected icon for build mode')
+    check(inputs['tools'] == toolchain() and inputs['builder'] == builder_files()
           and project(base/'source/proj') == cfg
-          and original['sources'] == snapshot, 'Build inputs differ')
-    vcbuild = verify_vcbuild(work, record['commands'], cfg, original['jobs'])
+          and inputs['sources'] == snapshot, 'Build inputs differ')
+    vcbuild = verify_vcbuild(work, record['commands'], cfg, inputs['jobs'])
     check(record.get('vcbuild') == vcbuild and record['artifacts']['game.exe'] == vcbuild['sha256'],
           'VCBuild output changed')
     compiled = json.loads(read(base/'compile.json'))
@@ -77,14 +79,22 @@ def validate(base, cfg, *, check_edits=False):
     return record
 
 
-def replay(tag, *, check_edits=False):
+def replay(tag, *, check_edits=False, original=None):
     cfg = project()
     base = output(tag)
-    dest = base/'Release'
-    check(not dest.exists(), 'Historical output already exists')
+    check(not any((base/name).exists() for name in ('Public', 'Release', 'identity.json')),
+          'Verified output already exists')
     native = validate(base, cfg, check_edits=check_edits)
+    matched = native['mode'] == 'matched'
+    check(matched or original is None, 'Cannot use --original with a public native build')
+    dest = base/('Release' if matched else 'Public')
+    expected = TARGET_SHA if matched else PUBLIC_SHA
+    if matched:
+        reference = read_original(original if original is not None else DEFAULT_ORIGINAL)
     work = base/'native'
     raw = read(work/'game.exe')
+    check(sha(image_icon(Image(raw))) == (ORIGINAL_ICON_SHA if matched else ICON_SHA),
+          'Embedded icon differs from build mode')
     alt = cfg['pdb_path']
     src = describe(raw, alt)
     check(src['sha256'] == native['artifacts']['game.exe'], 'PE identity changed')
@@ -111,15 +121,18 @@ def replay(tag, *, check_edits=False):
           'Game content changed')
     check(read(work/'game.exe') == raw and sha(read(work/'game.pdb')) == native['artifacts']['game.pdb'],
           'Original local pair changed')
-    check(len(final) == TARGET_SIZE and dst['sha256'] == TARGET_SHA,
-          f"Release mismatch ({len(final)} bytes, SHA-256 {dst['sha256']}). "
+    check(len(final) == TARGET_SIZE and dst['sha256'] == expected,
+          f"{dest.name} mismatch ({len(final)} bytes, SHA-256 {dst['sha256']}). "
           "The original native build has been preserved.")
+    if matched:
+        check(final == reference, 'Executable differs from the original')
     if check_edits:
         check(digest(sources(ROOT, cfg, exact=False)) == native['source'],
               'Sources changed during verification')
     path = dest/'th_kaikeidou.exe'
     write(path, final)
-    save(base/'identity.json', dict(raw=src, historical=dst, native_receipt=sha(read(base/'native.json')),
+    save(base/'identity.json', dict(mode=native['mode'], expected_sha256=expected,
+         compared_to_original=matched, raw=src, historical=dst, native_receipt=sha(read(base/'native.json')),
          source=native['source'], source_matches_pin=native['source'] == SOURCE_SHA,
          native_pdb_verified=True, historical_pdb_supplied=False, utc=UTC.isoformat(),
          checksum_api='CheckSumMappedFile', before_checksum=sha(intermediate),
@@ -135,6 +148,8 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('name')
     cli.add_argument('--check-edits', action='store_true',
-                     help='Verify a native build against the current source tree and the original EXE digest')
+                     help='Check the current source tree and the complete EXE for the recorded mode')
+    cli.add_argument('--original', type=Path, metavar='EXE',
+                     help='Reference for a matched build (default: original/th_kaikeidou.exe)')
     opts = cli.parse_args()
-    replay(opts.name, check_edits=opts.check_edits)
+    replay(opts.name, check_edits=opts.check_edits, original=opts.original)
